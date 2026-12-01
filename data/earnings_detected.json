@@ -1,27 +1,29 @@
 {
-  "generated_at": "2026-11-30T22:19:27Z",
+  "generated_at": "2026-12-01T10:49:45Z",
   "source": "EDGAR submissions API; 8-K filings carrying Item 2.02 (Results of Operations) for watchlist tickers with an expected date in the window",
   "note": "Records THAT a filing exists (accession + URL), never its content. `overdue` means the expected date passed by more than 2 sessions with nothing on EDGAR: either the date is wrong or the print was missed. Public repo: tickers, accessions and filing dates only.",
   "window_days": 10,
   "grace_sessions": 2,
   "counts": {
     "in_window": 4,
-    "checked": 3,
+    "checked": 4,
     "detected": 0,
-    "awaiting": 3,
+    "awaiting": 4,
     "overdue": 0,
     "errors": 0,
     "carried": 0,
     "aged_out": 0
   },
   "aged_out": [],
-  "not_sec_filers": [
-    "SIVEF"
-  ],
+  "not_sec_filers": [],
   "not_8k_filers": [],
   "names": {
     "CRDO": {
       "expected": "2026-12-01",
+      "status": "awaiting"
+    },
+    "CRM": {
+      "expected": "2026-12-02",
       "status": "awaiting"
     },
     "MRVL": {
