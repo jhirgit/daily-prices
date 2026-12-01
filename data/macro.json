@@ -1,14 +1,14 @@
 {
- "generated_at": "2026-11-30T22:17:10Z",
- "asof": "2026-11-30",
+ "generated_at": "2026-12-01T10:47:21Z",
+ "asof": "2026-12-01",
  "status": "degraded",
  "counts": {
   "ok": 146,
   "stale": 3
  },
  "degraded": [
-  "core series ea_unemp: stale",
-  "core series pcetrim12m159sfrbdal: stale"
+  "core series ccsa: stale",
+  "core series ea_unemp: stale"
  ],
  "not_published": {
   "ids": [
@@ -34,16 +34,16 @@
  },
  "meta": {
   "requests": 136,
-  "bytes": 14519229,
-  "seconds": 162.1,
+  "bytes": 14500778,
+  "seconds": 162.6,
   "by_host": {
    "api.fiscaldata.treasury.gov": {
     "requests": 5,
-    "bytes": 1855026
+    "bytes": 1840533
    },
    "api.stlouisfed.org": {
     "requests": 110,
-    "bytes": 3102245
+    "bytes": 3099929
    },
    "apps.bea.gov": {
     "requests": 1,
@@ -51,19 +51,19 @@
    },
    "data-api.ecb.europa.eu": {
     "requests": 4,
-    "bytes": 716314
+    "bytes": 715599
    },
    "ec.europa.eu": {
     "requests": 7,
-    "bytes": 83923
+    "bytes": 83943
    },
    "sdmx.oecd.org": {
     "requests": 3,
-    "bytes": 167491
+    "bytes": 166625
    },
    "stats.bis.org": {
     "requests": 1,
-    "bytes": 15358
+    "bytes": 15280
    },
    "www.atlantafed.org": {
     "requests": 2,
@@ -71,7 +71,7 @@
    },
    "www.bankofengland.co.uk": {
     "requests": 1,
-    "bytes": 13434
+    "bytes": 13431
    },
    "www.census.gov": {
     "requests": 1,
@@ -87,100 +87,100 @@
  "fed_path": {
   "what": "CBOT 30-day fed funds futures, one contract per month; implied rate = 100 minus price, the market-priced average overnight rate for that month. Contract symbols are generated from the date (never the generic ZQ=F).",
   "source": "CME settlement prices via Yahoo (yfinance)",
-  "asof": "2026-11-30",
+  "asof": "2026-12-01",
   "status": "ok",
   "reason": null,
   "contracts": [
    {
-    "month": "2026-11",
-    "symbol": "ZQX26.CBT",
-    "date": "2026-11-30",
-    "price": 96.12,
-    "implied": 3.88
-   },
-   {
     "month": "2026-12",
     "symbol": "ZQZ26.CBT",
-    "date": "2026-11-30",
-    "price": 95.93,
-    "implied": 4.07
+    "date": "2026-12-01",
+    "price": 95.9275,
+    "implied": 4.073
    },
    {
     "month": "2027-01",
     "symbol": "ZQF27.CBT",
-    "date": "2026-11-30",
+    "date": "2026-12-01",
     "price": 95.835,
     "implied": 4.165
    },
    {
     "month": "2027-02",
     "symbol": "ZQG27.CBT",
-    "date": "2026-11-30",
-    "price": 95.69,
-    "implied": 4.31
+    "date": "2026-12-01",
+    "price": 95.685,
+    "implied": 4.315
    },
    {
     "month": "2027-03",
     "symbol": "ZQH27.CBT",
-    "date": "2026-11-30",
+    "date": "2026-12-01",
     "price": 95.605,
     "implied": 4.395
    },
    {
     "month": "2027-04",
     "symbol": "ZQJ27.CBT",
-    "date": "2026-11-30",
-    "price": 95.51,
-    "implied": 4.49
+    "date": "2026-12-01",
+    "price": 95.515,
+    "implied": 4.485
    },
    {
     "month": "2027-05",
     "symbol": "ZQK27.CBT",
-    "date": "2026-11-30",
-    "price": 95.435,
-    "implied": 4.565
+    "date": "2026-12-01",
+    "price": 95.44,
+    "implied": 4.56
    },
    {
     "month": "2027-06",
     "symbol": "ZQM27.CBT",
-    "date": "2026-11-30",
-    "price": 95.37,
-    "implied": 4.63
+    "date": "2026-12-01",
+    "price": 95.38,
+    "implied": 4.62
    },
    {
     "month": "2027-07",
     "symbol": "ZQN27.CBT",
-    "date": "2026-11-30",
-    "price": 95.345,
-    "implied": 4.655
+    "date": "2026-12-01",
+    "price": 95.35,
+    "implied": 4.65
    },
    {
     "month": "2027-08",
     "symbol": "ZQQ27.CBT",
-    "date": "2026-11-30",
-    "price": 95.335,
-    "implied": 4.665
+    "date": "2026-12-01",
+    "price": 95.34,
+    "implied": 4.66
    },
    {
     "month": "2027-09",
     "symbol": "ZQU27.CBT",
-    "date": "2026-11-30",
+    "date": "2026-12-01",
     "price": 95.335,
     "implied": 4.665
    },
    {
     "month": "2027-10",
     "symbol": "ZQV27.CBT",
-    "date": "2026-11-30",
+    "date": "2026-12-01",
     "price": 95.33,
     "implied": 4.67
    },
    {
     "month": "2027-11",
     "symbol": "ZQX27.CBT",
-    "date": "2026-11-30",
+    "date": "2026-12-01",
     "price": 95.355,
     "implied": 4.645
+   },
+   {
+    "month": "2027-12",
+    "symbol": "ZQZ27.CBT",
+    "date": "2026-12-01",
+    "price": 95.395,
+    "implied": 4.605
    }
   ]
  },
@@ -451,7 +451,7 @@
    "title": "Fed reaction: policy rate, rule and market path",
    "formula": "Policy-range midpoint; the Atlanta Fed Taylor-rule utility's FOMCTaylor99UR prescription; the fed funds futures strip's implied rate for the next policy month and about 6 and 12 months out (100 minus price); the latest FOMC median projections. Value: the change the futures price over about 12 months (pp).",
    "limits": "The neutral rate inside any Taylor rule is disputed; the utility shows one documented choice. Futures embed a term premium, so they are not a pure expectation.",
-   "value": 0.77,
+   "value": 0.73,
    "unit": "pp (change priced over about 12 months against the policy-range midpoint)",
    "rows": [
     {
@@ -467,22 +467,22 @@
      "asof": "2026-Q4"
     },
     {
-     "label": "Futures, this month (2026-11)",
-     "value": 3.88,
+     "label": "Futures, this month (2026-12)",
+     "value": 4.073,
      "unit": "%",
-     "asof": "2026-11-30"
+     "asof": "2026-12-01"
     },
     {
-     "label": "Futures, about 6 months out (2027-05)",
-     "value": 4.565,
+     "label": "Futures, about 6 months out (2027-06)",
+     "value": 4.62,
      "unit": "%",
-     "asof": "2026-11-30"
+     "asof": "2026-12-01"
     },
     {
-     "label": "Futures, about 12 months out (2027-11)",
-     "value": 4.645,
+     "label": "Futures, about 12 months out (2027-12)",
+     "value": 4.605,
      "unit": "%",
-     "asof": "2026-11-30"
+     "asof": "2026-12-01"
     },
     {
      "label": "FOMC median projection, end of 2026",
@@ -555,8 +555,8 @@
      "id": "@fed_path",
      "name": "Fed funds futures strip",
      "field": "implied",
-     "value": 4.645,
-     "asof": "2026-11-30",
+     "value": 4.605,
+     "asof": "2026-12-01",
      "status": "ok"
     }
    ],
@@ -717,7 +717,7 @@
    "title": "Dollar, emerging markets and Europe: the relative cycle",
    "formula": "Broad dollar, year over year; BIS real effective dollar, year over year; 2-year Treasury yield minus the euro overnight rate (pp); OECD leading indicators for the US, Germany and China; trend legs for EEM / SPY, VGK / SPY, EMLC and CEW.",
    "limits": "Leading indicators are revised heavily; compare levels across countries at one vintage. No track record claimed.",
-   "value": 2.247,
+   "value": 2.245,
    "unit": "pp (US 2-year yield minus the euro overnight rate)",
    "rows": [
     {
@@ -734,11 +734,11 @@
     },
     {
      "label": "2-year Treasury minus euro overnight rate",
-     "value": 2.247,
+     "value": 2.245,
      "unit": "pp",
      "parts": [
       4.69,
-      2.443
+      2.445
      ]
     },
     {
@@ -822,8 +822,8 @@
      "id": "estr",
      "name": "Euro short-term rate (euro overnight rate)",
      "field": "value",
-     "value": 2.443,
-     "asof": "2026-11-27",
+     "value": 2.445,
+     "asof": "2026-11-30",
      "status": "ok"
     },
     {
@@ -1106,8 +1106,8 @@
      "field": "yoy",
      "label": "Brent crude, year over year (%)",
      "name": "Brent crude, front month",
-     "value": 39.43,
-     "asof": "2026-11-30",
+     "value": 41.903,
+     "asof": "2026-12-01",
      "status": "ok",
      "op": "<",
      "confirm": 0.0,
@@ -1171,8 +1171,8 @@
      "field": "value",
      "label": "Euro-area energy inflation, year over year (%)",
      "name": "Euro-area energy inflation",
-     "value": 21.0,
-     "asof": "2026-10",
+     "value": 18.1,
+     "asof": "2026-11",
      "status": "ok",
      "op": "<",
      "confirm": 0.0,
@@ -1676,8 +1676,8 @@
    },
    "released": null,
    "next_release": "2026-12-03",
-   "status": "ok",
-   "reason": null,
+   "status": "stale",
+   "reason": "no observation after 2026-11-14: 17 days past the end of that period, over the 16-day limit (no release calendar covers this series)",
    "judged_by": "days",
    "priority": "core",
    "licence": "US federal government work: public domain"
@@ -1704,8 +1704,8 @@
    "extra": {
     "d3avg": 113.667
    },
-   "released": "2026-11-03",
-   "next_release": "2026-12-01",
+   "released": "2026-12-01",
+   "next_release": "2027-01-05",
    "status": "ok",
    "reason": null,
    "judged_by": "calendar",
@@ -1735,8 +1735,8 @@
     "avg3": 1.967,
     "chg_3": 0.1
    },
-   "released": "2026-11-03",
-   "next_release": "2026-12-01",
+   "released": "2026-12-01",
+   "next_release": "2027-01-05",
    "status": "ok",
    "reason": null,
    "judged_by": "calendar",
@@ -1766,8 +1766,8 @@
     "avg3": 3.3,
     "chg_3": 0.0
    },
-   "released": "2026-11-03",
-   "next_release": "2026-12-01",
+   "released": "2026-12-01",
+   "next_release": "2027-01-05",
    "status": "ok",
    "reason": null,
    "judged_by": "calendar",
@@ -1796,8 +1796,8 @@
    "extra": {
     "d3avg": -48.0
    },
-   "released": "2026-11-03",
-   "next_release": "2026-12-01",
+   "released": "2026-12-01",
+   "next_release": "2027-01-05",
    "status": "ok",
    "reason": null,
    "judged_by": "calendar",
@@ -2004,7 +2004,7 @@
    "released": null,
    "next_release": null,
    "status": "stale",
-   "reason": "no observation after 2026-09: 61 days past the end of that period, over the 60-day limit (no release calendar covers this series)",
+   "reason": "no observation after 2026-09: 62 days past the end of that period, over the 60-day limit (no release calendar covers this series)",
    "judged_by": "days",
    "priority": "useful",
    "licence": "Federal Reserve Bank research data: free, with attribution"
@@ -3268,23 +3268,24 @@
    "source": "fred",
    "source_id": "PCETRIM12M159SFRBDAL",
    "release": "bea_pio",
-   "asof": "2026-09",
-   "value": 2.26,
-   "prior": 2.2,
-   "prior_asof": "2026-08",
-   "change": 0.06,
+   "asof": "2026-10",
+   "value": 2.37,
+   "prior": 2.27,
+   "prior_asof": "2026-09",
+   "change": 0.1,
    "change_unit": "pp",
-   "yoy": -0.5,
+   "yoy": -0.23,
    "yoy_unit": "pp",
    "extra": {
-    "avg3": 2.25,
-    "chg_3": -0.02
+    "avg3": 2.28,
+    "chg_3": 0.07
    },
    "released": "2026-11-25",
    "next_release": "2026-12-23",
-   "status": "stale",
-   "reason": "the Personal Income and Outlays release of 2026-11-25 was due to carry 2026-10; the latest here is 2026-09",
+   "status": "ok",
+   "reason": null,
    "judged_by": "calendar",
+   "prior_revised_from": 2.26,
    "priority": "core",
    "licence": "Federal Reserve Bank research data: free, with attribution"
   },
@@ -4890,17 +4891,17 @@
    "source": "eurostat_json",
    "source_id": "prc_hicp_minr geo=EA unit=RCH_A coicop18=TOTAL",
    "release": "eurostat_hicp",
-   "asof": "2026-10",
-   "value": 4.0,
-   "prior": 3.8,
-   "prior_asof": "2026-09",
-   "change": 0.2,
+   "asof": "2026-11",
+   "value": 3.7,
+   "prior": 4.0,
+   "prior_asof": "2026-10",
+   "change": -0.3,
    "change_unit": "pp",
-   "yoy": 1.9,
+   "yoy": 1.6,
    "yoy_unit": "pp",
    "extra": {
-    "avg3": 3.667,
-    "chg_3": 1.1
+    "avg3": 3.833,
+    "chg_3": 0.5
    },
    "released": null,
    "next_release": null,
@@ -4921,17 +4922,17 @@
    "source": "eurostat_json",
    "source_id": "prc_hicp_minr geo=EA unit=RCH_A coicop18=TOT_X_NRG_FOOD",
    "release": "eurostat_hicp",
-   "asof": "2026-10",
-   "value": 2.6,
-   "prior": 2.5,
-   "prior_asof": "2026-09",
-   "change": 0.1,
+   "asof": "2026-11",
+   "value": 2.4,
+   "prior": 2.6,
+   "prior_asof": "2026-10",
+   "change": -0.2,
    "change_unit": "pp",
-   "yoy": 0.2,
+   "yoy": 0.0,
    "yoy_unit": "pp",
    "extra": {
     "avg3": 2.5,
-    "chg_3": 0.1
+    "chg_3": 0.0
    },
    "released": null,
    "next_release": null,
@@ -4952,17 +4953,17 @@
    "source": "eurostat_json",
    "source_id": "prc_hicp_minr geo=EA unit=RCH_A coicop18=SERV",
    "release": "eurostat_hicp",
-   "asof": "2026-10",
-   "value": 3.3,
-   "prior": 3.2,
-   "prior_asof": "2026-09",
-   "change": 0.1,
+   "asof": "2026-11",
+   "value": 3.1,
+   "prior": 3.3,
+   "prior_asof": "2026-10",
+   "change": -0.2,
    "change_unit": "pp",
-   "yoy": -0.1,
+   "yoy": -0.4,
    "yoy_unit": "pp",
    "extra": {
-    "avg3": 3.167,
-    "chg_3": 0.0
+    "avg3": 3.2,
+    "chg_3": 0.1
    },
    "released": null,
    "next_release": null,
@@ -4983,17 +4984,17 @@
    "source": "eurostat_json",
    "source_id": "prc_hicp_minr geo=EA unit=RCH_A coicop18=NRG",
    "release": "eurostat_hicp",
-   "asof": "2026-10",
-   "value": 21.0,
-   "prior": 19.0,
-   "prior_asof": "2026-09",
-   "change": 2.0,
+   "asof": "2026-11",
+   "value": 18.1,
+   "prior": 21.0,
+   "prior_asof": "2026-10",
+   "change": -2.9,
    "change_unit": "pp",
-   "yoy": 21.9,
+   "yoy": 18.6,
    "yoy_unit": "pp",
    "extra": {
-    "avg3": 18.1,
-    "chg_3": 10.7
+    "avg3": 19.367,
+    "chg_3": 3.8
    },
    "released": null,
    "next_release": null,
@@ -5029,7 +5030,7 @@
    "released": null,
    "next_release": null,
    "status": "stale",
-   "reason": "no observation after 2026-09: 61 days past the end of that period, over the 60-day limit (no release calendar covers this series)",
+   "reason": "no observation after 2026-09: 62 days past the end of that period, over the 60-day limit (no release calendar covers this series)",
    "judged_by": "days",
    "priority": "core",
    "licence": "Eurostat: free reuse with attribution (Commission Decision 2011/833/EU)"
@@ -5103,10 +5104,10 @@
    "source": "sdmx_csv",
    "source_id": "ECB FM/D.U2.EUR.4F.KR.DFR.LEV",
    "release": "ecb_mp",
-   "asof": "2026-11-30",
+   "asof": "2026-12-01",
    "value": 2.5,
    "prior": 2.5,
-   "prior_asof": "2026-11-29",
+   "prior_asof": "2026-11-30",
    "change": 0.0,
    "change_unit": "pp",
    "yoy": 0.5,
@@ -5133,10 +5134,10 @@
    "source": "boe_csv",
    "source_id": "IUDBEDR",
    "release": "boe_mpc",
-   "asof": "2026-11-27",
+   "asof": "2026-11-30",
    "value": 4.0,
    "prior": 4.0,
-   "prior_asof": "2026-11-26",
+   "prior_asof": "2026-11-27",
    "change": 0.0,
    "change_unit": "pp",
    "yoy": 0.0,
@@ -5163,16 +5164,16 @@
    "source": "sdmx_csv",
    "source_id": "ECB EST/B.EU000A2X2A25.WT",
    "release": "ecb_estr",
-   "asof": "2026-11-27",
-   "value": 2.443,
-   "prior": 2.445,
-   "prior_asof": "2026-11-26",
-   "change": -0.002,
+   "asof": "2026-11-30",
+   "value": 2.445,
+   "prior": 2.443,
+   "prior_asof": "2026-11-27",
+   "change": 0.002,
    "change_unit": "pp",
-   "yoy": 0.516,
+   "yoy": 0.52,
    "yoy_unit": "pp",
    "extra": {
-    "chg_63": 0.255
+    "chg_63": 0.257
    },
    "released": null,
    "next_release": null,
@@ -5478,8 +5479,8 @@
    "extra": {
     "pct_3m": 2.47
    },
-   "released": "2026-11-02",
-   "next_release": "2026-12-01",
+   "released": "2026-12-01",
+   "next_release": "2027-01-04",
    "status": "ok",
    "reason": null,
    "judged_by": "calendar",
@@ -5509,8 +5510,8 @@
    "extra": {
     "pct_3m": 32.694
    },
-   "released": "2026-11-02",
-   "next_release": "2026-12-01",
+   "released": "2026-12-01",
+   "next_release": "2027-01-04",
    "status": "ok",
    "reason": null,
    "judged_by": "calendar",
@@ -5746,16 +5747,16 @@
    "source": "pricedb",
    "source_id": "BZ=F",
    "release": "market",
-   "asof": "2026-11-30",
-   "value": 88.12,
-   "prior": 95.44,
-   "prior_asof": "2026-11-27",
-   "change": -7.67,
+   "asof": "2026-12-01",
+   "value": 89.64,
+   "prior": 95.66,
+   "prior_asof": "2026-11-30",
+   "change": -6.293,
    "change_unit": "%",
-   "yoy": 39.43,
+   "yoy": 41.903,
    "yoy_unit": "%",
    "extra": {
-    "chg_63": -7.853
+    "chg_63": -6.156
    },
    "released": null,
    "next_release": null,
@@ -5776,16 +5777,16 @@
    "source": "pricedb",
    "source_id": "CL=F",
    "release": "market",
-   "asof": "2026-11-30",
-   "value": 82.5,
-   "prior": 83.08,
-   "prior_asof": "2026-11-27",
-   "change": -0.698,
+   "asof": "2026-12-01",
+   "value": 83.83,
+   "prior": 82.4,
+   "prior_asof": "2026-11-30",
+   "change": 1.735,
    "change_unit": "%",
-   "yoy": 40.905,
+   "yoy": 41.318,
    "yoy_unit": "%",
    "extra": {
-    "chg_63": -8.557
+    "chg_63": -7.889
    },
    "released": null,
    "next_release": null,
@@ -5806,16 +5807,16 @@
    "source": "pricedb",
    "source_id": "NG=F",
    "release": "market",
-   "asof": "2026-11-30",
-   "value": 3.409,
-   "prior": 3.491,
-   "prior_asof": "2026-11-27",
-   "change": -2.349,
+   "asof": "2026-12-01",
+   "value": 3.438,
+   "prior": 3.383,
+   "prior_asof": "2026-11-30",
+   "change": 1.626,
    "change_unit": "%",
-   "yoy": -29.711,
+   "yoy": -30.136,
    "yoy_unit": "%",
    "extra": {
-    "chg_63": 17.39
+    "chg_63": 16.306
    },
    "released": null,
    "next_release": null,
@@ -5837,15 +5838,15 @@
    "source_id": "TTF=F",
    "release": "market",
    "asof": "2026-11-30",
-   "value": 85.315,
+   "value": 85.831,
    "prior": 83.196,
    "prior_asof": "2026-11-27",
-   "change": 2.547,
+   "change": 3.167,
    "change_unit": "%",
-   "yoy": 196.058,
+   "yoy": 197.849,
    "yoy_unit": "%",
    "extra": {
-    "chg_63": 18.135
+    "chg_63": 18.85
    },
    "released": null,
    "next_release": null,
@@ -5896,16 +5897,16 @@
    "source": "pricedb",
    "source_id": "HG=F",
    "release": "market",
-   "asof": "2026-11-30",
-   "value": 5.5455,
-   "prior": 5.517,
-   "prior_asof": "2026-11-27",
-   "change": 0.517,
+   "asof": "2026-12-01",
+   "value": 5.605,
+   "prior": 5.462,
+   "prior_asof": "2026-11-30",
+   "change": 2.618,
    "change_unit": "%",
-   "yoy": 6.942,
+   "yoy": 7.396,
    "yoy_unit": "%",
    "extra": {
-    "chg_63": -14.77
+    "chg_63": -13.782
    },
    "released": null,
    "next_release": null,

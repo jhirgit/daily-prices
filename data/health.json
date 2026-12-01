@@ -1,14 +1,11 @@
 {
- "generated_at": "2026-11-30T22:17:10Z",
+ "generated_at": "2026-12-01T10:47:22Z",
  "session": "2026-11-30",
  "status": "degraded",
  "degraded": [
-  "options_flow.json speaks for 2026-11-27, behind the 2026-11-30 session",
-  "earnings_dates.json speaks for 2026-11-27, behind the 2026-11-30 session",
-  "earnings_detected.json speaks for 2026-11-27, behind the 2026-11-30 session",
   "rotation_members.json: every invesco holdings file failed (1 funds; source changed?)",
-  "macro.json: core series ea_unemp: stale",
-  "macro.json: core series pcetrim12m159sfrbdal: stale"
+  "macro.json: core series ccsa: stale",
+  "macro.json: core series ea_unemp: stale"
  ],
  "warnings": [],
  "steps": {
@@ -24,42 +21,39 @@
  "payloads": {
   "latest.json": {
    "present": true,
-   "bytes": 112706,
-   "generated_at": "2026-11-30T22:07:57Z",
+   "bytes": 112290,
+   "generated_at": "2026-12-01T10:35:12Z",
    "rows": 318,
    "asof": "2026-11-30",
    "errors": {
-    "lagging": [
-     "MRAAF",
-     "^KS11"
-    ]
+    "lagging": []
    }
   },
   "technicals.json": {
    "present": true,
-   "bytes": 1969063,
-   "generated_at": "2026-11-30T22:08:08Z",
+   "bytes": 1969084,
+   "generated_at": "2026-12-01T10:35:26Z",
    "rows": 304,
    "asof": "2026-11-30"
   },
   "closes.json": {
    "present": true,
-   "bytes": 1731739,
-   "generated_at": "2026-11-30T22:08:11Z",
+   "bytes": 1732257,
+   "generated_at": "2026-12-01T10:35:29Z",
    "rows": 316,
    "asof": "2026-11-30"
   },
   "crowd.json": {
    "present": true,
-   "bytes": 43898,
-   "generated_at": "2026-11-30T22:08:10Z",
+   "bytes": 43903,
+   "generated_at": "2026-12-01T10:35:29Z",
    "rows": 316,
-   "asof": "2026-11-30"
+   "asof": "2026-12-01"
   },
   "rotation_members.json": {
    "present": true,
-   "bytes": 1544252,
-   "generated_at": "2026-11-30T22:13:47Z",
+   "bytes": 1544264,
+   "generated_at": "2026-12-01T10:44:22Z",
    "rows": 81,
    "asof": "2026-11-30",
    "errors": {
@@ -73,66 +67,60 @@
   },
   "rotation_phase.json": {
    "present": true,
-   "bytes": 396206,
-   "generated_at": "2026-11-30T22:13:52Z",
+   "bytes": 395933,
+   "generated_at": "2026-12-01T10:44:28Z",
    "rows": 81,
-   "asof": "2026-11-30",
-   "errors": {
-    "rows": [
-     "SPY",
-     "_fetch"
-    ]
-   }
+   "asof": "2026-11-30"
   },
   "rotation_corr.json": {
    "present": true,
-   "bytes": 454391,
-   "generated_at": "2026-11-30T22:13:53Z",
+   "bytes": 454396,
+   "generated_at": "2026-12-01T10:44:30Z",
    "rows": 86,
    "asof": "2026-11-30"
   },
   "rotation_fundamentals.json": {
    "present": true,
-   "bytes": 295411,
-   "generated_at": "2026-11-30T22:14:22Z",
+   "bytes": 295405,
+   "generated_at": "2026-12-01T10:44:33Z",
    "rows": 81,
    "asof": "2026-11-30"
   },
   "exhaustion.json": {
    "present": true,
-   "bytes": 275129,
-   "generated_at": "2026-11-30T22:14:28Z",
+   "bytes": 275135,
+   "generated_at": "2026-12-01T10:44:39Z",
    "rows": null,
    "asof": "2026-11-30"
   },
   "thesis_gauge.json": {
    "present": true,
    "bytes": 98104,
-   "generated_at": "2026-11-30T22:08:10Z",
+   "generated_at": "2026-12-01T10:35:28Z",
    "rows": null,
    "asof": "2026-11-30"
   },
   "options_flow.json": {
    "present": true,
-   "bytes": 260751,
-   "generated_at": "2026-11-27T22:22:57Z",
+   "bytes": 261224,
+   "generated_at": "2026-11-30T22:22:12Z",
    "rows": 274,
-   "asof": "2026-11-27",
-   "cap_share": 0.849
+   "asof": "2026-11-30",
+   "cap_share": 0.85
   },
   "earnings_dates.json": {
    "present": true,
-   "bytes": 12994,
-   "generated_at": "2026-11-27T22:20:42Z",
+   "bytes": 12987,
+   "generated_at": "2026-11-30T22:19:26Z",
    "rows": 140,
-   "asof": "2026-11-27"
+   "asof": "2026-11-30"
   },
   "earnings_detected.json": {
    "present": true,
-   "bytes": 1840,
-   "generated_at": "2026-11-27T22:20:43Z",
+   "bytes": 1017,
+   "generated_at": "2026-11-30T22:19:27Z",
    "rows": 3,
-   "asof": "2026-11-27",
+   "asof": "2026-11-30",
    "errors": {
     "edgar": 0,
     "overdue": 0
@@ -174,9 +162,9 @@
   },
   "macro.json": {
    "present": true,
-   "bytes": 171376,
-   "generated_at": "2026-11-30T22:17:10Z",
-   "asof": "2026-11-30",
+   "bytes": 171422,
+   "generated_at": "2026-12-01T10:47:21Z",
+   "asof": "2026-12-01",
    "rows": 149,
    "errors": {
     "counts": {
@@ -185,8 +173,8 @@
     },
     "not_ok": [
      "atl_wgt",
-     "ea_unemp",
-     "pcetrim12m159sfrbdal"
+     "ccsa",
+     "ea_unemp"
     ]
    }
   }
