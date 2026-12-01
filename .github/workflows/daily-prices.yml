@@ -194,6 +194,39 @@ jobs:
         timeout-minutes: 9
         run: python basket_fundamentals.py
 
+      # 2026-12-01 (jr-dash "Who is positioned", the last line): quarterly 13F owners of each ladder
+      # fund's companies, by class of manager, from SEC's Form 13F data sets (public domain) and SEC's
+      # Form ADV adviser files. The data sets are ~100 MB zips, so they never touch the owner's machine
+      # as a routine: they live in the Actions cache (data/cache/f13/, gitignored), restored here and
+      # saved again only when the step fetched something new. Most nights holders13f.py exits in under
+      # a second (it looks at SEC's data-set page at most once a week); when a new quarter's data set
+      # appears it downloads that one zip through fetch_insiders.get (the repo's SEC client) and rebuilds
+      # in about a minute; when the funds' companies change it rebuilds from the cache with no SEC
+      # request. It writes data/flows/holders13f.json, which flows.py (next step) turns into the line.
+      # Display-only like its siblings.
+      - name: Restore the 13F data sets (Actions cache, never committed)
+        if: steps.fallback-guard.outputs.run == 'true'
+        uses: actions/cache/restore@v4
+        with:
+          path: data/cache/f13
+          key: f13-none
+          restore-keys: f13-
+
+      - name: Quarterly 13F owners (holders13f.py, display-only)
+        id: holders13f
+        if: steps.fallback-guard.outputs.run == 'true'
+        continue-on-error: true
+        timeout-minutes: 15
+        run: python holders13f.py
+
+      - name: Save the 13F data sets (only when new ones were fetched)
+        if: steps.fallback-guard.outputs.run == 'true' && steps.holders13f.outputs.fetched == 'true'
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: data/cache/f13
+          key: ${{ steps.holders13f.outputs.cache_key }}
+
       # 2026-12-01 (jr-dash "Who is positioned" panel): positioning lines per ladder fund --
       # CFTC futures positioning, SEC N-PORT monthly fund flows, insider purchasers and sellers
       # from SEC's quarterly data sets, the options snapshot and the companies' share-count change
@@ -255,6 +288,7 @@ jobs:
             rotation_phase=${{ steps.rotation-phase.outcome }}
             rotation_corr=${{ steps.rotation-corr.outcome }}
             basket_fundamentals=${{ steps.basket-fundamentals.outcome }}
+            holders13f=${{ steps.holders13f.outcome }}
             flows=${{ steps.flows.outcome }}
             exhaustion=${{ steps.exhaustion.outcome }}
             thesis_gauge=${{ steps.thesis-gauge.outcome }}

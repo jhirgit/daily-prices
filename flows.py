@@ -29,7 +29,9 @@ the silver trust; the equal-weight baskets have no fund to create or redeem), wi
                dates only; net insider dollars are deliberately NOT shown) -- public.
   supply       net share-count change over four quarters across the basket, from
                rotation_fundamentals.json -- public.
-  holders13f   quarterly 13F snapshot: NOT BUILT in this pass; absent with what it needs.
+  holders13f   quarterly 13F owners of the fund's companies by class of manager (index, hedge funds,
+               official sector, other), the change over the quarter at constant prices, from the
+               compact summary holders13f.py writes (data/flows/holders13f.json; SEC data, public).
 
 A class with no data for a fund is ABSENT with a reason, never zero.
 
@@ -146,12 +148,16 @@ CLASSES = {
                       "issuance and buybacks. New shelf, at-the-market and follow-on filings are not counted "
                       "in this pass."},
     "holders13f": {"label": "Quarterly institutional owners",
-                   "who": "Managers over $100 million filing Form 13F: index managers, other long-only managers, "
-                          "hedge funds and the official-sector filers that file (only official holders that "
-                          "file). A quarter-end snapshot, not flow."},
+                   "who": "Managers with more than $100 million in 13F securities, in four classes: index and "
+                          "quasi-index managers (a named list), hedge funds (advisers whose private funds are "
+                          "mostly hedge funds, from SEC Form ADV), the official sector (central banks, sovereign "
+                          "funds and national pension funds; only official owners that file a 13F) and other "
+                          "long-only and unclassified managers. Long positions in US-listed shares at quarter end, "
+                          "published up to 45 days later: no short positions, no swaps, not a flow."},
 }
 STALE_DAYS = {"flows_daily": 5, "flows_nport": 160, "short_fund": 30, "short_cos": 30, "options": 4,
-              "options_occ": 6, "futures": 12, "insiders": 110, "supply": 10}
+              "options_occ": 6, "futures": 12, "insiders": 110, "supply": 10, "holders13f": 200}
+H13_PATH = os.path.join(FLOWS_DIR, "holders13f.json")
 
 # SPDR share splits State Street's file shows as a jump in shares outstanding (stage one's detector found
 # these; the board's own split table, var SPLITS in index.html, covers single names only).
@@ -1162,7 +1168,56 @@ def supply_line(tk, fund, fhist, today):
                                              "the filings queue does not index them by company"})
 
 
-HOLDERS_ABSENT = "not built yet: quarterly 13F owners by type of manager come in a later pass"
+HOLDERS_ABSENT = ("the quarterly 13F summary (data/flows/holders13f.json) is not built yet: holders13f.py builds it "
+                  "in the nightly GitHub Actions job when SEC publishes a data set")
+H13_SOURCE = "SEC Form 13F data sets; manager classes from SEC Form ADV and a hand-kept list"
+H13_WORD = {"index": "index managers", "hedge": "hedge funds", "official": "official owners",
+            "other": "other long-only and unclassified"}
+
+
+def _qdate(d):
+    x = _d(d)
+    return "%d %s %d" % (x.day, x.strftime("%B"), x.year)
+
+
+def money_t(v):
+    """money() with trillions."""
+    return ("$%.2ftn" % (abs(v) / 1e12)) if abs(v) >= 1e12 else money(v)
+
+
+def holders13f_line(tk, h13, today):
+    """The quarterly 13F line from holders13f.py's per-fund summary: the change in the fund's companies'
+    shares owned at constant quarter-end prices, by class of manager."""
+    if not h13 or not h13.get("funds"):
+        return absent("holders13f", HOLDERS_ABSENT, "SEC Form 13F data sets")
+    f = h13["funds"].get(tk)
+    if f is None:
+        return absent("holders13f", "%s is not in the 13F summary built %s; it joins at the next rebuild" % (tk, h13.get("built")),
+                      "SEC Form 13F data sets")
+    if f.get("absent"):
+        return absent("holders13f", f["absent"], "SEC Form 13F data sets")
+    v = f.get("chg_pct")
+    direction = "flat" if v is None or abs(v) < 0.005 else "up" if v > 0 else "down"
+    parts = []
+    for k in ("index", "hedge", "official", "other"):
+        c = (f.get("classes") or {}).get(k) or {}
+        parts.append("%s %s" % (H13_WORD[k], "—" if c.get("chg_pct") is None else pc(c["chg_pct"])))
+    what = ("13F filers reported %s in the fund's companies at %s; shares owned %s over the quarter at constant prices "
+            "(%s): %s" % (money_t(f.get("value_end_usd") or 0), _qdate(h13["quarter"]),
+                          "little changed" if direction == "flat" else ("up %s" % pc(v, 1, False)) if v > 0 else ("down %s" % pc(-v, 1, False)),
+                          ("+" if (f.get("chg_usd") or 0) >= 0 else "−") + money(f.get("chg_usd") or 0),
+                          ", ".join(parts)))
+    detail = dict(f)
+    # the snapshot note, the fair test and the class map's coverage travel once, in the payload's
+    # top-level "holders13f" block (h13_block), not on every fund
+    detail.update({"quarter": h13.get("quarter"), "prior_quarter": h13.get("prior_quarter"), "deadline": h13.get("deadline")})
+    return make_line("holders13f", value=v, unit="change in shares owned at constant quarter-end prices, one quarter",
+                     direction=direction, what=what,
+                     size={"pct_1y": None, "n_1y": 0, "pct_5y": None, "n_5y": 0, "unit": "quarterly change",
+                           "why": h13.get("percentile_note") or "only two quarters are loaded"},
+                     asof=h13.get("quarter"), published=h13.get("deadline"), stale_days=STALE_DAYS["holders13f"],
+                     today=today, source=H13_SOURCE + " (%s)" % ", ".join(s.get("name", "") for s in h13.get("sets") or []),
+                     detail=detail)
 
 
 # ====================================================================== build
@@ -1196,7 +1251,20 @@ PRIVATE_WHY = {"short_fund": "FINRA's terms do not allow republishing its figure
                "options_occ": "OCC's terms could not be read (bot check); computed for the private board only"}
 
 
-def build_public(members, deep, cik_map, fund, fhist, of, ivh, cot, nport, ins_rows, ins_meta, today, conn=None):
+def h13_block(h13):
+    """The payload's top-level 13F block: the quarter, the data sets and the class map's coverage."""
+    if not h13 or not h13.get("funds"):
+        return None
+    cm = h13.get("class_map") or {}
+    return {"quarter": h13.get("quarter"), "prior_quarter": h13.get("prior_quarter"), "deadline": h13.get("deadline"),
+            "built": h13.get("built"), "sets": [s.get("name") for s in h13.get("sets") or []],
+            "counts": h13.get("counts"), "coverage": cm.get("coverage"), "adv_join": cm.get("adv_join"),
+            "labels": cm.get("labels"), "official_present": cm.get("official_present"), "rule": cm.get("rule"),
+            "method": h13.get("method"), "snapshot_note": h13.get("snapshot_note"), "fair_test": h13.get("fair_test"),
+            "top_fields": h13.get("top_fields"), "official_fields": h13.get("official_fields")}
+
+
+def build_public(members, deep, cik_map, fund, fhist, of, ivh, cot, nport, ins_rows, ins_meta, today, conn=None, h13=None):
     cmap = (cik_map or {}).get("map") or {}
 
     def cik_of(s):
@@ -1220,12 +1288,16 @@ def build_public(members, deep, cik_map, fund, fhist, of, ivh, cot, nport, ins_r
                              insiders_line(tk, lines, cik_of, ins_rows, data_end, fetched, today))
             L["supply"] = (absent("supply", "%s is a trust with no companies behind it" % tk) if row.get("tier") == "trust" else
                            supply_line(tk, fund, fhist, today))
-            L["holders13f"] = absent("holders13f", HOLDERS_ABSENT)
+            L["holders13f"] = holders13f_line(tk, h13, today)
             out[tk] = {"lines_source": src, "lines": {k: L[k] for k in ORDER if k in L}}
         except Exception as ex:  # noqa: BLE001 -- one fund's failure never costs the others
             errors[tk] = "%s: %s" % (type(ex).__name__, str(ex)[:120])
-    return {"generated_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "asof": today,
-            "scope": "public", "method": method_block("public"), "funds": out, "errors": errors}
+    p = {"generated_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "asof": today,
+         "scope": "public", "method": method_block("public"), "funds": out, "errors": errors}
+    hb = h13_block(h13)
+    if hb:
+        p["holders13f"] = hb
+    return p
 
 
 def build_private(members, deep, cik_map, companies, ssga, finra, finra_seen, occ, today):
@@ -1402,7 +1474,8 @@ def run_public(a, today, members, deep, cik_map):
         conn = pricedb.connect(pricedb.DEFAULT_DB, readonly=True)
     except Exception:  # noqa: BLE001
         conn = None
-    p = build_public(members, deep, cik_map, fund, fhist, of, ivh, cot, nport, ins_rows, ins_meta, today, conn)
+    p = build_public(members, deep, cik_map, fund, fhist, of, ivh, cot, nport, ins_rows, ins_meta, today, conn,
+                     h13=_load(H13_PATH, {}))
     p["calls"] = calls
     _atomic(a.out or OUT_PUBLIC, p, payload=True)
     log("[flows] wrote %s: %d funds, %d errors, calls %s" % (a.out or OUT_PUBLIC, len(p["funds"]), len(p["errors"]), calls))

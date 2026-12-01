@@ -760,6 +760,34 @@ to this branch and `needs:` is what serialises those pushes; the `always()` guar
 keeps it running when `earnings-dates` goes red on an overdue print. Roughly
 **+65 Actions min/month** (~3 billable min x 21 weekdays).
 
+## Quarterly 13F owners (`holders13f.py`)
+
+The last line of the board's "Who is positioned" panel: who owns each ladder fund's companies at
+quarter end, by class of manager, and how the shares they own changed over the quarter at constant
+quarter-end prices (change in shares x the quarter-end price, so a price move is not read as a flow).
+Source: SEC's Form 13F structured data sets (one ~100 MB zip per three-month filing window) and SEC's
+Form ADV adviser files, both public domain, fetched through `fetch_insiders.get`. It runs as a step in
+`daily-prices.yml` before `flows.py`, but does real work only when SEC publishes a new data set (it
+looks at most once a week) or a fund's N-PORT book changes; the zips sit in the Actions cache
+(`data/cache/f13/`, never committed). Output: `data/flows/holders13f.json` (a compact per-fund
+summary) and `data/flows/holders13f_adv.json` (the hedge-fund join); `flows.py` turns the summary into
+the line. Always a snapshot of long positions in US-listed shares by managers over $100 million,
+published up to 45 days after the quarter: no short positions, no swaps, not a flow. Evidence:
+untested (the docstring says what a fair test would be).
+
+**The class map.** Four classes, in this order of precedence. *Official sector* and *index and
+quasi-index managers* are hand-kept in `data/flows/holders13f_classes.json`, matched by CIK: every
+entry there is hand-assigned, official entries each carry the institution's own page as a source,
+and the file lists what was considered and left out (US-state and provincial pension plans,
+notice-only filers, look-alike names). Official counts only official owners that file a 13F.
+*Hedge funds* come from Form ADV, never from a name: a filer is a hedge fund when the adviser it
+joins to (by CRD number, then SEC file number, then CIK, from the 13F cover page) reports at least
+one private fund of type "hedge fund", hedge funds are at least half of its private funds, and (for
+a registered adviser) its private funds' gross assets are at least half of its regulatory assets
+under management. Everyone else is *other long-only and unclassified*. `holders13f.json`
+`class_map` states the coverage every build: how many filers and how much reported value each class
+takes, and how many filers joined to Form ADV by which key.
+
 ## Querying the data
 
 Always through `pricedb` (the tables span several files; see "Where the tables

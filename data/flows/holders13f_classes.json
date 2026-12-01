@@ -1,0 +1,110 @@
+{
+"note": "Hand-kept manager classes for holders13f.py (README.md, Quarterly 13F owners). Every entry here is HAND-ASSIGNED, matched to the 13F filer by CIK, never by name at run time. The hedge-fund class is not kept here: it comes from SEC Form ADV data (data/flows/holders13f_adv.json). CIKs read from the 13F cover pages of the 01mar2026-31may2026 and 01jun2026-31aug2026 data sets, 2026-12-01.",
+"index_rule": "Index and quasi-index managers: the sponsors of the large index-fund and ETF ranges, plus two managers whose equity books are mostly rules-based (Dimensional, Northern Trust). A short named list, not a measurement: each group's 13F report also carries some active money.",
+"index": [
+{
+"group": "Vanguard",
+"kind": "index",
+"source": "hand-assigned: sponsor of the largest US index-fund range; its 13F is split across these entities",
+"filers": [
+{"cik": 2100119, "name": "VANGUARD CAPITAL MANAGEMENT LLC"},
+{"cik": 2100121, "name": "VANGUARD PORTFOLIO MANAGEMENT LLC"},
+{"cik": 933478, "name": "VANGUARD FIDUCIARY TRUST CO"},
+{"cik": 1811242, "name": "Vanguard Global Advisers, LLC"},
+{"cik": 1680208, "name": "VANGUARD ASSET MANAGEMENT, Ltd"},
+{"cik": 1550100, "name": "Vanguard Investments Australia, Ltd."},
+{"cik": 947529, "name": "VANGUARD ADVISERS INC"},
+{"cik": 1767306, "name": "Vanguard Personalized Indexing Management, LLC"},
+{"cik": 1984256, "name": "Vanguard National Trust Co"},
+{"cik": 102909, "name": "VANGUARD GROUP INC"}
+]
+},
+{
+"group": "BlackRock",
+"kind": "index",
+"source": "hand-assigned: sponsor of the iShares range; one combined report for the group",
+"filers": [
+{"cik": 2012383, "name": "BlackRock, Inc."},
+{"cik": 1364742, "name": "BlackRock Inc. (earlier CIK)"}
+]
+},
+{
+"group": "State Street",
+"kind": "index",
+"source": "hand-assigned: sponsor of the SPDR range",
+"filers": [
+{"cik": 93751, "name": "STATE STREET CORP"}
+]
+},
+{
+"group": "Geode",
+"kind": "index",
+"source": "hand-assigned: sub-adviser to Fidelity's index funds",
+"filers": [
+{"cik": 1214717, "name": "GEODE CAPITAL MANAGEMENT, LLC"}
+]
+},
+{
+"group": "Charles Schwab Investment Management",
+"kind": "index",
+"source": "hand-assigned: sponsor of the Schwab index-fund and ETF range",
+"filers": [
+{"cik": 884546, "name": "CHARLES SCHWAB INVESTMENT MANAGEMENT INC"}
+]
+},
+{
+"group": "Legal & General",
+"kind": "index",
+"source": "hand-assigned: Legal & General Investment Management, a large index manager",
+"filers": [
+{"cik": 764068, "name": "Legal & General Group Plc"}
+]
+},
+{
+"group": "Northern Trust",
+"kind": "quasi-index",
+"source": "hand-assigned, quasi-index: Northern Trust Asset Management's book is mostly index mandates; the group report also carries wealth-management accounts",
+"filers": [
+{"cik": 73124, "name": "NORTHERN TRUST CORP"}
+]
+},
+{
+"group": "Dimensional",
+"kind": "quasi-index",
+"source": "hand-assigned, quasi-index: rules-based factor portfolios, traded around index-like rules",
+"filers": [
+{"cik": 354204, "name": "DIMENSIONAL FUND ADVISORS LP"}
+]
+}
+],
+"official_rule": "Official sector: central banks, sovereign wealth funds and national (state-level, not provincial or US-state) public pension funds that file a 13F. Only official owners that file are counted: most central banks and many sovereign funds do not file, or hold US shares through managers who report them. Each entry names the institution's own page saying what it is.",
+"official": [
+{"cik": 1374170, "name": "NORGES BANK", "type": "central bank", "country": "Norway", "source": "https://www.nbim.no/en/the-fund/about-the-fund/"},
+{"cik": 1582202, "name": "Swiss National Bank", "type": "central bank", "country": "Switzerland", "source": "https://www.snb.ch/en/the-snb/mandates-goals"},
+{"cik": 1918181, "name": "Saudi Central Bank", "type": "central bank", "country": "Saudi Arabia", "source": "https://www.sama.gov.sa/en-US/About/Pages/default.aspx"},
+{"cik": 1965704, "name": "BANK OF KOREA", "type": "central bank", "country": "South Korea", "source": "https://www.bok.or.kr/eng/main/main.do"},
+{"cik": 2110543, "name": "Danmarks Nationalbank", "type": "central bank", "country": "Denmark", "source": "https://www.nationalbanken.dk/en"},
+{"cik": 1914083, "name": "CENTRAL BANK OF BRAZIL", "type": "central bank", "country": "Brazil", "source": "https://www.bcb.gov.br/en"},
+{"cik": 1767640, "name": "PUBLIC INVESTMENT FUND", "type": "sovereign wealth fund", "country": "Saudi Arabia", "source": "https://www.pif.gov.sa/en/who-we-are/about-pif/"},
+{"cik": 1704268, "name": "Mubadala Investment Co PJSC", "type": "sovereign wealth fund", "country": "United Arab Emirates", "source": "https://www.mubadala.com/en/who-we-are"},
+{"cik": 1814011, "name": "Abu Dhabi Investment Council Co P.J.S.C", "type": "sovereign wealth fund", "country": "United Arab Emirates", "source": "https://www.mubadala.com/en/who-we-are"},
+{"cik": 1021944, "name": "Temasek Holdings (Private) Ltd", "type": "sovereign wealth fund", "country": "Singapore", "source": "https://www.temasek.com.sg/en/about-us"},
+{"cik": 1441689, "name": "Korea Investment CORP", "type": "sovereign wealth fund", "country": "South Korea", "source": "https://www.kic.kr/en/"},
+{"cik": 1608046, "name": "National Pension Service", "type": "national pension fund", "country": "South Korea", "source": "https://www.nps.or.kr/eng/"},
+{"cik": 1283718, "name": "CANADA PENSION PLAN INVESTMENT BOARD", "type": "national pension fund", "country": "Canada", "source": "https://www.cppinvestments.com/about-us/"},
+{"cik": 1396318, "name": "Public Sector Pension Investment Board", "type": "national pension fund", "country": "Canada", "source": "https://www.investpsp.com/en/about-us/"},
+{"cik": 1603328, "name": "FORSTA AP-FONDEN", "type": "national pension fund", "country": "Sweden", "source": "https://www.ap1.se/en/"},
+{"cik": 1650290, "name": "Tredje AP-fonden", "type": "national pension fund", "country": "Sweden", "source": "https://www.ap3.se/en/"},
+{"cik": 1540880, "name": "FJARDE AP-FONDEN /FOURTH SWEDISH NATIONAL PENSION FUND", "type": "national pension fund", "country": "Sweden", "source": "https://www.ap4.se/en/"},
+{"cik": 2105395, "name": "Arbejdsmarkedets Tillaegspension", "type": "national pension fund", "country": "Denmark", "source": "https://www.atp.dk/en"},
+{"cik": 1056947, "name": "CAISSE DES DEPOTS ET CONSIGNATIONS", "type": "state financial institution", "country": "France", "source": "https://www.caissedesdepots.fr/en"}
+],
+"considered_not_official": [
+{"name": "US state and local pension systems (CalPERS, CalSTRS, New York State Common, Florida SBA, the Ohio, Texas, New Jersey and other systems)", "why": "sub-national public pension plans: left in other long-only by the rule above, not measured as official"},
+{"name": "Canadian provincial plans (Caisse de depot et placement du Quebec, BCI, AIMCo, IMCO, Ontario Teachers')", "why": "provincial, not national: left in other long-only"},
+{"name": "HEALTHCARE OF ONTARIO PENSION PLAN TRUST FUND", "why": "a multi-employer plan, not a government body"},
+{"name": "Bank of Israel; Temasek subsidiaries; GEODE CAPITAL HOLDINGS", "why": "file a 13F notice only: another manager reports their positions"},
+{"name": "NATIONAL BANK OF CANADA, Norway Savings Bank, Central Bank & Trust Co, Future Fund LLC", "why": "commercial firms whose names resemble official ones"},
+{"name": "Varma, Elo, Ilmarinen (Finland); PensionDanmark", "why": "private mutual pension insurers and labour-market funds, not government bodies"}
+]
+}

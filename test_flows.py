@@ -272,6 +272,43 @@ check("share count shrank, net of buybacks", (ln["direction"], "net of buybacks"
 check_true("supply line meets the contract and says the filings count is left out", line_ok(ln) and ln["detail"]["filings_count"] is None)
 check("a composite the payload leaves out: absent with its reason", "coverage 40%" in F.supply_line("QQQ", fund, fh, TODAY)["absent"], True)
 
+# ---------------------------------------------------------------- 8b. quarterly 13F owners
+print("8b. quarterly 13F owners (from holders13f.py's summary)")
+def h13_class(chg, pct):
+    return {"value_end_usd": 1e9, "prior_usd": 1e9, "chg_usd": chg, "chg_pct": pct, "n_owners": 3, "n_increased": 1,
+            "n_decreased": 1, "n_unchanged": 1, "n_opened": 0, "n_closed": 0, "n_first_report": 0, "first_report_usd": 0,
+            "n_no_report": 0, "no_report_usd": 0, "options_put_usd": 0, "options_call_usd": 0, "n_confidential": 0,
+            "confidential_usd": 0, "top": [["MGR", chg, pct, 1e9, "increased"]]}
+h13 = {"quarter": "2026-06-30", "prior_quarter": "2026-03-31", "deadline": "2026-08-14", "built": TODAY,
+       "sets": [{"name": "01jun2026-31aug2026_form13f.zip"}], "percentile_note": "only two quarters are loaded",
+       "snapshot_note": "long positions", "fair_test": "untested", "class_map": {"labels": {}, "coverage": {}},
+       "funds": {"XLE": {"value_end_usd": 1.4e12, "prior_usd": 1.4e12, "chg_usd": 4.7e9, "chg_pct": 0.0034, "matched_w": 0.96,
+                         "classes": {"index": h13_class(1.2e10, 0.021), "hedge": h13_class(9e9, 0.32),
+                                     "official": h13_class(5e7, 0.004), "other": h13_class(-1.7e10, -0.021)},
+                         "official_present": [["NORGES BANK", 2e10, None]]},
+                 "EWY": {"absent": "only 0% of EWY's weight could be matched to companies in the 13F data set"}}}
+ln = F.holders13f_line("XLE", h13, TODAY)
+check_true("13F line meets the payload contract", line_ok(ln), ln)
+check("as of the quarter end, published on the filing deadline, evidence untested",
+      (ln["asof"], ln["published"], ln["evidence"]), ("2026-06-30", "2026-08-14", "untested"))
+check_true("one figure per class in the text, at constant prices", all(w in ln["what"] for w in
+           ("index managers +2.1%", "hedge funds +32.0%", "official owners +0.4%", "other long-only and unclassified −2.1%",
+            "constant prices")), ln["what"].encode("ascii", "replace").decode())
+check_true("no percentile, with the reason (two quarters loaded)", ln["size"]["pct_1y"] is None and ln["size"]["pct_5y"] is None
+           and "two quarters" in ln["size"]["why"])
+check("stale after 200 days from the quarter end", (F.holders13f_line("XLE", h13, "2026-12-01")["stale"],
+                                                     F.holders13f_line("XLE", h13, "2027-02-01")["stale"]), (False, True))
+check("a fund the summary could not match is absent with the summary's reason",
+      F.holders13f_line("EWY", h13, TODAY).get("absent"), h13["funds"]["EWY"]["absent"])
+check_true("no summary built: absent saying so, never zero",
+           "not built yet" in F.holders13f_line("XLE", {}, TODAY)["absent"] and "value" not in F.holders13f_line("XLE", {}, TODAY))
+check_true("a fund missing from the summary is absent, not zero", "absent" in F.holders13f_line("XLK", h13, TODAY))
+bad13 = [t for t in (ln["what"], ln["label"], F.CLASSES["holders13f"]["who"]) if ADVICE.search(t)]
+check_true("no forecast or advice word in the 13F line or its description", not bad13, bad13)
+check_true("the class description says long positions, no shorts, no swaps, not a flow, and only official owners that file",
+           all(w in F.CLASSES["holders13f"]["who"] for w in ("Long positions", "no short positions", "no swaps", "not a flow",
+                                                                "only official owners that file")))
+
 # ---------------------------------------------------------------- 9. the public payload
 print("9. the public payload: schema, evidence, no private source, no advice words")
 members = {"rows": {"XLE": {"tier": "issuer_full", "holdings": [{"t": "AAA", "w": 0.6}, {"t": "BBB", "w": 0.4}]},
