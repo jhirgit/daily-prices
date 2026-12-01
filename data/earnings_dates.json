@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T10:49:44Z",
+  "generated_at": "2026-12-01T22:19:19Z",
   "source": "yfinance Ticker._quote calendarEvents.earnings (soonest earningsDate, plus Yahoo's isEarningsDateEstimate hint) -- same request as Ticker.calendar",
   "note": "ADVISORY. Aggregator dates slip; a board date marked `confirmed` outranks this file. `dates[ticker].estimated` is Yahoo's own hint that IT projected the date (true) vs took it from its calendar vendor (false) -- false is NOT company confirmation, and estimated may be null when Yahoo omits the flag. Public repo: tickers and public reporting dates only, never coverage or position data.",
   "count": 140,
@@ -410,7 +410,7 @@
     },
     "FTNT": {
       "date": "2027-02-04",
-      "estimated": true
+      "estimated": false
     },
     "GEV": {
       "date": "2027-01-27",
@@ -474,7 +474,7 @@
     },
     "IREN": {
       "date": "2027-02-04",
-      "estimated": false
+      "estimated": true
     },
     "JPM": {
       "date": "2027-01-14",
@@ -490,7 +490,7 @@
     },
     "LITE": {
       "date": "2027-02-02",
-      "estimated": false
+      "estimated": true
     },
     "LLY": {
       "date": "2027-02-03",
@@ -502,7 +502,7 @@
     },
     "LRCX": {
       "date": "2027-01-27",
-      "estimated": false
+      "estimated": true
     },
     "LULU": {
       "date": "2026-12-08",
