@@ -194,6 +194,22 @@ jobs:
         timeout-minutes: 9
         run: python basket_fundamentals.py
 
+      # 2026-12-01 (jr-dash "Who is positioned" panel): positioning lines per ladder fund --
+      # CFTC futures positioning, SEC N-PORT monthly fund flows, insider purchasers and sellers
+      # from SEC's quarterly data sets, the options snapshot and the companies' share-count change
+      # -- into data/flows.json, plus the committed public-domain inputs under data/flows/. After
+      # basket_fundamentals because it reads rotation_fundamentals.json. SEC through
+      # fetch_insiders.get inside a 150-second budget; CFTC only when a new Friday release is due.
+      # State Street, FINRA and OCC figures are NEVER fetched here: their terms do not allow
+      # republishing them in this public repo (flows.py docstring); the owner's machine computes
+      # those into a deploy-only file. Display-only like its siblings.
+      - name: Ladder positioning lines (flows.py, display-only)
+        id: flows
+        if: steps.fallback-guard.outputs.run == 'true'
+        continue-on-error: true
+        timeout-minutes: 8
+        run: python flows.py
+
       # 2026-11-17: seller-exhaustion readings (breadth washouts, down-volume
       # share, thrust / follow-through) for three universes, with the backtest
       # of what followed past clusters. prices.db only, no network, seconds.
@@ -239,6 +255,7 @@ jobs:
             rotation_phase=${{ steps.rotation-phase.outcome }}
             rotation_corr=${{ steps.rotation-corr.outcome }}
             basket_fundamentals=${{ steps.basket-fundamentals.outcome }}
+            flows=${{ steps.flows.outcome }}
             exhaustion=${{ steps.exhaustion.outcome }}
             thesis_gauge=${{ steps.thesis-gauge.outcome }}
             macro=${{ steps.macro.outcome }}
