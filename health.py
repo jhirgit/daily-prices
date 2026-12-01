@@ -57,6 +57,7 @@ EOD = [
     ("rotation_corr.json", lambda j: j.get("asof")),
     ("rotation_fundamentals.json", lambda j: j.get("asof")),     # B1, 2026-11-20
     ("exhaustion.json", lambda j: j.get("asof")),
+    ("event_view.json", lambda j: j.get("asof")),    # 2026-12-01, jr-dash event view card
     ("thesis_gauge.json", lambda j: j.get("asof")),
     ("options_flow.json", lambda j: j.get("as_of")),
     ("earnings_dates.json", lambda j: (j.get("generated_at") or "")[:10] or None),

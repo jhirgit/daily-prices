@@ -473,6 +473,25 @@ Put/call ratios and fund flows are not included: Cboe's current daily statistics
 plain requests (403) and its free CSV archive ends in 2019; daily fund-flow data is paid.
 `python exhaustion.py --check` validates an existing file. Tests: `python test_exhaustion.py`.
 
+## Event views (`event_view.py`)
+
+A fixed list of tickers measured against dated reference closes, for a jr-dash Technicals card
+(2026-12-01: "AI names since the Nvidia leadership events"). Daily, after `exhaustion.py`; reads
+`prices.db` only (no network, about a second) and writes **`data/event_view.json`**.
+
+- The definition is data: **`event_views.json`** lists each view's title, caption, row groups and
+  labels, `high_weeks`, and the reference columns `{key, date, head, sub, note}`. A new view or a
+  moved date is an edit there, not code.
+- Per ticker: `first` (first date of history), `last` and `prev` settled closes `{d, c}`,
+  `refs[key]` = the settled close on or before the reference date `{d, c}` (`d` is the session
+  used), or `{d: null, c: null, why}` when the history starts later, and `high` = the highest close
+  of the trailing `high_weeks` weeks `{c, d, since, weeks, short}` (`short` when the history is
+  shorter than the window). A ticker with no history is `{why}`.
+- Closes are the stored split-adjusted `close` (technicals.py's level series), not dividend-adjusted.
+  The board computes the distances itself, from the live quote when one is fresh.
+
+`python event_view.py --check` validates an existing file. Tests: `python test_event_view.py`.
+
 ## Sector-ladder phase, thesis checks and evidence (`rotation_phase.py`, `rotation_evidence.py`)
 
 jr-dash SPEC-86 parts B-D. **`rotation_theses.py`** is the per-row table as data: for each of the

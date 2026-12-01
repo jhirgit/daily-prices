@@ -254,6 +254,17 @@ jobs:
         timeout-minutes: 5
         run: python exhaustion.py
 
+      # 2026-12-01 (jr-dash Technicals, "add this table to the dashboard"): event views --
+      # a fixed list of tickers against dated reference closes and their 52-week closing
+      # high, from the definition in event_views.json, into data/event_view.json. prices.db
+      # only, no network, about a second. Display-only like its siblings.
+      - name: Event views (event_view.py, display-only)
+        id: event-view
+        if: steps.fallback-guard.outputs.run == 'true'
+        continue-on-error: true
+        timeout-minutes: 3
+        run: python event_view.py
+
       # Board refactor build M1 (2026-11-20): the economic-data job. macro.py fetches
       # the series in macro_catalogue.json (FRED, Treasury FiscalData, Eurostat, ECB,
       # BIS, OECD, Cleveland and Atlanta Fed files, the Census C30 workbook, the
@@ -291,6 +302,7 @@ jobs:
             holders13f=${{ steps.holders13f.outcome }}
             flows=${{ steps.flows.outcome }}
             exhaustion=${{ steps.exhaustion.outcome }}
+            event_view=${{ steps.event-view.outcome }}
             thesis_gauge=${{ steps.thesis-gauge.outcome }}
             macro=${{ steps.macro.outcome }}
         run: python health.py

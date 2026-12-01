@@ -42,6 +42,7 @@ def healthy():
         "rotation_corr.json": {"generated_at": S + "T22:22:00Z", "asof": S, "rows": {}, "errors": {}},
         "rotation_fundamentals.json": {"generated_at": S + "T22:24:00Z", "asof": S, "status": "ok", "rows": {}},
         "exhaustion.json": {"generated_at": S + "T22:22:00Z", "asof": S, "universes": {}},
+        "event_view.json": {"generated_at": S + "T22:22:00Z", "asof": S, "views": []},
         "thesis_gauge.json": {"generated_at": S + "T22:06:00Z", "asof": S, "inputs": []},
         "options_flow.json": {"generated_at": S + "T22:09:00Z", "as_of": S, "names": {"NVDA": {}}},
         "earnings_dates.json": {"generated_at": S + "T22:07:00Z", "dates": {}, "errors": {}},

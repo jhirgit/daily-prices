@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "_doc": "Event views (event_view.py): a fixed list of tickers measured against reference closes. A new view or a new date is an edit here, not code. refs[].date: the close on or before that date is the reference. high_weeks: the trailing window for the highest close. Public prices only.",
+  "views": [
+    {
+      "id": "nvda-leadership-2026-11",
+      "title": "AI names since the Nvidia leadership events",
+      "caption": "Nov 6 is the last close before Nvidia's board opened an independent investigation (Nov 8); Nov 20 is the group's closing low, the last close before the chief executive's reinstatement (filing dated Nov 23). The figures describe price moves only.",
+      "high_weeks": 52,
+      "refs": [
+        {
+          "key": "low",
+          "date": "2026-11-20",
+          "head": "Since Nov 20",
+          "sub": "the low",
+          "note": "Change from the close on Friday, Nov 20, 2026: the group's lowest close, and the last close before Jensen Huang was reinstated as Nvidia's chief executive (filing dated Monday, Nov 23)."
+        },
+        {
+          "key": "pre",
+          "date": "2026-11-06",
+          "head": "Against Nov 6",
+          "sub": "pre-investigation",
+          "note": "Change from the close on Friday, Nov 6, 2026: the last close before Nvidia's board opened an independent investigation over the weekend (Sunday, Nov 8). A release dated Thursday, Nov 12 announced the chief executive's departure."
+        }
+      ],
+      "groups": [
+        {
+          "label": "Semis",
+          "rows": [
+            {"t": "SMH", "label": "Semiconductor fund (SMH)"},
+            {"t": "KLAC"},
+            {"t": "AMAT"},
+            {"t": "LRCX"},
+            {"t": "ASML"},
+            {"t": "NVDA"}
+          ]
+        },
+        {
+          "label": "Memory and storage",
+          "rows": [
+            {"t": "MU"},
+            {"t": "SKHY", "label": "SK Hynix (SKHY)"},
+            {"t": "SNDK"},
+            {"t": "WDC"},
+            {"t": "STX"},
+            {"t": "DRAM", "label": "Memory fund (DRAM)"},
+            {"t": "EWY", "label": "Korea fund (EWY)"}
+          ]
+        },
+        {
+          "label": "Optical",
+          "rows": [
+            {"t": "COHR"},
+            {"t": "LITE"}
+          ]
+        },
+        {
+          "label": "AI cloud",
+          "rows": [
+            {"t": "CRWV"},
+            {"t": "NBIS"},
+            {"t": "IREN"},
+            {"t": "APLD"},
+            {"t": "WULF"},
+            {"t": "ORCL"}
+          ]
+        },
+        {
+          "label": "S&P 500",
+          "rows": [
+            {"t": "SPY"}
+          ]
+        }
+      ]
+    }
+  ]
+}
