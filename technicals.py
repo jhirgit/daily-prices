@@ -437,6 +437,62 @@ def momentum(closes, adj=None):
 
 
 # --------------------------------------------------------------------------
+# 200-week average -- a long-run reference level (Jake, 2026-12-01)
+# --------------------------------------------------------------------------
+
+W200_N = 200                 # weekly closes in the average, about four years
+
+
+def weekly_closes(dates, closes):
+    """[(date, close)] for the last stored close of each ISO week, oldest first.
+    The current week counts with whatever close it has so far, so the newest
+    entry is always the latest daily close."""
+    out, key = [], None
+    for d, c in zip(dates, closes):
+        if c is None:
+            continue
+        k = datetime.strptime(d[:10], "%Y-%m-%d").isocalendar()[:2]
+        if k == key:
+            out[-1] = (d, c)
+        else:
+            out.append((d, c))
+            key = k
+    return out
+
+
+def ma_200w(dates, closes, n=W200_N):
+    """The simple average of the last n weekly closes, the latest close's distance
+    from it, how many weekly closes exist, and the last week the weekly close
+    crossed it (date + "above"/"below" = the side it closed on that week).
+
+    Uses `closes`, the same series vs_200dma uses: the stored close, which
+    fetch_prices.rebase_history re-bases on a split (close *= k_split on every
+    older row), so a split inside the window does not move the average. Fewer
+    than n weekly closes -> avg/vs None with the count and the reason; a young
+    listing has no four-year average and is not given a shorter one."""
+    wk = weekly_closes(dates, closes)
+    res = {"avg": None, "vs": None, "weeks": len(wk), "why": None,
+           "cross_date": None, "cross_dir": None}
+    if len(wk) < n:
+        res["why"] = f"only {len(wk)} weekly closes; the average needs {n}"
+        return res
+    px = [c for _, c in wk]
+    avg = sma(px, n)
+    if not avg[-1]:
+        res["why"] = "average is zero"
+        return res
+    res["avg"] = round(avg[-1], 4)
+    res["vs"] = round(px[-1] / avg[-1] - 1, 6)
+    side = None
+    for i in range(n - 1, len(px)):
+        s = px[i] >= avg[i]
+        if side is not None and s != side:
+            res["cross_date"], res["cross_dir"] = wk[i][0], ("above" if s else "below")
+        side = s
+    return res
+
+
+# --------------------------------------------------------------------------
 # momentum structure
 # --------------------------------------------------------------------------
 
@@ -845,6 +901,9 @@ def build(db=DEFAULT_DB, tickers_file=DEFAULT_TICKERS):
                 "vpvma_signal": None if vs[-1] is None else round(vs[-1], 6),
             },
             "momentum": momentum(closes, adjs),
+            # its own key, not inside `momentum`, so the momentum dict that
+            # screener.py and metrics_history.py read keeps its exact shape
+            "ma_200w": ma_200w(dates, closes),
             "setup": momentum_structure(highs, lows, closes, vols),
             "backtest": bt,
         }
@@ -948,6 +1007,12 @@ def build(db=DEFAULT_DB, tickers_file=DEFAULT_TICKERS):
                 "Deliberately no N-of-12 composite: screener chips are heavily correlated and "
                 "a count manufactures confidence. momentum_evidence carries the base rates of "
                 "these states on this book's own history."
+            ),
+            "ma_200w": (
+                f"Simple average of the last {W200_N} weekly closes (the last close of each ISO week, "
+                "the current week included), on the same split-adjusted close as the 200-day. vs = "
+                "latest close / average - 1. Under 200 weekly closes: avg and vs are null, weeks says "
+                "how many exist. cross_date / cross_dir: the last week the weekly close changed side."
             ),
             "not_advice": "Descriptive only. No position sizing, no recommendation.",
         },

@@ -973,6 +973,106 @@ check_true("neither neighbouring ladder learned a bond key",
            all(not ({"tr63", "dur", "match"} & set(r))
                for r in _stylep["rows"] + RG.ladder_payload(_lad, _rnd)["rows"]))
 
+# --------------------------------------------------------------------------
+# 200-week average (Jake, 2026-12-01: "yes" to a 200-week column)
+#
+# Weekly close = the last stored close of each ISO week, the current partial
+# week included. Read from `close`, the series vs_200dma uses, which
+# fetch_prices.rebase_history re-bases on a split -- so the split test goes
+# through a real database and the repo's own split write (pricedb.rebase),
+# with the un-rebased database as the failing control.
+# --------------------------------------------------------------------------
+print("\n200-week average")
+import datetime as _dt2
+import os as _os2
+import pricedb as _pdb
+
+
+def _weekdays(n, start=_dt2.date(2022, 1, 3)):
+    d, out = start, []
+    while len(out) < n:
+        if d.weekday() < 5:
+            out.append(d.isoformat())
+        d += _dt2.timedelta(days=1)
+    return out
+
+
+# weekly_closes: one per ISO week, the LAST close of it, the partial week counted
+_wd = ["2026-11-23", "2026-11-24", "2026-11-27", "2026-11-30", "2026-12-01"]
+check("weekly_closes keeps the last close of each ISO week, partial week included",
+      T.weekly_closes(_wd, [1.0, 2.0, 3.0, 4.0, 5.0]), [("2026-11-27", 3.0), ("2026-12-01", 5.0)])
+check("an ISO week spanning New Year is one week",
+      len(T.weekly_closes(["2026-12-31", "2027-01-01", "2027-01-04"], [1.0, 2.0, 3.0])), 2)
+
+# the arithmetic: 210 weekly closes 1..210 -> average of 11..210 = 110.5
+_d = _weekdays(210 * 5)
+_c = [float(i // 5 + 1) for i in range(len(_d))]
+_w = T.ma_200w(_d, _c)
+check("200 weekly closes averaged", _w["avg"], 110.5, 1e-9)
+check("distance of the latest close from it", _w["vs"], 210 / 110.5 - 1, 1e-6)
+check("weeks counted", _w["weeks"], 210)
+check("a series that never changed side has no crossing", _w["cross_date"], None)
+
+# young listing: fewer than 200 weekly closes -> null, with the count
+_y = T.ma_200w(_d[:150 * 5], _c[:150 * 5])
+check("under 200 weeks: no average", _y["avg"], None)
+check("under 200 weeks: no distance", _y["vs"], None)
+check("under 200 weeks: the count of weekly closes", _y["weeks"], 150)
+check_true("under 200 weeks: a reason", bool(_y["why"]) and "150" in _y["why"])
+check("exactly 200 weeks is enough", T.ma_200w(_d[:200 * 5], _c[:200 * 5])["avg"] is not None, True)
+
+# crossing: flat at 100 for 205 weeks, then 80 for 3 weeks -> crossed below in week 206
+_d3 = _weekdays(208 * 5)
+_c3 = [100.0 if i < 205 * 5 else 80.0 for i in range(len(_d3))]
+_x = T.ma_200w(_d3, _c3)
+check("crossing direction", _x["cross_dir"], "below")
+check("crossing date = the last close of the first week on the new side", _x["cross_date"], _d3[206 * 5 - 1])
+
+# split inside the window, through build() on a real (single-file) database
+_tmp2 = _tf.mkdtemp()
+_dbs = _os2.path.join(_tmp2, "split.db")
+_sc = _pdb.connect(_dbs)
+_sc.execute("CREATE TABLE daily_prices (ticker TEXT, date TEXT, open REAL, "
+            "high REAL, low REAL, close REAL, volume REAL, adj_close REAL)")
+_dd = _weekdays(230 * 5)
+_split_at = 120 * 5                       # a 4:1 split ~110 weeks ago, inside the window
+for _i, _day in enumerate(_dd):
+    _px = 100.0 * math.exp(0.0004 * _i + 0.05 * math.sin(_i / 40.0))
+    _raw = _px * 4.0 if _i < _split_at else _px      # what Yahoo printed before the split
+    for _tk, _v in (("SPY", _px), ("TWIN", _px), ("SPLT", _raw)):
+        # adj_close deliberately on a different scale from close: the average must not read it
+        _sc.execute("INSERT INTO daily_prices VALUES (?,?,?,?,?,?,?,?)",
+                    (_tk, _day, _v, _v, _v, _v, 1e6, _v * (0.7 + 0.3 * _i / len(_dd))))
+_sc.commit()
+_tkp2 = _os2.path.join(_tmp2, "tickers.txt")
+with open(_tkp2, "w", encoding="utf-8") as _fh:
+    _fh.write("# --- Reference ---\nSPY\nTWIN\nSPLT\n")
+_sc.close()
+
+_raw_out = T.build(db=_dbs, tickers_file=_tkp2)["tickers"]
+_tw = _raw_out["TWIN"]["ma_200w"]
+check_true("CONTROL: an un-rebased split DOES distort the average (the test can fail)",
+           abs(_raw_out["SPLT"]["ma_200w"]["vs"] - _tw["vs"]) > 0.5,
+           f"raw {_raw_out['SPLT']['ma_200w']['vs']} vs twin {_tw['vs']}")
+
+_sc = _pdb.connect(_dbs)
+_pdb.rebase(_sc, "SPLT", _dd[_split_at], 0.25, 0.25)   # fetch_prices.rebase_history's write
+_sc.commit()
+_sc.close()
+_out2 = T.build(db=_dbs, tickers_file=_tkp2)["tickers"]
+_sp = _out2["SPLT"]["ma_200w"]
+check("after the split is re-based the average matches the no-split twin", _sp["avg"], _tw["avg"], 1e-6)
+check("... and so does the distance", _sp["vs"], _tw["vs"], 1e-9)
+check("... and the crossing", (_sp["cross_date"], _sp["cross_dir"]), (_tw["cross_date"], _tw["cross_dir"]))
+_twpx = [100.0 * math.exp(0.0004 * _i + 0.05 * math.sin(_i / 40.0)) for _i in range(len(_dd))]
+check("the 200-week average reads `close`, the series the 200-day reads",
+      _tw["avg"], T.ma_200w(_dd, _twpx)["avg"], 1e-6)
+check_true("... and not adj_close (which sits on a different scale here)",
+           abs(_tw["avg"] - T.ma_200w(_dd, [v * (0.7 + 0.3 * i / len(_dd)) for i, v in enumerate(_twpx)])["avg"]) > 1.0)
+check("the momentum dict did not learn a 200-week key",
+      sorted(k for k in _out2["TWIN"]["momentum"] if "200w" in k or "ma_200" in k), [])
+_sh.rmtree(_tmp2, ignore_errors=True)
+
 print("\n" + ("-" * 60))
 if FAILS:
     print(f"{len(FAILS)} FAILED: {', '.join(FAILS)}")
