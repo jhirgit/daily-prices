@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-01T22:19:20Z",
+  "generated_at": "2026-12-02T17:40:54Z",
   "source": "EDGAR submissions API; 8-K filings carrying Item 2.02 (Results of Operations) for watchlist tickers with an expected date in the window",
   "note": "Records THAT a filing exists (accession + URL), never its content. `overdue` means the expected date passed by more than 2 sessions with nothing on EDGAR: either the date is wrong or the print was missed. Public repo: tickers, accessions and filing dates only.",
   "window_days": 10,
   "grace_sessions": 2,
   "counts": {
-    "in_window": 4,
-    "checked": 4,
-    "detected": 3,
-    "awaiting": 1,
+    "in_window": 2,
+    "checked": 2,
+    "detected": 0,
+    "awaiting": 2,
     "overdue": 0,
     "errors": 0,
     "carried": 0,
@@ -18,48 +18,13 @@
   "not_sec_filers": [],
   "not_8k_filers": [],
   "names": {
-    "CRDO": {
-      "expected": "2026-12-01",
-      "status": "detected",
-      "form": "8-K",
-      "filed": "2026-12-01",
-      "period": "2026-12-01",
-      "accession": "0001628280-26-076473",
-      "items": [
-        "2.02",
-        "9.01"
-      ],
-      "url": "https://www.sec.gov/Archives/edgar/data/1807794/000162828026076473/crdo-20261201.htm"
-    },
     "CRM": {
       "expected": "2026-12-02",
       "status": "awaiting"
     },
-    "MRVL": {
-      "expected": "2026-12-01",
-      "status": "detected",
-      "form": "8-K",
-      "filed": "2026-12-01",
-      "period": "2026-12-01",
-      "accession": "0001104659-26-133339",
-      "items": [
-        "2.02",
-        "9.01"
-      ],
-      "url": "https://www.sec.gov/Archives/edgar/data/1835632/000110465926133339/tm2630233d3_8k.htm"
-    },
-    "OKTA": {
-      "expected": "2026-12-01",
-      "status": "detected",
-      "form": "8-K",
-      "filed": "2026-12-01",
-      "period": "2026-12-01",
-      "accession": "0001660134-26-000086",
-      "items": [
-        "2.02",
-        "9.01"
-      ],
-      "url": "https://www.sec.gov/Archives/edgar/data/1660134/000166013426000086/okta-20261201.htm"
+    "S": {
+      "expected": "2026-12-03",
+      "status": "awaiting"
     }
   }
 }
