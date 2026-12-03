@@ -1,12 +1,8 @@
 {
- "generated_at": "2026-12-03T21:46:24Z",
+ "generated_at": "2026-12-03T22:22:11Z",
  "session": "2026-12-03",
- "status": "degraded",
- "degraded": [
-  "options_flow.json speaks for 2026-12-02, behind the 2026-12-03 session",
-  "earnings_dates.json speaks for 2026-12-02, behind the 2026-12-03 session",
-  "earnings_detected.json speaks for 2026-12-02, behind the 2026-12-03 session"
- ],
+ "status": "ok",
+ "degraded": [],
  "warnings": [],
  "steps": {
   "rotation_members": "success",
@@ -24,14 +20,12 @@
  "payloads": {
   "latest.json": {
    "present": true,
-   "bytes": 112879,
-   "generated_at": "2026-12-03T21:30:42Z",
+   "bytes": 112716,
+   "generated_at": "2026-12-03T22:09:16Z",
    "rows": 318,
    "asof": "2026-12-03",
    "errors": {
     "lagging": [
-     "000660.KS",
-     "005930.KS",
      "MRAAF",
      "^KS11"
     ]
@@ -39,29 +33,29 @@
   },
   "technicals.json": {
    "present": true,
-   "bytes": 2028672,
-   "generated_at": "2026-12-03T21:30:55Z",
+   "bytes": 2028646,
+   "generated_at": "2026-12-03T22:09:33Z",
    "rows": 304,
    "asof": "2026-12-03"
   },
   "closes.json": {
    "present": true,
-   "bytes": 1732404,
-   "generated_at": "2026-12-03T21:30:58Z",
+   "bytes": 1732420,
+   "generated_at": "2026-12-03T22:09:37Z",
    "rows": 316,
    "asof": "2026-12-03"
   },
   "crowd.json": {
    "present": true,
-   "bytes": 43786,
-   "generated_at": "2026-12-03T21:30:58Z",
+   "bytes": 43784,
+   "generated_at": "2026-12-03T22:09:36Z",
    "rows": 316,
    "asof": "2026-12-03"
   },
   "rotation_members.json": {
    "present": true,
-   "bytes": 1545135,
-   "generated_at": "2026-12-03T21:41:48Z",
+   "bytes": 1545115,
+   "generated_at": "2026-12-03T22:18:44Z",
    "rows": 81,
    "asof": "2026-12-03",
    "errors": {
@@ -74,67 +68,67 @@
   },
   "rotation_phase.json": {
    "present": true,
-   "bytes": 396648,
-   "generated_at": "2026-12-03T21:41:54Z",
+   "bytes": 396637,
+   "generated_at": "2026-12-03T22:18:50Z",
    "rows": 81,
    "asof": "2026-12-03"
   },
   "rotation_corr.json": {
    "present": true,
-   "bytes": 454427,
-   "generated_at": "2026-12-03T21:41:55Z",
+   "bytes": 454445,
+   "generated_at": "2026-12-03T22:18:51Z",
    "rows": 86,
    "asof": "2026-12-03"
   },
   "rotation_fundamentals.json": {
    "present": true,
-   "bytes": 294982,
-   "generated_at": "2026-12-03T21:41:58Z",
+   "bytes": 294975,
+   "generated_at": "2026-12-03T22:18:54Z",
    "rows": 81,
    "asof": "2026-12-03"
   },
   "exhaustion.json": {
    "present": true,
-   "bytes": 275078,
-   "generated_at": "2026-12-03T21:43:29Z",
+   "bytes": 275079,
+   "generated_at": "2026-12-03T22:19:38Z",
    "rows": null,
    "asof": "2026-12-03"
   },
   "event_view.json": {
    "present": true,
    "bytes": 7740,
-   "generated_at": "2026-12-03T21:43:30Z",
+   "generated_at": "2026-12-03T22:19:38Z",
    "rows": null,
    "asof": "2026-12-03"
   },
   "thesis_gauge.json": {
    "present": true,
-   "bytes": 98152,
-   "generated_at": "2026-12-03T21:30:57Z",
+   "bytes": 98153,
+   "generated_at": "2026-12-03T22:09:36Z",
    "rows": null,
    "asof": "2026-12-03"
   },
   "options_flow.json": {
    "present": true,
-   "bytes": 261269,
-   "generated_at": "2026-12-02T22:26:50Z",
+   "bytes": 262838,
+   "generated_at": "2026-12-03T21:51:44Z",
    "rows": 274,
-   "asof": "2026-12-02",
-   "cap_share": 0.85
+   "asof": "2026-12-03",
+   "cap_share": 0.856
   },
   "earnings_dates.json": {
    "present": true,
-   "bytes": 12980,
-   "generated_at": "2026-12-02T22:24:11Z",
+   "bytes": 12979,
+   "generated_at": "2026-12-03T21:49:09Z",
    "rows": 140,
-   "asof": "2026-12-02"
+   "asof": "2026-12-03"
   },
   "earnings_detected.json": {
    "present": true,
-   "bytes": 1198,
-   "generated_at": "2026-12-02T22:24:12Z",
-   "rows": 2,
-   "asof": "2026-12-02",
+   "bytes": 1133,
+   "generated_at": "2026-12-03T21:49:09Z",
+   "rows": 1,
+   "asof": "2026-12-03",
    "errors": {
     "edgar": 0,
     "overdue": 0
@@ -176,8 +170,8 @@
   },
   "macro.json": {
    "present": true,
-   "bytes": 171301,
-   "generated_at": "2026-12-03T21:46:24Z",
+   "bytes": 171307,
+   "generated_at": "2026-12-03T22:22:11Z",
    "asof": "2026-12-03",
    "rows": 149,
    "errors": {
