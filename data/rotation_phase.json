@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-03T22:18:50Z",
+ "generated_at": "2026-12-04T11:13:52Z",
  "asof": "2026-12-03",
  "evidence_asof": "2026-09-25",
  "evidence_summary": {
@@ -237,7 +237,7 @@
      "label": "10y Treasury yield (^TNX)",
      "window": 63,
      "s": -1,
-     "m": 31.39997,
+     "m": 31.40001,
      "z": 0.87,
      "status": "confirms",
      "value": "+31bp over 63d, now 5.08%",
@@ -586,11 +586,11 @@
      "label": "Share of the fund's weight rising",
      "window": 63,
      "s": 1,
-     "m": 0.5243,
+     "m": 0.8233,
      "z": null,
-     "status": "neutral",
-     "value": "52% of covered weight up over 63d · 5 of 10 names · 41% over 21d",
-     "note": "",
+     "status": "diverges",
+     "value": "82% of covered weight up over 63d · 8 of 10 names · 53% over 21d",
+     "note": "most of the fund's names rising while the fund falls",
      "evidence": {
       "tag": "uncalibrated",
       "note": "no holdings history: cannot be calibrated"
@@ -632,7 +632,7 @@
      }
     }
    ],
-   "read": "Steady down since 12/1 — 2 of 5 checks confirm the down-trend; nothing diverging.",
+   "read": "Steady down since 12/1 — 2 of 5 checks confirm the down-trend; most of the fund's names rising while the fund falls (82% of covered weight up over 63d · 8 of 10 names · 53% over 21d).",
    "topping": "Small caps rise while the 5y yield climbs back and regional banks lag — the cheaper-financing premise fading under the move.",
    "bottoming": "Small caps still down, but the 5y yield falls, high yield firms and regional banks start leading — financing relief arriving first.",
    "phase_evidence": {
@@ -709,11 +709,11 @@
      "label": "Korean won (KRWUSD)",
      "window": 63,
      "s": 1,
-     "m": 0.02921,
-     "z": 0.55,
-     "status": "diverges",
-     "value": "+3.0% over 63d",
-     "note": "the won strengthening while Korea falls",
+     "m": 0.02445,
+     "z": 0.461,
+     "status": "neutral",
+     "value": "+2.5% over 63d",
+     "note": "",
      "inputs": [
       "KRWUSD=X"
      ],
@@ -837,7 +837,7 @@
      }
     }
    ],
-   "read": "Slowing down since 12/1 — 0 of 3 checks confirm the down-trend; the won strengthening while Korea falls (KRWUSD=X +3.0% over 63d).",
+   "read": "Slowing down since 12/1 — 0 of 3 checks confirm the down-trend; nothing diverging.",
    "topping": "EWY higher but carried by two memory names while Micron lags the semis and the won weakens — a narrow, currency-unconfirmed memory trade.",
    "bottoming": "EWY still down, but Micron starts beating the semis and the won firms — the memory cycle and the currency turning under the index.",
    "phase_evidence": {
@@ -894,7 +894,7 @@
      "label": "WTI crude (CL=F)",
      "window": 63,
      "s": 1,
-     "m": -0.07918,
+     "m": -0.07906,
      "z": -0.273,
      "status": "neutral",
      "value": "−7.6% over 63d",
@@ -1143,7 +1143,7 @@
      "label": "WTI crude over 126d (CL=F)",
      "window": 126,
      "s": 1,
-     "m": -0.09805,
+     "m": -0.09794,
      "z": -0.239,
      "status": "neutral",
      "value": "−9.3% over 126d",
@@ -1209,10 +1209,10 @@
      "label": "Natural gas (NG=F)",
      "window": 63,
      "s": 1,
-     "m": 0.23454,
-     "z": 0.474,
+     "m": 0.22801,
+     "z": 0.461,
      "status": "neutral",
-     "value": "+26.4% over 63d",
+     "value": "+25.6% over 63d",
      "note": "",
      "inputs": [
       "NG=F"
@@ -1244,12 +1244,12 @@
      "m": null,
      "z": null,
      "status": "info",
-     "value": "SLB + HAL + BKR −6.2pp · offshore / drillers −3.8pp · the rest −5.3pp of the 63d −15.2%",
+     "value": "SLB + HAL + BKR −6.4pp · offshore / drillers −3.0pp · the rest −5.8pp of the 63d −15.2%",
      "note": "the big three follow global capex; offshore and drillers are the late-cycle, high-beta leg",
      "groups": [
       {
        "name": "SLB + HAL + BKR",
-       "c": -0.0622,
+       "c": -0.06421,
        "found": [
         "SLB",
         "HAL",
@@ -1258,17 +1258,16 @@
       },
       {
        "name": "offshore / drillers",
-       "c": -0.03764,
+       "c": -0.0302,
        "found": [
         "RIG",
-        "VAL",
         "NE",
         "FTI"
        ]
       },
       {
        "name": "the rest",
-       "c": -0.05258,
+       "c": -0.05801,
        "found": null
       }
      ],
@@ -1370,7 +1369,7 @@
      "label": "WTI crude over 126d (CL=F)",
      "window": 126,
      "s": 1,
-     "m": -0.09805,
+     "m": -0.09794,
      "z": -0.239,
      "status": "neutral",
      "value": "−9.3% over 126d",
@@ -1436,10 +1435,10 @@
      "label": "Natural gas (NG=F)",
      "window": 63,
      "s": 1,
-     "m": 0.23454,
-     "z": 0.474,
+     "m": 0.22801,
+     "z": 0.461,
      "status": "neutral",
-     "value": "+26.4% over 63d",
+     "value": "+25.6% over 63d",
      "note": "",
      "inputs": [
       "NG=F"
@@ -1602,7 +1601,7 @@
      "label": "WTI crude over 21d (CL=F)",
      "window": 21,
      "s": 1,
-     "m": -0.13031,
+     "m": -0.13019,
      "z": -0.779,
      "status": "diverges",
      "value": "−12.2% over 21d",
@@ -1634,7 +1633,7 @@
      "label": "WTI crude over 63d (CL=F)",
      "window": 63,
      "s": 1,
-     "m": -0.07918,
+     "m": -0.07906,
      "z": -0.273,
      "status": "neutral",
      "value": "−7.6% over 63d",
@@ -1666,10 +1665,10 @@
      "label": "Natural gas (NG=F)",
      "window": 63,
      "s": 1,
-     "m": 0.23454,
-     "z": 0.474,
+     "m": 0.22801,
+     "z": 0.461,
      "status": "neutral",
-     "value": "+26.4% over 63d",
+     "value": "+25.6% over 63d",
      "note": "",
      "inputs": [
       "NG=F"
@@ -1834,7 +1833,7 @@
      "label": "10y Treasury yield (^TNX)",
      "window": 63,
      "s": -1,
-     "m": 31.39997,
+     "m": 31.40001,
      "z": 0.87,
      "status": "leans_down",
      "value": "+31bp over 63d, now 5.08%",
@@ -2003,10 +2002,10 @@
      "label": "Physical uranium (Sprott U-UN.TO, in USD)",
      "window": 63,
      "s": 1,
-     "m": -0.09419,
-     "z": -0.593,
+     "m": -0.0919,
+     "z": -0.578,
      "status": "confirms",
-     "value": "−9.0% over 63d",
+     "value": "−8.8% over 63d",
      "note": "",
      "inputs": [
       "U-UN.TO"
@@ -2038,31 +2037,30 @@
      "m": null,
      "z": null,
      "status": "info",
-     "value": "producers / physical −15.1pp · SMR developers −2.4pp · the rest −14.0pp of the 63d −31.5%",
+     "value": "producers / physical −13.6pp · SMR developers −2.3pp · the rest −15.7pp of the 63d −31.5%",
      "note": "producers move with the fuel price; SMR developers are the speculative layer",
      "groups": [
       {
        "name": "producers / physical",
-       "c": -0.15114,
+       "c": -0.13563,
        "found": [
         "CCO.TO",
         "NXE.TO",
         "KAP.L",
         "UEC",
-        "PDN.AX",
-        "DML.TO"
+        "PDN.AX"
        ]
       },
       {
        "name": "SMR developers",
-       "c": -0.02375,
+       "c": -0.02313,
        "found": [
         "OKLO"
        ]
       },
       {
        "name": "the rest",
-       "c": -0.14042,
+       "c": -0.15655,
        "found": null
       }
      ],
@@ -2218,10 +2216,10 @@
      "label": "Copper (HG=F)",
      "window": 63,
      "s": 1,
-     "m": -0.14619,
-     "z": -1.02,
+     "m": -0.1576,
+     "z": -1.101,
      "status": "leans_down",
-     "value": "−13.6% over 63d",
+     "value": "−14.6% over 63d",
      "note": "",
      "inputs": [
       "HG=F"
@@ -2317,7 +2315,7 @@
      "m": null,
      "z": null,
      "status": "info",
-     "value": "chemicals −0.4pp · metals / mining −2.9pp · gases +1.5pp · the rest +1.5pp of the 63d −0.3%",
+     "value": "chemicals −0.4pp · metals / mining −2.9pp · gases +1.5pp · the rest +1.4pp of the 63d −0.3%",
      "note": "gases and gold are not the industrial cycle; chemicals and base metals are",
      "groups": [
       {
@@ -2347,7 +2345,7 @@
       },
       {
        "name": "gases",
-       "c": 0.01496,
+       "c": 0.01533,
        "found": [
         "LIN",
         "APD"
@@ -2355,7 +2353,7 @@
       },
       {
        "name": "the rest",
-       "c": 0.01452,
+       "c": 0.01415,
        "found": null
       }
      ],
@@ -2474,10 +2472,10 @@
      "label": "Hot-rolled coil steel (HRC=F)",
      "window": 63,
      "s": 1,
-     "m": 0.17918,
-     "z": 2.947,
+     "m": 0.14724,
+     "z": 2.516,
      "status": "diverges",
-     "value": "+19.6% over 63d",
+     "value": "+15.9% over 63d",
      "note": "steel prices rising",
      "inputs": [
       "HRC=F"
@@ -2506,10 +2504,10 @@
      "label": "Copper (HG=F)",
      "window": 63,
      "s": 1,
-     "m": -0.14619,
-     "z": -1.02,
+     "m": -0.1576,
+     "z": -1.101,
      "status": "confirms",
-     "value": "−13.6% over 63d",
+     "value": "−14.6% over 63d",
      "note": "",
      "inputs": [
       "HG=F"
@@ -2538,10 +2536,10 @@
      "label": "Gold (GC=F)",
      "window": 63,
      "s": 1,
-     "m": -0.17821,
-     "z": -1.209,
+     "m": -0.17492,
+     "z": -1.186,
      "status": "confirms",
-     "value": "−16.3% over 63d",
+     "value": "−16.0% over 63d",
      "note": "",
      "inputs": [
       "GC=F"
@@ -2682,7 +2680,7 @@
      }
     }
    ],
-   "read": "Slowing down since 12/2 — 5 of 6 checks confirm the down-trend; steel prices rising (HRC=F +19.6% over 63d); washed out: 1st pct of its 3y range.",
+   "read": "Slowing down since 12/2 — 5 of 6 checks confirm the down-trend; steel prices rising (HRC=F +15.9% over 63d); washed out: 1st pct of its 3y range.",
    "topping": "XME rising on fewer names while steel and copper roll over — gold alone carrying an equal-weight metals fund.",
    "bottoming": "XME still down, but steel and copper firm and more members rise — the equal-weight basket turning from the inside.",
    "phase_evidence": {
@@ -2739,10 +2737,10 @@
      "label": "Hot-rolled coil steel (HRC=F)",
      "window": 63,
      "s": 1,
-     "m": 0.17918,
-     "z": 2.947,
+     "m": 0.14724,
+     "z": 2.516,
      "status": "diverges",
-     "value": "+19.6% over 63d",
+     "value": "+15.9% over 63d",
      "note": "US steel prices rising while the fund falls",
      "inputs": [
       "HRC=F"
@@ -2808,12 +2806,12 @@
      "m": null,
      "z": null,
      "status": "info",
-     "value": "iron-ore miners −6.2pp · steelmakers −1.3pp · the rest −7.0pp of the 63d −14.5%",
+     "value": "iron-ore miners −6.1pp · steelmakers −1.3pp · the rest −7.0pp of the 63d −14.5%",
      "note": "SLX's largest weights are iron-ore miners; a move they carry is an ore trade, not a steel-price trade",
      "groups": [
       {
        "name": "iron-ore miners",
-       "c": -0.06243,
+       "c": -0.0613,
        "found": [
         "BHP",
         "RIO",
@@ -2823,7 +2821,7 @@
       },
       {
        "name": "steelmakers",
-       "c": -0.01282,
+       "c": -0.01318,
        "found": [
         "NUE",
         "STLD",
@@ -2834,7 +2832,7 @@
       },
       {
        "name": "the rest",
-       "c": -0.06963,
+       "c": -0.0704,
        "found": null
       }
      ],
@@ -2849,10 +2847,10 @@
      "label": "Share of the fund's weight rising",
      "window": 63,
      "s": 1,
-     "m": 0.3094,
+     "m": 0.3112,
      "z": null,
      "status": "confirms",
-     "value": "31% of covered weight up over 63d · 3 of 10 names · 25% over 21d",
+     "value": "31% of covered weight up over 63d · 3 of 10 names · 26% over 21d",
      "note": "",
      "evidence": {
       "tag": "uncalibrated",
@@ -2895,7 +2893,7 @@
      }
     }
    ],
-   "read": "Slowing down since 12/3 — 1 of 3 checks confirm the down-trend; US steel prices rising while the fund falls (HRC=F +19.6% over 63d); also steel beating the wider metals complex; washed out: 7th pct of its 3y range.",
+   "read": "Slowing down since 12/3 — 1 of 3 checks confirm the down-trend; US steel prices rising while the fund falls (HRC=F +15.9% over 63d); also steel beating the wider metals complex; washed out: 7th pct of its 3y range.",
    "topping": "SLX up while hot-rolled coil prices fall and the iron-ore miners, not the steelmakers, carry it — the tariff premium fading.",
    "bottoming": "SLX still down, but HRC turns up and the steelmakers start leading the iron-ore names.",
    "phase_evidence": {
@@ -2952,10 +2950,10 @@
      "label": "Copper (HG=F)",
      "window": 63,
      "s": 1,
-     "m": -0.14619,
-     "z": -1.02,
+     "m": -0.1576,
+     "z": -1.101,
      "status": "confirms",
-     "value": "−13.6% over 63d",
+     "value": "−14.6% over 63d",
      "note": "",
      "inputs": [
       "HG=F"
@@ -2984,10 +2982,10 @@
      "label": "Miners vs copper (COPX/HG=F)",
      "window": 63,
      "s": 1,
-     "m": -0.20246,
-     "z": -1.224,
+     "m": -0.19104,
+     "z": -1.155,
      "status": "confirms",
-     "value": "−18.3% over 63d",
+     "value": "−17.4% over 63d",
      "note": "",
      "inputs": [
       "COPX",
@@ -3085,7 +3083,7 @@
      "m": 0.0,
      "z": null,
      "status": "confirms",
-     "value": "0% of covered weight up over 63d · 0 of 10 names · 0% over 21d",
+     "value": "0% of covered weight up over 63d · 0 of 9 names · 0% over 21d",
      "note": "",
      "evidence": {
       "tag": "uncalibrated",
@@ -3219,10 +3217,10 @@
      "label": "Copper (HG=F)",
      "window": 63,
      "s": 1,
-     "m": -0.14619,
-     "z": -1.02,
+     "m": -0.1576,
+     "z": -1.101,
      "status": "confirms",
-     "value": "−13.6% over 63d",
+     "value": "−14.6% over 63d",
      "note": "",
      "inputs": [
       "HG=F"
@@ -3251,10 +3249,10 @@
      "label": "Miners vs copper (COPX/HG=F)",
      "window": 63,
      "s": 1,
-     "m": -0.20246,
-     "z": -1.224,
+     "m": -0.19104,
+     "z": -1.155,
      "status": "confirms",
-     "value": "−18.3% over 63d",
+     "value": "−17.4% over 63d",
      "note": "",
      "inputs": [
       "COPX",
@@ -3352,7 +3350,7 @@
      "m": 0.0,
      "z": null,
      "status": "confirms",
-     "value": "0% of covered weight up over 63d · 0 of 10 names · 8% over 21d",
+     "value": "0% of covered weight up over 63d · 0 of 10 names · 9% over 21d",
      "note": "",
      "evidence": {
       "tag": "uncalibrated",
@@ -3490,26 +3488,26 @@
      "m": null,
      "z": null,
      "status": "info",
-     "value": "lithium miners −1.7pp · Rio Tinto −5.0pp · cells / EV −16.2pp of the 63d −22.9%",
+     "value": "lithium miners −2.1pp · Rio Tinto −4.3pp · cells / EV −16.5pp of the 63d −22.9%",
      "note": "Rio Tinto (via Arcadium) is LIT's largest weight but moves with iron ore and copper, not lithium",
      "groups": [
       {
        "name": "lithium miners",
-       "c": -0.01716,
+       "c": -0.02123,
        "found": [
         "ALB"
        ]
       },
       {
        "name": "Rio Tinto",
-       "c": -0.05002,
+       "c": -0.04288,
        "found": [
         "RIO"
        ]
       },
       {
        "name": "cells / EV",
-       "c": -0.16167,
+       "c": -0.16473,
        "found": null
       }
      ],
@@ -3743,10 +3741,10 @@
      "label": "MP + Lynas share of the move",
      "window": 63,
      "s": 0,
-     "m": 0.456,
+     "m": 0.436,
      "z": null,
      "status": "info",
-     "value": "0.5× their weight share of the 63d move (broader than the fund)",
+     "value": "0.4× their weight share of the 63d move (broader than the fund)",
      "note": "the two non-Chinese rare-earth producers; a move they alone make is a policy-headline trade",
      "who": [
       "MP",
@@ -3766,22 +3764,23 @@
      "m": null,
      "z": null,
      "status": "info",
-     "value": "rare earths −2.7pp · lithium −9.9pp · the rest −22.8pp of the 63d −35.4%",
+     "value": "rare earths −3.7pp · lithium −9.9pp · the rest −21.8pp of the 63d −35.4%",
      "note": "about a fifth of REMX is lithium, a different price cycle",
      "groups": [
       {
        "name": "rare earths",
-       "c": -0.02679,
+       "c": -0.03702,
        "found": [
         "MP",
         "LYC.AX",
         "600111.SS",
-        "ILU.AX"
+        "ILU.AX",
+        "600392.SS"
        ]
       },
       {
        "name": "lithium",
-       "c": -0.09894,
+       "c": -0.09923,
        "found": [
         "PLS.AX",
         "ALB",
@@ -3790,7 +3789,7 @@
       },
       {
        "name": "the rest",
-       "c": -0.22808,
+       "c": -0.21756,
        "found": null
       }
      ],
@@ -3927,10 +3926,10 @@
      "label": "Gold (GC=F)",
      "window": 63,
      "s": 1,
-     "m": -0.17821,
-     "z": -1.209,
+     "m": -0.17492,
+     "z": -1.186,
      "status": "leans_down",
-     "value": "−16.3% over 63d",
+     "value": "−16.0% over 63d",
      "note": "",
      "inputs": [
       "GC=F"
@@ -4025,7 +4024,7 @@
      "label": "10y yield (^TNX, the real-rate leg by proxy)",
      "window": 63,
      "s": -1,
-     "m": 31.39997,
+     "m": 31.40001,
      "z": 0.87,
      "status": "leans_down",
      "value": "+31bp over 63d, now 5.08%",
@@ -4193,10 +4192,10 @@
      "label": "Gold (GC=F)",
      "window": 63,
      "s": 1,
-     "m": -0.17821,
-     "z": -1.209,
+     "m": -0.17492,
+     "z": -1.186,
      "status": "leans_down",
-     "value": "−16.3% over 63d",
+     "value": "−16.0% over 63d",
      "note": "",
      "inputs": [
       "GC=F"
@@ -4291,7 +4290,7 @@
      "label": "10y yield (^TNX, the real-rate leg by proxy)",
      "window": 63,
      "s": -1,
-     "m": 31.39997,
+     "m": 31.40001,
      "z": 0.87,
      "status": "leans_down",
      "value": "+31bp over 63d, now 5.08%",
@@ -4460,10 +4459,10 @@
      "label": "Gold (GC=F)",
      "window": 63,
      "s": 1,
-     "m": -0.17821,
-     "z": -1.209,
+     "m": -0.17492,
+     "z": -1.186,
      "status": "diverges",
-     "value": "−16.3% over 63d",
+     "value": "−16.0% over 63d",
      "note": "gold falling under the miners",
      "inputs": [
       "GC=F"
@@ -4558,7 +4557,7 @@
      "label": "10y yield (^TNX, the real-rate leg by proxy)",
      "window": 63,
      "s": -1,
-     "m": 31.39997,
+     "m": 31.40001,
      "z": 0.87,
      "status": "diverges",
      "value": "+31bp over 63d, now 5.08%",
@@ -4743,10 +4742,10 @@
      "label": "Silver (SI=F)",
      "window": 63,
      "s": 1,
-     "m": -0.37261,
-     "z": -1.064,
+     "m": -0.37726,
+     "z": -1.078,
      "status": "confirms",
-     "value": "−31.1% over 63d",
+     "value": "−31.4% over 63d",
      "note": "",
      "inputs": [
       "SI=F"
@@ -4809,10 +4808,10 @@
      "label": "Gold/silver ratio (GC=F/SI=F)",
      "window": 63,
      "s": -1,
-     "m": 0.1944,
-     "z": 0.808,
+     "m": 0.20234,
+     "z": 0.841,
      "status": "confirms",
-     "value": "+21.5% over 63d",
+     "value": "+22.4% over 63d",
      "note": "",
      "inputs": [
       "GC=F",
@@ -4964,10 +4963,10 @@
      "label": "Gold (the monetary leg, GC=F)",
      "window": 63,
      "s": 1,
-     "m": -0.17821,
-     "z": -1.209,
+     "m": -0.17492,
+     "z": -1.186,
      "status": "confirms",
-     "value": "−16.3% over 63d",
+     "value": "−16.0% over 63d",
      "note": "",
      "inputs": [
       "GC=F"
@@ -4996,10 +4995,10 @@
      "label": "Copper (the industrial leg, HG=F)",
      "window": 63,
      "s": 1,
-     "m": -0.14619,
-     "z": -1.02,
+     "m": -0.1576,
+     "z": -1.101,
      "status": "confirms",
-     "value": "−13.6% over 63d",
+     "value": "−14.6% over 63d",
      "note": "",
      "inputs": [
       "HG=F"
@@ -5028,10 +5027,10 @@
      "label": "Gold/silver ratio (GC=F/SI=F)",
      "window": 63,
      "s": -1,
-     "m": 0.1944,
-     "z": 0.808,
+     "m": 0.20234,
+     "z": 0.841,
      "status": "confirms",
-     "value": "+21.5% over 63d",
+     "value": "+22.4% over 63d",
      "note": "",
      "inputs": [
       "GC=F",
@@ -5268,10 +5267,10 @@
      "label": "Copper (HG=F)",
      "window": 63,
      "s": 1,
-     "m": -0.14619,
-     "z": -1.02,
+     "m": -0.1576,
+     "z": -1.101,
      "status": "confirms",
-     "value": "−13.6% over 63d",
+     "value": "−14.6% over 63d",
      "note": "",
      "inputs": [
       "HG=F"
@@ -5444,12 +5443,12 @@
      "m": null,
      "z": null,
      "status": "info",
-     "value": "defense primes +1.9pp · commercial aero −1.3pp · the rest −2.6pp of the 63d −2.0%",
+     "value": "defense primes +1.8pp · commercial aero −1.3pp · the rest −2.5pp of the 63d −2.0%",
      "note": "budgets and air traffic are two different cycles in one fund",
      "groups": [
       {
        "name": "defense primes",
-       "c": 0.01902,
+       "c": 0.01822,
        "found": [
         "LMT",
         "RTX",
@@ -5460,7 +5459,7 @@
       },
       {
        "name": "commercial aero",
-       "c": -0.01299,
+       "c": -0.0128,
        "found": [
         "GE",
         "BA",
@@ -5470,7 +5469,7 @@
       },
       {
        "name": "the rest",
-       "c": -0.02596,
+       "c": -0.02535,
        "found": null
       }
      ],
@@ -5839,12 +5838,12 @@
      "m": null,
      "z": null,
      "status": "info",
-     "value": "defense primes +2.4pp · commercial aero −1.8pp · the rest −1.1pp of the 63d −0.4%",
+     "value": "defense primes +2.3pp · commercial aero −1.8pp · the rest −1.0pp of the 63d −0.4%",
      "note": "budgets and air traffic are two different cycles in one fund",
      "groups": [
       {
        "name": "defense primes",
-       "c": 0.02412,
+       "c": 0.02348,
        "found": [
         "LMT",
         "RTX",
@@ -5855,7 +5854,7 @@
       },
       {
        "name": "commercial aero",
-       "c": -0.01766,
+       "c": -0.01789,
        "found": [
         "GE",
         "BA",
@@ -5865,7 +5864,7 @@
       },
       {
        "name": "the rest",
-       "c": -0.0109,
+       "c": -0.01003,
        "found": null
       }
      ],
@@ -6272,10 +6271,10 @@
      "label": "Hot-rolled coil steel (HRC=F)",
      "window": 63,
      "s": 1,
-     "m": 0.17918,
-     "z": 2.947,
+     "m": 0.14724,
+     "z": 2.516,
      "status": "diverges",
-     "value": "+19.6% over 63d",
+     "value": "+15.9% over 63d",
      "note": "steel prices rising",
      "inputs": [
       "HRC=F"
@@ -6304,7 +6303,7 @@
      "label": "10y Treasury yield (^TNX)",
      "window": 63,
      "s": -1,
-     "m": 31.39997,
+     "m": 31.40001,
      "z": 0.87,
      "status": "confirms",
      "value": "+31bp over 63d, now 5.08%",
@@ -6336,10 +6335,10 @@
      "label": "Share of the fund's weight rising",
      "window": 63,
      "s": 1,
-     "m": 0.8024,
+     "m": 0.8014,
      "z": null,
      "status": "diverges",
-     "value": "80% of covered weight up over 63d · 8 of 10 names · 40% over 21d",
+     "value": "80% of covered weight up over 63d · 8 of 10 names · 51% over 21d",
      "note": "most of the fund's names rising while the fund falls",
      "evidence": {
       "tag": "uncalibrated",
@@ -6382,7 +6381,7 @@
      }
     }
    ],
-   "read": "Steady down since 12/1 — 1 of 4 checks confirm the down-trend; steel prices rising (HRC=F +19.6% over 63d); also most of the fund's names rising while the fund falls; washed out: 9th pct of its 3y range.",
+   "read": "Steady down since 12/1 — 1 of 4 checks confirm the down-trend; steel prices rising (HRC=F +15.9% over 63d); also most of the fund's names rising while the fund falls; washed out: 9th pct of its 3y range.",
    "topping": "PAVE up but lagging XLI while steel prices fall and yields rise — spending priced ahead of the inputs.",
    "bottoming": "PAVE still down, but it begins beating XLI, steel firms and more members rise.",
    "phase_evidence": {
@@ -6472,7 +6471,7 @@
      "label": "Equal-weight vs price-weighted transports (XTN/IYT)",
      "window": 63,
      "s": 1,
-     "m": -0.00539,
+     "m": -0.00535,
      "z": -0.084,
      "status": "neutral",
      "value": "−0.5% over 63d",
@@ -6505,7 +6504,7 @@
      "label": "WTI crude (fuel cost, CL=F)",
      "window": 63,
      "s": -1,
-     "m": -0.07918,
+     "m": -0.07906,
      "z": -0.273,
      "status": "neutral",
      "value": "−7.6% over 63d",
@@ -6545,7 +6544,7 @@
      "groups": [
       {
        "name": "rails",
-       "c": 0.01701,
+       "c": 0.01654,
        "found": [
         "UNP",
         "CSX",
@@ -6561,14 +6560,14 @@
       },
       {
        "name": "Uber",
-       "c": -0.02275,
+       "c": -0.02273,
        "found": [
         "UBER"
        ]
       },
       {
        "name": "the rest",
-       "c": 0.01772,
+       "c": 0.01817,
        "found": null
       }
      ],
@@ -6652,11 +6651,11 @@
     "trend": "down",
     "t126": -20.19,
     "slope": -0.3703,
-    "p21": 0.475,
-    "p63": 0.026,
+    "p21": 0.4755,
+    "p63": 0.0262,
     "p126": -0.1315,
     "sigma": 0.2298,
-    "a1": 1.954,
+    "a1": 1.955,
     "a2": 0.686,
     "above50": true,
     "vs200": 0.0056,
@@ -6703,7 +6702,7 @@
      "label": "Equal-weight vs price-weighted transports (XTN/IYT)",
      "window": 63,
      "s": 1,
-     "m": -0.00539,
+     "m": -0.00535,
      "z": -0.084,
      "status": "neutral",
      "value": "−0.5% over 63d",
@@ -6736,7 +6735,7 @@
      "label": "WTI crude (fuel cost, CL=F)",
      "window": 63,
      "s": -1,
-     "m": -0.07918,
+     "m": -0.07906,
      "z": -0.273,
      "status": "neutral",
      "value": "−7.6% over 63d",
@@ -6805,7 +6804,7 @@
       },
       {
        "name": "the rest",
-       "c": 0.01017,
+       "c": 0.0102,
        "found": null
       }
      ],
@@ -6908,10 +6907,10 @@
      "label": "Heating oil (about jet fuel, HO=F)",
      "window": 63,
      "s": -1,
-     "m": -0.24922,
-     "z": -0.84,
+     "m": -0.24648,
+     "z": -0.831,
      "status": "diverges",
-     "value": "−22.1% over 63d",
+     "value": "−21.8% over 63d",
      "note": "jet fuel falling while airlines fall",
      "inputs": [
       "HO=F"
@@ -7057,7 +7056,7 @@
      }
     }
    ],
-   "read": "Steady down since 11/23 — 0 of 3 checks confirm the down-trend; jet fuel falling while airlines fall (HO=F −22.1% over 63d); also travel-and-leisure demand turning up.",
+   "read": "Steady down since 11/23 — 0 of 3 checks confirm the down-trend; jet fuel falling while airlines fall (HO=F −21.8% over 63d); also travel-and-leisure demand turning up.",
    "topping": "Airlines up while jet fuel climbs and PEJ softens — the demand leg fading as costs rise.",
    "bottoming": "Airlines still down, but jet fuel falls and PEJ turns up — margins and demand repairing together.",
    "phase_evidence": {
@@ -7200,7 +7199,7 @@
      "label": "10y Treasury yield (^TNX)",
      "window": 63,
      "s": -1,
-     "m": 31.39997,
+     "m": 31.40001,
      "z": 0.87,
      "status": "leans_down",
      "value": "+31bp over 63d, now 5.08%",
@@ -7507,7 +7506,7 @@
      "label": "10y yield (mortgage rates track it, ^TNX)",
      "window": 63,
      "s": -1,
-     "m": 31.39997,
+     "m": 31.40001,
      "z": 0.87,
      "status": "confirms",
      "value": "+31bp over 63d, now 5.08%",
@@ -7714,7 +7713,7 @@
      "label": "10y yield (mortgage rates track it, ^TNX)",
      "window": 63,
      "s": -1,
-     "m": 31.39997,
+     "m": 31.40001,
      "z": 0.87,
      "status": "confirms",
      "value": "+31bp over 63d, now 5.08%",
@@ -8020,10 +8019,10 @@
      "label": "Share of the fund's weight rising",
      "window": 63,
      "s": 1,
-     "m": 0.8089,
+     "m": 0.8203,
      "z": null,
      "status": "leans_up",
-     "value": "81% of covered weight up over 63d · 8 of 10 names · 84% over 21d",
+     "value": "82% of covered weight up over 63d · 8 of 10 names · 92% over 21d",
      "note": "",
      "evidence": {
       "tag": "uncalibrated",
@@ -8156,7 +8155,7 @@
      "label": "10y Treasury yield (^TNX)",
      "window": 63,
      "s": -1,
-     "m": 31.39997,
+     "m": 31.40001,
      "z": 0.87,
      "status": "leans_down",
      "value": "+31bp over 63d, now 5.08%",
@@ -8325,7 +8324,7 @@
      "label": "10y Treasury yield (^TNX)",
      "window": 63,
      "s": -1,
-     "m": 31.39997,
+     "m": 31.40001,
      "z": 0.87,
      "status": "diverges",
      "value": "+31bp over 63d, now 5.08%",
@@ -8564,10 +8563,10 @@
      "label": "Share of the fund's weight rising",
      "window": 63,
      "s": 1,
-     "m": 0.6939,
+     "m": 0.7346,
      "z": null,
      "status": "diverges",
-     "value": "69% of covered weight up over 63d · 7 of 10 names · 63% over 21d",
+     "value": "73% of covered weight up over 63d · 7 of 10 names · 67% over 21d",
      "note": "most of the fund's names rising while the fund falls",
      "evidence": {
       "tag": "uncalibrated",
@@ -8739,7 +8738,7 @@
       },
       {
        "name": "managed care",
-       "c": -0.00827,
+       "c": -0.0082,
        "found": [
         "UNH",
         "ELV",
@@ -8761,7 +8760,7 @@
       },
       {
        "name": "the rest",
-       "c": 0.02882,
+       "c": 0.02875,
        "found": null
       }
      ],
@@ -8945,7 +8944,7 @@
      "label": "10y Treasury yield (^TNX)",
      "window": 63,
      "s": -1,
-     "m": 31.39997,
+     "m": 31.40001,
      "z": 0.87,
      "status": "diverges",
      "value": "+31bp over 63d, now 5.08%",
@@ -8998,10 +8997,10 @@
      "label": "Share of the fund's weight rising",
      "window": 63,
      "s": 1,
-     "m": 0.7087,
+     "m": 0.719,
      "z": null,
      "status": "confirms",
-     "value": "71% of covered weight up over 63d · 8 of 10 names · 36% over 21d",
+     "value": "72% of covered weight up over 63d · 8 of 10 names · 44% over 21d",
      "note": "",
      "evidence": {
       "tag": "uncalibrated",
@@ -9153,10 +9152,10 @@
      "label": "Share of the fund's weight rising",
      "window": 63,
      "s": 1,
-     "m": 0.2212,
+     "m": 0.2447,
      "z": null,
      "status": "diverges",
-     "value": "22% of covered weight up over 63d · 4 of 10 names · 16% over 21d",
+     "value": "24% of covered weight up over 63d · 4 of 10 names · 17% over 21d",
      "note": "fewer of the fund's names rising than the move suggests",
      "evidence": {
       "tag": "uncalibrated",
@@ -9289,7 +9288,7 @@
      "label": "10y Treasury yield (^TNX)",
      "window": 63,
      "s": -1,
-     "m": 31.39997,
+     "m": 31.40001,
      "z": 0.87,
      "status": "diverges",
      "value": "+31bp over 63d, now 5.08%",
@@ -9556,7 +9555,7 @@
      "label": "10y Treasury yield (^TNX)",
      "window": 63,
      "s": -1,
-     "m": 31.39997,
+     "m": 31.40001,
      "z": 0.87,
      "status": "diverges",
      "value": "+31bp over 63d, now 5.08%",
@@ -9654,10 +9653,10 @@
      "label": "Share of the fund's weight rising",
      "window": 63,
      "s": 1,
-     "m": 0.678,
+     "m": 0.802,
      "z": null,
      "status": "confirms",
-     "value": "68% of covered weight up over 63d · 6 of 10 names · 83% over 21d",
+     "value": "80% of covered weight up over 63d · 8 of 10 names · 94% over 21d",
      "note": "",
      "evidence": {
       "tag": "uncalibrated",
@@ -9840,7 +9839,7 @@
      "label": "10y Treasury yield (^TNX)",
      "window": 63,
      "s": -1,
-     "m": 31.39997,
+     "m": 31.40001,
      "z": 0.87,
      "status": "leans_down",
      "value": "+31bp over 63d, now 5.08%",
@@ -9976,10 +9975,10 @@
      "label": "Share of the fund's weight rising",
      "window": 63,
      "s": 1,
-     "m": 0.5956,
+     "m": 0.6047,
      "z": null,
-     "status": "neutral",
-     "value": "60% of covered weight up over 63d · 6 of 10 names · 30% over 21d",
+     "status": "confirms",
+     "value": "60% of covered weight up over 63d · 6 of 10 names · 37% over 21d",
      "note": "",
      "evidence": {
       "tag": "uncalibrated",
@@ -9992,7 +9991,7 @@
      "label": "10y Treasury yield (^TNX)",
      "window": 63,
      "s": -1,
-     "m": 31.39997,
+     "m": 31.40001,
      "z": 0.87,
      "status": "diverges",
      "value": "+31bp over 63d, now 5.08%",
@@ -10054,7 +10053,7 @@
      }
     }
    ],
-   "read": "Steady up since 12/2 — 0 of 3 checks confirm; yields rising against the defensive bid (^TNX +31bp over 63d, now 5.08%); also pharma lagging health care.",
+   "read": "Steady up since 12/2 — 1 of 3 checks confirm; yields rising against the defensive bid (^TNX +31bp over 63d, now 5.08%); also pharma lagging health care.",
    "topping": "XPH up but lagging XLV with fewer members rising — pharma breadth fading.",
    "bottoming": "XPH still down, but more members rise and XPH starts beating XLV.",
    "phase_evidence": {
@@ -10112,7 +10111,7 @@
      "label": "Yield curve, 10y minus 3m (^TNX - ^IRX)",
      "window": 63,
      "s": 1,
-     "m": -15.90006,
+     "m": -15.89997,
      "z": -0.467,
      "status": "neutral",
      "value": "−16bp over 63d, now +86bp",
@@ -10382,7 +10381,7 @@
      "label": "Yield curve, 10y minus 3m (^TNX - ^IRX)",
      "window": 63,
      "s": 1,
-     "m": -15.90006,
+     "m": -15.89997,
      "z": -0.467,
      "status": "neutral",
      "value": "−16bp over 63d, now +86bp",
@@ -10585,7 +10584,7 @@
      "label": "3-month bill yield (^IRX)",
      "window": 63,
      "s": -1,
-     "m": 47.30003,
+     "m": 47.29998,
      "z": 3.086,
      "status": "confirms",
      "value": "+47bp over 63d, now 4.21%",
@@ -10617,7 +10616,7 @@
      "label": "Yield curve, 10y minus 3m (^TNX - ^IRX)",
      "window": 63,
      "s": 1,
-     "m": -15.90006,
+     "m": -15.89997,
      "z": -0.467,
      "status": "neutral",
      "value": "−16bp over 63d, now +86bp",
@@ -10889,12 +10888,12 @@
      "m": null,
      "z": null,
      "status": "info",
-     "value": "GS + MS + SCHW −8.4pp · HOOD + IBKR + COIN −2.2pp · the rest −1.1pp of the 63d −11.7%",
+     "value": "GS + MS + SCHW −8.2pp · HOOD + IBKR + COIN — · the rest −3.5pp of the 63d −11.7%",
      "note": "institutional activity vs retail engagement",
      "groups": [
       {
        "name": "GS + MS + SCHW",
-       "c": -0.08383,
+       "c": -0.08205,
        "found": [
         "GS",
         "MS",
@@ -10903,14 +10902,12 @@
       },
       {
        "name": "HOOD + IBKR + COIN",
-       "c": -0.02219,
-       "found": [
-        "HOOD"
-       ]
+       "c": null,
+       "found": []
       },
       {
        "name": "the rest",
-       "c": -0.01093,
+       "c": -0.0349,
        "found": null
       }
      ],
@@ -10925,10 +10922,10 @@
      "label": "Bitcoin (retail risk appetite, BTC-USD)",
      "window": 63,
      "s": 1,
-     "m": -0.41824,
-     "z": -1.902,
+     "m": -0.43203,
+     "z": -1.95,
      "status": "confirms",
-     "value": "−34.2% over 63d",
+     "value": "−35.1% over 63d",
      "note": "",
      "inputs": [
       "BTC-USD"
@@ -11026,14 +11023,14 @@
     "trend": "flat",
     "t126": -0.39,
     "slope": -0.0096,
-    "p21": -0.2611,
-    "p63": -0.4177,
-    "p126": 0.0405,
+    "p21": -0.2607,
+    "p63": -0.4176,
+    "p126": 0.0406,
     "sigma": 0.2229,
-    "a1": 0.703,
+    "a1": 0.704,
     "a2": -2.056,
     "above50": false,
-    "vs200": 0.0079,
+    "vs200": 0.008,
     "lower_high": true,
     "higher_low": false
    },
@@ -11085,7 +11082,7 @@
      "groups": [
       {
        "name": "GS + MS + SCHW",
-       "c": -0.00849,
+       "c": -0.0085,
        "found": [
         "GS",
         "MS",
@@ -11103,7 +11100,7 @@
       },
       {
        "name": "the rest",
-       "c": -0.07216,
+       "c": -0.07213,
        "found": null
       }
      ],
@@ -11118,10 +11115,10 @@
      "label": "Bitcoin (retail risk appetite, BTC-USD)",
      "window": 63,
      "s": 1,
-     "m": -0.41824,
-     "z": -1.902,
+     "m": -0.43203,
+     "z": -1.95,
      "status": "leans_down",
-     "value": "−34.2% over 63d",
+     "value": "−35.1% over 63d",
      "note": "",
      "inputs": [
       "BTC-USD"
@@ -11150,7 +11147,7 @@
      "label": "Extension vs its 200d mean (percentile of its own 3y range)",
      "window": 200,
      "s": 0,
-     "m": 0.0079,
+     "m": 0.008,
      "z": null,
      "status": "info",
      "value": "+0.8% vs its 200d mean · 15th pct of its 3y range",
@@ -11164,7 +11161,7 @@
      }
     }
    ],
-   "read": "Flat since 11/20 — no 126d trend; 0 of 2 checks lean up, 2 lean down; strongest lean down: BTC-USD −34.2% over 63d.",
+   "read": "Flat since 11/20 — no 126d trend; 0 of 2 checks lean up, 2 lean down; strongest lean down: BTC-USD −35.1% over 63d.",
    "topping": "IAI up on the retail platforms while bitcoin fades and IAI lags XLF — engagement cooling under the move.",
    "bottoming": "IAI still down, but bitcoin turns up and IAI starts beating XLF.",
    "phase_evidence": {
@@ -11255,10 +11252,10 @@
      "label": "Bitcoin (BTC-USD)",
      "window": 63,
      "s": 1,
-     "m": -0.41824,
-     "z": -1.902,
+     "m": -0.43203,
+     "z": -1.95,
      "status": "confirms",
-     "value": "−34.2% over 63d",
+     "value": "−35.1% over 63d",
      "note": "",
      "inputs": [
       "BTC-USD"
@@ -11287,7 +11284,7 @@
      "label": "10y Treasury yield (^TNX)",
      "window": 63,
      "s": -1,
-     "m": 31.39997,
+     "m": 31.40001,
      "z": 0.87,
      "status": "confirms",
      "value": "+31bp over 63d, now 5.08%",
@@ -11319,15 +11316,15 @@
      "label": "Top-3 share of the move",
      "window": 63,
      "s": 0,
-     "m": 0.987,
+     "m": 0.012,
      "z": null,
      "status": "info",
-     "value": "1.0× their weight share of the 63d move (in line with the fund)",
+     "value": "0.0× their weight share of the 63d move (broader than the fund)",
      "note": "whether HOOD, XYZ and PYPL are the whole move",
      "who": [
       "PYPL",
       "XYZ",
-      "HOOD"
+      "FISV"
      ],
      "evidence": {
       "tag": "uncalibrated",
@@ -11460,7 +11457,7 @@
      "label": "10y yield (investment income, ^TNX)",
      "window": 63,
      "s": 1,
-     "m": 31.39997,
+     "m": 31.40001,
      "z": 0.87,
      "status": "confirms",
      "value": "+31bp over 63d, now 5.08%",
@@ -11669,7 +11666,7 @@
      "label": "10y Treasury yield (^TNX)",
      "window": 63,
      "s": -1,
-     "m": 31.39997,
+     "m": 31.40001,
      "z": 0.87,
      "status": "confirms",
      "value": "+31bp over 63d, now 5.08%",
@@ -11895,7 +11892,7 @@
      "label": "10y Treasury yield (^TNX)",
      "window": 63,
      "s": -1,
-     "m": 31.39997,
+     "m": 31.40001,
      "z": 0.87,
      "status": "confirms",
      "value": "+31bp over 63d, now 5.08%",
@@ -12114,7 +12111,7 @@
      "label": "10y Treasury yield (^TNX)",
      "window": 63,
      "s": -1,
-     "m": 31.39997,
+     "m": 31.40001,
      "z": 0.87,
      "status": "diverges",
      "value": "+31bp over 63d, now 5.08%",
@@ -12353,7 +12350,7 @@
      "label": "10y Treasury yield (^TNX)",
      "window": 63,
      "s": -1,
-     "m": 31.39997,
+     "m": 31.40001,
      "z": 0.87,
      "status": "diverges",
      "value": "+31bp over 63d, now 5.08%",
@@ -12393,7 +12390,7 @@
      "who": [
       "NTSK",
       "OKTA",
-      "TENB"
+      "BRZE"
      ],
      "evidence": {
       "tag": "uncalibrated",
@@ -12568,7 +12565,7 @@
      "who": [
       "PANW",
       "CRWD",
-      "AVGO"
+      "CSCO"
      ],
      "evidence": {
       "tag": "uncalibrated",
@@ -12581,10 +12578,10 @@
      "label": "Share of the fund's weight rising",
      "window": 63,
      "s": 1,
-     "m": 0.7673,
+     "m": 0.7776,
      "z": null,
      "status": "confirms",
-     "value": "77% of covered weight up over 63d · 31 of 45 names · 89% over 21d",
+     "value": "78% of covered weight up over 63d · 31 of 45 names · 90% over 21d",
      "note": "",
      "evidence": {
       "tag": "uncalibrated",
@@ -12717,15 +12714,15 @@
      "label": "Top-3 share of the move",
      "window": 63,
      "s": 0,
-     "m": null,
+     "m": 2.987,
      "z": null,
      "status": "info",
-     "value": "n/a — a top-3 holding has no return",
+     "value": "3.0× their weight share of the 63d move (narrower than the fund)",
      "note": "PANW, CRWD and FTNT vs the rest of the fund",
      "who": [
-      "AVGO",
       "NTSK",
-      "PANW"
+      "PANW",
+      "ZS"
      ],
      "evidence": {
       "tag": "uncalibrated",
@@ -12738,10 +12735,10 @@
      "label": "Share of the fund's weight rising",
      "window": 63,
      "s": 1,
-     "m": 0.8996,
+     "m": 0.8874,
      "z": null,
      "status": "confirms",
-     "value": "90% of covered weight up over 63d · 17 of 19 names · 92% over 21d",
+     "value": "89% of covered weight up over 63d · 20 of 23 names · 94% over 21d",
      "note": "",
      "evidence": {
       "tag": "uncalibrated",
@@ -12784,7 +12781,7 @@
      }
     }
    ],
-   "read": "Accelerating up since 12/2 — 2 of 2 checks confirm; nothing diverging; stretched: 100th pct of its 3y range.",
+   "read": "Accelerating up since 12/2 — 2 of 2 checks confirm; nothing diverging, but leadership narrow: NTSK + PANW + ZS made 3.0× their weight share of the 63d move; stretched: 100th pct of its 3y range.",
    "topping": "CIBR up on its top three while fewer members rise and it lags IGV — the non-discretionary bid narrowing.",
    "bottoming": "CIBR still down, but it starts beating IGV and more members rise.",
    "phase_evidence": {
@@ -13119,12 +13116,12 @@
      "m": null,
      "z": null,
      "status": "info",
-     "value": "compute −8.7pp · equipment −1.2pp · memory −1.0pp · foundry −0.9pp · the rest −3.3pp of the 63d −15.1%",
+     "value": "compute −7.6pp · equipment −1.2pp · memory −0.9pp · foundry −0.9pp · the rest −4.5pp of the 63d −15.1%",
      "note": "a broadening cycle shows up as equipment and memory joining compute",
      "groups": [
       {
        "name": "compute",
-       "c": -0.08658,
+       "c": -0.07583,
        "found": [
         "NVDA",
         "AVGO",
@@ -13133,7 +13130,7 @@
       },
       {
        "name": "equipment",
-       "c": -0.01202,
+       "c": -0.01235,
        "found": [
         "ASML",
         "KLAC"
@@ -13141,21 +13138,21 @@
       },
       {
        "name": "memory",
-       "c": -0.01043,
+       "c": -0.00908,
        "found": [
         "MU"
        ]
       },
       {
        "name": "foundry",
-       "c": -0.00861,
+       "c": -0.00892,
        "found": [
         "TSM"
        ]
       },
       {
        "name": "the rest",
-       "c": -0.03333,
+       "c": -0.04479,
        "found": null
       }
      ],
@@ -13411,12 +13408,12 @@
      "m": null,
      "z": null,
      "status": "info",
-     "value": "compute −3.3pp · equipment −0.4pp · memory −1.8pp · foundry — · the rest −6.5pp of the 63d −11.9%",
+     "value": "compute −2.8pp · equipment — · memory −1.6pp · foundry — · the rest −7.6pp of the 63d −11.9%",
      "note": "a broadening cycle shows up as equipment and memory joining compute",
      "groups": [
       {
        "name": "compute",
-       "c": -0.03281,
+       "c": -0.02781,
        "found": [
         "NVDA",
         "AVGO",
@@ -13425,14 +13422,12 @@
       },
       {
        "name": "equipment",
-       "c": -0.00407,
-       "found": [
-        "KLAC"
-       ]
+       "c": null,
+       "found": []
       },
       {
        "name": "memory",
-       "c": -0.0181,
+       "c": -0.01605,
        "found": [
         "MU"
        ]
@@ -13444,7 +13439,7 @@
       },
       {
        "name": "the rest",
-       "c": -0.06451,
+       "c": -0.07564,
        "found": null
       }
      ],
@@ -14583,8 +14578,8 @@
      "note": "a release cycle often lives in two or three names",
      "who": [
       "7974.T",
-      "NTES",
-      "0700.HK"
+      "RBLX",
+      "TTWO"
      ],
      "evidence": {
       "tag": "uncalibrated",
@@ -14630,10 +14625,10 @@
      "label": "Share of the fund's weight rising",
      "window": 63,
      "s": 1,
-     "m": 0.6437,
+     "m": 0.6768,
      "z": null,
      "status": "confirms",
-     "value": "64% of covered weight up over 63d · 7 of 10 names · 68% over 21d",
+     "value": "68% of covered weight up over 63d · 7 of 10 names · 72% over 21d",
      "note": "",
      "evidence": {
       "tag": "uncalibrated",
@@ -14788,7 +14783,7 @@
      "label": "10y Treasury yield (^TNX)",
      "window": 63,
      "s": -1,
-     "m": 31.39997,
+     "m": 31.40001,
      "z": 0.87,
      "status": "leans_down",
      "value": "+31bp over 63d, now 5.08%",
@@ -14923,7 +14918,7 @@
      "label": "10y Treasury yield (^TNX)",
      "window": 63,
      "s": -1,
-     "m": 31.39997,
+     "m": 31.40001,
      "z": 0.87,
      "status": "confirms",
      "value": "+31bp over 63d, now 5.08%",
@@ -15093,7 +15088,7 @@
      "label": "10y Treasury yield (^TNX)",
      "window": 63,
      "s": -1,
-     "m": 31.39997,
+     "m": 31.40001,
      "z": 0.87,
      "status": "confirms",
      "value": "+31bp over 63d, now 5.08%",
@@ -15164,8 +15159,8 @@
      "value": "n/a — too small a move to attribute (under 1 sigma)",
      "note": "FSLR, BE and a few others vs the rest of the fund",
      "who": [
-      "FSLR",
       "NXT",
+      "FSLR",
       "IBE.MC"
      ],
      "evidence": {
@@ -15179,10 +15174,10 @@
      "label": "Share of the fund's weight rising",
      "window": 63,
      "s": 1,
-     "m": 0.2494,
+     "m": 0.2713,
      "z": null,
      "status": "confirms",
-     "value": "25% of covered weight up over 63d · 2 of 10 names · 51% over 21d",
+     "value": "27% of covered weight up over 63d · 2 of 10 names · 59% over 21d",
      "note": "",
      "evidence": {
       "tag": "uncalibrated",
@@ -15282,7 +15277,7 @@
      "label": "10y Treasury yield (^TNX)",
      "window": 63,
      "s": -1,
-     "m": 31.39997,
+     "m": 31.40001,
      "z": 0.87,
      "status": "confirms",
      "value": "+31bp over 63d, now 5.08%",
@@ -15354,8 +15349,8 @@
      "note": "FSLR, BE and a few others vs the rest of the fund",
      "who": [
       "NXT",
-      "FSLR",
-      "ENLT.TA"
+      "ENLT.TA",
+      "FSLR"
      ],
      "evidence": {
       "tag": "uncalibrated",
@@ -15368,10 +15363,10 @@
      "label": "Share of the fund's weight rising",
      "window": 63,
      "s": 1,
-     "m": 0.0722,
+     "m": 0.3112,
      "z": null,
      "status": "confirms",
-     "value": "7% of covered weight up over 63d · 1 of 10 names · 30% over 21d",
+     "value": "31% of covered weight up over 63d · 3 of 10 names · 33% over 21d",
      "note": "",
      "evidence": {
       "tag": "uncalibrated",
@@ -15539,12 +15534,12 @@
      "m": null,
      "z": null,
      "status": "info",
-     "value": "operators +0.1pp · fuel −7.8pp · SMR developers −2.1pp · the rest −18.0pp of the 63d −27.9%",
+     "value": "operators +0.2pp · fuel −7.2pp · SMR developers −2.0pp · the rest −18.9pp of the 63d −27.9%",
      "note": "operators earn on PPAs today; SMR developers are the speculative layer",
      "groups": [
       {
        "name": "operators",
-       "c": 0.00101,
+       "c": 0.00187,
        "found": [
         "CEG",
         "PEG",
@@ -15553,24 +15548,24 @@
       },
       {
        "name": "fuel",
-       "c": -0.0783,
+       "c": -0.07213,
        "found": [
         "CCO.TO",
-        "UEC",
         "NXE.TO",
+        "DML.TO",
         "KAP.L"
        ]
       },
       {
        "name": "SMR developers",
-       "c": -0.02135,
+       "c": -0.01998,
        "found": [
         "OKLO"
        ]
       },
       {
        "name": "the rest",
-       "c": -0.18032,
+       "c": -0.18873,
        "found": null
       }
      ],
@@ -15705,7 +15700,7 @@
      "label": "10y Treasury yield (^TNX)",
      "window": 63,
      "s": -1,
-     "m": 31.39997,
+     "m": 31.40001,
      "z": 0.87,
      "status": "confirms",
      "value": "+31bp over 63d, now 5.08%",
@@ -15929,7 +15924,7 @@
      "label": "10y Treasury yield (^TNX)",
      "window": 63,
      "s": -1,
-     "m": 31.39997,
+     "m": 31.40001,
      "z": 0.87,
      "status": "confirms",
      "value": "+31bp over 63d, now 5.08%",
@@ -16219,7 +16214,7 @@
      "label": "10y Treasury yield (^TNX)",
      "window": 63,
      "s": -1,
-     "m": 31.39997,
+     "m": 31.40001,
      "z": 0.87,
      "status": "confirms",
      "value": "+31bp over 63d, now 5.08%",
@@ -16463,8 +16458,8 @@
      "note": "whether a few chip names are the whole move",
      "who": [
       "AMD",
-      "2330.TW",
-      "AVGO"
+      "AVGO",
+      "2330.TW"
      ],
      "evidence": {
       "tag": "uncalibrated",
@@ -16798,10 +16793,10 @@
      "label": "Bitcoin (ex-miners still move with it, BTC-USD)",
      "window": 63,
      "s": 1,
-     "m": -0.41824,
-     "z": -1.902,
+     "m": -0.43203,
+     "z": -1.95,
      "status": "confirms",
-     "value": "−34.2% over 63d",
+     "value": "−35.1% over 63d",
      "note": "",
      "inputs": [
       "BTC-USD"
@@ -17030,10 +17025,10 @@
      "label": "Bitcoin (speculative appetite, BTC-USD)",
      "window": 63,
      "s": 1,
-     "m": -0.41824,
-     "z": -1.902,
+     "m": -0.43203,
+     "z": -1.95,
      "status": "confirms",
-     "value": "−34.2% over 63d",
+     "value": "−35.1% over 63d",
      "note": "",
      "inputs": [
       "BTC-USD"
@@ -17189,8 +17184,8 @@
      "note": "a few launch and satellite names vs the rest",
      "who": [
       "SPCX",
-      "TRMB",
-      "ECHO"
+      "SIRI",
+      "GRMN"
      ],
      "evidence": {
       "tag": "uncalibrated",
@@ -17236,10 +17231,10 @@
      "label": "Share of the fund's weight rising",
      "window": 63,
      "s": 1,
-     "m": 0.435,
+     "m": 0.5073,
      "z": null,
      "status": "neutral",
-     "value": "44% of covered weight up over 63d · 5 of 10 names · 38% over 21d",
+     "value": "51% of covered weight up over 63d · 6 of 10 names · 46% over 21d",
      "note": "",
      "evidence": {
       "tag": "uncalibrated",
@@ -17391,10 +17386,10 @@
      "label": "Yen (Fanuc/Keyence translate, JPYUSD)",
      "window": 63,
      "s": 1,
-     "m": -0.01192,
-     "z": -0.315,
+     "m": -0.01036,
+     "z": -0.274,
      "status": "neutral",
-     "value": "−1.2% over 63d",
+     "value": "−1.0% over 63d",
      "note": "",
      "inputs": [
       "JPYUSD=X"
@@ -17423,10 +17418,10 @@
      "label": "Share of the fund's weight rising",
      "window": 63,
      "s": 1,
-     "m": 0.5036,
+     "m": 0.5718,
      "z": null,
      "status": "neutral",
-     "value": "50% of covered weight up over 63d · 4 of 10 names · 33% over 21d",
+     "value": "57% of covered weight up over 63d · 5 of 10 names · 39% over 21d",
      "note": "",
      "evidence": {
       "tag": "uncalibrated",
