@@ -80,6 +80,7 @@ PC_LO = 0.40
 PC_VOL_FLOOR = 1000          # total volume required before a skew flag means anything
 KINK_PTS = 5.0               # iv30 - iv60, vol points
 IV_TARGETS = (30, 60)
+IV_FLOOR = 0.02              # 2 vol points; ignores placeholder ~1e-5 IV when chains blank
 IV_MIN_SESSIONS = 60         # below this the rank is null
 IV_FULL_SESSIONS = 252       # at/above this the rank is "full"
 IV_HIST_CAP = 252            # sessions retained per name
@@ -89,6 +90,10 @@ TOP_N = 5                    # largest-notional contracts kept verbatim
 SIZE_WARN = 260 * 1024   # 2026-09-08: measured 250 KB at 195 names with the spec's ten-field top-5; a warn that fires every run is noise (#39 lesson). Hard cap stays 300 KB.
 SIZE_FAIL = 300 * 1024
 COVERAGE_MIN = 0.80          # of the optionable universe
+IV_VALID_MIN = 0.70          # minimum fraction of fetched names with valid iv30 (>= IV_FLOOR*100)
+OI_ZERO_MAX = 0.25           # maximum fraction of fetched names with zero call+put OI
+OI_COLLAPSE_PRIOR_MIN = 1000 # prior total OI threshold to detect liquid-chain collapse
+OI_COLLAPSE_MAX = 0.10       # max fraction of prior liquid chains allowed to collapse to 0 OI
 
 # SIZE, MEASURED ON A FULL DRY RUN (2026-09-08, 195 optionable names):
 #   summary 326 B + oi_top 339 B + top-5 647 B = ~1,270 B median per name,
@@ -222,7 +227,8 @@ def is_unusual(c):
 # ----------------------------------------------------------------- term / IV
 def atm_iv(calls, puts, spot):
     """ATM implied vol for one expiry: the call and the put whose strike is
-    nearest spot, averaged. Returns a FRACTION (0.412), or None."""
+    nearest spot, averaged. Returns a FRACTION (0.412), or None.
+    Ignores placeholder IV < IV_FLOOR (e.g. after-hours ~1e-5)."""
     if not spot:
         return None
     picks = []
@@ -230,7 +236,7 @@ def atm_iv(calls, puts, spot):
         best = None
         for c in leg or ():
             iv, k = _f(c.get("iv")), _f(c.get("k"))
-            if iv is None or iv <= 0 or k is None:
+            if iv is None or iv < IV_FLOOR or k is None:
                 continue
             d = abs(k - spot)
             if best is None or d < best[0]:
@@ -404,6 +410,50 @@ def summarize_name(ticker, chain, prior=None, hist=None, earnings=None):
         "n_unusual": n_unusual, "flags": flags,
         "top": top, "oi_top": oi_top,
     }
+
+
+def blanked_chain_problems(names, prior_names=None):
+    """Detect Yahoo after-hours / mid-reset blanked feeds (mass collapsed IV or zero OI)."""
+    n = len(names or {})
+    if not n:
+        return []
+    problems = []
+    iv_floor_pts = IV_FLOOR * 100.0
+    valid_iv = sum(
+        1 for r in names.values()
+        if _f(r.get("iv30")) is not None and _f(r.get("iv30")) >= iv_floor_pts
+    )
+    if valid_iv / float(n) < IV_VALID_MIN:
+        problems.append(
+            "blanked chains: valid iv30 on only %d/%d names (%.1f%% < %.0f%%)"
+            % (valid_iv, n, 100.0 * valid_iv / n, 100.0 * IV_VALID_MIN)
+        )
+    zero_oi = sum(
+        1 for r in names.values()
+        if (_i(r.get("coi")) or 0) == 0 and (_i(r.get("poi")) or 0) == 0
+    )
+    if zero_oi / float(n) > OI_ZERO_MAX:
+        problems.append(
+            "blanked chains: zero open interest on %d/%d names (%.1f%% > %.0f%%)"
+            % (zero_oi, n, 100.0 * zero_oi / n, 100.0 * OI_ZERO_MAX)
+        )
+    prior_names = prior_names or {}
+    liquid_prior = [
+        tk for tk in names
+        if tk in prior_names
+        and ((_i(prior_names[tk].get("coi")) or 0) + (_i(prior_names[tk].get("poi")) or 0)) >= OI_COLLAPSE_PRIOR_MIN
+    ]
+    if liquid_prior:
+        collapsed = sum(
+            1 for tk in liquid_prior
+            if (_i(names[tk].get("coi")) or 0) == 0 and (_i(names[tk].get("poi")) or 0) == 0
+        )
+        if collapsed / float(len(liquid_prior)) > OI_COLLAPSE_MAX:
+            problems.append(
+                "blanked chains: open interest collapsed to 0 on %d/%d liquid names (%.1f%% > %.0f%%)"
+                % (collapsed, len(liquid_prior), 100.0 * collapsed / len(liquid_prior), 100.0 * OI_COLLAPSE_MAX)
+            )
+    return problems
 
 
 # --------------------------------------------------------------- IV history file
@@ -634,6 +684,7 @@ def run_live(args):
             skipped[tk] = why
             continue
         t1 = time.time()
+        universe.append(tk)
         chain = None
         for attempt in (0, 1):
             try:
@@ -641,6 +692,7 @@ def run_live(args):
                 break
             except NoOptions as exc:
                 skipped[tk] = str(exc)
+                universe.pop()
                 chain = None
                 break
             except Exception as exc:
@@ -651,7 +703,6 @@ def run_live(args):
                     time.sleep(1.0)
         if chain is None:
             continue
-        universe.append(tk)
         session = chain.get("as_of")
         if session:
             as_of_seen.add(session)
@@ -715,8 +766,12 @@ def run_live(args):
         failures.append("as_of %s trails the last settled session %s" % (as_of, settled))
     if not names:
         failures.append("no names produced a chain")
+    blanked = blanked_chain_problems(names, prior_names)
+    failures.extend(blanked)
 
-    if not args.dry_run:
+    if blanked:
+        print("  REFUSING OVERWRITE: %d blanked-chain problem(s); preserving existing artifacts" % len(blanked))
+    elif not args.dry_run:
         os.makedirs(os.path.dirname(args.out), exist_ok=True)
         with io.open(args.out, "w", encoding="utf-8") as fh:
             fh.write(body)
@@ -731,7 +786,7 @@ def run_live(args):
         print("  (--dry-run: nothing written)")
 
     if failures:
-        print("\nFAIL — the artifact was written and is committable, but:")
+        print("\nFAIL (see above for whether the artifacts were written or the run was refused):")
         for f in failures:
             print("  * %s" % f)
         return 1

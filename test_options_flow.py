@@ -419,5 +419,110 @@ class TestParityFixture(unittest.TestCase):
             self.assertEqual(of.verify(p), 1)
 
 
+class TestBlankedChainGuard(unittest.TestCase):
+    def test_atm_iv_ignores_placeholder_iv_below_floor(self):
+        calls = [{"k": 100.0, "iv": 1e-5}, {"k": 105.0, "iv": 0.35}]
+        puts = [{"k": 100.0, "iv": 0.005}]
+        # Calls pick k=105 (0.35) since k=100 is < IV_FLOOR; puts have nothing >= IV_FLOOR
+        self.assertAlmostEqual(of.atm_iv(calls, puts, 100.0), 0.35)
+        self.assertIsNone(of.atm_iv([{"k": 100.0, "iv": 1e-5}], [{"k": 100.0, "iv": 0.015}], 100.0))
+
+    def test_blanked_chain_problems_detects_iv_and_oi_collapse(self):
+        healthy = {
+            tk: {"iv30": 35.0, "coi": 5000, "poi": 4000}
+            for tk in ("A", "B", "C", "D")
+        }
+        self.assertEqual(of.blanked_chain_problems(healthy, healthy), [])
+
+        iv_blanked = {
+            "A": {"iv30": None, "coi": 5000, "poi": 4000},
+            "B": {"iv30": None, "coi": 5000, "poi": 4000},
+            "C": {"iv30": 0.39, "coi": 5000, "poi": 4000},
+            "D": {"iv30": 35.0, "coi": 5000, "poi": 4000},
+        }
+        self.assertTrue(any("valid iv30" in p for p in of.blanked_chain_problems(iv_blanked, healthy)))
+
+        oi_zeroed = {
+            "A": {"iv30": 35.0, "coi": 0, "poi": 0},
+            "B": {"iv30": 35.0, "coi": 0, "poi": 0},
+            "C": {"iv30": 35.0, "coi": 5000, "poi": 4000},
+            "D": {"iv30": 35.0, "coi": 5000, "poi": 4000},
+        }
+        probs = of.blanked_chain_problems(oi_zeroed, healthy)
+        self.assertTrue(any("zero open interest" in p for p in probs))
+        self.assertTrue(any("collapsed to 0" in p for p in probs))
+
+    def test_run_live_refuses_overwrite_on_blanked_chains_and_tracks_fetch_errors(self):
+        import argparse
+        import tempfile
+        from unittest import mock
+
+        with tempfile.TemporaryDirectory() as d:
+            out = os.path.join(d, "options_flow.json")
+            iv_out = os.path.join(d, "options_iv_hist.json")
+            oi_out = os.path.join(d, "options_oi_state.json")
+            tks = os.path.join(d, "tickers.txt")
+            latest = os.path.join(d, "latest.json")
+            earn = os.path.join(d, "earnings.json")
+            sentinel = '{"sentinel":"keep"}'
+            for p in (out, iv_out, oi_out):
+                with io.open(p, "w", encoding="utf-8") as fh:
+                    fh.write(sentinel)
+            with io.open(tks, "w", encoding="utf-8") as fh:
+                fh.write("AAA\nBBB\nNOOPT\n")
+            with io.open(latest, "w", encoding="utf-8") as fh:
+                json.dump({"as_of": "2026-12-03"}, fh)
+            with io.open(earn, "w", encoding="utf-8") as fh:
+                json.dump({}, fh)
+
+            def blanked_fetch(tk, *_a, **_kw):
+                if tk == "NOOPT":
+                    raise of.NoOptions("no expiries")
+                return {
+                    "as_of": "2026-12-03", "spot": 100.0,
+                    "expiries": {
+                        "2027-01-15": {"calls": [{"k": 100.0, "iv": 1e-5, "v": 10, "oi": 0}],
+                                       "puts": [{"k": 100.0, "iv": 1e-5, "v": 10, "oi": 0}]},
+                        "2027-02-19": {"calls": [{"k": 100.0, "iv": 1e-5, "v": 10, "oi": 0}],
+                                       "puts": [{"k": 100.0, "iv": 1e-5, "v": 10, "oi": 0}]},
+                    },
+                }
+
+            args = argparse.Namespace(
+                tickers=None, tickers_file=tks, out=out, iv_out=iv_out, oi_out=oi_out,
+                earnings=earn, latest=latest, dry_run=False,
+            )
+            with mock.patch.object(of, "fetch_chain", side_effect=blanked_fetch):
+                rc = of.run_live(args)
+            self.assertEqual(rc, 1)
+            for p in (out, iv_out, oi_out):
+                with io.open(p, "r", encoding="utf-8") as fh:
+                    self.assertEqual(fh.read(), sentinel)
+
+            # Verify NoOptions pops from universe while transient fetch errors reduce coverage
+            seen_err = {"BBB": 0}
+            def partial_fetch(tk, *_a, **_kw):
+                if tk == "NOOPT":
+                    raise of.NoOptions("no expiries")
+                if tk == "BBB":
+                    raise RuntimeError("transient 502")
+                return {
+                    "as_of": "2026-12-03", "spot": 100.0,
+                    "expiries": {
+                        "2027-01-15": {"calls": [{"k": 100.0, "iv": 0.35, "v": 10, "oi": 500}],
+                                       "puts": [{"k": 100.0, "iv": 0.35, "v": 10, "oi": 500}]},
+                        "2027-02-19": {"calls": [{"k": 100.0, "iv": 0.36, "v": 10, "oi": 500}],
+                                       "puts": [{"k": 100.0, "iv": 0.36, "v": 10, "oi": 500}]},
+                    },
+                }
+            with mock.patch.object(of, "fetch_chain", side_effect=partial_fetch), \
+                 mock.patch.object(of.time, "sleep"):
+                rc2 = of.run_live(args)
+            # 1 of 2 optionable names succeeded (50% < 80%), while NOOPT was popped cleanly
+            self.assertEqual(rc2, 1)
+            written = of.load_json(out)
+            self.assertEqual(written["universe_n"], 2)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
