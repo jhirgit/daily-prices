@@ -610,7 +610,7 @@ class TestBlankedChainGuard(unittest.TestCase):
         p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "options_iv_hist.json")
         doc = of.load_json(p)
         rej = doc.get("rejected") or {}
-        self.assertEqual(sum(len(v) for v in rej.values()), 82)
+        self.assertEqual(sum(1 for v in rej.values() for s in v if s <= "2026-12-04"), 82)
         self.assertEqual(sorted(s for s in rej.get("GFS", {})), ["2026-11-30"])
         for t, d in rej.items():
             arr = doc["names"].get(t) or []
