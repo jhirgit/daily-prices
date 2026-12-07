@@ -701,7 +701,7 @@ def sector_ladder(series, etfs):
     it).
 
     9/15/26: an entry may also carry `field` -- the name of the ladder it
-    belongs to ("style", "bonds", "factor"; REG_ETFS entries carry none). It is copied
+    belongs to ("style", "bonds", "factor", "intl", "country"; REG_ETFS entries carry none). It is copied
     onto the row ONLY when set, exactly like `stale`, so the sector ladder's
     emitted row shape (and with it the JS-oracle parity fixtures) is
     byte-identical to what it was before the two extra ladders existed."""
@@ -1048,6 +1048,66 @@ REG_FACTOR = [
     {"t": "SSUS", "name": "Smart Sector (Ned Davis)", "side": None, "sector": "Sector rotation", "field": "factor"},
     {"t": "THRO", "name": "Thematic rotation", "side": None, "sector": "Thematic rotation", "field": "factor"},
 ]
+
+# The INTERNATIONAL ladders (12/7/26, Jake: "international developed, EM, Asia,
+# emerging, developing, etc. ... track them the same way I look at sectors and
+# ... style box asset classes ... the equivalent version for international
+# markets"). Two fields, not one, for the reason REG_STYLE is not inside
+# REG_ETFS: a single-country fund moves two to three times as far as a regional
+# or whole-market fund, so in one ranking the countries take the top and bottom
+# thirds and the aggregates sit pinned in the middle, which hides the
+# developed-against-emerging and growth-against-value reads they exist for.
+#   REG_INTL    -- whole-market, size/style and regional funds, ranked against
+#                  each other. `side` on the developed style pair only, the
+#                  REG_STYLE convention: growth (EFG) = offense, value (EFV) =
+#                  defense, everything else None.
+#   REG_COUNTRY -- single-country funds, ranked against each other. No sides.
+#                  `sector` says developed or emerging (MSCI's classification).
+# Every row is a US-listed fund priced in dollars, so its return includes the
+# currency's move against the dollar. No emerging value/growth pair: no
+# index-based emerging value or growth fund trades enough (12/7/26 check: EVLU
+# about $0.1M a day; DFEV and AVES are active; FNDE weights by fundamentals, a
+# tilt, not a value index; no emerging growth fund at all). No frontier row: FM,
+# the one frontier fund, is gone from Yahoo. China is MCHI (MSCI China, the
+# China slice of EEM and AAXJ, like every other MSCI country row here) rather
+# than FXI (fifty large caps; still in tickers.txt for the economy view).
+# Tickers already in tickers.txt (EEM VGK EZU INDA EWT EWY EWZ EWW EWG EWU) did
+# not move; EWY is also a REG_ETFS row and separate fields never dedup. No
+# twins (`grp`): VGK/EZU and EEM/EMXC overlap but answer different questions.
+# The fourteen funds new to the universe are held OUT of the 12-1 receipts pool
+# (_REC_EXCLUDE below); the ten that were already there stay in it.
+REG_INTL = [
+    {"t": "ACWX", "name": "World outside the US", "side": None, "sector": "Broad", "field": "intl"},
+    {"t": "EFA", "name": "Developed outside the US and Canada", "side": None, "sector": "Broad", "field": "intl"},
+    {"t": "EEM", "name": "Emerging markets", "side": None, "sector": "Broad", "field": "intl"},
+    {"t": "EMXC", "name": "Emerging markets outside China", "side": None, "sector": "Broad", "field": "intl"},
+    {"t": "EFG", "name": "Developed growth", "side": "offense", "sector": "Developed size and style", "field": "intl"},
+    {"t": "EFV", "name": "Developed value", "side": "defense", "sector": "Developed size and style", "field": "intl"},
+    {"t": "SCZ", "name": "Developed small cap", "side": None, "sector": "Developed size and style", "field": "intl"},
+    {"t": "EEMS", "name": "Emerging small cap", "side": None, "sector": "Emerging size", "field": "intl"},
+    {"t": "VGK", "name": "Europe", "side": None, "sector": "Regions", "field": "intl"},
+    {"t": "EZU", "name": "Euro area", "side": None, "sector": "Regions", "field": "intl"},
+    {"t": "EWJ", "name": "Japan", "side": None, "sector": "Regions", "field": "intl"},
+    {"t": "EPP", "name": "Pacific outside Japan", "side": None, "sector": "Regions", "field": "intl"},
+    {"t": "AAXJ", "name": "Asia outside Japan", "side": None, "sector": "Regions", "field": "intl"},
+    {"t": "ILF", "name": "Latin America", "side": None, "sector": "Regions", "field": "intl"},
+]
+REG_COUNTRY = [
+    {"t": "MCHI", "name": "China", "side": None, "sector": "Emerging", "field": "country"},
+    {"t": "INDA", "name": "India", "side": None, "sector": "Emerging", "field": "country"},
+    {"t": "EWT", "name": "Taiwan", "side": None, "sector": "Emerging", "field": "country"},
+    {"t": "EWY", "name": "South Korea", "side": None, "sector": "Emerging", "field": "country"},
+    {"t": "EWZ", "name": "Brazil", "side": None, "sector": "Emerging", "field": "country"},
+    {"t": "EWW", "name": "Mexico", "side": None, "sector": "Emerging", "field": "country"},
+    {"t": "EWG", "name": "Germany", "side": None, "sector": "Developed", "field": "country"},
+    {"t": "EWU", "name": "United Kingdom", "side": None, "sector": "Developed", "field": "country"},
+    {"t": "EWC", "name": "Canada", "side": None, "sector": "Developed", "field": "country"},
+    {"t": "EWA", "name": "Australia", "side": None, "sector": "Developed", "field": "country"},
+]
+# The international rows that were in tickers.txt (and so in the receipts pool,
+# EWY aside, which is a sector ETF) before 12/7/26. Frozen: a later addition to
+# either ladder is new and is held out unless listed here on purpose.
+_INTL_PREDATES = {"EEM", "VGK", "EZU", "INDA", "EWT", "EWY", "EWZ", "EWW", "EWG", "EWU"}
 
 # The BOND-CATEGORY ladder (9/15/26, Jake: "also major bond categories/proxies/
 # indices"). Duration buckets, credit quality and the two non-US-Treasury
@@ -1419,7 +1479,10 @@ _ETF_SET = {e["t"] for e in REG_ETFS}
 # names already there. THRO is NOT held out: it was in the pool before this
 # ladder existed, and dropping it would re-rank everyone just the same.
 # tools/regime_emit_oracle.js receives the same list.
-_REC_EXCLUDE = {e["t"] for e in REG_FACTOR} - {"THRO"}
+# 12/7/26: the international funds new to the universe join it on the same rule;
+# the ten that were already there stay in the pool (_INTL_PREDATES).
+_REC_EXCLUDE = (({e["t"] for e in REG_FACTOR} - {"THRO"})
+                | ({e["t"] for e in REG_INTL + REG_COUNTRY} - _INTL_PREDATES))
 import re as _re
 _NONEQUITY = _re.compile(r"(-USD|=F)$")
 
@@ -1713,6 +1776,10 @@ def build_regime(conn, emitted_tickers, ref_ticker="SPY", panel=None, round_floa
     # 11/20/26: the factor / rotation-fund ladder, the style ladder's shape, plus
     # its own one-year map beside it (the ladder_r252 pattern: off the rows).
     factor_out = ladder_payload(sector_ladder(series, REG_FACTOR), _r, with_field=True)
+    # 12/7/26: the two international ladders -- regions/size/style and single
+    # countries -- each the factor ladder's shape with its own one-year map.
+    intl_out = ladder_payload(sector_ladder(series, REG_INTL), _r, with_field=True)
+    country_out = ladder_payload(sector_ladder(series, REG_COUNTRY), _r, with_field=True)
 
     brm = base_rates_multi(series, book, comp["state"], (5, 21, 63))
     base_rates_out = {}
@@ -1764,6 +1831,10 @@ def build_regime(conn, emitted_tickers, ref_ticker="SPY", panel=None, round_floa
         "bond_curve": bond_curve_out,
         "factor_ladder": factor_out,
         "factor_ladder_r252": ladder_long_returns(series, REG_FACTOR, _r),
+        "intl_ladder": intl_out,
+        "intl_ladder_r252": ladder_long_returns(series, REG_INTL, _r),
+        "country_ladder": country_out,
+        "country_ladder_r252": ladder_long_returns(series, REG_COUNTRY, _r),
         "receipts": receipts,
         "base_rates": base_rates_out,
         "flips": flips(dates, comp["state"]),

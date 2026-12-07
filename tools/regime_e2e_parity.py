@@ -101,9 +101,13 @@ def main():
     # `factor_ladder` / `factor_ladder_r252` (11/20/26) are the REG_FACTOR
     # ladder and its one-year map: server-only for the same reason as the style
     # ladder. The receipts pool they are held out of IS compared (rec_exclude).
+    # `intl_ladder` / `country_ladder` and their one-year maps (12/7/26) are the
+    # REG_INTL / REG_COUNTRY ladders: server-only on the same footing.
     mine = {k: v for k, v in mine.items()
             if k not in ("style_ladder", "bond_ladder", "bond_curve", "ladder_r252",
-                         "factor_ladder", "factor_ladder_r252")}
+                         "factor_ladder", "factor_ladder_r252",
+                         "intl_ladder", "intl_ladder_r252",
+                         "country_ladder", "country_ladder_r252")}
 
     mism = diff(oracle, mine, "regime")
     print("=" * 60)

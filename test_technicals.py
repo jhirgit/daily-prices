@@ -590,10 +590,60 @@ check_true("REG_FACTOR shares no ticker with the sector, style or bond fields",
            not ({e["t"] for e in RG.REG_FACTOR}
                 & ({e["t"] for e in RG.REG_ETFS} | {e["t"] for e in RG.REG_STYLE}
                    | {e["t"] for e in RG.REG_BONDS})))
-check("the receipts pool holds out the eight new funds and not THRO",
-      sorted(RG._REC_EXCLUDE), ["FV", "MTUM", "PDP", "SECT", "SPLV", "SSUS", "USMV", "XLSR"])
+check("the receipts pool holds out the eight new factor funds and not THRO",
+      sorted(RG._REC_EXCLUDE & {e["t"] for e in RG.REG_FACTOR}),
+      ["FV", "MTUM", "PDP", "SECT", "SPLV", "SSUS", "USMV", "XLSR"])
 check("a factor ladder whose members have no series yet is empty",
       RG.sector_ladder(_series, RG.REG_FACTOR)["rows"], [])
+
+# 12/7/26: the two international ladders -- regions/size/style (REG_INTL) and
+# single countries (REG_COUNTRY). The factor shape again, two fields of their
+# own, and only the funds NEW to the universe held out of the receipts pool.
+for _nm, _lst, _fld in (("REG_INTL", RG.REG_INTL, "intl"),
+                        ("REG_COUNTRY", RG.REG_COUNTRY, "country")):
+    check_true(f"{_nm}: every row has exactly t/name/side/sector/field",
+               all(set(e) == {"t", "name", "side", "sector", "field"} for e in _lst))
+    check_true(f"{_nm}: every row carries field={_fld!r}",
+               all(e["field"] == _fld for e in _lst))
+    check_true(f"{_nm}: tickers are unique", len({e["t"] for e in _lst}) == len(_lst))
+    check_true(f"{_nm}: names are unique", len({e["name"] for e in _lst}) == len(_lst))
+    check(f"{_nm}: a ladder whose members have no series yet is empty",
+          RG.sector_ladder(_series, _lst)["rows"], [])
+check("REG_INTL: fourteen rows; REG_COUNTRY: ten", (len(RG.REG_INTL), len(RG.REG_COUNTRY)), (14, 10))
+check_true("REG_INTL: developed growth = offense, developed value = defense, every other row None",
+           all(e["side"] == {"EFG": "offense", "EFV": "defense"}.get(e["t"]) for e in RG.REG_INTL))
+check_true("REG_COUNTRY: no sides; every row is Developed or Emerging",
+           all(e["side"] is None and e["sector"] in ("Developed", "Emerging") for e in RG.REG_COUNTRY))
+check_true("REG_INTL and REG_COUNTRY share no ticker with each other",
+           not ({e["t"] for e in RG.REG_INTL} & {e["t"] for e in RG.REG_COUNTRY}))
+check_true("the international ladders share no ticker with the style, bond or factor fields",
+           not (({e["t"] for e in RG.REG_INTL} | {e["t"] for e in RG.REG_COUNTRY})
+                & ({e["t"] for e in RG.REG_STYLE} | {e["t"] for e in RG.REG_BONDS}
+                   | {e["t"] for e in RG.REG_FACTOR})))
+# EWY is the one shared ticker with the sector field (the IWM pattern: separate
+# fields never dedup). Anything else showing up here is a new overlap to justify.
+check("the only international ticker also on the sector ladder is EWY",
+      sorted(({e["t"] for e in RG.REG_INTL} | {e["t"] for e in RG.REG_COUNTRY})
+             & {e["t"] for e in RG.REG_ETFS}), ["EWY"])
+check("the receipts pool holds out the fourteen new international funds, not the ten already listed",
+      sorted(RG._REC_EXCLUDE & ({e["t"] for e in RG.REG_INTL} | {e["t"] for e in RG.REG_COUNTRY})),
+      ["AAXJ", "ACWX", "EEMS", "EFA", "EFG", "EFV", "EMXC", "EPP", "EWA", "EWC", "EWJ", "ILF", "MCHI", "SCZ"])
+check("the receipts hold-out is exactly the factor and international newcomers",
+      len(RG._REC_EXCLUDE), 22)
+# Every ladder ticker must be a tickers.txt line, or the job never prices it and
+# its row silently never appears.
+import os as _os
+import re as _re_t
+_TT_PATH = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "tickers.txt")
+_GROUPS = T.load_groups(_TT_PATH)
+check("every international ladder ticker is in tickers.txt",
+      sorted(e["t"] for e in RG.REG_INTL + RG.REG_COUNTRY if e["t"] not in _GROUPS), [])
+_NEW_INTL = sorted({e["t"] for e in RG.REG_INTL + RG.REG_COUNTRY} - RG._INTL_PREDATES)
+check_true("the new international funds sit under one header that says ETFs and falls to SPY "
+           "(no GROUP_PROXY trigger word)",
+           len({_GROUPS[t]["group"] for t in _NEW_INTL}) == 1
+           and all(_re_t.search(r"\bETFs\b", _GROUPS[t]["group"]) and _GROUPS[t]["proxy"] == "SPY"
+                   for t in _NEW_INTL))
 
 # A member with no series yet is ABSENT from `rows` (sector_ladder's `present`
 # filter), never a row of Nones -- so a row appearing is itself the signal that

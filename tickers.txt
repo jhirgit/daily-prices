@@ -435,3 +435,30 @@ CL=F       # WTI crude, front month
 NG=F       # US natural gas (Henry Hub), front month
 TTF=F      # Dutch TTF natural gas, front month (euros per MWh)
 HG=F       # Copper, front month
+
+# --- International stock ETFs: regions, countries, size and style (regime international ladders, added 12/7/26) ---
+# WHY: Jake 12/7/26 — "add to the technical page to cover international markets better ...
+# international developed, EM, Asia ... track them the same way I look at sectors and ...
+# style box asset classes". Ranked against EACH OTHER as two ladders of their own
+# (regime.REG_INTL: whole-market, size/style and regional funds; regime.REG_COUNTRY:
+# single countries), never inside the sector, style or factor field. Every one is a
+# US-listed fund priced in dollars, so its return includes the currency move. Header
+# carries none of technicals.GROUP_PROXY's trigger words, so these fall to SPY; "ETFs"
+# keeps them out of exhaustion.py's coverage universe and marks them as funds for
+# fundamentals.py.
+ACWX       # MSCI ACWI ex USA — the world outside the US (iShares)
+EFA        # MSCI EAFE — developed markets outside the US and Canada (iShares)
+EMXC       # MSCI Emerging Markets ex China (iShares)
+EFG        # MSCI EAFE Growth (iShares)
+EFV        # MSCI EAFE Value (iShares)
+SCZ        # MSCI EAFE Small Cap (iShares)
+EEMS       # MSCI Emerging Markets Small Cap (iShares)
+EWJ        # MSCI Japan (iShares)
+EPP        # MSCI Pacific ex Japan (iShares)
+AAXJ       # MSCI All Country Asia ex Japan (iShares)
+ILF        # S&P Latin America 40 (iShares)
+MCHI       # MSCI China (iShares)
+EWC        # MSCI Canada (iShares)
+EWA        # MSCI Australia (iShares)
+# Also rows of these ladders, already listed above and not moved: EEM, VGK, EZU, INDA,
+# EWT, EWZ, EWW, EWG and EWU (economy-read proxies) and EWY (broad / thematic ETFs).
