@@ -827,7 +827,9 @@ def _load_evidence():
 # Series kept in prices.db only as inputs to other modules (the VIX curve in
 # exhaustion.py and rotation_phase). They get no technicals row, so they never
 # join the 12-1 rank pool that regime.py and the board build from emitted tickers.
-INPUT_ONLY = frozenset(["^VIX3M", "^VIX9D"])
+# 12/7/26: + the exchange rates added for the international ladders' local-currency
+# returns (intl_fx.INPUT_FX).
+INPUT_ONLY = frozenset(["^VIX3M", "^VIX9D"]) | regime.intl_fx.INPUT_FX
 
 
 def build(db=DEFAULT_DB, tickers_file=DEFAULT_TICKERS):

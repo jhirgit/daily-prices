@@ -182,6 +182,18 @@ jobs:
         timeout-minutes: 5
         run: python rotation_corr.py
 
+      # 2026-12-07 (jr-dash: the international ladders' currency-adjusted returns): the
+      # multi-country funds' currency weights from their latest SEC N-PORT filings,
+      # data/intl_fx_weights.json. EDGAR is listed at most once a week per fund and a
+      # document is downloaded only when a newer filing exists, so most runs make no
+      # call. regime.py reads the file on the NEXT run's technicals pass. Display-only.
+      - name: International funds' currency weights (display-only)
+        id: intl-fx
+        if: steps.fallback-guard.outputs.run == 'true'
+        continue-on-error: true
+        timeout-minutes: 5
+        run: python intl_fx.py --refresh
+
       # B1 (2026-11-20): look-through SEC composites per ladder row (P/E, EV/sales,
       # growth, margins, leverage) from rotation_members.json's books and the last
       # closes it leaves in data/cache/. SEC companyfacts through sec_facts.py,

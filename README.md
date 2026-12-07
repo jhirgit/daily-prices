@@ -409,6 +409,28 @@ priced after the listed ones). Tests: `python test_rotation_members.py` (no netw
   company store is **`data/basket_companies.json`** (committed). Tests:
   `python test_basket_fundamentals.py` (no network). Schemas: `data/README.md`.
 
+## International ladders and their currency split (`regime.py`, `intl_fx.py`, 2026-12-07)
+
+`regime.py` emits two more ladders, each ranked only against itself:
+`intl_ladder` (whole-market, developed/emerging size and style, and regional
+funds; `REG_INTL`) and `country_ladder` (single-country funds; `REG_COUNTRY`),
+with their one-year maps `*_r252`. Every row is a US-listed fund priced in
+dollars, so the ranking is on the dollar return.
+
+Beside each ladder, `intl_ladder_fx` / `country_ladder_fx` split each row's
+return into the currency move and the local-currency return:
+`local = (1 + dollar return) / (1 + currency return) - 1`, the currency
+being Yahoo's `XXXUSD=X` (dollars per unit) on the same SPY-session axis as
+the fund. A single-country fund uses its one currency; a multi-country fund a
+basket weighted by the currency of its stock holdings in its latest SEC
+N-PORT filing (dollar lines of foreign issuers count in their home
+currency). `data/intl_fx_weights.json` holds those weights; `python intl_fx.py
+--refresh` updates it (the daily job runs it; EDGAR is asked at most weekly
+per fund). Weights older than 200 days from the filing period, or covering
+under 90% of a fund's book, give no figure rather than a stale one. The 25
+exchange rates added for this are `technicals.INPUT_ONLY`: price inputs, no
+technicals row. Display only; tests in `test_intl_fx.py`.
+
 ## Sector-ladder correlation (`rotation_corr.py`)
 
 How the ladder's sleeves move together, for the jr-dash Macro tab. Daily, after `rotation_phase.py`;

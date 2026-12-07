@@ -50,6 +50,8 @@ from __future__ import annotations
 
 import math
 
+import intl_fx   # 12/7/26: the international ladders' local-currency (currency-adjusted) returns
+
 # How many reference sessions a name's last REAL bar may trail the axis by
 # before it is treated as DEAD rather than unchanged. Five is a trading week:
 # long enough that a listing suspension or a feed hiccup rides through it,
@@ -1780,6 +1782,10 @@ def build_regime(conn, emitted_tickers, ref_ticker="SPY", panel=None, round_floa
     # countries -- each the factor ladder's shape with its own one-year map.
     intl_out = ladder_payload(sector_ladder(series, REG_INTL), _r, with_field=True)
     country_out = ladder_payload(sector_ladder(series, REG_COUNTRY), _r, with_field=True)
+    # The weights expire against the panel's last session, not the wall clock, so a
+    # rebuild of an old panel gives the answer it gave then.
+    fx_doc = intl_fx.load_weights()
+    fx_today = intl_fx.dt.date.fromisoformat(dates[-1])
 
     brm = base_rates_multi(series, book, comp["state"], (5, 21, 63))
     base_rates_out = {}
@@ -1835,6 +1841,10 @@ def build_regime(conn, emitted_tickers, ref_ticker="SPY", panel=None, round_floa
         "intl_ladder_r252": ladder_long_returns(series, REG_INTL, _r),
         "country_ladder": country_out,
         "country_ladder_r252": ladder_long_returns(series, REG_COUNTRY, _r),
+        # 12/7/26: each international row's currency move and its local-currency return
+        # (intl_fx.py), a map beside the rows like *_r252. Display only.
+        "intl_ladder_fx": intl_fx.fx_rows(series, REG_INTL, _r, fx_doc, fx_today),
+        "country_ladder_fx": intl_fx.fx_rows(series, REG_COUNTRY, _r, fx_doc, fx_today),
         "receipts": receipts,
         "base_rates": base_rates_out,
         "flips": flips(dates, comp["state"]),

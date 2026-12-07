@@ -347,6 +347,35 @@ TWDUSD=X   # Taiwan dollar (TSM reports in TWD)
 EURUSD=X   # euro (ASML, NOK report in EUR)
 DKKUSD=X   # Danish krone (NVO reports in DKK)
 CADUSD=X   # Canadian dollar (ADUR reports in CAD)
+# Added 12/7/26 for the currency-adjusted (local) returns of the international ladders
+# (intl_fx.py): the currencies of the single-country funds and every currency at 1% or more
+# of a multi-country fund's book. Same quote direction, USD per unit. Price inputs only:
+# technicals.INPUT_ONLY gives them no technicals row (so no 12-1 rank either).
+JPYUSD=X   # Japanese yen
+GBPUSD=X   # British pound
+AUDUSD=X   # Australian dollar
+CHFUSD=X   # Swiss franc
+SEKUSD=X   # Swedish krona
+NOKUSD=X   # Norwegian krone
+NZDUSD=X   # New Zealand dollar
+SGDUSD=X   # Singapore dollar
+HKDUSD=X   # Hong Kong dollar
+ILSUSD=X   # Israeli shekel
+CNYUSD=X   # Chinese yuan (onshore)
+INRUSD=X   # Indian rupee
+KRWUSD=X   # South Korean won
+IDRUSD=X   # Indonesian rupiah
+MYRUSD=X   # Malaysian ringgit
+THBUSD=X   # Thai baht
+BRLUSD=X   # Brazilian real
+MXNUSD=X   # Mexican peso
+CLPUSD=X   # Chilean peso
+COPUSD=X   # Colombian peso
+ZARUSD=X   # South African rand
+SARUSD=X   # Saudi riyal
+AEDUSD=X   # UAE dirham
+TRYUSD=X   # Turkish lira
+PLNUSD=X   # Polish zloty
 
 # Kioxia omitted — needs a verified Yahoo symbol (285A.T returns implausible data).
 
