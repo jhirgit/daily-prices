@@ -332,31 +332,42 @@ rwk = FX.fx_rows(psj, [{"t": "EWJ"}], _r, None, dt.date(2026, 10, 27), windows=(
 check("a row whose currencies did not jump carries no note", ("loc" in rwk["EWJ"], "fx_note" in rwk["EWJ"]),
       (True, False))
 
+def _live():
+    """The live price database, or None in a copy that ships without it (jr-dash test_all)."""
+    try:
+        return pricedb.connect(readonly=True)
+    except pricedb.PriceDBError:
+        return None
+
+
 print("\nN2 regression on real data (EWZ / BRLUSD=X, October 2026 runoff)")
-lv0 = pricedb.connect(readonly=True)
-spyd = [r[0] for r in lv0.execute("SELECT date FROM daily_prices WHERE ticker='SPY' AND close IS NOT NULL "
-                                  "AND date BETWEEN '2025-12-01' AND '2026-12-04' ORDER BY date")]
-ewz = dict(lv0.execute("SELECT date, COALESCE(adj_close, close) FROM daily_prices WHERE ticker='EWZ' "
-                       "AND date BETWEEN '2025-12-01' AND '2026-12-04'").fetchall())
-brl_bars = FX.load_fx_bars(lv0).get("BRLUSD=X") or []
-lv0.close()
-brl, _ = FX.align_fx("BRLUSD=X", brl_bars, spyd)
-i26 = spyd.index("2026-10-26")
-check("EWZ fell about 20% on 10/26", ewz["2026-10-26"] / ewz["2026-10-23"] - 1 < -0.15, True)
-check("the aligned real falls on the same session (Yahoo's 10/27 bar, -7.5% open to open; -7.7% on closes)",
-      round(brl[i26] / brl[i26 - 1] - 1, 3), -0.075)
+lv0 = _live()
+if lv0 is None:
+    print("  SKIP  no price database beside this copy: the real-data regression is not run here")
+else:
+    spyd = [r[0] for r in lv0.execute("SELECT date FROM daily_prices WHERE ticker='SPY' AND close IS NOT NULL "
+                                      "AND date BETWEEN '2025-12-01' AND '2026-12-04' ORDER BY date")]
+    ewz = dict(lv0.execute("SELECT date, COALESCE(adj_close, close) FROM daily_prices WHERE ticker='EWZ' "
+                           "AND date BETWEEN '2025-12-01' AND '2026-12-04'").fetchall())
+    brl_bars = FX.load_fx_bars(lv0).get("BRLUSD=X") or []
+    lv0.close()
+    brl, _ = FX.align_fx("BRLUSD=X", brl_bars, spyd)
+    i26 = spyd.index("2026-10-26")
+    check("EWZ fell about 20% on 10/26", ewz["2026-10-26"] / ewz["2026-10-23"] - 1 < -0.15, True)
+    check("the aligned real falls on the same session (Yahoo's 10/27 bar, -7.5% open to open; -7.7% on closes)",
+          round(brl[i26] / brl[i26 - 1] - 1, 3), -0.075)
 
 
-def _corr(a, b):
-    n = len(a); ma = sum(a) / n; mb = sum(b) / n
-    cv = sum((x - ma) * (y - mb) for x, y in zip(a, b))
-    return cv / (sum((x - ma) ** 2 for x in a) * sum((y - mb) ** 2 for y in b)) ** 0.5
+    def _corr(a, b):
+        n = len(a); ma = sum(a) / n; mb = sum(b) / n
+        cv = sum((x - ma) * (y - mb) for x, y in zip(a, b))
+        return cv / (sum((x - ma) ** 2 for x in a) * sum((y - mb) ** 2 for y in b)) ** 0.5
 
 
-pr = [(ewz[spyd[i]] / ewz[spyd[i - 1]] - 1, brl[i] / brl[i - 1] - 1) for i in range(1, len(spyd))
-      if spyd[i] in ewz and spyd[i - 1] in ewz and brl[i] and brl[i - 1]]
-check("EWZ vs the aligned real: same-session correlation over a year is high (was -0.04)",
-      _corr(*zip(*pr)) > 0.6, True)
+    pr = [(ewz[spyd[i]] / ewz[spyd[i - 1]] - 1, brl[i] / brl[i - 1] - 1) for i in range(1, len(spyd))
+          if spyd[i] in ewz and spyd[i - 1] in ewz and brl[i] and brl[i - 1]]
+    check("EWZ vs the aligned real: same-session correlation over a year is high (was -0.04)",
+          _corr(*zip(*pr)) > 0.6, True)
 
 print("\nreal quote levels: every pair is USD per unit and in a sane range (an inverted or")
 print("mis-scaled series fails here)")
@@ -372,15 +383,18 @@ LEVEL_BAND = {
     "EUR": (0.95, 1.35), "TWD": (0.026, 0.038), "CAD": (0.65, 0.85), "DKK": (0.13, 0.18)}
 check("every listed exchange rate has a band",
       sorted({s[:3] for s in FX.INPUT_FX | FX.EARLIER_FX} - set(LEVEL_BAND)), [])
-lv = pricedb.connect(readonly=True)
-out_of_band = []
-for ccy, (lo, hi) in sorted(LEVEL_BAND.items()):
-    row = lv.execute("SELECT date, close FROM daily_prices WHERE ticker=? AND close IS NOT NULL "
-                     "ORDER BY date DESC LIMIT 1", (ccy + "USD=X",)).fetchone()
-    if not row or not (lo <= row[1] <= hi):
-        out_of_band.append((ccy, row))
-lv.close()
-check("the latest close of every pair sits in its band", out_of_band, [])
+lv = _live()
+if lv is None:
+    print("  SKIP  no price database beside this copy: the level bands are not checked here")
+else:
+    out_of_band = []
+    for ccy, (lo, hi) in sorted(LEVEL_BAND.items()):
+        row = lv.execute("SELECT date, close FROM daily_prices WHERE ticker=? AND close IS NOT NULL "
+                         "ORDER BY date DESC LIMIT 1", (ccy + "USD=X",)).fetchone()
+        if not row or not (lo <= row[1] <= hi):
+            out_of_band.append((ccy, row))
+    lv.close()
+    check("the latest close of every pair sits in its band", out_of_band, [])
 
 print("\nweights dated after the panel are not used (review: panel-date honesty)")
 WF = {"funds": {"EFA": {"period": "2026-12-31", "weights": {"EUR": 1.0}}}}
@@ -460,7 +474,9 @@ try:
     with open(wpath, "w", encoding="utf-8") as fh:
         json.dump(old, fh)
     check("a temp file under data/ is gitignored (N6)",
-          os.system('git check-ignore -q "data/intl_fx_weights.json.tmp"') == 0, True)
+          (os.system('git check-ignore -q "data/intl_fx_weights.json.tmp"') == 0) if os.path.exists(".git")
+          # a copy with no .git (jr-dash test_all) cannot ask git: read the rule itself
+          else ("data/*.tmp" in open(".gitignore", encoding="utf-8").read().split()), True)
     # A good filing: new weights, the old error cleared.
     FX.refresh(wpath, ["EFA"], dt.date(2026, 12, 8), get=fake_get(_nport(good_lines)), log=lambda *a: None)
     e = json.load(open(wpath, encoding="utf-8"))["funds"]["EFA"]
