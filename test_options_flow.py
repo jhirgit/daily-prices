@@ -478,6 +478,55 @@ class TestBlankedChainGuard(unittest.TestCase):
         self.assertTrue(any("zero open interest" in p for p in probs))
         self.assertTrue(any("collapsed to 0" in p for p in probs))
 
+    # ---- review H (2026-12-07): placeholder readings ABOVE the absolute floor ----
+    @staticmethod
+    def _chain(iv):
+        leg = lambda v: [{"k": 100.0, "iv": v, "v": 10, "oi": 500}]
+        return {"as_of": "2026-12-03", "spot": 100.0,
+                "expiries": {"2026-12-31": {"calls": leg(iv), "puts": leg(iv)},
+                             "2027-01-29": {"calls": leg(iv), "puts": leg(iv)}}}
+
+    def test_placeholder_iv_relative_to_the_names_own_median(self):
+        hist = [110.0] * of.IV_REL_MIN_N
+        self.assertTrue(of.placeholder_iv(hist, 2.29))            # the 2026-12-03 placeholder shape
+        self.assertTrue(of.placeholder_iv(hist + [None] * 5, 6.25))
+        self.assertFalse(of.placeholder_iv(hist, of.IV_REL_MIN * 110.0))   # the edge itself stays
+        self.assertFalse(of.placeholder_iv(hist, 45.0))           # a large but plausible fall
+        self.assertFalse(of.placeholder_iv(hist[:-1], 2.29))      # too little history to judge
+        self.assertFalse(of.placeholder_iv([6.0] * 30, 6.25))     # a low-vol fund at its own level
+        self.assertFalse(of.placeholder_iv(hist, None))
+
+    def test_a_placeholder_reading_is_nulled_and_kept_aside(self):
+        hist = [110.0] * 30
+        row = of.summarize_name("AXTI", self._chain(0.0229), hist=hist)
+        self.assertIsNone(row["iv30"])
+        self.assertIsNone(row["iv60"])
+        self.assertIsNone(row["kink"])
+        self.assertIsNone(row["iv_rank"])
+        self.assertEqual(row["iv30_placeholder"], 2.29)
+        ok = of.summarize_name("AXTI", self._chain(0.95), hist=hist)
+        self.assertEqual(ok["iv30"], 95.0)
+        self.assertNotIn("iv30_placeholder", ok)
+
+    def test_placeholder_readings_count_toward_the_blanked_run_refusal(self):
+        hist = [110.0] * 30
+        names = {"P%d" % i: of.summarize_name("P%d" % i, self._chain(0.0625), hist=hist) for i in range(4)}
+        names["OK"] = of.summarize_name("OK", self._chain(0.95), hist=hist)
+        probs = of.blanked_chain_problems(names, names)
+        self.assertTrue(any("valid iv30 on only 1/5" in p and "4 of the invalid rejected as placeholders" in p
+                            for p in probs), probs)
+
+    def test_the_stored_history_carries_no_reading_the_rule_rejects(self):
+        """The committed history, replayed in order, has nothing left for the rule to reject."""
+        p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "options_iv_hist.json")
+        doc = of.load_json(p)
+        bad = []
+        for tk, arr in (doc.get("names") or {}).items():
+            for i, v in enumerate(arr):
+                if of.placeholder_iv(arr[:i], v):
+                    bad.append((tk, doc["sessions"][i], v))
+        self.assertEqual(bad, [])
+
     def test_run_live_refuses_overwrite_on_blanked_chains_and_tracks_fetch_errors(self):
         import argparse
         import tempfile

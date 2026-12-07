@@ -38,9 +38,50 @@ set -u
 # rename is a delete plus an add and the whole new file is scanned. Either way it is seen.
 # One diff over the tree (not one per name), so a quoted non-ASCII name cannot empty it;
 # test_sensitive_guard.py holds both shapes.
-added=$(git -c core.quotePath=false diff --cached -U0 --diff-filter=ACMR -- \
+# Review F (2026-12-07), three more fail-open shapes closed:
+#   - T is in the filter: a symlink turned into a file carrying the leak was dropped;
+#   - --text --no-textconv --no-ext-diff: a NUL byte, a committed `-diff`/`binary` attribute,
+#     a textconv driver or a configured diff.external replaced the patch with "Binary files
+#     differ" (or another program's output) and nothing was scanned;
+#   - the headers are dropped by PARSING, not by prefix: from each "diff --git" line to the
+#     first "@@" is header, every "+" line after it is content. An added line whose own text
+#     starts "++" shows as "+++..." and grep -v '^+++' used to throw it away.
+added=$(git -c core.quotePath=false diff --cached -U0 --text --no-textconv --no-ext-diff \
+          --diff-filter=ACMRT -- \
           . ':(exclude)tools/sensitive-data-guard.sh' \
-        | grep '^+' | grep -v '^+++')
+        | awk 'BEGIN{h=1} /^diff --git /{h=1; next} /^@@/{h=0; next} h==0 && /^\+/{print}')
+
+# The local-only word list (below) is checked BEFORE anything else, so a broken file is
+# said at the very next commit, whatever that commit adds (review G).
+xf="$(git rev-parse --git-common-dir 2>/dev/null)/sensitive-words"
+xre=""
+if [ -f "$xf" ]; then
+  # CRs stripped (a CRLF file would put a CR inside the last alternative on a Linux grep);
+  # blank lines and # comments ignored. Never printed: counts and exit codes only.
+  xlines=$(tr -d '\r' < "$xf" | grep -v '^[[:space:]]*#' | grep -v '^[[:space:]]*$')
+  xbad=0
+  if [ -n "$xlines" ]; then
+    xbad=$(printf '%s\n' "$xlines" | while IFS= read -r xl; do
+             printf '' | grep -iE -- "$xl" >/dev/null 2>&1
+             [ $? -eq 2 ] && echo x
+           done | grep -c x)
+    xre=$(printf '%s\n' "$xlines" | tr '\n' '|' | sed 's/|$//')
+    if [ "$xbad" -eq 0 ]; then
+      printf '' | grep -iE -- "($xre)" >/dev/null 2>&1
+      [ $? -eq 2 ] && xbad=1
+    fi
+  fi
+  if [ "$xbad" -ne 0 ]; then
+    echo ""
+    echo "  x BLOCKED: $xbad line(s) of the local word list (<git-common-dir>/sensitive-words)"
+    echo "    are not valid extended regular expressions, so the list would match nothing."
+    echo "    Fix the file (one extended regex per line; # comments and blank lines are ignored)."
+    echo "    Its contents are never printed here. ALLOW_SENSITIVE does not apply to this."
+    echo ""
+    exit 1
+  fi
+fi
+
 [ -z "$added" ] && exit 0
 
 hits=""
@@ -61,18 +102,15 @@ $(printf '%s\n' "$prose" | sed 's/^/    /')"
 # Local-only extra words, the same rule (a word and a figure on one added line). Words
 # that must never be published -- the names of particular firms -- live in an untracked
 # file inside the git dir, <git-common-dir>/sensitive-words, one extended regex per line
-# (# comments allowed). Absent file: the generic list above is the whole rule.
-xf="$(git rev-parse --git-common-dir 2>/dev/null)/sensitive-words"
-if [ -f "$xf" ]; then
-  xre=$(grep -v '^[[:space:]]*#' "$xf" | grep -v '^[[:space:]]*$' | tr '\n' '|' | sed 's/|$//')
-  if [ -n "$xre" ]; then
-    xprose=$(printf '%s\n' "$added" \
-             | grep -iE "($xre)" \
-             | grep -E '\$[0-9]|[0-9][0-9,.]*[[:space:]]*(shares|%)|[0-9][0-9,.]*[kKmM][[:space:]]|[0-9][0-9,.]*[kKmM]$')
-    [ -n "$xprose" ] && hits="$hits
+# (# comments allowed). Absent file: the generic list above is the whole rule. The file was
+# read and validated at the top ($xre); an invalid line already blocked the commit there.
+if [ -n "$xre" ]; then
+  xprose=$(printf '%s\n' "$added" \
+           | grep -iE -- "($xre)" 2>/dev/null \
+           | grep -E '\$[0-9]|[0-9][0-9,.]*[[:space:]]*(shares|%)|[0-9][0-9,.]*[kKmM][[:space:]]|[0-9][0-9,.]*[kKmM]$')
+  [ -n "$xprose" ] && hits="$hits
   position facts in prose (rule #18, local word list):
 $(printf '%s\n' "$xprose" | sed 's/^/    /')"
-  fi
 fi
 
 # Membership labels: the exact shape of the leak this hook was written for.

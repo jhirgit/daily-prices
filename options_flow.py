@@ -57,6 +57,7 @@ import io
 import json
 import math
 import os
+import statistics
 import sys
 import time
 
@@ -86,6 +87,23 @@ IV_FLOOR = 0.02              # 2 vol points; ignores placeholder ~1e-5 IV when c
 # standard deviation at 40 vol is ~11.5%, so inside the band the smile sits within a few vol
 # points of the money; past it a wing's skew would pass for the at-the-money read (review D4).
 ATM_BAND = 0.10
+# A RELATIVE floor beside the absolute one (review H, 2026-12-07). Yahoo's solver leaves
+# placeholder IVs ABOVE 2.0 vol points too (6.25 = 1/16, 3.13 = 1/32, 2.29, 2.46 recur across
+# names on the same day), and blends of them through interp_term. An iv30 below IV_REL_MIN of
+# the name's own trailing median, once that median rests on IV_REL_MIN_N readings, is treated
+# as a placeholder: the chain's IV readings are nulled and the name counts as a blanked chain
+# toward the refusal. Measured on the stored history (63 sessions to 2026-12-04, 274 names,
+# median of the readings before each one, scrubbed in order, at least 20 of them): at 0.20
+# the rule rejects 79 readings, none of 10 vol points or more (the highest is 8.62). Of 62
+# readings that are plainly placeholders (a recurring solver value under half the name's
+# level, or an after-hours reading the name recovered from by 2x within three sessions) it
+# rejects 50; of 7,860 readings of 10+ points that the next three sessions confirm (within
+# x1.5) it rejects none, where 0.25 would reject two. The 12 it leaves are a T-bill fund's
+# 2.29 (0.31 of its level) and partial blends at 0.22-0.45 on the two after-hours days
+# (2026-11-30, 2026-12-03), which a fraction cannot tell from a genuine fall without
+# rejecting confirmed readings.
+IV_REL_MIN = 0.20
+IV_REL_MIN_N = 20
 IV_MIN_SESSIONS = 60         # below this the rank is null
 IV_FULL_SESSIONS = 252       # at/above this the rank is "full"
 IV_HIST_CAP = 252            # sessions retained per name
@@ -283,6 +301,17 @@ def interp_term(points, target_days):
     return None
 
 
+def placeholder_iv(hist, iv30p):
+    """True when iv30 (vol points) sits below IV_REL_MIN of the name's own trailing median
+    and that median rests on at least IV_REL_MIN_N readings (review H, 2026-12-07)."""
+    if iv30p is None:
+        return False
+    vals = [v for v in (hist or ()) if v is not None]
+    if len(vals) < IV_REL_MIN_N:
+        return False
+    return iv30p < IV_REL_MIN * statistics.median(vals)
+
+
 def iv_rank(hist, iv30):
     """(rank, pct, n, state) over the trailing history PLUS today's reading.
     Below IV_MIN_SESSIONS the rank is null — deliberately blank, never 0."""
@@ -392,7 +421,11 @@ def summarize_name(ticker, chain, prior=None, hist=None, earnings=None):
     iv60 = interp_term(pts, IV_TARGETS[1])
     iv30p = _r(iv30 * 100.0, 2) if iv30 is not None else None
     iv60p = _r(iv60 * 100.0, 2) if iv60 is not None else None
-    kink = _r(iv30p - iv60p, 2) if (iv30p is not None and iv60p is not None) else None
+    # a placeholder reading (review H): the chain's IV readings are not used at all
+    rejected = iv30p if placeholder_iv(hist, iv30p) else None
+    if rejected is not None:
+        iv30p = iv60p = None
+    kink =_r(iv30p - iv60p, 2) if (iv30p is not None and iv60p is not None) else None
 
     rank, pct, rank_n, state = iv_rank(hist, iv30p)
 
@@ -416,7 +449,7 @@ def summarize_name(ticker, chain, prior=None, hist=None, earnings=None):
         elif rank < IV_LOW:
             flags.append("IV-LOW")
 
-    return {
+    row = {
         "spot": _r(spot, 4), "n": len(rows),
         "cv": int(cv), "pv": int(pv), "pc_vol": pc_vol,
         "coi": int(coi), "poi": int(poi), "pc_oi": pc_oi,
@@ -429,6 +462,9 @@ def summarize_name(ticker, chain, prior=None, hist=None, earnings=None):
         "n_unusual": n_unusual, "flags": flags,
         "top": top, "oi_top": oi_top,
     }
+    if rejected is not None:
+        row["iv30_placeholder"] = rejected     # present only on a rejected reading
+    return row
 
 
 def blanked_chain_problems(names, prior_names=None):
@@ -442,10 +478,13 @@ def blanked_chain_problems(names, prior_names=None):
         1 for r in names.values()
         if _f(r.get("iv30")) is not None and _f(r.get("iv30")) >= iv_floor_pts
     )
+    # a reading rejected as a placeholder (iv30 nulled, iv30_placeholder set) counts as blanked
+    placeholders = sum(1 for r in names.values() if r.get("iv30_placeholder") is not None)
     if valid_iv / float(n) < IV_VALID_MIN:
         problems.append(
-            "blanked chains: valid iv30 on only %d/%d names (%.1f%% < %.0f%%)"
-            % (valid_iv, n, 100.0 * valid_iv / n, 100.0 * IV_VALID_MIN)
+            "blanked chains: valid iv30 on only %d/%d names (%.1f%% < %.0f%%; %d of the invalid "
+            "rejected as placeholders below %.0f%% of their own median)"
+            % (valid_iv, n, 100.0 * valid_iv / n, 100.0 * IV_VALID_MIN, placeholders, 100.0 * IV_REL_MIN)
         )
     zero_oi = sum(
         1 for r in names.values()
@@ -785,6 +824,10 @@ def run_live(args):
         failures.append("as_of %s trails the last settled session %s" % (as_of, settled))
     if not names:
         failures.append("no names produced a chain")
+    rejected = sorted(tk for tk, r in names.items() if r.get("iv30_placeholder") is not None)
+    if rejected:
+        print("  iv30 rejected as a placeholder (below %.0f%% of the name's own median) on %d name(s): %s"
+              % (100.0 * IV_REL_MIN, len(rejected), ", ".join(rejected[:20]) + (" ..." if len(rejected) > 20 else "")))
     blanked = blanked_chain_problems(names, prior_names)
     failures.extend(blanked)
 

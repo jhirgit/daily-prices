@@ -91,6 +91,85 @@ class SensitiveGuardStagedShapes(unittest.TestCase):
         self._renamed("")
         self.assertEqual(self.guard().returncode, 0)
 
+    # ---- review F (2026-12-07): shapes that turned the patch into nothing to scan ----
+    def write_bytes(self, rel, data):
+        with open(os.path.join(self.d, rel), "wb") as fh:
+            fh.write(data)
+
+    def test_nul_byte_file_leak_is_blocked(self):
+        self.write_bytes("a.md", b"x\x00bin\n" + LEAK.encode() + b"\n")
+        self.git("add", "-A")
+        self.assertEqual(self.guard().returncode, 1)
+
+    def test_minus_diff_attribute_leak_is_blocked(self):
+        self.write(".gitattributes", "*.md -diff\n")
+        self.git("add", "-A")
+        self.git("commit", "-q", "-m", "attrs")
+        self.write("a.md", "x\n" + LEAK + "\n")
+        self.git("add", "-A")
+        self.assertEqual(self.guard().returncode, 1)
+
+    def test_diff_external_leak_is_blocked(self):
+        self.git("config", "diff.external", "true")
+        self.write("a.md", "x\n" + LEAK + "\n")
+        self.git("add", "-A")
+        self.assertEqual(self.guard().returncode, 1)
+
+    def test_line_starting_plus_plus_is_scanned(self):
+        self.write("a.md", "x\n++" + LEAK + "\n")
+        self.git("add", "-A")
+        self.assertEqual(self.guard().returncode, 1)
+
+    def test_type_change_leak_is_blocked(self):
+        def blob(text):
+            return subprocess.run([GIT, "hash-object", "-w", "--stdin"], cwd=self.d, input=text,
+                                  capture_output=True, text=True, encoding="utf-8").stdout.strip()
+        self.git("update-index", "--add", "--cacheinfo", "120000,%s,link.md" % blob("target.md"))
+        self.git("commit", "-q", "-m", "link")
+        self.git("update-index", "--cacheinfo", "100644,%s,link.md" % blob("x\n" + LEAK + "\n"))
+        self.assertRegex(self.git("diff", "--cached", "--name-status").stdout, r"(?m)^T\s+link\.md")
+        self.assertEqual(self.guard().returncode, 1)
+
+    # ---- review G (2026-12-07): the local word file; synthetic words only ----
+    def words(self, text, crlf=False):
+        gd = self.git("rev-parse", "--git-common-dir").stdout.strip()
+        with open(os.path.join(self.d, gd, "sensitive-words"), "w", encoding="utf-8",
+                  newline="\r\n" if crlf else "\n") as fh:
+            fh.write(text)
+
+    def test_invalid_word_line_blocks_and_prints_nothing_of_the_file(self):
+        self.write("notes.md", "A public line with no figure.\n")
+        self.git("add", "-A")
+        self.words("# local only\nzorblax\nquuxword(\n")
+        r = self.guard()
+        self.assertEqual(r.returncode, 1, "an invalid line must block, not silently disable the list")
+        out = r.stdout + r.stderr
+        self.assertIn("1 line(s) of the local word list", out)
+        for w in ("zorblax", "quuxword", "local only"):
+            self.assertNotIn(w, out)
+
+    def test_invalid_word_line_blocks_even_with_allow_sensitive(self):
+        self.write("notes.md", "A public line.\n")
+        self.git("add", "-A")
+        self.words("zorblax\n(\n")
+        self.env["ALLOW_SENSITIVE"] = "1"
+        self.assertEqual(self.guard().returncode, 1)
+
+    def test_crlf_word_file_still_matches(self):
+        self.write("notes.md", "Zorblax " + str(1200) + " " + "".join(["sha", "res"]) + "\n")
+        self.git("add", "-A")
+        self.words("# local only\r\nzorblax\r\n".replace("\r\n", "\n"), crlf=True)
+        with open(os.path.join(self.d, ".git", "sensitive-words"), "rb") as fh:
+            self.assertIn(b"\r\n", fh.read())
+        self.assertEqual(self.guard().returncode, 1)
+
+    def test_blank_and_comment_lines_are_not_entries(self):
+        # an empty alternative would match every line with a figure; this one has no word
+        self.write("notes.md", "Line 5: revenue grew " + str(12) + "% in the quarter.\n")
+        self.git("add", "-A")
+        self.words("# local only\n\n   \nzorblax\n\n# another comment\n")
+        self.assertEqual(self.guard().returncode, 0)
+
 
 if __name__ == "__main__":
     unittest.main()
