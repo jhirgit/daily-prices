@@ -30,7 +30,9 @@
 set -u
 # The pathspecs below are relative to the top of the work tree (a hook runs there; a
 # hand run from a subdirectory used to scan only that subdirectory, M2 control).
-cd "$(git rev-parse --show-toplevel)" || exit 1
+# Fourth review D9: `cd "$(...)"` with a failed rev-parse ran `cd ""`, which succeeds, so
+# the `|| exit 1` never fired. The top is checked before the cd.
+top=$(git rev-parse --show-toplevel) && [ -n "$top" ] && cd "$top" || exit 1
 
 # Added lines only. Diff-scoped so a NEW leak is caught without tripping on the
 # pre-existing prose that legitimately names these words to DISCLAIM them
@@ -83,7 +85,8 @@ if [ -f "$xf" ]; then
   #     match everything), BLOCKS the commit.
   # Never printed: counts and exit codes only.
   bom=$(printf '\357\273\277')
-  xlines=$(sed "1s/^$bom//" "$xf" | tr -d '\r' | sed 's/^[[:space:]]*//; s/[[:space:]]*$//' \
+  # Fourth review D11: every leading BOM, not just the first (a doubled one hid line 1).
+  xlines=$(sed "1s/^\($bom\)*//" "$xf" | tr -d '\r' | sed 's/^[[:space:]]*//; s/[[:space:]]*$//' \
            | grep -v '^#' | grep -v '^$')
   xbad=0
   if [ -n "$xlines" ]; then

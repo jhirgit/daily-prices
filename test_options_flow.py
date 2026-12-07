@@ -529,6 +529,29 @@ class TestBlankedChainGuard(unittest.TestCase):
         # sessions with no reading at all do not break the run
         self.assertFalse(of.placeholder_iv(hist, 5.2, tail[:4] + [None, None] + tail[4:], True))
 
+    def test_d1_espo_placeholder_run_is_never_accepted(self):
+        # ESPO's stored rejected run (2026-11 / 12), as if every chain had been valid
+        espo = [6.45, 6.25, 6.25, 6.25, 6.28, 6.25, 6.25, 6.54, 6.25]
+        hist = [40.0] * 40
+        tail = [(v, True) for v in espo]
+        for today in (6.25, 6.54, 6.3):
+            self.assertTrue(of.placeholder_iv(hist, today, tail, True), today)
+        # one value repeated to the cent, off the solver list, is refused too
+        self.assertTrue(of.placeholder_iv(hist, 5.37, [(5.37, True)] * 5 + [(5.2 + 0.03 * i, True) for i in range(4)],
+                                          True))
+        # a genuine collapse with varying values is still accepted (control)
+        self.assertFalse(of.placeholder_iv(hist, 5.2, [(5.0 + 0.05 * i, True) for i in range(of.IV_ADAPT_N - 1)],
+                                           True))
+
+    def test_d1_an_adapted_value_on_three_names_is_rejected(self):
+        hist = [60.0] * 40
+        names = {"A": {"iv30": 5.37}, "B": {"iv30": None, "iv30_placeholder": 5.37}, "C": {"iv30": 5.37},
+                 "D": {"iv30": 5.11}, "E": {"iv30": 55.0}}
+        hists = {k: hist for k in names}
+        self.assertEqual(of.cross_adapted(names, hists), ["A", "C"])
+        names["C"]["iv30"] = 5.38
+        self.assertEqual(of.cross_adapted(names, hists), [], "two names only: kept")
+
     def test_m6_the_stored_ring_run_is_never_accepted(self):
         ring = [2.0, 7.12, 4.33, 2.57, 2.15, 5.13, 6.5, 2.29, 4.07, 3.35, 4.51, 3.01, 3.71, 7.93]
         hist = [40.0] * 40

@@ -130,9 +130,11 @@ JUMP_SESSIONS = 252              # ...when inside the longest window (older ones
 # FINAL close of the bar dated D is the rate at about 00:00 UTC on D, i.e. the previous
 # US session's close plus a few hours. The current day's partial bar (fetched during D)
 # has the live rate as its close and the 00:00 UTC rate as its open. So US session D
-# pairs with the first bar dated AFTER D (`align_fx`): its close once that bar is final,
-# its open while it is still the current day's partial bar. Rows are STORED as Yahoo
-# dates them; the shift happens here, at the point of use.
+# pairs with the first bar dated AFTER D (`align_fx`), read at its OPEN whether the bar
+# is final or still forming (12/7/26 fourth review, D2: the open is the same 00:00 UTC
+# rate either way, so nothing is restated when the bar turns final, and the final
+# CLOSES of COP, IDR, ILS, MYR and CLP carry bad prints the opens do not). Rows are
+# STORED as Yahoo dates them; the shift happens here, at the point of use.
 FX_NEXT_MAX_DAYS = 6             # the next bar must be within this many calendar days of the
                                  # session (a long weekend is 4); a longer gap is a hole in the
                                  # series, left missing rather than bridged
@@ -161,18 +163,32 @@ def load_fx_bars(conn):
 def align_fx(sym, bars, dates):
     """One symbol's stored bars -> (values on the session axis `dates`, note).
 
-    Session D takes the first bar dated after D (within FX_NEXT_MAX_DAYS): its close
-    when the bar was fetched after its own date (final), its open when it was fetched
-    on its own date (the current day's partial bar, whose close is the live rate). A
-    bar priced at zero or below is skipped and counted (N8); a bar on KNOWN_BAD_FX takes
-    the previous good bar's value.
+    A bar is (b = its date as Yahoo dates it, open, close, u = when it was fetched, UTC);
+    f = u's date (b when u is empty: an old row of unknown fetch time counts as fetched
+    on its own date). D = the US session's date. "After the close" = fetched on D at or
+    after _us_close_utc_hour(D). Decision table (12/7/26 fourth review, D2 + D15):
 
-    The LAST session usually has no later bar yet (the end-of-day job runs the same UTC
-    day). Then the bar dated D is used if it was fetched on D after the New York close
-    (its close is a live rate taken after the session ended): basis "quote_after_close".
-    Otherwise the latest earlier value is carried and the note says so (basis
-    "before_close", with that bar's date): never silently.
-    note = {"last": {"basis", "bar", "fetched"}, "nonpositive": n, "known_bad": [sessions]}."""
+      bar date  fetched       session         value used for D                    basis
+      --------  ------------  --------------  ----------------------------------  -----------------
+      b > D     f > D         any             OPEN of the earliest such bar        next_bar_open
+                                              within FX_NEXT_MAX_DAYS (its close   (next_bar_close)
+                                              when the open is missing or <= 0)
+      b > D     f <= D        any             never a next bar: Yahoo dated the    -
+                (dated ahead)                 live bar of day f a day early, so
+                                              its open is the rate BEFORE D's
+                                              close (tonight's MXN/ILS/CLP 12-08)
+      b >= D    f = D, after  last, no next   CLOSE of the latest-fetched such     quote_after_close
+                the close     bar             bar (a live rate after the close;    (+ dated_ahead)
+                                              provisional: replaced next day)
+      none of the above       last            the previous session's value (a      before_close
+                                              zero move, and the note says so)
+      none of the above       not last        None (a hole, never bridged)         -
+
+    A bar priced at zero or below is skipped and counted (N8); a bar on KNOWN_BAD_FX takes
+    the previous good bar's value.
+    note = {"last": {"basis", "bar", "fetched"[, "dated_ahead"]}, "nonpositive": n,
+    "known_bad": [sessions], "dated_ahead": [bar dates after the last session that were
+    fetched before their own date]}."""
     import bisect
     good = []
     nonpos = 0
@@ -183,11 +199,12 @@ def align_fx(sym, bars, dates):
             continue
         if o is not None and o <= 0:
             o = None
+        f = (u or "")[:10] or d
         if (sym, d) in KNOWN_BAD_FX:
             if prev_val is not None:
-                good.append((d, None, prev_val, u, True))
+                good.append((d, None, prev_val, u, True, f))
             continue
-        good.append((d, o, c, u, False))
+        good.append((d, o, c, u, False, f))
         prev_val = c
     ds = [g[0] for g in good]
     out = [None] * len(dates)
@@ -196,30 +213,37 @@ def align_fx(sym, bars, dates):
     n = len(dates)
     for i, day in enumerate(dates):
         j = bisect.bisect_right(ds, day)
+        while j < len(good) and good[j][5] <= day:      # dated ahead: not a next bar
+            j += 1
         D = dt.date.fromisoformat(day)
         if j < len(good) and (dt.date.fromisoformat(good[j][0]) - D).days <= FX_NEXT_MAX_DAYS:
-            d, o, c, u, kb = good[j]
-            partial = (u or "")[:10] <= d
-            out[i] = o if (partial and o is not None) else c
+            d, o, c, u, kb, _ = good[j]
+            out[i] = o if o is not None else c
             if kb:
                 bad_sessions.append(day)
             if i == n - 1:
-                last_note = {"basis": "next_bar", "bar": d, "fetched": u}
+                last_note = {"basis": "next_bar_open" if o is not None else "next_bar_close",
+                             "bar": d, "fetched": u}
             continue
         if i != n - 1:
             continue
-        k = j - 1
-        if k >= 0 and good[k][0] == day and not good[k][4]:
-            d, o, c, u, kb = good[k]
-            u = u or ""
-            if u[:10] == day and u[11:13].isdigit() and int(u[11:13]) >= _us_close_utc_hour(D):
-                out[i] = c
-                last_note = {"basis": "quote_after_close", "bar": d, "fetched": u}
-                continue
+        hr = _us_close_utc_hour(D)
+        q = [g for g in good if g[0] >= day and g[5] == day and not g[4] and (g[3] or "")[11:13].isdigit()
+             and int(g[3][11:13]) >= hr]
+        if q:
+            d, o, c, u, kb, _ = max(q, key=lambda g: (g[3], g[0]))
+            out[i] = c
+            last_note = {"basis": "quote_after_close", "bar": d, "fetched": u}
+            if d != day:
+                last_note["dated_ahead"] = True
+            continue
+        k = bisect.bisect_right(ds, day) - 1
         out[i] = next((v for v in reversed(out[:i]) if v is not None), None)
         last_note = {"basis": "before_close", "bar": good[k][0] if k >= 0 else None,
                      "fetched": good[k][3] if k >= 0 else None}
-    return out, {"last": last_note, "nonpositive": nonpos, "known_bad": bad_sessions}
+    last_day = dates[-1] if dates else ""
+    ahead = [g[0] for g in good if g[5] < g[0] and g[0] > last_day]
+    return out, {"last": last_note, "nonpositive": nonpos, "known_bad": bad_sessions, "dated_ahead": ahead}
 
 
 def fx_symbol(ccy):
@@ -275,9 +299,9 @@ def fx_panel(series, dates, bars=None):
     {"alignment", "limit", "fixed", "band", "rejected": {symbol: [sessions]}, "n_rejected",
     "known_bad": {symbol: [sessions]}, "unlisted_jumps": {symbol: [[session, move]]},
     "nonpositive": {symbol: n}, "last_session": {"date", "before_close": [symbols],
-    "basis": {symbol: {...}}}}."""
+    "basis": {symbol: {...}}}, "dated_ahead": {symbol: [bar dates]} (only when any)}."""
     out = dict(series)
-    rej, known, unl, nonpos, last = {}, {}, {}, {}, {}
+    rej, known, unl, nonpos, last, ahead = {}, {}, {}, {}, {}, {}
     syms = set(s for s in series if s.endswith("USD=X"))
     if bars is not None:
         syms |= set(bars)
@@ -294,6 +318,8 @@ def fx_panel(series, dates, bars=None):
                 nonpos[sym] = note["nonpositive"]
             if note["last"]:
                 last[sym] = note["last"]
+            if note["dated_ahead"]:
+                ahead[sym] = note["dated_ahead"]
         if arr is None:
             continue
         clean, bad = clean_fx(arr, PEG_BANDS.get(ccy))
@@ -306,13 +332,17 @@ def fx_panel(series, dates, bars=None):
             unl[sym] = [[dates[i], round(m, 6)] for i, m in jj]
     for ccy, rate in HARD_PEGS.items():
         out[fx_symbol(ccy)] = [rate] * len(dates)
-    report = {"alignment": ("US session D uses the first exchange-rate bar dated after D (Yahoo's bar D is "
-                            "the rate at about 00:00 UTC on D)") if bars is not None else "as given",
+    report = {"alignment": ("US session D uses the open of the first exchange-rate bar dated after D and "
+                            "fetched after D (Yahoo's bar D opens at the rate at about 00:00 UTC on D)")
+              if bars is not None else "as given",
               "limit": FX_JUMP_LIMIT,
               "fixed": {c: round(r, 8) for c, r in sorted(HARD_PEGS.items())},
               "band": {c: [round(lo, 8), round(hi, 8)] for c, (lo, hi) in sorted(PEG_BANDS.items())},
               "rejected": rej, "n_rejected": sum(len(v) for v in rej.values()),
               "known_bad": known, "unlisted_jumps": unl, "nonpositive": nonpos}
+    if ahead:
+        report["dated_ahead"] = ahead      # D15: rows Yahoo dated after the day they were fetched
+
     if dates and last:
         report["last_session"] = {"date": dates[-1],
                                   "before_close": sorted(s for s, v in last.items() if v["basis"] == "before_close"),
@@ -387,10 +417,14 @@ def fx_rows(series, entries, rnd, weights_doc=None, today=None, windows=WINDOWS,
     A row with a figure: {"method": "single"|"basket", "ccy": {ccy: weight} (top
     currencies, the rest folded into "other"), "covered": share, "asof": filing period
     (basket only), "fx": {"21": r, ...}, "loc": {"21": r, ...}}. A row without one:
-    {"method": None, "why": "<plain reason>"}. `series` is regime's panel (fund AND
-    currency closes on the same SPY-session axis, each as of its own last close on or
-    before the session -- build_panel's alignment), so the two legs of every window
-    start and end on the same sessions."""
+    {"method": None, "why": "<plain reason>"}. Optional notes on a row with a figure:
+    "fx_last" (a currency carried from the previous session), "fx_prov" (the last
+    session's rate is a quote taken after the US close, replaced by the next day's rate),
+    "fx_note" (an unreviewed currency move over FX_JUMP_LIMIT inside the window).
+    `series` is fx_panel's output on the SPY-session axis: the fund closes as of each
+    session (build_panel's alignment), the exchange rates aligned by align_fx to the
+    session they reflect, so the two legs of every window start and end on the same
+    sessions."""
     today = today or dt.date.today()
     funds = ((weights_doc or {}).get("funds") or {})
     out = {}
@@ -448,6 +482,21 @@ def fx_rows(series, entries, rnd, weights_doc=None, today=None, windows=WINDOWS,
         if late:
             rec["fx_last"] = ("the %s rate for %s is the previous session's (no rate taken after that "
                               "session's close yet)" % ("/".join(late), ls.get("date")))
+        # D12/D15: a rate quoted after the close is provisional; tomorrow's bar replaces it.
+        prov = [cc for cc in sorted(w) if cc != "USD" and ((ls.get("basis") or {}).get(fx_symbol(cc)) or {})
+                .get("basis") == "quote_after_close"]
+        if prov:
+            rec["fx_prov"] = ("%s for %s is a quote taken after the US close; it is replaced by the next "
+                              "day's rate, so the figure can move slightly"
+                              % ("the " + "/".join(prov) + " rate" if len(prov) <= 3 else "each currency rate",
+                                 ls.get("date")))
+        # D13: an unlisted move over the limit stays in the figure; the row names it.
+        uj = (report or {}).get("unlisted_jumps") or {}
+        jn = ["%s %+.1f%% on %s" % (cc, 100 * m, sd) for cc in sorted(w) if cc != "USD"
+              for sd, m in uj.get(fx_symbol(cc)) or []]
+        if jn:
+            rec["fx_note"] = ("unreviewed currency move over %d%% in the figure: %s"
+                              % (round(FX_JUMP_LIMIT * 100), "; ".join(jn)))
         # N5: a newer filing the refresh refused: the row says so (the board shows it).
         if t in BASKET_FUNDS:
             rf_ = (funds.get(t) or {}).get("refused")

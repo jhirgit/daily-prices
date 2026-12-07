@@ -118,6 +118,17 @@ IV_REL_MIN_N = 20
 # them; from now on validity is recorded and required too.
 IV_ADAPT_N = 10
 IV_ADAPT_SPREAD = 1.5
+# ...but a run that IS a placeholder is never accepted (fourth review D1, 2026-12-07): a
+# solver placeholder repeats almost exactly, so the agreement test alone would accept it
+# (ESPO's rejected run 6.45, 6.25, 6.25, 6.25, 6.28, 6.25, 6.25, 6.54, 6.25 agrees within
+# x1.05). The run is refused when half or more of its readings (today's included) sit
+# within IV_SOLVER_TOL of a known solver value, or half or more are the same value to the
+# cent. The values recur across names in the stored history: 6.25 and 3.13 (1/16, 1/32)
+# and 2.46 on 2026-11-30, 2.29 on 11 names on 2026-12-03. A value accepted this way is
+# also refused when the same value to the cent is on IV_CROSS_MIN_NAMES names that
+# session (`cross_adapted`).
+IV_SOLVER_VALUES = (6.25, 3.13, 2.29, 2.46)
+IV_SOLVER_TOL = 0.01
 # Names with too little history for the relative rule (third review M5): a reading is a
 # placeholder when the SAME value (to the cent) appears on at least IV_CROSS_MIN_NAMES
 # names that session (the solver's recurring values: 2.29 on 11 names on 2026-12-03, 2.46 /
@@ -352,7 +363,14 @@ def adapted(raw, iv30p, chain_ok, line):
         if v is None or ok is not True or not v < line:
             return False
         xs.append(v)
-    return min(xs) > 0 and max(xs) / min(xs) <= IV_ADAPT_SPREAD
+    if not (min(xs) > 0 and max(xs) / min(xs) <= IV_ADAPT_SPREAD):
+        return False
+    # D1: a run on the solver's values, or one value repeated to the cent, is a placeholder
+    lattice = sum(1 for x in xs if any(abs(x - p) <= IV_SOLVER_TOL for p in IV_SOLVER_VALUES))
+    cents = {}
+    for x in xs:
+        cents[round(x, 2)] = cents.get(round(x, 2), 0) + 1
+    return 2 * max(lattice, max(cents.values())) < len(xs)
 
 
 def raw_tail(prev, ticker, session):
@@ -416,6 +434,26 @@ def cross_placeholders(names, hists, min_names=IV_CROSS_MIN_NAMES):
     return sorted(tk for tk, v in raw.items()
                   if names[tk].get("iv30") is not None and hist_n.get(tk, 0) < IV_REL_MIN_N
                   and cnt[v] >= min_names and v < IV_REL_MIN * med)
+
+
+def cross_adapted(names, hists, min_names=IV_CROSS_MIN_NAMES):
+    """D1: [tickers] whose iv30 was accepted only by the adaptation rule (below IV_REL_MIN
+    of the name's own median on IV_REL_MIN_N readings) while the same value to the cent is
+    on at least `min_names` names this session (rejected readings included)."""
+    cnt = {}
+    for r in names.values():
+        v = r.get("iv30") if r.get("iv30") is not None else r.get("iv30_placeholder")
+        if v is not None:
+            cnt[round(v, 2)] = cnt.get(round(v, 2), 0) + 1
+    out = []
+    for tk, r in names.items():
+        v = r.get("iv30")
+        h = [x for x in (hists.get(tk) or ()) if x is not None]
+        if v is None or len(h) < IV_REL_MIN_N or not v < IV_REL_MIN * statistics.median(h):
+            continue
+        if cnt.get(round(v, 2), 0) >= min_names:
+            out.append(tk)
+    return sorted(out)
 
 
 def reject_row(row, hist):
@@ -913,11 +951,12 @@ def run_live(args):
 
     # M5: the short-history names, judged across the session
     cross = cross_placeholders(names, hists)
+    cross = sorted(set(cross) | set(cross_adapted(names, hists)))   # D1: an adapted value on 3+ names
     for tk in cross:
         reject_row(names[tk], hists[tk])
         names[tk]["iv30_chain_ok"] = chain_oks.get(tk)
     if cross:
-        print("  iv30 rejected as a recurring solver value on %d short-history name(s): %s"
+        print("  iv30 rejected as a recurring solver value on %d name(s) (short history, or adapted): %s"
               % (len(cross), ", ".join(cross)))
     for tk, row in names.items():
         if row.get("iv30") is not None:

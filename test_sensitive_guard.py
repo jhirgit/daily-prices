@@ -260,6 +260,23 @@ class SensitiveGuardStagedShapes(unittest.TestCase):
         self.words("   # an indented comment\nzorblax\n")
         self.assertEqual(self.guard().returncode, 1)
 
+    # ---- fourth review D11 / D9 ----
+    def test_d11_doubled_bom_first_entry_still_matches(self):
+        self._word_leak()
+        gd = self.git("rev-parse", "--git-common-dir").stdout.strip()
+        with open(os.path.join(self.d, gd, "sensitive-words"), "wb") as fh:
+            fh.write(b"\xef\xbb\xbf\xef\xbb\xbfzorblax\n")
+        self.assertEqual(self.guard().returncode, 1)
+
+    def test_d9_no_work_tree_fails_closed(self):
+        bare = tempfile.mkdtemp(prefix="dp-guard-bare-")
+        try:
+            subprocess.run([GIT, "init", "-q", "--bare"], cwd=bare, capture_output=True)
+            r = subprocess.run([SH, GUARD], cwd=bare, capture_output=True, text=True, encoding="utf-8", env=self.env)
+            self.assertEqual(r.returncode, 1, "rev-parse --show-toplevel fails in a bare repo: the guard must stop")
+        finally:
+            shutil.rmtree(bare, ignore_errors=True)
+
 
 if __name__ == "__main__":
     unittest.main()

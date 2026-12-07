@@ -228,7 +228,7 @@ check("...and the 3-session window over the shock has the fund's and the currenc
 pbars = [("2026-12-03", 1.0, 1.0, "2026-12-05T01:00:00Z"), ("2026-12-04", 1.01, 1.01, "2026-12-05T01:00:00Z"),
          ("2026-12-07", 1.02, 1.09, "2026-12-07T18:00:00Z")]
 pa, pn = FX.align_fx("EURUSD=X", pbars, ["2026-12-03", "2026-12-04"])
-check("a partial next bar is read at its open", (pa, pn["last"]["basis"]), ([1.01, 1.02], "next_bar"))
+check("a partial next bar is read at its open", (pa, pn["last"]["basis"]), ([1.01, 1.02], "next_bar_open"))
 # The last session with no later bar: a same-day bar fetched after the New York close
 # (21:00 UTC in December) is a quote after the close; before it, the previous value is
 # carried and the note says so.
@@ -248,6 +248,90 @@ r3 = FX.fx_rows(ps3, [{"t": "EWJ"}], _r, None, dt.date(2026, 12, 4), windows=(1,
 check("a row whose currency is carried says so (payload fx_last)", "JPY" in r3.get("fx_last", ""), True)
 check("the report lists it", rp3["last_session"]["before_close"], ["JPYUSD=X"])
 
+print("\nD2 + D15 (fourth review): align_fx's decision table, one constructed case per row")
+# Bars are (date, open, close, fetched). Sessions Thu 12/03, Fri 12/04, Mon 12/07 (21:00 UTC close).
+S3 = ["2026-12-03", "2026-12-04", "2026-12-07"]
+# Row 1: b > D, fetched after D -> the OPEN, final or forming (D2: no restatement when it turns final).
+r1 = [("2026-12-03", 1.0, 1.0, "2026-12-05T01:00:00Z"), ("2026-12-04", 1.01, 1.03, "2026-12-05T01:00:00Z"),
+      ("2026-12-07", 1.02, 1.05, "2026-12-08T22:00:00Z"), ("2026-12-08", 1.04, 1.04, "2026-12-08T22:00:00Z")]
+a1, n1 = FX.align_fx("EURUSD=X", r1, S3)
+check("row 1: a FINAL next bar is read at its open (was its close)", (a1, n1["last"]["basis"]),
+      ([1.01, 1.02, 1.04], "next_bar_open"))
+r1f = [(d, o, c, "2026-12-07T15:00:00Z" if d == "2026-12-07" else u) for d, o, c, u in r1[:3]]
+a1f, _ = FX.align_fx("EURUSD=X", r1f, S3[:2])
+check("row 1: the same session from the bar while still forming: the same value (nothing restated)",
+      a1f, a1[:2])
+r1b = [("2026-12-03", 1.0, 1.0, "2026-12-05T01:00:00Z"), ("2026-12-04", None, 1.03, "2026-12-05T01:00:00Z")]
+a1b, n1b = FX.align_fx("EURUSD=X", r1b, S3[:1])
+check("row 1: no usable open -> the close, and the basis says so", (a1b, n1b["last"]["basis"]),
+      ([1.03], "next_bar_close"))
+a1c, _ = FX.align_fx("EURUSD=X", [("2026-12-04", 1.01, 1.03, "")], S3[:1])
+check("row 1: an empty fetch time counts as fetched on the bar's own date (a next bar)", a1c, [1.01])
+# Row 2: b > D but fetched on or before D (dated ahead) -> never a next bar.
+r2 = [("2026-12-04", 1.01, 1.01, "2026-12-07T01:00:00Z"), ("2026-12-05", 1.01, 1.02, "2026-12-04T22:07:00Z"),
+      ("2026-12-07", 1.03, 1.03, "2026-12-08T01:00:00Z"), ("2026-12-08", 1.05, 1.05, "2026-12-08T01:00:00Z")]
+a2, n2_ = FX.align_fx("XXXUSD=X", r2, S3[1:])
+check("row 2: a Friday-night bar dated Saturday is skipped; Friday takes Monday's open", a2, [1.03, 1.05])
+a2b, _ = FX.align_fx("XXXUSD=X", r2[:2], ["2026-12-03", "2026-12-04", "2026-12-07"])
+check("row 2: with no other later bar a non-last session is a hole (None), not the dated-ahead open",
+      a2b[1:], [None, 1.01])
+# Row 3: last session, a bar fetched on D after the close (dated D or dated ahead) -> its close.
+r3 = [("2026-12-04", 1.0, 1.0, "2026-12-07T01:00:00Z"), ("2026-12-07", 1.01, 1.02, "2026-12-07T18:00:00Z"),
+      ("2026-12-08", 1.01, 1.04, "2026-12-07T22:07:00Z")]
+a3, n3 = FX.align_fx("MXNUSD=X", r3, S3[1:])
+check("row 3: the dated-ahead bar fetched after the close gives the last session's rate (its close)",
+      (a3, n3["last"]["basis"], n3["last"].get("dated_ahead")), ([1.01, 1.04], "quote_after_close", True))
+check("row 3: the dated-ahead row is reported", n3["dated_ahead"], ["2026-12-08"])
+r3b = [r3[0], ("2026-12-07", 1.01, 1.03, "2026-12-07T22:01:00Z"), ("2026-12-08", 1.01, 1.04, "2026-12-07T22:07:00Z")]
+a3b, _ = FX.align_fx("MXNUSD=X", r3b, S3[1:])
+check("row 3: of two after-close quotes the later-fetched one is used", a3b[-1], 1.04)
+# Row 4: last session, only before-close fetches (dated ahead included) -> carried, said so.
+r4 = [r3[0], r3[1], ("2026-12-08", 1.01, 1.04, "2026-12-07T19:00:00Z")]
+a4, n4 = FX.align_fx("MXNUSD=X", r4, S3[1:])
+check("row 4: a dated-ahead bar fetched BEFORE the close is not used; the value is carried and marked",
+      (a4, n4["last"]["basis"]), ([1.01, 1.01], "before_close"))
+# Row 5: a non-last session with no next bar within FX_NEXT_MAX_DAYS -> None.
+a5, _ = FX.align_fx("XXXUSD=X", [("2026-12-20", 1.0, 1.0, "2026-12-21T01:00:00Z")], S3)
+check("row 5: no bar within FX_NEXT_MAX_DAYS -> None", a5[:2], [None, None])
+
+print("\nD15 regression: tonight's real MXN / ILS / CLP rows (2026-12-07 22:07 UTC run), as stored")
+# Yahoo returned the live bar dated 12-08 (same open/high/low as the 18:00 UTC 12-07 row)
+# and no 12-07 bar, so the 12-07 rows stayed the 18:00 UTC partial bars. The old rule took
+# the 12-08 row's OPEN (the 00:00 UTC 12-07 rate, also session 12-04's value): a zero move.
+REAL = {
+    "MXNUSD=X": [("2026-12-04", 0.05074918642640114, 0.0507529191672802, "2026-12-07T22:07:37Z"),
+                 ("2026-12-07", 0.05062521994113922, 0.050428133457899094, "2026-12-07T18:00:10Z"),
+                 ("2026-12-08", 0.05062521994113922, 0.05045917630195618, "2026-12-07T22:07:37Z")],
+    "ILSUSD=X": [("2026-12-04", 0.3041510581970215, 0.30698952078819275, "2026-12-07T22:07:26Z"),
+                 ("2026-12-07", 0.30511990189552307, 0.3025169372558594, "2026-12-07T18:00:05Z"),
+                 ("2026-12-08", 0.30511990189552307, 0.30249863862991333, "2026-12-07T22:07:26Z")],
+    "CLPUSD=X": [("2026-12-04", 0.0009714490734040737, 0.0009714490734040737, "2026-12-07T22:07:38Z"),
+                 ("2026-12-07", 0.0009705062839202583, 0.0009736150386743248, "2026-12-07T17:59:57Z"),
+                 ("2026-12-08", 0.0009705062839202583, 0.0009727152646519244, "2026-12-07T22:07:38Z")]}
+for sym, rb in REAL.items():
+    ra, rn = FX.align_fx(sym, rb, ["2026-12-04", "2026-12-07"])
+    check(sym + ": 12/04 = the 12-07 bar's open, 12/07 = the 22:07 quote (the 12-08 row's close)",
+          (ra, rn["last"]["basis"]), ([rb[1][1], rb[2][2]], "quote_after_close"))
+    check(sym + ": the move for 12/07 is not zero", ra[1] != ra[0], True)
+psr, rpr = FX.fx_panel({"EWW": [10.0, 10.0], "MXNUSD=X": [None, None]}, ["2026-12-04", "2026-12-07"],
+                       bars={"MXNUSD=X": REAL["MXNUSD=X"]})
+rwr = FX.fx_rows(psr, [{"t": "EWW"}], _r, None, dt.date(2026, 12, 7), windows=(1,), report=rpr)["EWW"]
+check("the EWW row says its last-session rate is provisional (fx_prov), and fx_last does not fire",
+      ("MXN" in rwr.get("fx_prov", ""), "2026-12-07" in rwr.get("fx_prov", ""), "fx_last" in rwr), (True, True, False))
+check("the report lists the dated-ahead row", rpr.get("dated_ahead"), {"MXNUSD=X": ["2026-12-08"]})
+
+print("\nD13: an unlisted one-day move over the limit puts a note on the row, not a dash")
+jd = ["2026-10-22", "2026-10-23", "2026-10-26", "2026-10-27"]
+psj, rpj = FX.fx_panel({"EWZ": [10.0, 10.0, 8.0, 8.0], "BRLUSD=X": [1.0, 1.0, 0.90, 0.90],
+                        "EWJ": [5.0, 5.0, 5.0, 5.0], "JPYUSD=X": [0.0066] * 4}, jd)
+rwj = FX.fx_rows(psj, [{"t": "EWZ"}], _r, None, dt.date(2026, 10, 27), windows=(3,), report=rpj)["EWZ"]
+check("the row keeps its figure", rwj["loc"]["3"] is not None, True)
+check("...and names the currency, move and date", rwj.get("fx_note", ""),
+      "unreviewed currency move over 8% in the figure: BRL -10.0% on 2026-10-26")
+rwk = FX.fx_rows(psj, [{"t": "EWJ"}], _r, None, dt.date(2026, 10, 27), windows=(3,), report=rpj)
+check("a row whose currencies did not jump carries no note", ("loc" in rwk["EWJ"], "fx_note" in rwk["EWJ"]),
+      (True, False))
+
 print("\nN2 regression on real data (EWZ / BRLUSD=X, October 2026 runoff)")
 lv0 = pricedb.connect(readonly=True)
 spyd = [r[0] for r in lv0.execute("SELECT date FROM daily_prices WHERE ticker='SPY' AND close IS NOT NULL "
@@ -259,8 +343,8 @@ lv0.close()
 brl, _ = FX.align_fx("BRLUSD=X", brl_bars, spyd)
 i26 = spyd.index("2026-10-26")
 check("EWZ fell about 20% on 10/26", ewz["2026-10-26"] / ewz["2026-10-23"] - 1 < -0.15, True)
-check("the aligned real falls on the same session (Yahoo's 10/27 bar, -7.7%)",
-      round(brl[i26] / brl[i26 - 1] - 1, 3), -0.077)
+check("the aligned real falls on the same session (Yahoo's 10/27 bar, -7.5% open to open; -7.7% on closes)",
+      round(brl[i26] / brl[i26 - 1] - 1, 3), -0.075)
 
 
 def _corr(a, b):
