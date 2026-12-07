@@ -1,28 +1,37 @@
 {
-  "generated_at": "2026-12-04T22:17:49Z",
+  "generated_at": "2026-12-07T22:23:54Z",
   "source": "yfinance Ticker._quote calendarEvents.earnings (soonest earningsDate, plus Yahoo's isEarningsDateEstimate hint) -- same request as Ticker.calendar",
   "note": "ADVISORY. Aggregator dates slip; a board date marked `confirmed` outranks this file. `dates[ticker].estimated` is Yahoo's own hint that IT projected the date (true) vs took it from its calendar vendor (false) -- false is NOT company confirmation, and estimated may be null when Yahoo omits the flag. Public repo: tickers and public reporting dates only, never coverage or position data.",
   "count": 140,
-  "asked": 316,
+  "asked": 355,
   "missing": [
+    "AAXJ",
+    "ACWX",
+    "AEDUSD=X",
     "AGG",
     "AMLP",
     "ANT",
     "ARKX",
     "ARTY",
+    "AUDUSD=X",
     "BIL",
     "BKLN",
     "BNDX",
     "BNO",
     "BOTZ",
+    "BRLUSD=X",
     "BTC-USD",
     "BUG",
     "BZ=F",
     "CADUSD=X",
     "CEW",
+    "CHFUSD=X",
     "CIBR",
     "CL=F",
+    "CLPUSD=X",
     "CMF",
+    "CNYUSD=X",
+    "COPUSD=X",
     "COPX",
     "CPER",
     "DBC",
@@ -31,14 +40,23 @@
     "DRIV",
     "DTCR",
     "EEM",
+    "EEMS",
+    "EFA",
+    "EFG",
+    "EFV",
     "EMB",
     "EMLC",
+    "EMXC",
+    "EPP",
     "ESPO",
     "ETH-USD",
     "ETHA",
     "EUFN",
     "EURUSD=X",
+    "EWA",
+    "EWC",
     "EWG",
+    "EWJ",
     "EWT",
     "EWU",
     "EWW",
@@ -49,6 +67,7 @@
     "FINX",
     "FV",
     "FXI",
+    "GBPUSD=X",
     "GC=F",
     "GDX",
     "GDXJ",
@@ -56,6 +75,7 @@
     "GRID",
     "HACK",
     "HG=F",
+    "HKDUSD=X",
     "HYG",
     "HYMB",
     "IAI",
@@ -63,6 +83,7 @@
     "IBIT",
     "ICLN",
     "ICOP",
+    "IDRUSD=X",
     "IEF",
     "IGM",
     "IGPT",
@@ -72,7 +93,10 @@
     "IHI",
     "IJH",
     "IJR",
+    "ILF",
+    "ILSUSD=X",
     "INDA",
+    "INRUSD=X",
     "ITA",
     "ITB",
     "IWB",
@@ -87,25 +111,33 @@
     "IWS",
     "IYT",
     "JETS",
+    "JPYUSD=X",
     "KBE",
     "KCE",
     "KIE",
     "KRE",
+    "KRWUSD=X",
     "KXI",
     "LIT",
     "LQD",
     "MARS",
     "MBB",
+    "MCHI",
     "MTUM",
     "MUB",
+    "MXNUSD=X",
+    "MYRUSD=X",
     "NG=F",
     "NLR",
+    "NOKUSD=X",
+    "NZDUSD=X",
     "OIH",
     "PAVE",
     "PBJ",
     "PDP",
     "PEJ",
     "PJP",
+    "PLNUSD=X",
     "PPA",
     "PWZ",
     "PZA",
@@ -115,8 +147,12 @@
     "REMX",
     "RING",
     "ROBT",
+    "SARUSD=X",
+    "SCZ",
     "SECT",
+    "SEKUSD=X",
     "SGDM",
+    "SGDUSD=X",
     "SHY",
     "SI=F",
     "SIL",
@@ -130,11 +166,13 @@
     "SSUS",
     "TAN",
     "TECB",
+    "THBUSD=X",
     "THNQ",
     "THRO",
     "TIP",
     "TLH",
     "TLT",
+    "TRYUSD=X",
     "TTF=F",
     "TWDUSD=X",
     "UFO",
@@ -167,6 +205,7 @@
     "XRT",
     "XSD",
     "XTN",
+    "ZARUSD=X",
     "^FTSE",
     "^FVX",
     "^GSPC",
@@ -202,7 +241,7 @@
     },
     "AAPL": {
       "date": "2027-01-28",
-      "estimated": false
+      "estimated": true
     },
     "ADBE": {
       "date": "2026-12-09",
@@ -210,7 +249,7 @@
     },
     "ADI": {
       "date": "2027-02-17",
-      "estimated": false
+      "estimated": true
     },
     "ADUR": {
       "date": "2027-01-14",
@@ -222,11 +261,11 @@
     },
     "AEIS": {
       "date": "2027-02-10",
-      "estimated": false
+      "estimated": true
     },
     "AEM": {
       "date": "2027-02-11",
-      "estimated": false
+      "estimated": true
     },
     "AG": {
       "date": "2027-02-18",
@@ -234,15 +273,15 @@
     },
     "AGI": {
       "date": "2027-02-17",
-      "estimated": false
+      "estimated": true
     },
     "ALAB": {
       "date": "2027-02-09",
-      "estimated": false
+      "estimated": true
     },
     "AMAT": {
       "date": "2027-02-11",
-      "estimated": false
+      "estimated": true
     },
     "AMD": {
       "date": "2027-02-02",
@@ -266,11 +305,11 @@
     },
     "APLD": {
       "date": "2027-01-06",
-      "estimated": false
+      "estimated": true
     },
     "APP": {
       "date": "2027-02-10",
-      "estimated": false
+      "estimated": true
     },
     "ARQQ": {
       "date": "2026-12-17",
@@ -318,7 +357,7 @@
     },
     "CDE": {
       "date": "2027-02-17",
-      "estimated": false
+      "estimated": true
     },
     "CEG": {
       "date": "2027-02-24",
@@ -350,11 +389,11 @@
     },
     "CRWD": {
       "date": "2027-03-02",
-      "estimated": false
+      "estimated": true
     },
     "CRWV": {
       "date": "2027-02-25",
-      "estimated": false
+      "estimated": true
     },
     "CSCO": {
       "date": "2027-02-10",
@@ -366,7 +405,7 @@
     },
     "DLR": {
       "date": "2027-02-11",
-      "estimated": false
+      "estimated": true
     },
     "DPC": {
       "date": "2027-03-23",
@@ -374,7 +413,7 @@
     },
     "ELMT": {
       "date": "2027-03-08",
-      "estimated": false
+      "estimated": true
     },
     "ENPH": {
       "date": "2027-02-02",
@@ -390,11 +429,11 @@
     },
     "EXK": {
       "date": "2027-02-25",
-      "estimated": false
+      "estimated": true
     },
     "FLEX": {
       "date": "2027-01-27",
-      "estimated": false
+      "estimated": true
     },
     "FN": {
       "date": "2027-02-01",
@@ -410,7 +449,7 @@
     },
     "FTNT": {
       "date": "2027-02-04",
-      "estimated": false
+      "estimated": true
     },
     "GEV": {
       "date": "2027-01-27",
@@ -430,15 +469,15 @@
     },
     "GOLD": {
       "date": "2027-02-04",
-      "estimated": false
+      "estimated": true
     },
     "GOOGL": {
       "date": "2027-02-03",
-      "estimated": false
+      "estimated": true
     },
     "HIMS": {
       "date": "2027-03-01",
-      "estimated": false
+      "estimated": true
     },
     "HIMX": {
       "date": "2027-02-11",
@@ -450,7 +489,7 @@
     },
     "HPQ": {
       "date": "2027-02-23",
-      "estimated": false
+      "estimated": true
     },
     "HUBS": {
       "date": "2027-02-10",
@@ -462,7 +501,7 @@
     },
     "INTC": {
       "date": "2027-01-28",
-      "estimated": false
+      "estimated": true
     },
     "INVH": {
       "date": "2027-02-17",
@@ -470,7 +509,7 @@
     },
     "IONQ": {
       "date": "2027-02-24",
-      "estimated": false
+      "estimated": true
     },
     "IREN": {
       "date": "2027-02-04",
@@ -486,7 +525,7 @@
     },
     "KLAC": {
       "date": "2027-01-28",
-      "estimated": false
+      "estimated": true
     },
     "LITE": {
       "date": "2027-02-02",
@@ -514,7 +553,7 @@
     },
     "MPWR": {
       "date": "2027-02-04",
-      "estimated": false
+      "estimated": true
     },
     "MRAAF": {
       "date": "2027-02-02",
@@ -522,7 +561,7 @@
     },
     "MRNA": {
       "date": "2027-02-12",
-      "estimated": false
+      "estimated": true
     },
     "MRVL": {
       "date": "2027-03-04",
@@ -530,7 +569,7 @@
     },
     "MSFT": {
       "date": "2027-01-27",
-      "estimated": false
+      "estimated": true
     },
     "MU": {
       "date": "2026-12-17",
@@ -538,7 +577,7 @@
     },
     "NBIS": {
       "date": "2027-02-11",
-      "estimated": false
+      "estimated": true
     },
     "NEM": {
       "date": "2027-02-18",
@@ -550,7 +589,7 @@
     },
     "NLST": {
       "date": "2027-03-02",
-      "estimated": false
+      "estimated": true
     },
     "NOK": {
       "date": "2027-01-28",
@@ -566,11 +605,11 @@
     },
     "NVDA": {
       "date": "2027-02-24",
-      "estimated": false
+      "estimated": true
     },
     "NVEC": {
       "date": "2027-01-20",
-      "estimated": false
+      "estimated": true
     },
     "NVO": {
       "date": "2027-02-03",
@@ -598,11 +637,11 @@
     },
     "PANW": {
       "date": "2027-02-16",
-      "estimated": false
+      "estimated": true
     },
     "PENG": {
       "date": "2027-01-05",
-      "estimated": false
+      "estimated": true
     },
     "POWI": {
       "date": "2027-02-04",
@@ -614,7 +653,7 @@
     },
     "QBTS": {
       "date": "2027-02-25",
-      "estimated": false
+      "estimated": true
     },
     "QCOM": {
       "date": "2027-02-03",
@@ -630,7 +669,7 @@
     },
     "RDDT": {
       "date": "2027-02-04",
-      "estimated": false
+      "estimated": true
     },
     "RGLD": {
       "date": "2027-02-17",
@@ -658,7 +697,7 @@
     },
     "SKHY": {
       "date": "2027-01-27",
-      "estimated": false
+      "estimated": true
     },
     "SNDK": {
       "date": "2027-02-10",
@@ -678,7 +717,7 @@
     },
     "STX": {
       "date": "2027-01-26",
-      "estimated": false
+      "estimated": true
     },
     "TENB": {
       "date": "2027-02-03",
@@ -686,19 +725,19 @@
     },
     "TFPM": {
       "date": "2027-02-17",
-      "estimated": false
+      "estimated": true
     },
     "TLN": {
       "date": "2027-02-25",
-      "estimated": false
+      "estimated": true
     },
     "TSM": {
       "date": "2027-01-14",
-      "estimated": false
+      "estimated": true
     },
     "TXN": {
       "date": "2027-01-26",
-      "estimated": false
+      "estimated": true
     },
     "VICR": {
       "date": "2027-02-16",
@@ -706,11 +745,11 @@
     },
     "VPG": {
       "date": "2027-02-09",
-      "estimated": false
+      "estimated": true
     },
     "VRT": {
       "date": "2027-02-10",
-      "estimated": false
+      "estimated": true
     },
     "VST": {
       "date": "2027-02-25",
@@ -730,7 +769,7 @@
     },
     "WOLF": {
       "date": "2027-02-03",
-      "estimated": false
+      "estimated": true
     },
     "WPM": {
       "date": "2027-03-11",
