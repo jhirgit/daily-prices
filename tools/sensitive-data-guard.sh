@@ -16,9 +16,13 @@
 # README -- which is exactly how `# HELD` / `# REST` / `# FLAT` sat in
 # regime.py's coverage pool, in public history, from 2026-08-24 to 2026-09-13.
 #
-# Install (hooks are shared across all worktrees of this repo):
-#   cp tools/sensitive-data-guard.sh "$(git rev-parse --git-common-dir)/hooks/pre-commit"
+# Install (hooks are shared across all worktrees of this repo). The hook is a THIN
+# CALL to this file, never a copy: a copied hook fell behind the script (found
+# 2026-12-04: the installed copy still had the pre-C-05 word list and no R filter).
+#   printf '#!/bin/sh\nexec sh "$(git rev-parse --show-toplevel)/tools/sensitive-data-guard.sh"\n' \
+#     > "$(git rev-parse --git-common-dir)/hooks/pre-commit"
 #   chmod +x "$(git rev-parse --git-common-dir)/hooks/pre-commit"
+# Words that must stay private go in <git-common-dir>/sensitive-words (see below).
 #
 # Override, only when you are certain a match is a false positive:
 #   ALLOW_SENSITIVE=1 git commit ...
@@ -29,7 +33,12 @@ set -u
 # pre-existing prose that legitimately names these words to DISCLAIM them
 # (options_flow.py's "No holding, weight, basis, custodian or account data
 # touches this file", README.md on why the options source is not the broker's API).
-added=$(git diff --cached -U0 --diff-filter=ACM -- \
+# R is in the filter (review 2026-12-04): a renamed file with lines appended was dropped
+# whole by ACM. With rename detection the appended lines are what shows; without it the
+# rename is a delete plus an add and the whole new file is scanned. Either way it is seen.
+# One diff over the tree (not one per name), so a quoted non-ASCII name cannot empty it;
+# test_sensitive_guard.py holds both shapes.
+added=$(git -c core.quotePath=false diff --cached -U0 --diff-filter=ACMR -- \
           . ':(exclude)tools/sensitive-data-guard.sh' \
         | grep '^+' | grep -v '^+++')
 [ -z "$added" ] && exit 0
@@ -48,6 +57,23 @@ prose=$(printf '%s\n' "$added" \
 [ -n "$prose" ] && hits="$hits
   position facts in prose (rule #18):
 $(printf '%s\n' "$prose" | sed 's/^/    /')"
+
+# Local-only extra words, the same rule (a word and a figure on one added line). Words
+# that must never be published -- the names of particular firms -- live in an untracked
+# file inside the git dir, <git-common-dir>/sensitive-words, one extended regex per line
+# (# comments allowed). Absent file: the generic list above is the whole rule.
+xf="$(git rev-parse --git-common-dir 2>/dev/null)/sensitive-words"
+if [ -f "$xf" ]; then
+  xre=$(grep -v '^[[:space:]]*#' "$xf" | grep -v '^[[:space:]]*$' | tr '\n' '|' | sed 's/|$//')
+  if [ -n "$xre" ]; then
+    xprose=$(printf '%s\n' "$added" \
+             | grep -iE "($xre)" \
+             | grep -E '\$[0-9]|[0-9][0-9,.]*[[:space:]]*(shares|%)|[0-9][0-9,.]*[kKmM][[:space:]]|[0-9][0-9,.]*[kKmM]$')
+    [ -n "$xprose" ] && hits="$hits
+  position facts in prose (rule #18, local word list):
+$(printf '%s\n' "$xprose" | sed 's/^/    /')"
+  fi
+fi
 
 # Membership labels: the exact shape of the leak this hook was written for.
 labels=$(printf '%s\n' "$added" \

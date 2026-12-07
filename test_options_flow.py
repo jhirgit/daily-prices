@@ -427,6 +427,32 @@ class TestBlankedChainGuard(unittest.TestCase):
         self.assertAlmostEqual(of.atm_iv(calls, puts, 100.0), 0.35)
         self.assertIsNone(of.atm_iv([{"k": 100.0, "iv": 1e-5}], [{"k": 100.0, "iv": 0.015}], 100.0))
 
+    def test_atm_iv_never_reaches_past_the_band_for_a_replacement(self):
+        # review D4: near strikes blanked, a far wing still priced -> no ATM reading, not the wing's
+        calls = [{"k": 100.0, "iv": 1e-5}, {"k": 105.0, "iv": 1e-5}, {"k": 150.0, "iv": 0.90}]
+        puts = [{"k": 100.0, "iv": 1e-5}, {"k": 95.0, "iv": 1e-5}, {"k": 50.0, "iv": 1.20}]
+        self.assertIsNone(of.atm_iv(calls, puts, 100.0))
+        # the edge of the band (10% of spot) still counts; just past it does not
+        self.assertAlmostEqual(of.atm_iv([{"k": 100.0, "iv": 1e-5}, {"k": 110.0, "iv": 0.30}], [], 100.0), 0.30)
+        self.assertIsNone(of.atm_iv([{"k": 100.0, "iv": 1e-5}, {"k": 110.5, "iv": 0.30}], [], 100.0))
+
+    def test_atm_iv_prices_a_grid_wider_than_the_band_at_its_nearest_strike(self):
+        # a $4 name with $2.50 strikes: the nearest listed strike is 25% away and still qualifies
+        self.assertAlmostEqual(of.atm_iv([{"k": 5.0, "iv": 0.80}], [{"k": 5.0, "iv": 0.90}], 4.0), 0.85)
+        # ...but a placeholder at that nearest strike is not replaced by one further still
+        self.assertIsNone(of.atm_iv([{"k": 5.0, "iv": 1e-5}, {"k": 7.5, "iv": 0.80}], [], 4.0))
+
+    def test_a_chain_blanked_near_the_money_counts_as_blanked(self):
+        # every expiry's near strikes blanked, wings priced: no iv30, so the name is not "valid"
+        wing = {"calls": [{"k": 100.0, "iv": 1e-5, "oi": 10, "v": 1}, {"k": 160.0, "iv": 0.9, "oi": 10, "v": 1}],
+                "puts": [{"k": 100.0, "iv": 1e-5, "oi": 10, "v": 1}, {"k": 40.0, "iv": 1.1, "oi": 10, "v": 1}]}
+        ivs = [of.atm_iv(wing["calls"], wing["puts"], 100.0) for _ in range(2)]
+        self.assertEqual(ivs, [None, None])
+        self.assertIsNone(of.interp_term([(20, ivs[0]), (50, ivs[1])], 30))
+        names = {"T%d" % i: {"iv30": None, "coi": 10, "poi": 10} for i in range(4)}
+        names["OK"] = {"iv30": 30.0, "coi": 10, "poi": 10}
+        self.assertTrue(any("valid iv30" in p for p in of.blanked_chain_problems(names, names)))
+
     def test_blanked_chain_problems_detects_iv_and_oi_collapse(self):
         healthy = {
             tk: {"iv30": 35.0, "coi": 5000, "poi": 4000}

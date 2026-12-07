@@ -81,6 +81,11 @@ PC_VOL_FLOOR = 1000          # total volume required before a skew flag means an
 KINK_PTS = 5.0               # iv30 - iv60, vol points
 IV_TARGETS = (30, 60)
 IV_FLOOR = 0.02              # 2 vol points; ignores placeholder ~1e-5 IV when chains blank
+# How far from spot atm_iv may reach for a strike with a real IV when the nearest one is a
+# placeholder: +-10% of spot (or the nearest listed strike, if the grid is wider). One 30-day
+# standard deviation at 40 vol is ~11.5%, so inside the band the smile sits within a few vol
+# points of the money; past it a wing's skew would pass for the at-the-money read (review D4).
+ATM_BAND = 0.10
 IV_MIN_SESSIONS = 60         # below this the rank is null
 IV_FULL_SESSIONS = 252       # at/above this the rank is "full"
 IV_HIST_CAP = 252            # sessions retained per name
@@ -228,17 +233,31 @@ def is_unusual(c):
 def atm_iv(calls, puts, spot):
     """ATM implied vol for one expiry: the call and the put whose strike is
     nearest spot, averaged. Returns a FRACTION (0.412), or None.
-    Ignores placeholder IV < IV_FLOOR (e.g. after-hours ~1e-5)."""
+
+    Ignores placeholder IV < IV_FLOOR (e.g. after-hours ~1e-5), but reaches no
+    further than ATM_BAND from spot for a replacement (review D4, 2026-12-04): with
+    the near strikes blanked, the nearest strike with ANY real IV can sit far out on
+    the wing, and its skewed IV would read as the at-the-money one. A leg whose
+    near-the-money strikes are all blanked gives nothing; an expiry with both legs
+    blanked is None; a chain blanked near the money in every expiry has no iv30,
+    which is what blanked_chain_problems counts. The nearest listed strike always
+    qualifies, so a name whose strike grid is wider than the band still prices."""
     if not spot:
         return None
     picks = []
     for leg in (calls, puts):
+        listed = [abs(_f(c.get("k")) - spot) for c in (leg or ()) if _f(c.get("k")) is not None]
+        if not listed:
+            continue
+        reach = max(ATM_BAND * spot, min(listed))
         best = None
         for c in leg or ():
             iv, k = _f(c.get("iv")), _f(c.get("k"))
             if iv is None or iv < IV_FLOOR or k is None:
                 continue
             d = abs(k - spot)
+            if d > reach:
+                continue
             if best is None or d < best[0]:
                 best = (d, iv)
         if best:
@@ -786,7 +805,12 @@ def run_live(args):
         print("  (--dry-run: nothing written)")
 
     if failures:
-        print("\nFAIL (see above for whether the artifacts were written or the run was refused):")
+        if blanked:
+            print("\nFAIL — the run was REFUSED: nothing was written; the committed artifacts stand:")
+        elif args.dry_run:
+            print("\nFAIL (--dry-run: nothing written):")
+        else:
+            print("\nFAIL — the artifacts WERE written (this run's data is in them):")
         for f in failures:
             print("  * %s" % f)
         return 1
