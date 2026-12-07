@@ -31,11 +31,13 @@ Two methods, recorded per row:
              with the covered basket); a row whose covered weight is under
              MIN_COVER gets no figure at all.
 
-The exchange rates are cleaned before use (`fx_panel`, 12/7/26 review): currencies
-held at a fixed rate by their central bank use that rate, the Hong Kong dollar is
-kept inside its official band, and a one-session spike that reverses the next
-session is replaced by the previous close. What was replaced is reported in the
-payload (`intl_fx_filter`), never silently.
+The exchange rates are aligned and cleaned before use (`fx_panel`): US session D takes
+Yahoo's first bar dated after D, because Yahoo's bar dated D is the rate at about
+00:00 UTC on D, the previous US session's close (`align_fx`, third review N2);
+currencies held at a fixed rate by their central bank use that rate, the Hong Kong
+dollar is kept inside its official band, and bad prints on a hand-kept dated list are
+replaced by the previous good bar (an unlisted large move is kept and reported, N3).
+What was done is in the payload (`intl_fx_filter`), never silent.
 
 The weights live in data/intl_fx_weights.json (committed with the job's data/),
 refreshed by `python intl_fx.py --refresh` (EDGAR listed at most once a week per
@@ -108,14 +110,116 @@ HARD_PEGS = {
 # Hong Kong Monetary Authority, Linked Exchange Rate System: 7.75-7.85 HK dollars per
 # US dollar since 2005 (convertibility undertakings on both sides).
 PEG_BANDS = {"HKD": (1 / 7.85, 1 / 7.75)}
-# A one-session move larger than FX_JUMP_LIMIT that is back within FX_REVERT_TOL of the
-# previous close by the next session is a bad tick, replaced by the previous close. 8%:
-# the largest genuine one-session move in any of these currencies over the two years on
-# file is the Taiwan dollar's +5.3% (2025-05-06), and the bad ticks seen are 12-22% (the
-# rand, 2025-01-15 and 01-17). A genuine devaluation does not come back the next session,
-# so it passes. A spike on the LAST session cannot be confirmed yet and is kept.
-FX_JUMP_LIMIT = 0.08
-FX_REVERT_TOL = 0.02
+# Bad prints, by hand, by Yahoo BAR date (the stored row's date, not the session it is
+# used for): each takes the previous good bar's value. A hand-kept, dated list and not
+# an automatic rule (12/7/26 third review, N3): a rule that replaces a large move which
+# half-reverses can erase a real crisis day (the real fell a genuine 7.7% on its
+# 2026-10-27 bar, the Brazilian runoff), and nothing in the price data alone tells a
+# real move from a bad print reliably. A move beyond FX_JUMP_LIMIT that is NOT listed is
+# kept and reported (`fx_panel` report "unlisted_jumps"; health.py warns on it), so a
+# person decides: list it here with the evidence, or leave it.
+KNOWN_BAD_FX = frozenset({
+    # the rand: 15% and 22% spikes, each back the next bar
+    ("ZARUSD=X", "2025-01-15"),
+    ("ZARUSD=X", "2025-01-17"),
+})
+FX_JUMP_LIMIT = 0.08             # an unlisted one-session move this large is reported for review
+JUMP_SESSIONS = 252              # ...when inside the longest window (older ones change no figure)
+# Yahoo's daily exchange-rate bars are dated one session late against a US session
+# (12/7/26 third review, N2; correlation evidence for all 29 pairs in the commit): the
+# FINAL close of the bar dated D is the rate at about 00:00 UTC on D, i.e. the previous
+# US session's close plus a few hours. The current day's partial bar (fetched during D)
+# has the live rate as its close and the 00:00 UTC rate as its open. So US session D
+# pairs with the first bar dated AFTER D (`align_fx`): its close once that bar is final,
+# its open while it is still the current day's partial bar. Rows are STORED as Yahoo
+# dates them; the shift happens here, at the point of use.
+FX_NEXT_MAX_DAYS = 6             # the next bar must be within this many calendar days of the
+                                 # session (a long weekend is 4); a longer gap is a hole in the
+                                 # series, left missing rather than bridged
+
+
+def _us_close_utc_hour(day):
+    """The UTC hour of the 16:00 New York close on `day` (20 in daylight time, else 21).
+    US daylight time: second Sunday of March to first Sunday of November."""
+    y = day.year
+    mar = dt.date(y, 3, 8 + (6 - dt.date(y, 3, 8).weekday()) % 7)
+    nov = dt.date(y, 11, 1 + (6 - dt.date(y, 11, 1).weekday()) % 7)
+    return 20 if mar <= day < nov else 21
+
+
+def load_fx_bars(conn):
+    """The stored exchange-rate bars through a pricedb connection: {symbol: [(date, open,
+    close, updated_at)]} ascending, for every XXXUSD=X row with a close."""
+    out = {}
+    for t, d, o, c, u in conn.execute(
+            "SELECT ticker, date, open, COALESCE(adj_close, close), updated_at FROM daily_prices "
+            "WHERE ticker LIKE '%USD=X' AND close IS NOT NULL ORDER BY ticker, date"):
+        out.setdefault(t, []).append((d, o, c, u))
+    return out
+
+
+def align_fx(sym, bars, dates):
+    """One symbol's stored bars -> (values on the session axis `dates`, note).
+
+    Session D takes the first bar dated after D (within FX_NEXT_MAX_DAYS): its close
+    when the bar was fetched after its own date (final), its open when it was fetched
+    on its own date (the current day's partial bar, whose close is the live rate). A
+    bar priced at zero or below is skipped and counted (N8); a bar on KNOWN_BAD_FX takes
+    the previous good bar's value.
+
+    The LAST session usually has no later bar yet (the end-of-day job runs the same UTC
+    day). Then the bar dated D is used if it was fetched on D after the New York close
+    (its close is a live rate taken after the session ended): basis "quote_after_close".
+    Otherwise the latest earlier value is carried and the note says so (basis
+    "before_close", with that bar's date): never silently.
+    note = {"last": {"basis", "bar", "fetched"}, "nonpositive": n, "known_bad": [sessions]}."""
+    import bisect
+    good = []
+    nonpos = 0
+    prev_val = None
+    for d, o, c, u in bars:
+        if c is None or c <= 0:
+            nonpos += 1
+            continue
+        if o is not None and o <= 0:
+            o = None
+        if (sym, d) in KNOWN_BAD_FX:
+            if prev_val is not None:
+                good.append((d, None, prev_val, u, True))
+            continue
+        good.append((d, o, c, u, False))
+        prev_val = c
+    ds = [g[0] for g in good]
+    out = [None] * len(dates)
+    last_note = None
+    bad_sessions = []
+    n = len(dates)
+    for i, day in enumerate(dates):
+        j = bisect.bisect_right(ds, day)
+        D = dt.date.fromisoformat(day)
+        if j < len(good) and (dt.date.fromisoformat(good[j][0]) - D).days <= FX_NEXT_MAX_DAYS:
+            d, o, c, u, kb = good[j]
+            partial = (u or "")[:10] <= d
+            out[i] = o if (partial and o is not None) else c
+            if kb:
+                bad_sessions.append(day)
+            if i == n - 1:
+                last_note = {"basis": "next_bar", "bar": d, "fetched": u}
+            continue
+        if i != n - 1:
+            continue
+        k = j - 1
+        if k >= 0 and good[k][0] == day and not good[k][4]:
+            d, o, c, u, kb = good[k]
+            u = u or ""
+            if u[:10] == day and u[11:13].isdigit() and int(u[11:13]) >= _us_close_utc_hour(D):
+                out[i] = c
+                last_note = {"basis": "quote_after_close", "bar": d, "fetched": u}
+                continue
+        out[i] = next((v for v in reversed(out[:i]) if v is not None), None)
+        last_note = {"basis": "before_close", "bar": good[k][0] if k >= 0 else None,
+                     "fetched": good[k][3] if k >= 0 else None}
+    return out, {"last": last_note, "nonpositive": nonpos, "known_bad": bad_sessions}
 
 
 def fx_symbol(ccy):
@@ -128,27 +232,17 @@ def fx_symbol(ccy):
 COVERED_CCY = frozenset({"USD"} | {s[:3] for s in INPUT_FX | EARLIER_FX} | set(HARD_PEGS))
 
 
-def clean_fx(arr, band=None, limit=FX_JUMP_LIMIT, tol=FX_REVERT_TOL):
+def clean_fx(arr, band=None):
     """One USD-per-unit series on the session axis -> (cleaned copy, [rejected indexes]).
-    A close outside `band` (lo, hi), or a move beyond `limit` from the last good close
-    that the next close takes back to within `tol` of it, is replaced by the last good
-    close (None when there is none yet). None entries stay None."""
+    A close outside `band` (lo, hi), or at zero or below, is replaced by the last good
+    close (None when there is none yet). None entries stay None. Large moves are NOT
+    replaced here (N3): see KNOWN_BAD_FX and `jumps`."""
     out, bad = list(arr), []
     good = None
-    n = len(arr)
     for i, v in enumerate(arr):
         if v is None:
             continue
-        reject = False
-        if band is not None and not (band[0] <= v <= band[1]):
-            reject = True
-        elif good is not None and abs(v / good - 1.0) > limit:
-            j = i + 1
-            while j < n and arr[j] is None:
-                j += 1
-            if j < n and abs(arr[j] / good - 1.0) <= tol:
-                reject = True
-        if reject:
+        if v <= 0 or (band is not None and not (band[0] <= v <= band[1])):
             out[i] = good
             bad.append(i)
         else:
@@ -156,28 +250,73 @@ def clean_fx(arr, band=None, limit=FX_JUMP_LIMIT, tol=FX_REVERT_TOL):
     return out, bad
 
 
-def fx_panel(series, dates):
-    """regime's panel -> (a copy of `series` with every exchange rate cleaned, report).
-    Fixed-rate currencies get their stated rate on every session (also when Yahoo has no
-    series for them); the rest go through clean_fx. The report says what was done:
-    {"limit", "revert_within", "fixed": {ccy: rate}, "band": {ccy: [lo, hi]},
-    "rejected": {symbol: [dates]}, "n_rejected": n}. The fund series are untouched."""
+def jumps(arr, limit=FX_JUMP_LIMIT):
+    """[(index, move)] for every one-session move beyond `limit` between consecutive
+    non-missing values: reported for a person to review, never replaced."""
+    out, prev = [], None
+    for i, v in enumerate(arr):
+        if v is None:
+            continue
+        if prev is not None and prev > 0 and abs(v / prev - 1.0) > limit:
+            out.append((i, v / prev - 1.0))
+        prev = v
+    return out
+
+
+def fx_panel(series, dates, bars=None):
+    """regime's panel -> (a copy of `series` with every exchange rate aligned and
+    cleaned, report). The fund series are untouched.
+
+    `bars` ({symbol: stored bars}, load_fx_bars) re-aligns every exchange rate to the US
+    session it reflects (align_fx, N2). Without it (unit tests on constructed series) the
+    panel's values are taken as already aligned. Fixed-rate currencies then get their
+    stated rate on every session (also when Yahoo has no series for them); the rest go
+    through clean_fx (band, non-positive). The report says what was done:
+    {"alignment", "limit", "fixed", "band", "rejected": {symbol: [sessions]}, "n_rejected",
+    "known_bad": {symbol: [sessions]}, "unlisted_jumps": {symbol: [[session, move]]},
+    "nonpositive": {symbol: n}, "last_session": {"date", "before_close": [symbols],
+    "basis": {symbol: {...}}}}."""
     out = dict(series)
-    rej = {}
-    for sym in sorted(s for s in series if s.endswith("USD=X")):
+    rej, known, unl, nonpos, last = {}, {}, {}, {}, {}
+    syms = set(s for s in series if s.endswith("USD=X"))
+    if bars is not None:
+        syms |= set(bars)
+    for sym in sorted(syms):
         ccy = sym[:3]
         if ccy in HARD_PEGS:
             continue
-        clean, bad = clean_fx(series[sym], PEG_BANDS.get(ccy))
+        arr = series.get(sym)
+        if bars is not None and sym in bars:
+            arr, note = align_fx(sym, bars[sym], dates)
+            if note["known_bad"]:
+                known[sym] = note["known_bad"]
+            if note["nonpositive"]:
+                nonpos[sym] = note["nonpositive"]
+            if note["last"]:
+                last[sym] = note["last"]
+        if arr is None:
+            continue
+        clean, bad = clean_fx(arr, PEG_BANDS.get(ccy))
         out[sym] = clean
         if bad:
             rej[sym] = [dates[i] for i in bad]
+        lo = max(0, len(dates) - JUMP_SESSIONS - 1)
+        jj = [(lo + i, m) for i, m in jumps(clean[lo:])]
+        if jj:
+            unl[sym] = [[dates[i], round(m, 6)] for i, m in jj]
     for ccy, rate in HARD_PEGS.items():
         out[fx_symbol(ccy)] = [rate] * len(dates)
-    report = {"limit": FX_JUMP_LIMIT, "revert_within": FX_REVERT_TOL,
+    report = {"alignment": ("US session D uses the first exchange-rate bar dated after D (Yahoo's bar D is "
+                            "the rate at about 00:00 UTC on D)") if bars is not None else "as given",
+              "limit": FX_JUMP_LIMIT,
               "fixed": {c: round(r, 8) for c, r in sorted(HARD_PEGS.items())},
               "band": {c: [round(lo, 8), round(hi, 8)] for c, (lo, hi) in sorted(PEG_BANDS.items())},
-              "rejected": rej, "n_rejected": sum(len(v) for v in rej.values())}
+              "rejected": rej, "n_rejected": sum(len(v) for v in rej.values()),
+              "known_bad": known, "unlisted_jumps": unl, "nonpositive": nonpos}
+    if dates and last:
+        report["last_session"] = {"date": dates[-1],
+                                  "before_close": sorted(s for s, v in last.items() if v["basis"] == "before_close"),
+                                  "basis": last}
     return out, report
 
 
@@ -242,7 +381,7 @@ def load_weights(path=WEIGHTS_PATH):
         return None
 
 
-def fx_rows(series, entries, rnd, weights_doc=None, today=None, windows=WINDOWS):
+def fx_rows(series, entries, rnd, weights_doc=None, today=None, windows=WINDOWS, report=None):
     """The per-row currency split for one ladder, as {ticker: {...}}.
 
     A row with a figure: {"method": "single"|"basket", "ccy": {ccy: weight} (top
@@ -303,6 +442,18 @@ def fx_rows(series, entries, rnd, weights_doc=None, today=None, windows=WINDOWS)
             fx[str(L)] = rnd(rf)
             loc[str(L)] = rnd(local_return(_ret(c, L), rf))
         rec["fx"], rec["loc"] = fx, loc
+        # N2: the last session's exchange rate when no bar after its close exists yet.
+        ls = (report or {}).get("last_session") or {}
+        late = [cc for cc in sorted(w) if cc != "USD" and fx_symbol(cc) in (ls.get("before_close") or [])]
+        if late:
+            rec["fx_last"] = ("the %s rate for %s is the previous session's (no rate taken after that "
+                              "session's close yet)" % ("/".join(late), ls.get("date")))
+        # N5: a newer filing the refresh refused: the row says so (the board shows it).
+        if t in BASKET_FUNDS:
+            rf_ = (funds.get(t) or {}).get("refused")
+            if rf_:
+                rec["weights_note"] = ("weights from the %s filing; the newer filing (period %s) was not "
+                                       "accepted: %s" % (rec.get("asof"), rf_.get("period"), rf_.get("why")))
         out[t] = rec
     return out
 
@@ -426,7 +577,16 @@ def ccy_weights(doc, countries=None, fund=None):
     return {c: round(w / tot, 6) for c, w in sorted(agg.items(), key=lambda kv: -kv[1])} if tot > 0 else {}
 
 
-def refresh(path=WEIGHTS_PATH, tickers=BASKET_FUNDS, today=None, get=None, log=print, force=False):
+def refresh(path=WEIGHTS_PATH, tickers=BASKET_FUNDS, today=None, get=None, log=print, force=False,
+            accept=()):
+    """Bring the weights file up to date. A newer filing that fails a check keeps the old
+    weights and records `refused` {"acc", "period", "why", "since"} on the fund, which the
+    board shows beside the Local figures (fx_rows weights_note) until it clears. `accept`
+    (tickers; `--accept TICKER`) is the operator's way through for a fund that really
+    changed: for those, the newer filing is listed now (not weekly) and the line-count
+    check against the previous filing (under half) is skipped; the absolute floor
+    (MIN_LINES) and the coverage rule still apply."""
+    accept = set(accept or ())
     import rotation_members as RM          # lazy: rotation_members imports regime, which imports this
     import fetch_insiders
     get = get or fetch_insiders.get
@@ -436,8 +596,10 @@ def refresh(path=WEIGHTS_PATH, tickers=BASKET_FUNDS, today=None, get=None, log=p
     smap = None
     for t in tickers:
         f = funds.get(t) or {}
-        if not force and f.get("checked") and (today - dt.date.fromisoformat(f["checked"])).days <= STALE_DAYS:
+        if (not force and t not in accept and f.get("checked")
+                and (today - dt.date.fromisoformat(f["checked"])).days <= STALE_DAYS):
             continue
+        lst = nd = None
         try:
             sid = RM.SERIES_FIX.get(t) or f.get("series")
             if not sid:
@@ -458,15 +620,16 @@ def refresh(path=WEIGHTS_PATH, tickers=BASKET_FUNDS, today=None, get=None, log=p
             blob = get(RM.NPORT_DOC_URL.format(cik=lst["cik"], acc=lst["acc"].replace("-", "")))
             nd = RM.parse_nport(blob, keep=None)
             if nd["series"] and nd["series"] != sid:
-                raise ValueError("filing is for %s, not %s" % (nd["series"], sid))
+                raise Refused("filing is for %s, not %s" % (nd["series"], sid))
             n_lines = len(nd.get("lines") or [])
-            if n_lines < max(MIN_LINES, (f.get("n_sec") or 0) // 2):
-                raise ValueError("filing parsed to %d stock lines (previous filing %s); weights kept"
+            floor = MIN_LINES if t in accept else max(MIN_LINES, (f.get("n_sec") or 0) // 2)
+            if n_lines < floor:
+                raise Refused("filing parsed to %d stock lines (previous filing %s); weights kept"
                                  % (n_lines, f.get("n_sec")))
             cw = ccy_weights(nd, line_countries(blob), fund=t)
             cover = sum(w for c, w in cw.items() if c in COVERED_CCY)
             if not cw or cover < MIN_COVER:
-                raise ValueError("currencies with a price series cover %.0f%% of the filing, under %d%%; "
+                raise Refused("currencies with a price series cover %.0f%% of the filing, under %d%%; "
                                  "weights kept" % (cover * 100, MIN_COVER * 100))
             funds[t] = {"fund": nd["fund"], "series": sid, "acc": lst["acc"], "filed": lst["filed"],
                         "period": nd["period"], "checked": today.isoformat(), "n_sec": nd["n_sec"],
@@ -479,6 +642,10 @@ def refresh(path=WEIGHTS_PATH, tickers=BASKET_FUNDS, today=None, get=None, log=p
             f = dict(f)
             f["error_last"] = "%s: %s" % (type(ex).__name__, str(ex)[:160])
             f["error_at"] = today.isoformat()
+            if isinstance(ex, Refused) and lst:
+                old_r = f.get("refused") or {}
+                f["refused"] = {"acc": lst["acc"], "period": (nd or {}).get("period"), "why": str(ex)[:160],
+                                "since": old_r.get("since") if old_r.get("acc") == lst["acc"] else today.isoformat()}
             funds[t] = f
             log("[warn] %s: %s" % (t, f["error_last"]))
     out = {"what": "Currency weights of the multi-country funds on the Technicals international ladders: "
@@ -494,9 +661,14 @@ def refresh(path=WEIGHTS_PATH, tickers=BASKET_FUNDS, today=None, get=None, log=p
     return out
 
 
+class Refused(ValueError):
+    """A newer filing that was read but failed a check: the old weights stand."""
+
+
 def write_atomic(path, doc):
     """json -> a temp file beside `path`, then os.replace: a killed step leaves the old
-    file or the new one, never half of one."""
+    file or the new one, never half of one. The temp name ends in `.tmp`, which
+    .gitignore ignores under data/ (N6: the workflow runs `git add -A data/`)."""
     tmp = path + ".tmp"
     with open(tmp, "w", encoding="utf-8") as fh:
         json.dump(doc, fh, indent=1, sort_keys=False)
@@ -510,10 +682,13 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--refresh", action="store_true", help="bring data/intl_fx_weights.json up to date from EDGAR")
     ap.add_argument("--force", action="store_true", help="list every fund's filings now, not weekly")
+    ap.add_argument("--accept", action="append", default=[], metavar="TICKER",
+                    help="accept a fund whose newer filing was refused for its line count (the fund "
+                         "really changed); repeatable; implies listing that fund now")
     ap.add_argument("--out", default=WEIGHTS_PATH)
     a = ap.parse_args(argv)
     if a.refresh:
-        refresh(a.out, force=a.force)
+        refresh(a.out, force=a.force, accept=[t.upper() for t in a.accept])
     return 0
 
 

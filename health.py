@@ -43,7 +43,14 @@ TICKERS = os.path.join(HERE, "tickers.txt")
 LAG_SHARE = 0.05          # resilience F3: >5% of names behind = a partial fetch outage
 NEWS_DEAD_SHARE = 0.5     # most names unavailable = the key or the feed is gone
 OPTIONS_WARN_SHARE = 0.9  # review M2: warn at 90% of options_flow's hard cap
-INTL_FX_WARN_DAYS = 150   # intl_fx weights: warn this long after the filing period (board cutoff 200)
+# intl_fx weights: warn this long after the filing period (board cutoff 200). From the
+# real cadence (12/7/26 third review, N5): N-PORT is public for each fund's fiscal
+# quarter-end month only, so the next public period ends ~92 days later; it is filed up
+# to 60 days after that period, EDGAR is listed weekly (intl_fx.STALE_DAYS, 7), plus 14
+# days' slack for a late filing: 92 + 60 + 7 + 14 = 173 -> 175. In normal operation a
+# period is replaced by ~159 days, so this fires only when a refresh is really behind.
+INTL_FX_WARN_DAYS = 175
+
 
 # EOD payloads: (file, how its session is read). Written by the 22:00 job and
 # its siblings, so each should speak for latest.json's session.
@@ -246,8 +253,23 @@ def build(data=DATA, tickers_path=TICKERS, steps_env=None, now=None):
                     old[t] = f.get("period")
                     warnings.append("intl_fx_weights.json: %s weights are from a filing period of %s "
                                     "(over %d days old)" % (t, f.get("period"), INTL_FX_WARN_DAYS))
+                if f.get("refused"):
+                    warnings.append("intl_fx_weights.json: %s newer filing (period %s) not accepted; "
+                                    "older weights kept (intl_fx.py --refresh --accept %s if the fund "
+                                    "really changed)" % (t, (f["refused"] or {}).get("period"), t))
             rec["errors"] = {"refresh": errs, "old": old}
         payloads["intl_fx_weights.json"] = rec
+    # N3 (third review): an exchange-rate move beyond intl_fx.FX_JUMP_LIMIT that is not on
+    # the hand-kept bad-print list is KEPT in the figures; a recent one is a warning so a
+    # person looks (and lists it in intl_fx.KNOWN_BAD_FX if it is a bad print).
+    # The report lists only jumps inside the longest window (intl_fx.JUMP_SESSIONS).
+    filt = ((tech.get("regime") or {}).get("intl_fx_filter") or {}) if isinstance(tech, dict) else {}
+    for sym, lst in sorted((filt.get("unlisted_jumps") or {}).items()):
+        for d, m in lst or []:
+            if isinstance(d, str):
+                warnings.append("technicals.json: %s moved %+.1f%% on the %s session, over the %.0f%% "
+                                "review limit and not on the bad-print list; kept" % (sym, m * 100, d,
+                                                                                    (filt.get("limit") or 0) * 100))
 
     det = docs.get("earnings_detected.json") or {}
     c = det.get("counts") or {}

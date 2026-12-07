@@ -179,12 +179,29 @@ check("a fund whose refresh errored is a warning, by type only",
 check("the error text never reaches the public file", "abc123" in json.dumps(h), False)
 check("still ok (the old weights stand)", h["status"], "ok")
 f3 = json.loads(json.dumps(ok_f))
-f3["EFA"]["period"] = "2026-07-09"        # 151 days before 12/7
+f3["EFA"]["period"] = "2026-06-14"        # 176 days before 12/7
 h = run_fx(f3)
-check("a filing period over 150 days old is a warning",
-      h["warnings"], ["intl_fx_weights.json: EFA weights are from a filing period of 2026-07-09 (over 150 days old)"])
-f3["EFA"]["period"] = "2026-07-10"        # exactly 150 days
-check("...150 days is not", run_fx(f3)["warnings"], [])
+check("a filing period over 175 days old is a warning",
+      h["warnings"], ["intl_fx_weights.json: EFA weights are from a filing period of 2026-06-14 (over 175 days old)"])
+f3["EFA"]["period"] = "2026-06-15"        # exactly 175 days
+check("...175 days is not", run_fx(f3)["warnings"], [])
+# N5: normal cadence never warns. A July period, the October filing published 60 days
+# after 10/31 (12/30) and picked up within a week: 1/6/27 is 159 days after 7/31.
+f3["EFA"]["period"] = "2026-07-01"        # 159 days before 12/7
+check("a period 159 days old (the normal worst case) is not a warning", run_fx(f3)["warnings"], [])
+check("the threshold covers quarter + 60-day filing lag + weekly listing", H.INTL_FX_WARN_DAYS >= 92 + 60 + 7, True)
+f4 = json.loads(json.dumps(ok_f))
+f4["EEM"]["refused"] = {"acc": "x", "period": "2026-10-31", "why": "Refused: 5 lines", "since": "2026-12-01"}
+check("a refused newer filing is a warning naming the way through",
+      run_fx(f4)["warnings"], ["intl_fx_weights.json: EEM newer filing (period 2026-10-31) not accepted; older "
+                               "weights kept (intl_fx.py --refresh --accept EEM if the fund really changed)"])
+p = healthy()
+p["technicals.json"]["regime"]["intl_fx_filter"] = {"limit": 0.08, "unlisted_jumps": {"BRLUSD=X": [["2026-10-26", -0.091]]}}
+h = run(p)
+check("an unlisted exchange-rate jump is a warning, and the figures keep it (N3)",
+      (h["status"], [w for w in h["warnings"] if "BRLUSD" in w]),
+      ("ok", ["technicals.json: BRLUSD=X moved -9.1% on the 2026-10-26 session, over the 8% review limit "
+              "and not on the bad-print list; kept"]))
 h = run_fx(ok_f, steps="intl_fx=failure")
 check("the refresh step's own failure is degraded through STEP_OUTCOMES", h["degraded"],
       ["step intl_fx failed (continue-on-error; its payload is yesterday's)"])

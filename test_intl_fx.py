@@ -165,15 +165,27 @@ print("\nexchange-rate cleaning (review 2b)")
 # 01-15 and 01-17 are 15% and 22% spikes that the next session takes back.
 zar_d = ["2025-01-14", "2025-01-15", "2025-01-16", "2025-01-17", "2025-01-21", "2025-01-22"]
 zar = [0.0526718, 0.0606101, 0.0533134, 0.0648080, 0.0540667, 0.0541137]
-cz, bad = FX.clean_fx(zar)
-check("the rand's two bad ticks are rejected", [zar_d[i] for i in bad], ["2025-01-15", "2025-01-17"])
-check("...and replaced by the previous good close", cz, [zar[0], zar[0], zar[2], zar[2], zar[4], zar[5]])
-check("a genuine big move that does not come back passes (Taiwan dollar, 5/2025, +4.6% then +5.3%)",
-      FX.clean_fx([0.0311414, 0.0325687, 0.0342936, 0.0333582, 0.0329048])[1], [])
-check("a devaluation that holds passes (-20%, stays there)", FX.clean_fx([1.0, 0.8, 0.79, 0.8])[1], [])
-check("a spike on the last session cannot be confirmed and is kept", FX.clean_fx([1.0, 1.0, 1.2])[1], [])
-check("missing sessions stay missing; the reversal is looked for past them",
-      FX.clean_fx([None, 1.0, 1.2, None, 1.005]), ([None, 1.0, 1.0, None, 1.005], [2]))
+# N3 (third review): large moves are never replaced by a rule; only the hand-kept dated
+# list of bad prints is, and an unlisted large move is reported.
+check("clean_fx no longer replaces a large move by itself", FX.clean_fx(zar)[1], [])
+check("a genuine crisis close that half-rebounds is KEPT (-10% then -1.5%; the old rule erased it)",
+      FX.clean_fx([1.0, 0.90, 0.985, 0.985])[0], [1.0, 0.90, 0.985, 0.985])
+check("...and reported for review", [i for i, _ in FX.jumps([1.0, 0.90, 0.985, 0.985])], [1, 2])
+check("the rand's two bad prints are on the hand-kept list, by bar date",
+      sorted(d for s, d in FX.KNOWN_BAD_FX if s == "ZARUSD=X"), ["2025-01-15", "2025-01-17"])
+zbars = [(d, v, v, "2026-12-07T18:00:00Z") for d, v in zip(zar_d, zar)]
+zal, zn = FX.align_fx("ZARUSD=X", zbars, ["2025-01-13"] + zar_d[:-1])
+check("listed bad prints take the previous good bar's value (sessions 01-14 and 01-16 use bars 01-15/01-17)",
+      zal, [zar[0], zar[0], zar[2], zar[2], zar[4], zar[5]])
+check("...and the note names the sessions", zn["known_bad"], ["2025-01-14", "2025-01-16"])
+# N8: a zero or negative price never crashes the build; it is skipped and counted.
+zb2 = [("2026-01-05", 1.0, 1.0, "2026-02-01T00:00:00Z"), ("2026-01-06", 0.0, 0.0, "2026-02-01T00:00:00Z"),
+       ("2026-01-07", 1.0, -1.0, "2026-02-01T00:00:00Z"), ("2026-01-08", 1.1, 1.1, "2026-02-01T00:00:00Z")]
+z2, n2 = FX.align_fx("XXXUSD=X", zb2, ["2026-01-02", "2026-01-05", "2026-01-06", "2026-01-07"])
+check("zero/negative bars are skipped and counted (N8)", (z2, n2["nonpositive"]), ([1.0, 1.1, 1.1, 1.1], 2))
+check("clean_fx replaces a non-positive close too", FX.clean_fx([1.0, 0.0, -1.0, 1.0]), ([1.0, 1.0, 1.0, 1.0], [1, 2]))
+pz0, rz0 = FX.fx_panel({"XXXUSD=X": [1.0, 0.0, 1.0], "SPY": [1, 2, 3]}, ["a", "b", "c"])
+check("fx_panel survives a zero close", pz0["XXXUSD=X"], [1.0, 1.0, 1.0])
 hk = FX.PEG_BANDS["HKD"]
 check("the HKD band is 7.75-7.85 per dollar", (round(1 / hk[1], 4), round(1 / hk[0], 4)), (7.75, 7.85))
 check("an HKD close outside the band is replaced",
@@ -189,9 +201,78 @@ check("a pegged currency with no Yahoo series (the Qatari riyal) is covered at i
       ps["QARUSD=X"], [1 / 3.64] * 6)
 check("the fund series are untouched", ps["EEM"], sar["EEM"])
 pz, rz = FX.fx_panel({"ZARUSD=X": zar}, zar_d)
-check("the report lists what was replaced", (rz["rejected"], rz["n_rejected"], rz["limit"]),
-      ({"ZARUSD=X": ["2025-01-15", "2025-01-17"]}, 2, 0.08))
+check("an unlisted large move is reported, not replaced", (rz["rejected"], sorted(rz["unlisted_jumps"])),
+      ({}, ["ZARUSD=X"]))
 check("the input series is not modified in place", zar[1], 0.0606101)
+
+print("\nN2: Yahoo's exchange-rate bar dated D is the rate at ~00:00 UTC on D (the previous US close)")
+# A constructed shock: the fund falls 20% on US session Mon 10/26; the currency's
+# matching fall shows on Yahoo's bar dated Tue 10/27 (its 00:00 UTC rate). Final bars
+# (fetched later) use the close.
+sess = ["2026-10-22", "2026-10-23", "2026-10-26", "2026-10-27", "2026-10-28"]
+fbars = [("2026-10-22", 1.0, 1.0, "2026-11-01T22:00:00Z"), ("2026-10-23", 1.0, 1.0, "2026-11-01T22:00:00Z"),
+         ("2026-10-26", 1.0, 1.0, "2026-11-01T22:00:00Z"), ("2026-10-27", 0.92, 0.92, "2026-11-01T22:00:00Z"),
+         ("2026-10-28", 0.92, 0.92, "2026-11-01T22:00:00Z"), ("2026-10-29", 0.93, 0.93, "2026-11-01T22:00:00Z")]
+al, an = FX.align_fx("BRLUSD=X", fbars, sess)
+check("the currency's shock lands on the SAME session as the fund's", al, [1.0, 1.0, 0.92, 0.92, 0.93])
+ser2 = {"EWZ": [10.0, 10.0, 8.0, 8.0, 8.0], "BRLUSD=X": [None] * 5}
+ps2, rp2 = FX.fx_panel(ser2, sess, bars={"BRLUSD=X": fbars})
+row2 = FX.fx_rows(ps2, [{"t": "EWZ"}], _r, None, dt.date(2026, 10, 28), windows=(1, 3), report=rp2)["EWZ"]
+check("one-session local return on the shock day = 0.8/0.92 - 1 (both legs that day)",
+      FX.local_return(ps2["EWZ"][2] / ps2["EWZ"][1] - 1, ps2["BRLUSD=X"][2] / ps2["BRLUSD=X"][1] - 1),
+      0.8 / 0.92 - 1, 1e-12)
+check("...and the 3-session window over the shock has the fund's and the currency's fall",
+      (row2["fx"]["3"], row2["loc"]["3"]), (_r(0.93 / 1.0 - 1), _r(0.8 / 0.93 - 1)))
+# The current day's partial bar: fetched on its own date, its close is the live rate and
+# its open the 00:00 UTC rate; session D uses the OPEN.
+pbars = [("2026-12-03", 1.0, 1.0, "2026-12-05T01:00:00Z"), ("2026-12-04", 1.01, 1.01, "2026-12-05T01:00:00Z"),
+         ("2026-12-07", 1.02, 1.09, "2026-12-07T18:00:00Z")]
+pa, pn = FX.align_fx("EURUSD=X", pbars, ["2026-12-03", "2026-12-04"])
+check("a partial next bar is read at its open", (pa, pn["last"]["basis"]), ([1.01, 1.02], "next_bar"))
+# The last session with no later bar: a same-day bar fetched after the New York close
+# (21:00 UTC in December) is a quote after the close; before it, the previous value is
+# carried and the note says so.
+qb = [("2026-12-03", 1.0, 1.0, "2026-12-05T01:00:00Z"), ("2026-12-04", 1.0, 1.05, "2026-12-04T22:06:00Z")]
+qa, qn = FX.align_fx("EURUSD=X", qb, ["2026-12-03", "2026-12-04"])
+check("after the close: the live quote is used and marked", (qa, qn["last"]["basis"]),
+      ([1.0, 1.05], "quote_after_close"))
+qb2 = [("2026-12-03", 1.0, 1.0, "2026-12-05T01:00:00Z"), ("2026-12-04", 1.0, 1.05, "2026-12-04T15:00:00Z")]
+qa2, qn2 = FX.align_fx("EURUSD=X", qb2, ["2026-12-03", "2026-12-04"])
+check("before the close: the previous value is carried and marked", (qa2, qn2["last"]["basis"]),
+      ([1.0, 1.0], "before_close"))
+check("summer close is 20:00 UTC, winter 21:00",
+      (FX._us_close_utc_hour(dt.date(2026, 7, 1)), FX._us_close_utc_hour(dt.date(2026, 12, 4))), (20, 21))
+ps3, rp3 = FX.fx_panel({"EWJ": [1.0, 1.0], "JPYUSD=X": [None, None]}, ["2026-12-03", "2026-12-04"],
+                       bars={"JPYUSD=X": [(d, o, c, u) for d, o, c, u in qb2]})
+r3 = FX.fx_rows(ps3, [{"t": "EWJ"}], _r, None, dt.date(2026, 12, 4), windows=(1,), report=rp3)["EWJ"]
+check("a row whose currency is carried says so (payload fx_last)", "JPY" in r3.get("fx_last", ""), True)
+check("the report lists it", rp3["last_session"]["before_close"], ["JPYUSD=X"])
+
+print("\nN2 regression on real data (EWZ / BRLUSD=X, October 2026 runoff)")
+lv0 = pricedb.connect(readonly=True)
+spyd = [r[0] for r in lv0.execute("SELECT date FROM daily_prices WHERE ticker='SPY' AND close IS NOT NULL "
+                                  "AND date BETWEEN '2025-12-01' AND '2026-12-04' ORDER BY date")]
+ewz = dict(lv0.execute("SELECT date, COALESCE(adj_close, close) FROM daily_prices WHERE ticker='EWZ' "
+                       "AND date BETWEEN '2025-12-01' AND '2026-12-04'").fetchall())
+brl_bars = FX.load_fx_bars(lv0).get("BRLUSD=X") or []
+lv0.close()
+brl, _ = FX.align_fx("BRLUSD=X", brl_bars, spyd)
+i26 = spyd.index("2026-10-26")
+check("EWZ fell about 20% on 10/26", ewz["2026-10-26"] / ewz["2026-10-23"] - 1 < -0.15, True)
+check("the aligned real falls on the same session (Yahoo's 10/27 bar, -7.7%)",
+      round(brl[i26] / brl[i26 - 1] - 1, 3), -0.077)
+
+
+def _corr(a, b):
+    n = len(a); ma = sum(a) / n; mb = sum(b) / n
+    cv = sum((x - ma) * (y - mb) for x, y in zip(a, b))
+    return cv / (sum((x - ma) ** 2 for x in a) * sum((y - mb) ** 2 for y in b)) ** 0.5
+
+
+pr = [(ewz[spyd[i]] / ewz[spyd[i - 1]] - 1, brl[i] / brl[i - 1] - 1) for i in range(1, len(spyd))
+      if spyd[i] in ewz and spyd[i - 1] in ewz and brl[i] and brl[i - 1]]
+check("EWZ vs the aligned real: same-session correlation over a year is high (was -0.04)",
+      _corr(*zip(*pr)) > 0.6, True)
 
 print("\nreal quote levels: every pair is USD per unit and in a sane range (an inverted or")
 print("mis-scaled series fails here)")
@@ -264,8 +345,38 @@ try:
         e = json.load(open(wpath, encoding="utf-8"))["funds"]["EFA"]
         check(label + ": the good weights are kept", (e["weights"], e["acc"], e["period"]),
               ({"JPY": 1.0}, "0000000000-26-000001", "2026-07-31"))
-        check(label + ": the error is recorded", e["error_last"].startswith("ValueError"), True)
+        check(label + ": the error is recorded", e["error_last"].startswith("Refused"), True)
         check(label + ": the check date is NOT stamped", e["checked"], "2026-11-01")
+        check(label + ": the refusal is recorded for the board (N5)",
+              (e.get("refused") or {}).get("acc"), "0000000000-26-000002")
+    rrow = FX.fx_rows(bser, [{"t": "EFA"}], _r, {"funds": {"EFA": dict(e, period="2026-07-31")}},
+                      dt.date(2026, 12, 4), windows=(63,))["EFA"]
+    check("the board row carries the refusal (weights_note)",
+          rrow.get("weights_note", "").startswith("weights from the 2026-07-31 filing; the newer filing (period "
+                                                  "2026-10-31) was not accepted"), True)
+    # --accept: a fund that really shrank (11 lines vs 25 before) is refused, then accepted.
+    small = [("CO %d" % i, "9.0", "JPY", "JP", "JP%010d" % i) for i in range(11)]
+    FX.refresh(wpath, ["EFA"], dt.date(2026, 12, 7), get=fake_get(_nport(small)), log=lambda *a: None)
+    check("a filing under half the previous line count is refused",
+          json.load(open(wpath, encoding="utf-8"))["funds"]["EFA"]["acc"], "0000000000-26-000001")
+    FX.refresh(wpath, ["EFA"], dt.date(2026, 12, 7), get=fake_get(_nport(small)), log=lambda *a: None,
+               accept=["EFA"])
+    e = json.load(open(wpath, encoding="utf-8"))["funds"]["EFA"]
+    check("--accept EFA takes it, and the refusal clears", (e["acc"], e["n_sec"], "refused" in e),
+          ("0000000000-26-000002", 11, False))
+    RM.nport_latest = lambda _b: {"acc": "0000000000-26-000003", "cik": "1", "filed": "2026-12-02"}
+    FX.refresh(wpath, ["EFA"], dt.date(2026, 12, 7), get=fake_get(_nport(bad_lines)), log=lambda *a: None,
+               accept=["EFA"])
+    e = json.load(open(wpath, encoding="utf-8"))["funds"]["EFA"]
+    check("--accept still refuses a filing under the absolute floor (MIN_LINES)",
+          (e["acc"], e["refused"]["acc"]), ("0000000000-26-000002", "0000000000-26-000003"))
+    RM.nport_latest = lambda _b: {"acc": "0000000000-26-000002", "cik": "1", "filed": "2026-12-01"}
+    check("the CLI takes --accept", FX.main.__code__.co_consts.__contains__("--accept"), True)
+    # restore the starting state for the tests below
+    with open(wpath, "w", encoding="utf-8") as fh:
+        json.dump(old, fh)
+    check("a temp file under data/ is gitignored (N6)",
+          os.system('git check-ignore -q "data/intl_fx_weights.json.tmp"') == 0, True)
     # A good filing: new weights, the old error cleared.
     FX.refresh(wpath, ["EFA"], dt.date(2026, 12, 8), get=fake_get(_nport(good_lines)), log=lambda *a: None)
     e = json.load(open(wpath, encoding="utf-8"))["funds"]["EFA"]

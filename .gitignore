@@ -17,3 +17,6 @@ prices.db.orig
 *.db.preroll
 *.db.split-orig
 *.db.tmp
+
+# intl_fx.py write_atomic temp files (never committed; the workflow runs git add -A data/)
+data/*.tmp

@@ -1790,7 +1790,7 @@ def build_regime(conn, emitted_tickers, ref_ticker="SPY", panel=None, round_floa
     # replaced is reported in `intl_fx_filter`.
     fx_doc = intl_fx.load_weights()
     fx_today = intl_fx.dt.date.fromisoformat(dates[-1])
-    fx_series, fx_report = intl_fx.fx_panel(series, dates)
+    fx_series, fx_report = intl_fx.fx_panel(series, dates, bars=intl_fx.load_fx_bars(conn))
 
     brm = base_rates_multi(series, book, comp["state"], (5, 21, 63))
     base_rates_out = {}
@@ -1848,8 +1848,8 @@ def build_regime(conn, emitted_tickers, ref_ticker="SPY", panel=None, round_floa
         "country_ladder_r252": ladder_long_returns(series, REG_COUNTRY, _r),
         # 12/7/26: each international row's currency move and its local-currency return
         # (intl_fx.py), a map beside the rows like *_r252. Display only.
-        "intl_ladder_fx": intl_fx.fx_rows(fx_series, REG_INTL, _r, fx_doc, fx_today),
-        "country_ladder_fx": intl_fx.fx_rows(fx_series, REG_COUNTRY, _r, fx_doc, fx_today),
+        "intl_ladder_fx": intl_fx.fx_rows(fx_series, REG_INTL, _r, fx_doc, fx_today, report=fx_report),
+        "country_ladder_fx": intl_fx.fx_rows(fx_series, REG_COUNTRY, _r, fx_doc, fx_today, report=fx_report),
         "intl_fx_filter": fx_report,
         "receipts": receipts,
         "base_rates": base_rates_out,
