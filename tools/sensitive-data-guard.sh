@@ -28,6 +28,9 @@
 #   ALLOW_SENSITIVE=1 git commit ...
 
 set -u
+# The pathspecs below are relative to the top of the work tree (a hook runs there; a
+# hand run from a subdirectory used to scan only that subdirectory, M2 control).
+cd "$(git rev-parse --show-toplevel)" || exit 1
 
 # Added lines only. Diff-scoped so a NEW leak is caught without tripping on the
 # pre-existing prose that legitimately names these words to DISCLAIM them
@@ -46,7 +49,20 @@ set -u
 #   - the headers are dropped by PARSING, not by prefix: from each "diff --git" line to the
 #     first "@@" is header, every "+" line after it is content. An added line whose own text
 #     starts "++" shows as "+++..." and grep -v '^+++' used to throw it away.
-added=$(git -c core.quotePath=false diff --cached -U0 --text --no-textconv --no-ext-diff \
+# Third review M2 (2026-12-07): every config that changes what `git diff` prints is set
+# on the command line, so a user or system setting cannot change the shape awk parses:
+#   colour (color.ui / color.diff = always put an escape before every "+" and the guard
+#   passed a plain leak) -> --no-color and color.*=never; the pager -> --no-pager;
+#   prefixes (diff.noprefix, diff.mnemonicPrefix, diff.srcPrefix/dstPrefix) -> pinned;
+#   diff.relative (limits the diff to the current directory) -> --no-relative;
+#   diff.renames -> --find-renames (a rename shows its appended lines); core.quotePath ->
+#   false; diff.external and textconv -> --no-ext-diff --no-textconv; -U0 beats
+#   diff.context. test_sensitive_guard.py has a control per setting.
+added=$(git --no-pager -c core.quotePath=false -c color.ui=never -c color.diff=never \
+          -c diff.noprefix=false -c diff.mnemonicPrefix=false -c diff.srcPrefix=a/ -c diff.dstPrefix=b/ \
+          -c diff.relative=false -c diff.renames=true -c core.pager=cat \
+          diff --cached -U0 --text --no-textconv --no-ext-diff --no-color --no-relative \
+          --find-renames --src-prefix=a/ --dst-prefix=b/ \
           --diff-filter=ACMRT -- \
           . ':(exclude)tools/sensitive-data-guard.sh' \
         | awk 'BEGIN{h=1} /^diff --git /{h=1; next} /^@@/{h=0; next} h==0 && /^\+/{print}')
@@ -56,14 +72,26 @@ added=$(git -c core.quotePath=false diff --cached -U0 --text --no-textconv --no-
 xf="$(git rev-parse --git-common-dir 2>/dev/null)/sensitive-words"
 xre=""
 if [ -f "$xf" ]; then
-  # CRs stripped (a CRLF file would put a CR inside the last alternative on a Linux grep);
-  # blank lines and # comments ignored. Never printed: counts and exit codes only.
-  xlines=$(tr -d '\r' < "$xf" | grep -v '^[[:space:]]*#' | grep -v '^[[:space:]]*$')
+  # THE FILE'S RULES (third review M4, 2026-12-07). One extended regex per line.
+  #   - A UTF-8 byte-order mark at the start (Notepad writes one) is removed; CRs are
+  #     removed (a CRLF file would put a CR inside the last alternative on a Linux grep).
+  #   - Leading and trailing spaces/tabs on a line are removed.
+  #   - A line whose first non-blank character is # is a comment; blank lines are ignored.
+  #   - There are NO inline comments: "word # note" would be the regex "word # note", which
+  #     matches almost nothing, so a line with a blank followed by # BLOCKS the commit.
+  #   - A line that is not a valid extended regex, or that matches an empty line (it would
+  #     match everything), BLOCKS the commit.
+  # Never printed: counts and exit codes only.
+  bom=$(printf '\357\273\277')
+  xlines=$(sed "1s/^$bom//" "$xf" | tr -d '\r' | sed 's/^[[:space:]]*//; s/[[:space:]]*$//' \
+           | grep -v '^#' | grep -v '^$')
   xbad=0
   if [ -n "$xlines" ]; then
     xbad=$(printf '%s\n' "$xlines" | while IFS= read -r xl; do
              printf '' | grep -iE -- "$xl" >/dev/null 2>&1
-             [ $? -eq 2 ] && echo x
+             if [ $? -eq 2 ]; then echo x; continue; fi
+             printf '\n' | grep -iE -- "$xl" >/dev/null 2>&1 && { echo x; continue; }
+             case "$xl" in *[[:space:]]#*) echo x ;; esac
            done | grep -c x)
     xre=$(printf '%s\n' "$xlines" | tr '\n' '|' | sed 's/|$//')
     if [ "$xbad" -eq 0 ]; then
@@ -74,8 +102,10 @@ if [ -f "$xf" ]; then
   if [ "$xbad" -ne 0 ]; then
     echo ""
     echo "  x BLOCKED: $xbad line(s) of the local word list (<git-common-dir>/sensitive-words)"
-    echo "    are not valid extended regular expressions, so the list would match nothing."
-    echo "    Fix the file (one extended regex per line; # comments and blank lines are ignored)."
+    echo "    are not valid extended regular expressions, match an empty line, or carry an inline"
+    echo "    ' #' comment, so the list would not do what it says."
+    echo "    Fix the file (one extended regex per line; whole-line # comments and blank lines"
+    echo "    are ignored; no inline comments)."
     echo "    Its contents are never printed here. ALLOW_SENSITIVE does not apply to this."
     echo ""
     exit 1

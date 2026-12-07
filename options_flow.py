@@ -104,6 +104,27 @@ ATM_BAND = 0.10
 # rejecting confirmed readings.
 IV_REL_MIN = 0.20
 IV_REL_MIN_N = 20
+# A rejected reading is never lost (third review M6, 2026-12-07): its raw value is kept in
+# the history file's "rejected" map ({name: {session: [raw, chain_ok]}}), and a name whose
+# raw readings stay below the rule's line for IV_ADAPT_N consecutive sessions WITH valid
+# chains (open interest above zero and at least one two-sided quote) and that agree with
+# each other (max/min within IV_ADAPT_SPREAD) is accepted: a genuine collapse, such as a
+# cash-takeover target whose implied volatility goes from ~60 to ~5, enters the history
+# after two weeks instead of being nulled for most of a year. N = 10 from the stored
+# history (63 sessions to 2026-12-04): the longest consecutive run of rejected readings is
+# RING's 14, but its values range 2.0-7.93 (no 10-session stretch within x1.5); THNQ's
+# runs are 4, 6 and 3; ESPO's 6. No stored run is accepted at N=10, x1.5. Chain validity
+# was not stored before this change, so for the past the agreement test is what separates
+# them; from now on validity is recorded and required too.
+IV_ADAPT_N = 10
+IV_ADAPT_SPREAD = 1.5
+# Names with too little history for the relative rule (third review M5): a reading is a
+# placeholder when the SAME value (to the cent) appears on at least IV_CROSS_MIN_NAMES
+# names that session (the solver's recurring values: 2.29 on 11 names on 2026-12-03, 2.46 /
+# 3.13 / 6.25 on 2026-11-30) AND it sits below IV_REL_MIN of that session's median iv30
+# across names. A lone low value (BFLY 4.8 on 12-03) is not caught: nothing in one
+# session's data tells it from a real reading.
+IV_CROSS_MIN_NAMES = 3
 IV_MIN_SESSIONS = 60         # below this the rank is null
 IV_FULL_SESSIONS = 252       # at/above this the rank is "full"
 IV_HIST_CAP = 252            # sessions retained per name
@@ -301,15 +322,111 @@ def interp_term(points, target_days):
     return None
 
 
-def placeholder_iv(hist, iv30p):
+def placeholder_iv(hist, iv30p, raw=None, chain_ok=None):
     """True when iv30 (vol points) sits below IV_REL_MIN of the name's own trailing median
-    and that median rests on at least IV_REL_MIN_N readings (review H, 2026-12-07)."""
+    and that median rests on at least IV_REL_MIN_N readings (review H, 2026-12-07) --
+    unless the name has adapted (M6): `raw` is the name's prior sessions as
+    [(value, chain_ok) or None] (raw_tail), and the last IV_ADAPT_N - 1 sessions with a
+    reading, plus today's, are all below the line, all on valid chains (chain_ok True),
+    and within IV_ADAPT_SPREAD of each other."""
     if iv30p is None:
         return False
     vals = [v for v in (hist or ()) if v is not None]
     if len(vals) < IV_REL_MIN_N:
         return False
-    return iv30p < IV_REL_MIN * statistics.median(vals)
+    line = IV_REL_MIN * statistics.median(vals)
+    if not iv30p < line:
+        return False
+    return not adapted(raw, iv30p, chain_ok, line)
+
+
+def adapted(raw, iv30p, chain_ok, line):
+    """M6: the consecutive-low-and-agreeing rule (see IV_ADAPT_N)."""
+    if not chain_ok:
+        return False
+    tail = [x for x in (raw or ()) if x is not None][-(IV_ADAPT_N - 1):]
+    if len(tail) < IV_ADAPT_N - 1:
+        return False
+    xs = [iv30p]
+    for v, ok in tail:
+        if v is None or ok is not True or not v < line:
+            return False
+        xs.append(v)
+    return min(xs) > 0 and max(xs) / min(xs) <= IV_ADAPT_SPREAD
+
+
+def raw_tail(prev, ticker, session):
+    """The name's prior sessions as [(value, chain_ok) or None]: an accepted reading is
+    (v, True), a rejected one (raw, chain_ok as stored, None when unknown), no reading None.
+    A same-session tail is dropped (hist_for's rule)."""
+    sessions = list((prev or {}).get("sessions") or [])
+    arr = list(((prev or {}).get("names") or {}).get(ticker) or [])
+    arr = [None] * (len(sessions) - len(arr)) + arr
+    rej = (((prev or {}).get("rejected") or {}).get(ticker) or {})
+    out = []
+    for s, v in zip(sessions, arr):
+        if s == session:
+            continue
+        if v is not None:
+            out.append((v, True))
+        elif s in rej:
+            r = rej[s]
+            out.append((r[0], None if r[1] is None else bool(r[1])))
+        else:
+            out.append(None)
+    return out
+
+
+def chain_ok(chain):
+    """A chain whose readings can be trusted as a level: open interest above zero and at
+    least one two-sided quote."""
+    oi = two = False
+    for _e, _k, c in _flat(chain):
+        if (_f(c.get("oi")) or 0) > 0:
+            oi = True
+        b, a = _f(c.get("bid")), _f(c.get("ask"))
+        if b is not None and a is not None and b > 0 and a >= b:
+            two = True
+        if oi and two:
+            return True
+    return False
+
+
+def cross_placeholders(names, hists, min_names=IV_CROSS_MIN_NAMES):
+    """M5: [tickers] whose iv30 is a recurring solver value this session (the same value on
+    at least `min_names` names, rejected readings included) below IV_REL_MIN of the typical
+    level -- the median across names of each name's own trailing median (names with at
+    least IV_REL_MIN_N readings; a blanked after-hours session cannot drag it down the way
+    it drags that session's own median, 8.9 on 2026-11-30) -- for names with under
+    IV_REL_MIN_N prior readings. `hists`: {ticker: prior iv30 readings}."""
+    raw = {}
+    for tk, r in names.items():
+        v = r.get("iv30") if r.get("iv30") is not None else r.get("iv30_placeholder")
+        if v is not None:
+            raw[tk] = v
+    own = [statistics.median(h) for h in ([v for v in (x or ()) if v is not None] for x in hists.values())
+           if len(h) >= IV_REL_MIN_N]
+    if len(own) < IV_REL_MIN_N:
+        return []
+    med = statistics.median(own)
+    hist_n = {tk: sum(1 for v in (h or ()) if v is not None) for tk, h in hists.items()}
+    cnt = {}
+    for v in raw.values():
+        cnt[v] = cnt.get(v, 0) + 1
+    return sorted(tk for tk, v in raw.items()
+                  if names[tk].get("iv30") is not None and hist_n.get(tk, 0) < IV_REL_MIN_N
+                  and cnt[v] >= min_names and v < IV_REL_MIN * med)
+
+
+def reject_row(row, hist):
+    """Null a summarised row's IV readings in place (the same fields summarize_name nulls
+    for a placeholder), keeping the raw value aside."""
+    row["iv30_placeholder"] = row["iv30"]
+    row["iv30"] = row["iv60"] = row["kink"] = row["kink_event"] = None
+    rank, pct, n, state = iv_rank(hist, None)
+    row.update({"iv_rank": rank, "iv_pct": pct, "iv_rank_n": n, "iv_state": state})
+    row["flags"] = [f for f in row.get("flags") or [] if f not in ("EVENT", "IV-HIGH", "IV-LOW")]
+    return row
 
 
 def iv_rank(hist, iv30):
@@ -355,7 +472,7 @@ def earnings_in_window(earnings, ticker, as_of, until):
     return {"date": d, "estimated": est}
 
 
-def summarize_name(ticker, chain, prior=None, hist=None, earnings=None):
+def summarize_name(ticker, chain, prior=None, hist=None, earnings=None, raw=None):
     """One row of the artifact's `names` map. Pure: no network, no clock."""
     as_of = chain.get("as_of")
     spot = _f(chain.get("spot"))
@@ -422,7 +539,8 @@ def summarize_name(ticker, chain, prior=None, hist=None, earnings=None):
     iv30p = _r(iv30 * 100.0, 2) if iv30 is not None else None
     iv60p = _r(iv60 * 100.0, 2) if iv60 is not None else None
     # a placeholder reading (review H): the chain's IV readings are not used at all
-    rejected = iv30p if placeholder_iv(hist, iv30p) else None
+    ok_chain = chain_ok(chain)
+    rejected = iv30p if placeholder_iv(hist, iv30p, raw, ok_chain) else None
     if rejected is not None:
         iv30p = iv60p = None
     kink =_r(iv30p - iv60p, 2) if (iv30p is not None and iv60p is not None) else None
@@ -464,6 +582,7 @@ def summarize_name(ticker, chain, prior=None, hist=None, earnings=None):
     }
     if rejected is not None:
         row["iv30_placeholder"] = rejected     # present only on a rejected reading
+        row["iv30_chain_ok"] = ok_chain       # M6: stored beside the raw value in the history
     return row
 
 
@@ -525,10 +644,25 @@ def hist_for(prev, ticker, session):
     return arr
 
 
-def update_iv_hist(prev, session, iv30_by_name, cap=IV_HIST_CAP):
+def update_iv_hist(prev, session, iv30_by_name, cap=IV_HIST_CAP, rejected=None):
     """Append one iv30 float per name against a shared session axis (null where a
     name had no reading that day), then trim to `cap` sessions. Self-capping —
-    nothing to prune by hand."""
+    nothing to prune by hand. `rejected` ({name: [raw, chain_ok]}) is kept beside the
+    nulls in out["rejected"] ({name: {session: [raw, chain_ok]}}, M6), pruned to the
+    same window."""
+    out = _update_iv_names(prev, session, iv30_by_name, cap)
+    rej = {k: dict(v) for k, v in ((prev or {}).get("rejected") or {}).items()}
+    for k in rej:
+        rej[k].pop(session, None)
+    for k, v in (rejected or {}).items():
+        rej.setdefault(k, {})[session] = [v[0], v[1]]
+    keep = set(out["sessions"])
+    rej = {k: {s: v for s, v in sorted(d.items()) if s in keep} for k, d in sorted(rej.items())}
+    out["rejected"] = {k: d for k, d in rej.items() if d}
+    return out
+
+
+def _update_iv_names(prev, session, iv30_by_name, cap):
     prev = prev or {}
     sessions = list(prev.get("sessions") or [])
     names = {k: list(v) for k, v in (prev.get("names") or {}).items()}
@@ -734,6 +868,7 @@ def run_live(args):
     prior_names = prior_rows(prior, load_json(args.oi_out))
 
     names, skipped, universe, iv30_by_name = {}, {}, [], {}
+    hists, chain_oks, rejected_by_name = {}, {}, {}
     as_of_seen = set()
     t0 = time.time()
     for tk in tickers:
@@ -764,15 +899,31 @@ def run_live(args):
         session = chain.get("as_of")
         if session:
             as_of_seen.add(session)
-        row = summarize_name(tk, chain, prior=prior_names.get(tk),
-                             hist=hist_for(prev_hist, tk, session), earnings=earnings)
+        h_tk = hist_for(prev_hist, tk, session)
+        row = summarize_name(tk, chain, prior=prior_names.get(tk), hist=h_tk, earnings=earnings,
+                             raw=raw_tail(prev_hist, tk, session))
         names[tk] = row
-        if row.get("iv30") is not None:
-            iv30_by_name[tk] = row["iv30"]
+        hists[tk] = h_tk
+        if row.get("iv30_placeholder") is None:
+            chain_oks[tk] = chain_ok(chain)
         print("  %-10s n=%-4d cv=%-9d pv=%-9d pc_vol=%-8s unusual=%-3d flags=%-22s %.2fs"
               % (tk, row["n"], row["cv"], row["pv"], row["pc_vol"], row["n_unusual"],
                  ",".join(row["flags"]) or "-", time.time() - t1))
     elapsed = time.time() - t0
+
+    # M5: the short-history names, judged across the session
+    cross = cross_placeholders(names, hists)
+    for tk in cross:
+        reject_row(names[tk], hists[tk])
+        names[tk]["iv30_chain_ok"] = chain_oks.get(tk)
+    if cross:
+        print("  iv30 rejected as a recurring solver value on %d short-history name(s): %s"
+              % (len(cross), ", ".join(cross)))
+    for tk, row in names.items():
+        if row.get("iv30") is not None:
+            iv30_by_name[tk] = row["iv30"]
+        elif row.get("iv30_placeholder") is not None:
+            rejected_by_name[tk] = [row["iv30_placeholder"], row.get("iv30_chain_ok")]
 
     as_of = max(as_of_seen) if as_of_seen else None
     names, oi_state = split_oi_state(names)
@@ -782,7 +933,7 @@ def run_live(args):
     size = len(body.encode("utf-8"))
     med, mx, avg = per_name_bytes(payload)
 
-    hist = update_iv_hist(prev_hist, as_of or today.isoformat(), iv30_by_name)
+    hist = update_iv_hist(prev_hist, as_of or today.isoformat(), iv30_by_name, rejected=rejected_by_name)
     hist_doc = {
         "generated_at": payload["generated_at"],
         "source": "options_flow.py — ATM iv30 (vol points) per name per session, SPEC-62 s4",
@@ -791,6 +942,7 @@ def run_live(args):
                  "state it is the larger half of the payload and would breach the 300 KB cap."
                  % IV_HIST_CAP),
         "cap": hist["cap"], "sessions": hist["sessions"], "names": hist["names"],
+        "rejected": hist["rejected"],
     }
     hist_body = dump(hist_doc)
     hist_size = len(hist_body.encode("utf-8"))

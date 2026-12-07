@@ -171,5 +171,95 @@ class SensitiveGuardStagedShapes(unittest.TestCase):
         self.assertEqual(self.guard().returncode, 0)
 
 
+    # ---- third review M2 (2026-12-07): config that changes what `git diff` prints ----
+    def _leak_under(self, *cfg, cwd_sub=None):
+        for kv in cfg:
+            k, v = kv.split("=", 1)
+            self.git("config", k, v)
+        self.write("a.md", "x\n" + LEAK + "\n")
+        self.git("add", "-A")
+        cwd = self.d
+        if cwd_sub:
+            os.makedirs(os.path.join(self.d, cwd_sub), exist_ok=True)
+            cwd = os.path.join(self.d, cwd_sub)
+        return subprocess.run([SH, GUARD], cwd=cwd, capture_output=True, text=True, encoding="utf-8",
+                              env=self.env).returncode
+
+    def test_m2_color_ui_always(self):
+        self.assertEqual(self._leak_under("color.ui=always"), 1)
+
+    def test_m2_color_diff_always(self):
+        self.assertEqual(self._leak_under("color.diff=always"), 1)
+
+    def test_m2_noprefix(self):
+        self.assertEqual(self._leak_under("diff.noprefix=true"), 1)
+
+    def test_m2_mnemonic_prefix(self):
+        self.assertEqual(self._leak_under("diff.mnemonicPrefix=true"), 1)
+
+    def test_m2_src_dst_prefix(self):
+        self.assertEqual(self._leak_under("diff.srcPrefix=@@ ", "diff.dstPrefix=@@ "), 1)
+
+    def test_m2_pager(self):
+        self.assertEqual(self._leak_under("core.pager=false", "pager.diff=true"), 1)
+
+    def test_m2_diff_relative_from_a_subdirectory(self):
+        self.assertEqual(self._leak_under("diff.relative=true", cwd_sub="sub"), 1)
+
+    def test_m2_renames_off_with_appended_leak(self):
+        self.git("config", "diff.renames", "false")
+        self._renamed(LEAK + "\n")
+        self.assertEqual(self.guard().returncode, 1)
+
+    def test_m2_quotepath_true_non_ascii(self):
+        self.git("config", "core.quotePath", "true")
+        self.write("café.md", "x\n" + LEAK + "\n")
+        self.git("add", "-A")
+        self.assertEqual(self.guard().returncode, 1)
+
+    def test_m2_textconv_emptying_driver(self):
+        self.write(".gitattributes", "*.md diff=empty\n")
+        self.git("add", "-A")
+        self.git("commit", "-q", "-m", "attrs")
+        self.assertEqual(self._leak_under("diff.empty.textconv=true"), 1)
+
+    # ---- third review M4: word-file shapes that used to disable an entry silently ----
+    def _word_leak(self):
+        self.write("notes.md", "Zorblax " + str(1200) + " " + "".join(["sha", "res"]) + "\n")
+        self.git("add", "-A")
+
+    def test_m4_bom_first_entry_still_matches(self):
+        self._word_leak()
+        gd = self.git("rev-parse", "--git-common-dir").stdout.strip()
+        with open(os.path.join(self.d, gd, "sensitive-words"), "wb") as fh:
+            fh.write(b"\xef\xbb\xbfzorblax\n")
+        self.assertEqual(self.guard().returncode, 1)
+
+    def test_m4_padded_entry_still_matches(self):
+        self._word_leak()
+        self.words("   zorblax  \t\n")
+        self.assertEqual(self.guard().returncode, 1)
+
+    def test_m4_inline_comment_blocks_and_prints_nothing(self):
+        self.write("notes.md", "A public line.\n")
+        self.git("add", "-A")
+        self.words("zorblax # a made-up firm\n")
+        r = self.guard()
+        self.assertEqual(r.returncode, 1)
+        self.assertNotIn("zorblax", r.stdout + r.stderr)
+        self.assertNotIn("made-up", r.stdout + r.stderr)
+
+    def test_m4_empty_matching_entry_blocks(self):
+        self.write("notes.md", "A public line.\n")
+        self.git("add", "-A")
+        self.words("zorblax\nq*\n")
+        self.assertEqual(self.guard().returncode, 1)
+
+    def test_m4_indented_comment_is_a_comment(self):
+        self._word_leak()
+        self.words("   # an indented comment\nzorblax\n")
+        self.assertEqual(self.guard().returncode, 1)
+
+
 if __name__ == "__main__":
     unittest.main()

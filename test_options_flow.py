@@ -516,6 +516,85 @@ class TestBlankedChainGuard(unittest.TestCase):
         self.assertTrue(any("valid iv30 on only 1/5" in p and "4 of the invalid rejected as placeholders" in p
                             for p in probs), probs)
 
+    # ---- third review M6: a genuine collapse is accepted; the stored placeholder runs are not ----
+    def test_m6_a_consistent_valid_collapse_is_accepted_after_n_sessions(self):
+        hist = [60.0] * 40
+        tail = [(5.0 + 0.05 * i, True) for i in range(of.IV_ADAPT_N - 1)]
+        self.assertFalse(of.placeholder_iv(hist, 5.2, tail, True), "a takeover-target collapse is accepted")
+        self.assertTrue(of.placeholder_iv(hist, 5.2, tail[1:], True), "one session short: still rejected")
+        self.assertTrue(of.placeholder_iv(hist, 5.2, tail, False), "today's chain invalid: rejected")
+        self.assertTrue(of.placeholder_iv(hist, 5.2, tail[:-1] + [(5.0, None)], True),
+                        "a session whose chain validity is unknown does not count")
+        self.assertTrue(of.placeholder_iv(hist, 9.0, tail, True), "readings that disagree (x1.8): rejected")
+        # sessions with no reading at all do not break the run
+        self.assertFalse(of.placeholder_iv(hist, 5.2, tail[:4] + [None, None] + tail[4:], True))
+
+    def test_m6_the_stored_ring_run_is_never_accepted(self):
+        ring = [2.0, 7.12, 4.33, 2.57, 2.15, 5.13, 6.5, 2.29, 4.07, 3.35, 4.51, 3.01, 3.71, 7.93]
+        hist = [40.0] * 40
+        acc = []
+        for v in ring:
+            # even if every one of those chains had been valid
+            self.assertTrue(of.placeholder_iv(hist, v, acc, True), v)
+            acc.append((v, True))
+
+    def test_m6_raw_tail_and_history_keep_rejected_values(self):
+        h = of.update_iv_hist(None, "2026-12-01", {"A": 50.0}, rejected={"B": [2.29, False]})
+        h = of.update_iv_hist(h, "2026-12-02", {"A": 51.0, "B": 49.0})
+        self.assertEqual(h["rejected"], {"B": {"2026-12-01": [2.29, False]}})
+        self.assertEqual(of.raw_tail(h, "B", "2026-12-03"), [(2.29, False), (49.0, True)])
+        self.assertEqual(of.raw_tail(h, "A", "2026-12-02"), [(50.0, True)])
+        h2 = of.update_iv_hist(h, "2026-12-03", {"A": 1.0}, cap=2)
+        self.assertEqual(h2["rejected"], {}, "pruned with the window")
+        row = of.summarize_name("AXTI", self._chain(0.0229), hist=[110.0] * 30)
+        self.assertIn("iv30_chain_ok", row)
+
+    def test_m6_chain_ok(self):
+        c = self._chain(0.5)
+        self.assertFalse(of.chain_ok(c), "no two-sided quote")
+        c["expiries"]["2026-12-31"]["calls"][0].update(bid=1.0, ask=1.2)
+        self.assertTrue(of.chain_ok(c))
+        for leg in c["expiries"].values():
+            for k in ("calls", "puts"):
+                for x in leg[k]:
+                    x["oi"] = 0
+        self.assertFalse(of.chain_ok(c), "no open interest")
+
+    # ---- third review M5: short-history names, judged across the session ----
+    def test_m5_recurring_solver_value_on_a_short_history_name(self):
+        hists = {"L%d" % i: [40.0 + i] * 30 for i in range(25)}
+        names = {"L%d" % i: {"iv30": 40.0 + i} for i in range(25)}
+        for t in ("L0", "L1"):
+            names[t] = {"iv30": None, "iv30_placeholder": 2.46}
+        names["GFS"], hists["GFS"] = {"iv30": 2.46}, [60.0] * 17
+        names["NEW"], hists["NEW"] = {"iv30": 4.8}, [85.0] * 15          # a lone low value
+        names["LOWVOL"], hists["LOWVOL"] = {"iv30": 2.46}, [2.5] * 30    # long history: not this rule's
+        self.assertEqual(of.cross_placeholders(names, hists), ["GFS"])
+        names["L0"] = {"iv30": 40.0}
+        self.assertEqual(of.cross_placeholders(names, hists), ["GFS"], "LOWVOL makes the third 2.46")
+        names["LOWVOL"] = {"iv30": 2.5}
+        self.assertEqual(of.cross_placeholders(names, hists), [], "only two names carry 2.46 now")
+
+    def test_m5_reject_row_matches_summarize_name(self):
+        hist = [110.0] * 5
+        row = of.summarize_name("GFS", self._chain(0.0246), hist=hist)
+        self.assertEqual(row["iv30"], 2.46)
+        of.reject_row(row, hist)
+        self.assertEqual((row["iv30"], row["iv60"], row["kink"], row["iv30_placeholder"], row["iv_rank"]),
+                         (None, None, None, 2.46, None))
+
+    def test_m5_m6_the_committed_history_matches_the_final_rule(self):
+        p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "options_iv_hist.json")
+        doc = of.load_json(p)
+        rej = doc.get("rejected") or {}
+        self.assertEqual(sum(len(v) for v in rej.values()), 82)
+        self.assertEqual(sorted(s for s in rej.get("GFS", {})), ["2026-11-30"])
+        for t, d in rej.items():
+            arr = doc["names"].get(t) or []
+            arr = [None] * (len(doc["sessions"]) - len(arr)) + arr
+            for s in d:
+                self.assertIsNone(arr[doc["sessions"].index(s)], (t, s))
+
     def test_the_stored_history_carries_no_reading_the_rule_rejects(self):
         """The committed history, replayed in order, has nothing left for the rule to reject."""
         p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "options_iv_hist.json")
