@@ -8,6 +8,7 @@ first (a positive control: status ok, nothing listed), then one fault at a time.
 Run:  python test_health.py
 """
 
+import datetime as dt
 import json
 import os
 import shutil
@@ -144,6 +145,49 @@ check("rotation_fundamentals.json partial: a warning, not degraded",
       (h["status"], h["warnings"]), ("ok", ["rotation_fundamentals.json is partial (see its error field)"]))
 p["rotation_fundamentals.json"]["status"] = "failed"
 check("...failed: degraded", run(p)["degraded"], ["rotation_fundamentals.json is failed (see its error field)"])
+
+print("\n# 12/7/26 review 3a: the international funds' currency weights (intl_fx_weights.json)")
+NOW = dt.datetime(2026, 12, 7, 22, 30, tzinfo=dt.timezone.utc)
+
+
+def run_fx(funds, steps=""):
+    p = healthy()
+    p["intl_fx_weights.json"] = {"generated_at": "2026-12-07", "funds": funds}
+    d = tempfile.mkdtemp(prefix="health_fx_")
+    for name, j in p.items():
+        with open(os.path.join(d, name), "w", encoding="utf-8") as fh:
+            json.dump(j, fh)
+    tk = os.path.join(d, "tickers.txt")
+    with open(tk, "w", encoding="utf-8") as fh:
+        fh.write("SPY\nNVDA\nMU\n")
+    try:
+        return H.build(d, tk, steps_env=steps, now=NOW)
+    finally:
+        shutil.rmtree(d, ignore_errors=True)
+
+
+ok_f = {"EFA": {"period": "2026-07-31", "weights": {"EUR": 1.0}},
+        "EEM": {"period": "2026-08-31", "weights": {"TWD": 1.0}}}
+h = run_fx(ok_f)
+check("fresh weights, no error: ok, no warning", (h["status"], h["warnings"]), ("ok", []))
+check("the file is reported", h["payloads"]["intl_fx_weights.json"]["rows"], 2)
+f2 = json.loads(json.dumps(ok_f))
+f2["EEM"].update(error_last="URLError: <urlopen error token=abc123 /x/y>", error_at="2026-12-07")
+h = run_fx(f2)
+check("a fund whose refresh errored is a warning, by type only",
+      h["warnings"], ["intl_fx_weights.json: EEM refresh failed (URLError) on 2026-12-07; older weights kept"])
+check("the error text never reaches the public file", "abc123" in json.dumps(h), False)
+check("still ok (the old weights stand)", h["status"], "ok")
+f3 = json.loads(json.dumps(ok_f))
+f3["EFA"]["period"] = "2026-07-09"        # 151 days before 12/7
+h = run_fx(f3)
+check("a filing period over 150 days old is a warning",
+      h["warnings"], ["intl_fx_weights.json: EFA weights are from a filing period of 2026-07-09 (over 150 days old)"])
+f3["EFA"]["period"] = "2026-07-10"        # exactly 150 days
+check("...150 days is not", run_fx(f3)["warnings"], [])
+h = run_fx(ok_f, steps="intl_fx=failure")
+check("the refresh step's own failure is degraded through STEP_OUTCOMES", h["degraded"],
+      ["step intl_fx failed (continue-on-error; its payload is yesterday's)"])
 
 print("\n# options payload near its hard cap: a warning, not a failure")
 p = healthy(); p["options_flow.json"]["pad"] = "x" * int(0.95 * H.options_size_fail())

@@ -317,6 +317,7 @@ jobs:
             event_view=${{ steps.event-view.outcome }}
             thesis_gauge=${{ steps.thesis-gauge.outcome }}
             macro=${{ steps.macro.outcome }}
+            intl_fx=${{ steps.intl-fx.outcome }}
         run: python health.py
 
       - name: Commit updated database and exports

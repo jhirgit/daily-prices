@@ -43,6 +43,7 @@ TICKERS = os.path.join(HERE, "tickers.txt")
 LAG_SHARE = 0.05          # resilience F3: >5% of names behind = a partial fetch outage
 NEWS_DEAD_SHARE = 0.5     # most names unavailable = the key or the feed is gone
 OPTIONS_WARN_SHARE = 0.9  # review M2: warn at 90% of options_flow's hard cap
+INTL_FX_WARN_DAYS = 150   # intl_fx weights: warn this long after the filing period (board cutoff 200)
 
 # EOD payloads: (file, how its session is read). Written by the 22:00 job and
 # its siblings, so each should speak for latest.json's session.
@@ -214,6 +215,39 @@ def build(data=DATA, tickers_path=TICKERS, steps_env=None, now=None):
             for line in core + rest:
                 degraded.append("macro.json: " + line)
         payloads["macro.json"] = rec
+
+    # 2026-12-07 (review 3a): the international funds' currency weights (intl_fx.py --refresh,
+    # weekly per fund, continue-on-error). A warning per fund whose last refresh errored or
+    # whose filing period is more than INTL_FX_WARN_DAYS old -- well before the board's own
+    # cutoff (intl_fx.WEIGHTS_MAX_AGE, 200 days) turns its Local cells to dashes. Error
+    # text is reduced to its type; tickers and dates only.
+    ifx, why = _read(os.path.join(data, "intl_fx_weights.json"))
+    if ifx is not None or "intl_fx" in parse_steps(steps_env if steps_env is not None
+                                                   else os.environ.get("STEP_OUTCOMES")):
+        rec = {"present": ifx is not None}
+        if ifx is None:
+            rec["problem"] = why
+            warnings.append("intl_fx_weights.json %s" % why)
+        else:
+            rec.update({"bytes": os.path.getsize(os.path.join(data, "intl_fx_weights.json")),
+                        "generated_at": ifx.get("generated_at"), "rows": len(ifx.get("funds") or {})})
+            errs, old = {}, {}
+            for t, f in sorted((ifx.get("funds") or {}).items()):
+                f = f or {}
+                if f.get("error_last"):
+                    errs[t] = _err_type(f["error_last"])
+                    warnings.append("intl_fx_weights.json: %s refresh failed (%s) on %s; older weights kept"
+                                    % (t, errs[t], f.get("error_at") or "?"))
+                try:
+                    age = (now.date() - dt.date.fromisoformat(f.get("period") or "")).days
+                except ValueError:
+                    age = None
+                if age is None or age > INTL_FX_WARN_DAYS:
+                    old[t] = f.get("period")
+                    warnings.append("intl_fx_weights.json: %s weights are from a filing period of %s "
+                                    "(over %d days old)" % (t, f.get("period"), INTL_FX_WARN_DAYS))
+            rec["errors"] = {"refresh": errs, "old": old}
+        payloads["intl_fx_weights.json"] = rec
 
     det = docs.get("earnings_detected.json") or {}
     c = det.get("counts") or {}

@@ -423,13 +423,25 @@ return into the currency move and the local-currency return:
 being Yahoo's `XXXUSD=X` (dollars per unit) on the same SPY-session axis as
 the fund. A single-country fund uses its one currency; a multi-country fund a
 basket weighted by the currency of its stock holdings in its latest SEC
-N-PORT filing (dollar lines of foreign issuers count in their home
-currency). `data/intl_fx_weights.json` holds those weights; `python intl_fx.py
+N-PORT filing. A line priced in US or Hong Kong dollars counts in the currency
+of the economy the company sits in (`intl_fx.line_ccy`): a company in China in
+renminbi (onshore rate), a receipt of a Brazilian bank in reals, an offshore
+holding company (Cayman, Bermuda, Luxembourg...) by the dated hand-kept
+`ISSUER_HOME` list, MCHI's whole book in renminbi; a US company stays in
+dollars. `data/intl_fx_weights.json` holds those weights; `python intl_fx.py
 --refresh` updates it (the daily job runs it; EDGAR is asked at most weekly
-per fund). Weights older than 200 days from the filing period, or covering
-under 90% of a fund's book, give no figure rather than a stale one. The 25
-exchange rates added for this are `technicals.INPUT_ONLY`: price inputs, no
-technicals row. Display only; tests in `test_intl_fx.py`.
+per fund) with an atomic write, and a filing that parses to too few lines or
+fails the coverage rule never replaces good weights (the error is kept on the
+fund and `health.py` warns; it also warns at 150 days from the filing period).
+Weights older than 200 days from the filing period, dated after the panel's
+last session, or covering under 90% of a fund's book, give no figure rather
+than a stale one. The exchange rates are cleaned first (`intl_fx.fx_panel`):
+fixed-rate currencies (SAR, AED, QAR, BHD, OMR) use the stated rate, HKD is
+kept inside 7.75-7.85, and a one-session move over 8% that the next session
+takes back is replaced by the previous close; `intl_fx_filter` in the payload
+lists every replacement. The 25 exchange rates added for this are
+`technicals.INPUT_ONLY`: price inputs, no technicals row. Display only; tests
+in `test_intl_fx.py`.
 
 ## Sector-ladder correlation (`rotation_corr.py`)
 
