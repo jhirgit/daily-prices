@@ -55,6 +55,7 @@ def healthy():
                       "unavailable": []},
         "intraday.json": {"as_of": S + "T19:45:00Z", "quotes": [], "errors": []},
         "insiders_12m.json": {"generated_at": "2026-09-19T16:10:11Z", "tickers": {"NVDA": {"status": "ok"}}},
+        "home.json": {"generated_at": S + "T22:05:00Z", "session": S, "indices": [], "errors": {}, "degraded": []},
     }
 
 
@@ -211,6 +212,19 @@ p = healthy(); p["options_flow.json"]["pad"] = "x" * int(0.95 * H.options_size_f
 h = run(p)
 check("status stays ok", h["status"], "ok")
 check("one warning about the cap", len(h["warnings"]) == 1 and "cap" in h["warnings"][0], True)
+
+print("\n# home.json (landing tab): failed sections reported; an old member list warns")
+p = healthy()
+p["home.json"].update({"errors": {"headlines": "x", "movers.spx": "y"}, "degraded": ["headlines"]})
+p["index_members.json"] = {"sources": {"spx": {"asof": "2020-01-02"}, "ndx": {"asof": "2099-01-01"}}}
+h = run(p)
+check("home sections reported", h["payloads"]["home.json"]["errors"],
+      {"degraded": ["headlines"], "sections": ["headlines", "movers.spx"]})
+check("home's session is its asof", h["payloads"]["home.json"]["asof"], S)
+check("home never degrades the pipeline", h["status"], "ok")
+check("an old member list warns, a fresh one does not",
+      [w for w in h["warnings"] if "index_members" in w],
+      ["index_members.json: the spx member list is from 2020-01-02 (over 7 days old)"])
 
 print("\n# main(): writes the file; --strict exits 1 only when degraded")
 d = tempfile.mkdtemp(prefix="health_main_")

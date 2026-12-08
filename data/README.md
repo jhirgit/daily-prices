@@ -116,3 +116,26 @@ Sources and terms: US federal series are public domain; regional Fed, Eurostat, 
 free to reuse with attribution (each record's `licence`); fund and futures prices come via Yahoo, as for
 every other price here.
 <!-- end M1 economic data -->
+
+<!-- Landing tab quick hits (2026-12-08): schema notes for home.json and index_members.json. -->
+## Landing tab: `home.json`, `index_members.json` (schema notes, 2026-12-08)
+
+Written by `home.py` on every intraday slot (`intraday-prices.yml`, job `home`, 09:03-15:33 ET), in the
+pre-market by `overnight.yml` (11:30 UTC) and after the close by `daily-prices.yml` (22:00 UTC). No new
+schedule: all three slots were already dispatched by the cron-dispatch Worker.
+
+| Field | Meaning |
+|---|---|
+| `session`, `market_state` | the US session the figures belong to (today from the 09:30 ET open on; otherwise the last completed session), and `pre` (04:00 ET to the open on a session day) / `open` / `closed`. NYSE holidays and 13:00 early closes are computed in `home.py` |
+| `indices[]` | S&P 500, Nasdaq 100, Dow, Russell 2000, Nasdaq Composite, PHLX Semiconductor, VIX, in that order: `last`, `prev_close` (the previous session's official close), `chg_pct`, `day_low`/`day_high`, `quote_time` (Yahoo's last trade time), `spark` (5-minute closes of the session, up to 80), `stale` |
+| `movers.spx / ndx / dow` | `members` (in the list), `priced` (with a bar for the session), `adv`/`dec`, `top`/`bottom` five by percent change (ties by ticker; a company with two share classes shows once). Under 90 percent priced: lists empty, `degraded: true`. A move over 35 percent a second quote does not confirm within 2 points is dropped and named in `errors` |
+| `members_asof` | the date of each tracking fund's file the member list came from |
+| `macro_strip[]` | `us2y` (US Treasury end-of-day par yield, `intraday: false`), `us10y`, `us30y` (Yahoo ^TNX/^TYX), dollar index, WTI, Brent, gold, copper, bitcoin, EUR/USD, USD/JPY: `last`, `chg` (`unit` `pp` for yields, `%` otherwise), `asof` |
+| `headlines[]` | Finnhub market news (general category), last 24 hours, newest first, de-duplicated by url and by headline text, at most 12 |
+| `errors`, `degraded` | per-section reasons; a failed section is empty and the others still ship |
+
+`index_members.json`: per index, `[Yahoo symbol, name, weight fraction]` as the tracking fund publishes it
+(SPY and DIA from State Street's daily file, QQQ from Invesco's feed, the same parsers `rotation_members.py`
+uses), one per line. Refreshed at most once a day; a fresh list that lost more than a few names is refused
+and the cached one kept (`sources[k].refused`).
+<!-- end landing tab -->

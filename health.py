@@ -73,7 +73,9 @@ EOD = [
 ]
 # Other payloads the board reads, on their own cadence: reported, not judged
 # against the session.
-OTHER = ["overnight.json", "news.json", "intraday.json", "insiders_12m.json"]
+OTHER = ["overnight.json", "news.json", "intraday.json", "insiders_12m.json", "home.json"]
+# home.py's cached index member lists: warn when an index's list is older than this
+MEMBERS_WARN_DAYS = 7
 
 
 def _rows(j):
@@ -301,6 +303,25 @@ def build(data=DATA, tickers_path=TICKERS, steps_env=None, now=None):
     intr = docs.get("intraday.json") or {}
     if intr.get("errors"):
         payloads["intraday.json"]["errors"] = {"count": len(intr["errors"])}
+
+    # 2026-12-08: the landing tab's quick hits (home.py; intraday, pre-market and after the close).
+    # Reported, not judged against the session: its sections that failed, and a warning when
+    # one of the cached index member lists has not been refreshed in MEMBERS_WARN_DAYS.
+    hom = docs.get("home.json") or {}
+    if hom:
+        payloads["home.json"]["asof"] = hom.get("session")
+        payloads["home.json"]["errors"] = {"degraded": list(hom.get("degraded") or []),
+                                           "sections": sorted(hom.get("errors") or {})}
+    mem, why = _read(os.path.join(data, "index_members.json"))
+    if mem is not None:
+        for k, src in sorted((mem.get("sources") or {}).items()):
+            try:
+                age = (now.date() - dt.date.fromisoformat((src or {}).get("asof") or "")).days
+            except ValueError:
+                age = None
+            if age is None or age > MEMBERS_WARN_DAYS:
+                warnings.append("index_members.json: the %s member list is from %s (over %d days old)"
+                                % (k, (src or {}).get("asof"), MEMBERS_WARN_DAYS))
 
     ins = docs.get("insiders_12m.json") or {}
     if ins:

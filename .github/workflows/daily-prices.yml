@@ -296,6 +296,21 @@ jobs:
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
         run: python macro.py
 
+      # 2026-12-08: the landing tab's quick hits (home.py -> data/home.json, and its
+      # cached index member lists data/index_members.json). The intraday workflow
+      # refreshes it through the session; this is the after-the-close pass, so the
+      # board shows the session's final figures overnight. ~545 Yahoo symbols in two
+      # batched downloads, ~10 s. Display-only: continue-on-error and a timeout, and
+      # its outcome feeds health.py. The commit below picks both files up with data/.
+      - name: Landing tab quick hits (home.py, display-only)
+        id: home
+        if: steps.fallback-guard.outputs.run == 'true'
+        continue-on-error: true
+        timeout-minutes: 5
+        env:
+          FINNHUB_API_KEY: ${{ secrets.FINNHUB_API_KEY }}
+        run: python home.py
+
       # Review M1: one public-safe line per payload (data/health.json) -- the
       # session each EOD payload speaks for, row counts, error fields, and the
       # outcomes of the continue-on-error steps above, which otherwise fail
@@ -318,6 +333,7 @@ jobs:
             thesis_gauge=${{ steps.thesis-gauge.outcome }}
             macro=${{ steps.macro.outcome }}
             intl_fx=${{ steps.intl-fx.outcome }}
+            home=${{ steps.home.outcome }}
         run: python health.py
 
       - name: Commit updated database and exports

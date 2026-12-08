@@ -82,6 +82,53 @@ jobs:
             exit 1
           fi
 
+  # The landing tab's quick hits (home.py -> data/home.json, 2026-12-08), on
+  # every intraday slot (09:03-15:33 ET; the 09:03 slot is the pre-market read).
+  # A SIBLING job rather than a step of `fetch`: that job is stdlib-only and must
+  # keep publishing intraday.json even if Yahoo or this job breaks. `needs: fetch`
+  # serialises the two pushes (no race inside one run) and `always()` runs this
+  # one even when fetch failed. Same commit pattern as fetch: whole-file
+  # snapshots, `-X theirs`, the jittered retry loop. A failure here turns the run
+  # red but does not open the fetch job's alert issue.
+  home:
+    needs: fetch
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Build home.json
+        env:
+          FINNHUB_API_KEY: ${{ secrets.FINNHUB_API_KEY }}
+        run: python home.py
+
+      - name: Commit results
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for f in data/home.json data/index_members.json; do
+            if [ -f "$f" ]; then git add "$f"; fi
+          done
+          if git diff --staged --quiet; then
+            echo "No changes to commit"
+          else
+            git commit -m "home: $(date -u +'%Y-%m-%d %H:%M UTC') [skip ci]"
+            for i in 1 2 3 4 5; do
+              git pull --rebase -X theirs && git push && exit 0
+              sleep $((RANDOM % 20 + 5))
+            done
+            exit 1
+          fi
+
   # A silent cron is the failure mode this repo actually has: nothing here
   # reported a broken run until someone noticed stale prices downstream.
   alert:
