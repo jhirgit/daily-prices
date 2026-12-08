@@ -754,16 +754,18 @@ def _norm_headline(s):
 
 # The relevance rule (2026-12-08 review section 7). Finnhub's general feed mixes market
 # news with personal finance, stock-picking shows and lifestyle pieces. Dropped:
-# those URL sections and headline words. Kept: a wire/financial-press source, or a
-# macro or market word in the headline. No top-up: fewer than HEADLINES_MAX is fine.
+# those URL sections and headline words. Kept: only an item whose headline or summary
+# names a macro or market subject -- no source is admitted wholesale (a wire also
+# carries world news with no market angle). No top-up: fewer than HEADLINES_MAX is fine.
 DROP_PATHS = ("/make-it/", "/investingclub/", "/video/")
 DROP_HEAD = re.compile(r"^PODCAST|Cramer|retire|CFP", re.I)
-KEEP_SOURCES = {"reuters", "bloomberg", "wsj", "ft", "marketwatch"}
 # The review's word list, with the stems completed so they can match at a word end
-# (Treasur -> Treasury/Treasuries, unemploy -> unemployment, sanction -> sanctions).
+# (Treasur -> Treasury/Treasuries, unemploy -> unemployment, sanction -> sanctions),
+# plus commodities and central banks (gold, copper, crude, commodities, central bank).
 KEEP_HEAD = re.compile(r"\b(Fed|FOMC|rates?|yields?|Treasur[a-z]*|inflation|CPI|PCE|jobs|payrolls?|unemploy[a-z]*|"
                        r"GDP|tariffs?|oil|OPEC|dollar|stocks?|S&P|Nasdaq|Dow|markets?|earnings|sanctions?|"
-                       r"shutdown|deficit|bonds?|ECB|BOJ|recession)\b", re.I)
+                       r"shutdown|deficit|bonds?|ECB|BOJ|recession|gold|copper|crude|commodit[a-z]*|"
+                       r"central banks?)\b", re.I)
 
 
 def relevant(item):
@@ -771,7 +773,7 @@ def relevant(item):
     url, head = item.get("url") or "", item.get("headline") or ""
     if any(p in url for p in DROP_PATHS) or DROP_HEAD.search(head):
         return False
-    return (item.get("source") or "").strip().lower() in KEEP_SOURCES or bool(KEEP_HEAD.search(head))
+    return bool(KEEP_HEAD.search(head) or KEEP_HEAD.search(item.get("summary") or ""))
 
 
 def select_headlines(raw, now, window_h=HEADLINE_WINDOW_H, cap=HEADLINES_MAX):

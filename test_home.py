@@ -265,16 +265,28 @@ real = [
     ("Shutdown odds rise as Congress misses funding deadline", "CNBC", C + "shutdown-odds.html"),
     ("Watch: Fed chair on the economy", "CNBC", "https://www.cnbc.com/video/2026/12/08/fed-chair.html"),
     ("Treasury yields climb ahead of inflation report", "CNBC", C + "treasury-yields.html"),
+    # off-topic wire items seen in the 2026-12-08 17:18 run: a wire source alone admits nothing
+    ("Lawyer urges Belgian fugitive to surrender after she escaped jail in daughter's car - Reuters", "Reuters",
+     "https://www.reuters.com/world/europe/belgian-fugitive-2026-12-08/"),
+    ("What plans does Germany's far-right AfD have for Saxony-Anhalt? - Reuters", "Reuters",
+     "https://www.reuters.com/world/europe/afd-saxony-anhalt-2026-12-08/"),
+    ("Bank of Japan nears hike as policymakers weigh weak yen - Reuters", "Reuters",
+     "https://www.reuters.com/markets/asia/boj-2026-12-08/"),
 ]
-rraw = [{"datetime": t0 - 60 * (i + 1), "headline": h, "source": s, "url": u, "summary": ""}
+summaries = {"Bank of Japan nears hike as policymakers weigh weak yen - Reuters":
+             "The central bank could raise its short-term policy rate this month."}
+rraw = [{"datetime": t0 - 60 * (i + 1), "headline": h, "source": s, "url": u, "summary": summaries.get(h, "")}
         for i, (h, s, u) in enumerate(real)]
 kept, nd = H.select_headlines(rraw, now)
-check("kept: wire sources and macro/market words, newest first",
+check("kept: macro/market words in headline or summary, newest first",
       [h["headline"][:24] for h in kept],
       ["US sanctions shipping ne", "China says it will count", "Barrick to restart Mali ",
-       "Shutdown odds rise as Co", "Treasury yields climb ah"])
-check("dropped: robots, Investing Club, Make It, Kalshi, podcast, Cramer, Kai Cenat, KKR, video", nd, 9)
-check("no top-up: fewer than 12 is published as is", len(kept), 5)
+       "Shutdown odds rise as Co", "Treasury yields climb ah", "Bank of Japan nears hike"])
+check("must-drop: the Belgian fugitive and AfD Reuters items",
+      [h for h in kept if "Belgian" in h["headline"] or "AfD" in h["headline"]], [])
+check("a central-bank item kept on its summary alone", kept[-1]["source"], "Reuters")
+check("dropped: robots, Investing Club, Make It, Kalshi, podcast, Cramer, Kai Cenat, KKR, video, 2 wire", nd, 11)
+check("no top-up: fewer than 12 is published as is", len(kept), 6)
 check("all dropped -> empty list", H.select_headlines(rraw[:3], now), ([], 3))
 
 print("\n# Treasury CSV")

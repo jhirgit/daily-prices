@@ -70,8 +70,11 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/overnight.json
           # home.py's two files (2026-12-08): added only when they exist, for the same reason as news.json.
+          # ...and only when they parse (a file that does not is left out, never committed).
           for f in data/home.json data/index_members.json; do
-            if [ -f "$f" ]; then git add "$f"; fi
+            if [ -f "$f" ] && python -c 'import json,sys; json.load(open(sys.argv[1], encoding="utf-8"))' "$f"; then
+              git add "$f"
+            fi
           done
           # On the very first run, or after a news step that died before writing,
           # data/news.json may not exist -- and an unmatched pathspec is a fatal git

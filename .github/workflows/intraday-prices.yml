@@ -119,15 +119,26 @@ jobs:
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # Both files must parse before they are staged and again after the rebase,
+          # before the push (2026-12-08): `git add` runs before any rebase, so a conflict
+          # marker cannot be staged here, and `-X theirs` resolves conflicting hunks; but
+          # a three-way merge of NON-overlapping hunks can still mix two snapshots.
+          parses() { python -c 'import json,sys; [json.load(open(f, encoding="utf-8")) for f in sys.argv[1:]]' "$@"; }
+          files=""
           for f in data/home.json data/index_members.json; do
-            if [ -f "$f" ]; then git add "$f"; fi
+            if [ -f "$f" ]; then files="$files $f"; fi
           done
+          parses $files || { echo "::error::home.py wrote a file that does not parse"; exit 1; }
+          git add $files
           if git diff --staged --quiet; then
             echo "No changes to commit"
           else
             git commit -m "home: $(date -u +'%Y-%m-%d %H:%M UTC') [skip ci]"
             for i in 1 2 3 4 5; do
-              git pull --rebase -X theirs && git push && exit 0
+              if git pull --rebase -X theirs; then
+                parses $files || { echo "::error::a file stopped parsing after the rebase; nothing pushed"; exit 1; }
+                git push && exit 0
+              fi
               sleep $((RANDOM % 20 + 5))
             done
             exit 1
