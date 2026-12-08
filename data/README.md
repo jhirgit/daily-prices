@@ -127,14 +127,15 @@ schedule: all three slots were already dispatched by the cron-dispatch Worker.
 | Field | Meaning |
 |---|---|
 | `session`, `market_state` | the US session the figures belong to (today from the 09:30 ET open on; otherwise the last completed session), and `pre` (04:00 ET to the open on a session day) / `open` / `closed`. NYSE holidays and 13:00 early closes are computed in `home.py` |
-| `indices[]` | S&P 500, Nasdaq 100, Dow, Russell 2000, Nasdaq Composite, PHLX Semiconductor, VIX, in that order: `last`, `prev_close` (the previous session's official close), `chg_pct`, `day_low`/`day_high`, `quote_time` (Yahoo's last trade time), `spark` (5-minute closes of the session, up to 80), `stale` |
-| `movers.spx / ndx / dow` | `members` (in the list), `priced` (with a bar for the session), `adv`/`dec`, `top`/`bottom` five by percent change (ties by ticker; a company with two share classes shows once). Under 90 percent priced: lists empty, `degraded: true`. A move over 35 percent a second quote does not confirm within 2 points is dropped and named in `errors` |
+| `indices[]` | S&P 500, Nasdaq 100, Dow, Russell 2000, Nasdaq Composite, PHLX Semiconductor, VIX, in that order: `last`, `prev_close` (the previous session's official close), `chg_pct`, `day_low`/`day_high`, `quote_time` (Yahoo's last trade time), `spark` (5-minute closes of the session, up to 80), `stale`, `basis` (`today` or `previous session`) |
+| `movers.spx / ndx / dow` | `members` (in the list), `priced` (with a bar for the session), `adv`/`dec`, `top`/`bottom` five by percent change (ties by ticker; a company with two share classes shows once). Under 90 percent priced: lists empty, `degraded: true`. A move over 35 percent a second quote does not confirm within 2 points is dropped and named in `errors`. `asof`: the session's close for a closed or pre-market payload; while open, the index's own last-quote time from the same pass. `basis` as on the indices |
 | `members_asof` | the date of each tracking fund's file the member list came from |
-| `macro_strip[]` | `us2y` (US Treasury end-of-day par yield, `intraday: false`), `us10y`, `us30y` (Yahoo ^TNX/^TYX), dollar index, WTI, Brent, gold, copper, bitcoin, EUR/USD, USD/JPY: `last`, `chg` (`unit` `pp` for yields, `%` otherwise), `asof` |
-| `headlines[]` | Finnhub market news (general category), last 24 hours, newest first, de-duplicated by url and by headline text, at most 12 |
+| `macro_strip[]` | `us2y` (US Treasury end-of-day par yield, `intraday: false`), `us10y`, `us30y` (Yahoo ^TNX/^TYX), dollar index, WTI, Brent, gold, copper, bitcoin, EUR/USD, USD/JPY: `last`, `chg` (`unit` `pp` for yields, `%` otherwise), `asof`, `quote_time` (the last trade; null for the 2-year and when only a daily bar could be read). Futures, FX and bitcoin are the last trade against Yahoo's previous close or settle |
+| `headlines[]` | Finnhub market news (general category), last 24 hours, newest first, de-duplicated by url and by headline text, then a relevance rule (drop /make-it/, /investingclub/, /video/ and podcast, Cramer, retirement, CFP headlines; keep Reuters, Bloomberg, WSJ, FT, MarketWatch or a macro/market word), at most 12, never topped up. `headlines_dropped` counts what the rule left out; `headlines_note` explains an empty list |
+| `next_refresh` | the next scheduled pass (nominal slot; it usually lands 5 to 20 minutes later) |
 | `errors`, `degraded` | per-section reasons; a failed section is empty and the others still ship |
 
-`index_members.json`: per index, `[Yahoo symbol, name, weight fraction]` as the tracking fund publishes it
+`index_members.json`: per index, `[Yahoo symbol, name]` by symbol, as the tracking fund lists them (no weights)
 (SPY and DIA from State Street's daily file, QQQ from Invesco's feed, the same parsers `rotation_members.py`
 uses), one per line. Refreshed at most once a day; a fresh list that lost more than a few names is refused
 and the cached one kept (`sources[k].refused`).

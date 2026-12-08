@@ -79,8 +79,11 @@ rows = H.member_rows([{"sym": "GOOGL", "name": "ALPHABET INC CL A", "w": 0.03},
                       {"sym": "GOOG", "name": "ALPHABET INC CL C", "w": 0.025},
                       {"sym": "GOOGL", "name": "dup line", "w": 0.001},
                       {"sym": "XYZ", "name": "Acme Hold" + "ings 5" + "%", "w": 0.0001}])   # split: the commit guard
-check("both Alphabet classes are members, one line each, heaviest first",
-      [r[0] for r in rows], ["GOOGL", "GOOG", "XYZ"])
+check("both Alphabet classes are members, one line each, by ticker",
+      [r[0] for r in rows], ["GOOG", "GOOGL", "XYZ"])
+check("member rows carry ticker and name only (no weight)", [len(r) for r in rows], [2, 2, 2])
+check("an older three-column cache is slimmed and re-sorted",
+      H._slim([["MSFT", "Microsoft", 0.05], ["AAPL", "Apple", 0.07]]), [["AAPL", "Apple"], ["MSFT", "Microsoft"]])
 check("a name that would trip the commit guard is made safe", rm.guard_trips(json.dumps(rows[2])), False)
 check("display name drops suffix and class", H.display_name("ALPHABET INC CL A"), "Alphabet")
 check("display name: SSGA '+' and lone S", (H.display_name("AT+T INC"), H.display_name("MCDONALD S CORP"),
@@ -233,13 +236,46 @@ raw = [{"datetime": t0 - 100, "headline": "Fed holds rates", "url": "u1", "sourc
        {"datetime": t0 - 20, "headline": "No link", "url": ""},
        {"datetime": t0 - 300, "headline": "Jobs report beats", "url": "u5", "summary": "x" * 500},
        "junk"]
-hl = H.select_headlines(raw, now)
+hl, nd = H.select_headlines(raw, now)
 check("newest copy of a repeated headline survives; repeated url dropped; old, empty, unlinked dropped",
       [h["url"] for h in hl], ["u2", "u5"])
 check("summary is capped", len(hl[1]["summary"]) <= H.SUMMARY_MAX, True)
 check("t is ISO UTC", hl[0]["t"], "2026-12-08T15:59:10Z")
-many = [{"datetime": t0 - i, "headline": "h%d" % i, "url": "u%d" % i} for i in range(30)]
-check("capped at 12", len(H.select_headlines(many, now)), 12)
+many = [{"datetime": t0 - i, "headline": "Stocks h%d" % i, "url": "u%d" % i} for i in range(30)]
+check("capped at 12", len(H.select_headlines(many, now)[0]), 12)
+
+print("\n# headlines: the relevance rule on real headline shapes (Finnhub general, 2026-12-08)")
+C = "https://www.cnbc.com/2026/12/08/"
+real = [
+    ("Amazon testing four-legged delivery robots in Austin", "CNBC", C + "amazon-delivery-robots.html"),
+    ("We're taking more profits in one of the market's biggest winners this year", "CNBC",
+     "https://www.cnbc.com/investingclub/2026/12/08/taking-more-profits.html"),
+    ("How automating retirement savings can help you stay on track: It's like a 'cheat code,' says CFP", "CNBC",
+     "https://www.cnbc.com/make-it/2026/12/08/automating-retirement-savings.html"),
+    ("US sanctions shipping network it says transported oil for Iran - Reuters", "Reuters",
+     "https://www.reuters.com/world/us-sanctions-shipping-network-2026-12-08/"),
+    ("Kalshi and Wall Street are building sports indexes, claiming that hedging helps manage risk", "CNBC",
+     C + "kalshi-sports-indexes.html"),
+    ("China says it will counter new US sanctions over Iran oil purchases", "CNBC", C + "china-iran-sanctions.html"),
+    ("PODCAST: The week's biggest money moves", "CNBC", C + "podcast-money-moves.html"),
+    ("Cramer's lightning round: I like this chip name", "CNBC", C + "cramer-lightning-round.html"),
+    ("Barrick to restart Mali gold mine after deal with junta", "Reuters", "https://www.reuters.com/markets/barrick"),
+    ("Kai Cenat signs streaming deal", "CNBC", C + "kai-cenat-deal.html"),
+    ("KKR to buy software firm in $4 billion deal", "CNBC", C + "kkr-software-deal.html"),
+    ("Shutdown odds rise as Congress misses funding deadline", "CNBC", C + "shutdown-odds.html"),
+    ("Watch: Fed chair on the economy", "CNBC", "https://www.cnbc.com/video/2026/12/08/fed-chair.html"),
+    ("Treasury yields climb ahead of inflation report", "CNBC", C + "treasury-yields.html"),
+]
+rraw = [{"datetime": t0 - 60 * (i + 1), "headline": h, "source": s, "url": u, "summary": ""}
+        for i, (h, s, u) in enumerate(real)]
+kept, nd = H.select_headlines(rraw, now)
+check("kept: wire sources and macro/market words, newest first",
+      [h["headline"][:24] for h in kept],
+      ["US sanctions shipping ne", "China says it will count", "Barrick to restart Mali ",
+       "Shutdown odds rise as Co", "Treasury yields climb ah"])
+check("dropped: robots, Investing Club, Make It, Kalshi, podcast, Cramer, Kai Cenat, KKR, video", nd, 9)
+check("no top-up: fewer than 12 is published as is", len(kept), 5)
+check("all dropped -> empty list", H.select_headlines(rraw[:3], now), ([], 3))
 
 print("\n# Treasury CSV")
 csv_text = 'Date,"1 Mo","2 Yr","10 Yr"\n12/07/2026,4.28,4.79,5.01\n12/04/2026,4.28,4.81,5.01\n'
@@ -279,7 +315,7 @@ payload, mdoc = H.build(now=utc("2026-12-08T16:00:00"), members_prev=mprev, memb
                         news_fn=news_fn, token="SECRETKEY123", log=lambda *a: None)
 check("top-level keys", sorted(payload), sorted(["generated_at", "session", "market_state", "source", "note",
                                                   "indices", "movers", "members_asof", "macro_strip", "headlines",
-                                                  "errors", "degraded"]))
+                                                  "errors", "degraded", "next_refresh", "headlines_dropped"]))
 check("session and state", (payload["session"], payload["market_state"]), ("2026-12-08", "open"))
 check("indices still built", sum(1 for r in payload["indices"] if r["last"] is not None), 6)
 check("movers degraded (no member quotes)", sorted(x for x in payload["degraded"] if x.startswith("movers")),
@@ -312,6 +348,74 @@ p3, _ = H.build(now=utc("2026-12-08T16:00:00"), members_prev=mprev, member_fetch
 check("intraday read down: levels kept, spark empty, marked stale while open",
       (p3["indices"][0]["last"], p3["indices"][0]["spark"], p3["indices"][0]["stale"]), (1.01e2, [], True))
 check("headlines with a key", [h["headline"] for h in p3["headlines"]], ["Stocks open flat"])
+
+print("\n# review 2026-12-08: key scrub, members write, basis, asof, next_refresh, macro quote times")
+key = "fakeKEY0123456789abcdef"
+msg = "x" * 150 + key + " tail"            # the key straddles the 160-character cut
+w = H._why(OSError(msg), key)
+check("a key straddling the cut leaves no prefix", ("fakeKEY" in w, "***" in w), (False, True))
+with tempfile.TemporaryDirectory() as td:
+    pay = {"errors": {}, "x": 1}
+    trip = {"indices": {"spx": [["X", "he" + "ld 100 sh" + "ares"]]}, "sources": {}}   # split: the commit guard
+    H.write_outputs(pay, trip, None, os.path.join(td, "home.json"), os.path.join(td, "m.json"))
+    check("a members write that trips the guard does not stop home.json",
+          (os.path.exists(os.path.join(td, "home.json")), os.path.exists(os.path.join(td, "m.json"))), (True, False))
+    check("...and is recorded in errors", "guard" in json.load(open(os.path.join(td, "home.json")))["errors"]
+          .get("members", ""), True)
+check("next_refresh: open 11:00 EST -> 11:03 EST slot", H.iso(H.next_refresh(utc("2026-12-08T16:00:00"))),
+      "2026-12-08T16:03:00Z")
+check("next_refresh: after the last slot -> 22:00 UTC", H.iso(H.next_refresh(utc("2026-12-08T20:40:00"))),
+      "2026-12-08T22:00:00Z")
+check("next_refresh: Friday night -> Monday 11:30 UTC", H.iso(H.next_refresh(utc("2026-12-11T23:00:00"))),
+      "2026-12-14T11:30:00Z")
+check("next_refresh: summer 09:03 EDT is 13:03 UTC", H.iso(H.next_refresh(utc("2026-07-01T12:00:00"))),
+      "2026-07-01T13:03:00Z")
+check("payload carries next_refresh", payload["next_refresh"], "2026-12-08T16:03:00Z")
+check("open: basis today on indices and movers",
+      ({r["basis"] for r in payload["indices"]}, {b["basis"] for b in payload["movers"].values()}),
+      ({"today"}, {"today"}))
+pq = dict(p3["indices"][0])
+check("open: movers asof is the index's own quote time",
+      [p["movers"]["spx"]["asof"] for p in (payload,)], [payload["indices"][0]["quote_time"]])
+pp, _ = H.build(now=utc("2026-12-08T12:00:00"), members_prev=mprev, member_fetchers=fetchers(),
+                daily_fn=lambda s: {k: [("2026-12-04", None, None, 99.0), (P, None, None, 100.0)] for k in s}, intraday_fn=intr, quote_fn=qfn,
+                treasury_fn=treasury_fn, news_fn=None, token=None, log=lambda *a: None)
+check("pre-market: basis previous session", ({r["basis"] for r in pp["indices"]},
+                                             {b["basis"] for b in pp["movers"].values()}),
+      ({"previous session"}, {"previous session"}))
+check("pre-market: movers asof is the previous session's close", pp["movers"]["spx"]["asof"], "2026-12-07T21:00:00Z")
+pw, _ = H.build(now=utc("2026-12-12T16:00:00"), members_prev=mprev, member_fetchers=fetchers(),
+                daily_fn=lambda s: {}, intraday_fn=intr, quote_fn=qfn, treasury_fn=treasury_fn,
+                news_fn=None, token=None, log=lambda *a: None)
+check("Saturday: basis previous session", {b["basis"] for b in pw["movers"].values()}, {"previous session"})
+qt_epoch = int(utc("2026-12-08T15:58:00").timestamp())
+
+
+def last_fn(sym):
+    if sym == "CL=F":
+        return {"last": 81.39, "prev": 81.59, "time": qt_epoch}
+    if sym == "GC=F":
+        raise OSError("timeout")
+    return {"last": None, "prev": None, "time": None}
+
+
+errs = {}
+mac = H.build_macro({"CL=F": [(P, None, None, 81.59), (S, None, None, 81.59)],
+                     "GC=F": [(P, None, None, 3784.8), (S, None, None, 3801.4)]},
+                    treasury_fn, dt.date(2026, 12, 8), errs, last_fn=last_fn)
+mk = {m["key"]: m for m in mac}
+check("WTI: the last trade, not a lagging daily bar", (mk["wti"]["last"], mk["wti"]["chg"]), (81.39, -0.25))
+check("WTI carries its quote time", mk["wti"]["quote_time"], "2026-12-08T15:58:00Z")
+check("gold: last-trade read failed -> daily bar, no quote time, said in errors",
+      (mk["gold"]["last"], mk["gold"]["quote_time"], "daily bar used" in errs.get("macro.gold", "")),
+      (3801.4, None, True))
+check("headlines_dropped in the payload", (p3["headlines_dropped"], payload["headlines_dropped"]), (0, 0))
+p4, _ = H.build(now=utc("2026-12-08T16:00:00"), members_prev=mprev, member_fetchers=fetchers(),
+                daily_fn=daily_fn, intraday_fn=intr, quote_fn=qfn, treasury_fn=treasury_fn,
+                news_fn=lambda t: rraw[:3], token="k", log=lambda *a: None)
+check("all headlines dropped: empty, a plain note, not an error",
+      (p4["headlines"], p4["headlines_dropped"], "relevance rule" in p4.get("headlines_note", ""),
+       "headlines" in p4["errors"]), ([], 3, True, False))
 
 print("\n# live (network)")
 if os.environ.get("HOME_LIVE") == "1":

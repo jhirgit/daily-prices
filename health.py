@@ -76,6 +76,9 @@ EOD = [
 OTHER = ["overnight.json", "news.json", "intraday.json", "insiders_12m.json", "home.json"]
 # home.py's cached index member lists: warn when an index's list is older than this
 MEMBERS_WARN_DAYS = 7
+# Steps whose failure is reported, never counted as degraded: the landing tab's quick
+# hits refresh every 30 minutes and carry their own errors (2026-12-08 review item 6).
+INFO_STEPS = {"home"}
 
 
 def _rows(j):
@@ -339,7 +342,9 @@ def build(data=DATA, tickers_path=TICKERS, steps_env=None, now=None):
 
     steps = parse_steps(steps_env if steps_env is not None else os.environ.get("STEP_OUTCOMES"))
     for k, v in sorted(steps.items()):
-        if v == "failure":
+        if v == "failure" and k in INFO_STEPS:
+            warnings.append("step %s failed (informational; its payload says what failed)" % k)
+        elif v == "failure":
             degraded.append("step %s failed (continue-on-error; its payload is yesterday's)" % k)
 
     return {

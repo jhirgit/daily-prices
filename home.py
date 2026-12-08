@@ -13,9 +13,10 @@ rates) and the last day's economy and markets headlines.
      "movers": {"spx"|"ndx"|"dow": {name, members, priced, asof, adv, dec,
                                     top: [{t, name, chg_pct, last}] x5, bottom: [...] x5}},
      "members_asof": {"spx": date, ...},
-     "macro_strip": [{key, name, sym, last, chg, unit: "pp"|"%", asof, source}],
-     "headlines": [{t, headline, source, url, summary}],
-     "errors": {section: reason}, "degraded": [section, ...]}
+     "macro_strip": [{key, name, sym, last, chg, unit: "pp"|"%", asof, quote_time, intraday, source}],
+     "headlines": [{t, headline, source, url, summary}], "headlines_dropped": n,
+     "next_refresh": ISO, "errors": {section: reason}, "degraded": [section, ...]}
+    indices[] and movers{} also carry "basis": "today" | "previous session".
 
 SOURCES
 -------
@@ -29,7 +30,7 @@ SOURCES
   business day, and this repo already reads two of those files for the sector
   ladder (rotation_members.py): State Street's SPDR file for SPY (S&P 500) and
   DIA (Dow 30), Invesco's feed for QQQ (Nasdaq 100). Same parsers, same generic
-  User-Agent. Cached in data/index_members.json (ticker, name, weight only),
+  User-Agent. Cached in data/index_members.json (ticker and name only),
   refreshed at most once a day, and a fresh parse that lost more than a few
   names never replaces a good list.
 * 2-year Treasury yield: Yahoo has no live 2-year yield (^IRX is 13 weeks, ^FVX
@@ -293,10 +294,10 @@ def _rnd(v, d=2):
 
 
 def _why(ex, secret=None):
-    s = "%s: %s" % (type(ex).__name__, str(ex)[:160])
+    s = str(ex)
     if secret:
-        s = s.replace(secret, "***")
-    return s
+        s = s.replace(secret, "***")       # before the cut: a key straddling it would leave a prefix
+    return "%s: %s" % (type(ex).__name__, s[:160])
 
 
 def bars_for(bars, session):
@@ -324,18 +325,24 @@ def max_loss(n_old):
 
 
 def member_rows(holdings):
-    """[[yahoo symbol, name, weight fraction]] from rotation_members' parsed lines.
+    """[[yahoo symbol, name]] sorted by symbol, from rotation_members' parsed lines.
     Cash/futures are already gone (is_cash_line / the Invesco type filter);
-    BRK.B is already BRK-B (candidates / bbg_yahoo)."""
+    BRK.B is already BRK-B (candidates / bbg_yahoo). No weight: nothing here
+    uses one, and issuer-derived figures stay out of this public file."""
     out, seen = [], set()
     for h in holdings:
         s = (h.get("sym") or "").strip().upper()
         if not s or s in seen:
             continue
         seen.add(s)
-        out.append([s, rm.guard_safe(h.get("name") or ""), round(float(h.get("w") or 0.0), 6)])
-    out.sort(key=lambda r: (-r[2], r[0]))
+        out.append([s, rm.guard_safe(h.get("name") or "")])
+    out.sort(key=lambda r: r[0])
     return out
+
+
+def _slim(rows):
+    """A cached list as [[symbol, name]] by symbol (an older cache carried a third column)."""
+    return sorted(([str(r[0]), str(r[1])] for r in rows or [] if len(r) >= 2), key=lambda r: r[0])
 
 
 def default_member_fetchers():
@@ -352,7 +359,7 @@ def refresh_members(prev, fetchers, today, log=print):
     already checked today keeps its cached list. A fresh parse is refused (the
     cached list kept) when it lost more than max_loss() names, or, with no
     cached list, when it is shorter than MIN_MEMBERS."""
-    doc = {"indices": dict((prev or {}).get("indices") or {}),
+    doc = {"indices": {k: _slim(v) for k, v in ((prev or {}).get("indices") or {}).items()},
            "sources": {k: dict(v) for k, v in ((prev or {}).get("sources") or {}).items()}}
     errors = {}
     for key, (_name, kind, fund) in MOVER_INDEX.items():
@@ -392,8 +399,8 @@ def members_text(doc, now):
     L = ["{", ' "generated_at": %s,' % json.dumps(iso(now)),
          ' "note": %s,' % json.dumps(
              "Index members as the tracking funds publish them each business day (S&P 500 = SPY and "
-             "Dow 30 = DIA from State Street, Nasdaq 100 = QQQ from Invesco): Yahoo symbol, name, "
-             "weight as a fraction. Cash and futures lines dropped. Refreshed at most daily by home.py."),
+             "Dow 30 = DIA from State Street, Nasdaq 100 = QQQ from Invesco): Yahoo symbol and name, "
+             "by symbol. Cash and futures lines dropped. Refreshed at most daily by home.py."),
          ' "sources": {']
     keys = [k for k in MOVER_INDEX if k in doc.get("sources", {})]
     for i, k in enumerate(keys):
@@ -495,6 +502,22 @@ def yahoo_intraday(sym):
     return {"time": meta.get("regularMarketTime"), "spark": spark}
 
 
+def yahoo_last(sym):
+    """{"last", "prev", "time"} from Yahoo's chart metadata (the last trade, its
+    time, the previous close or settle) -- the macro strip's read. The batched
+    daily bar can lag the last trade for futures (2026-12-08 review: CL=F
+    showed the prior settle while a same-minute read differed)."""
+    import warnings
+    import yfinance as yf
+    warnings.filterwarnings("ignore")
+    t = yf.Ticker(sym)
+    t.history(period="1d", interval="5m", auto_adjust=False, actions=False)
+    m = getattr(t, "history_metadata", None) or {}
+    return {"last": _num(m.get("regularMarketPrice")),
+            "prev": _num(m.get("previousClose")) or _num(m.get("chartPreviousClose")),
+            "time": m.get("regularMarketTime")}
+
+
 def yahoo_quote(sym):
     """(last, previous close) from Yahoo's quote (fast_info): the second read
     the bad-tick rule compares a daily bar against."""
@@ -592,7 +615,7 @@ def pretty_names(members):
     """symbol -> display name, preferring a source that writes mixed case."""
     out = {}
     for rows in members.values():
-        for t, nm, _w in rows:
+        for t, nm, *_ in rows:
             if t not in out or (out[t] == out[t].upper() and nm != nm.upper()):
                 out[t] = nm
     return {t: display_name(n) for t, n in out.items()}
@@ -620,7 +643,7 @@ def build_movers(members, daily, quote_fn, session, asof, errors, degraded):
     for key, (name, _kind, _fund) in MOVER_INDEX.items():
         mem = members.get(key) or []
         rows, bad = [], []
-        for t, nm, _w in mem:
+        for t, nm, *_ in mem:
             bar, prev = bars_for(daily.get(t), session)
             if not bar:
                 continue
@@ -637,7 +660,8 @@ def build_movers(members, daily, quote_fn, session, asof, errors, degraded):
                     bad.append("%s bar %+.1f%% vs quote %s" % (t, p, "none" if qpct is None else "%+.1f%%" % qpct))
                     continue
             rows.append({"t": t, "name": names.get(t) or nm, "chg_pct": round(p, 2), "last": round(bar[3], 2)})
-        blk = {"name": name, "members": len(mem), "priced": len(rows), "asof": asof,
+        blk = {"name": name, "members": len(mem), "priced": len(rows),
+               "asof": asof.get(key) if isinstance(asof, dict) else asof,
                "adv": sum(1 for r in rows if r["chg_pct"] > 0), "dec": sum(1 for r in rows if r["chg_pct"] < 0),
                "top": [], "bottom": []}
         msgs = []
@@ -675,10 +699,13 @@ def parse_treasury(text, col="2 Yr"):
     return out
 
 
-def build_macro(daily, treasury_fn, today, errors):
+def build_macro(daily, treasury_fn, today, errors, last_fn=None):
+    """Yahoo items read the last trade (last_fn: {last, prev, time}); the batched
+    daily bar is the fallback, dated but with no quote time."""
     out = []
     for key, name, sym, unit, dec in MACRO:
-        row = {"key": key, "name": name, "sym": sym, "last": None, "chg": None, "unit": unit, "asof": None}
+        row = {"key": key, "name": name, "sym": sym, "last": None, "chg": None, "unit": unit, "asof": None,
+               "quote_time": None}
         try:
             if sym.startswith("treasury:"):
                 obs = parse_treasury(treasury_fn(today.year), sym.split(":", 1)[1])
@@ -690,13 +717,29 @@ def build_macro(daily, treasury_fn, today, errors):
                 row.update({"sym": "UST 2Y (par)", "last": round(v1, dec), "chg": round(v1 - v0, 3), "asof": d1,
                             "intraday": False, "source": "US Treasury daily par yield curve (end of day)"})
             else:
-                bars = [b for b in daily.get(sym) or [] if b[3] is not None]
-                if len(bars) < 2:
-                    raise ValueError("no quote")
-                last, prev = bars[-1][3], bars[-2][3]
+                q, why_q = None, None
+                if last_fn:
+                    try:
+                        q = last_fn(sym) or {}
+                        if q.get("last") is None or not q.get("prev") or not q.get("time"):
+                            why_q, q = "last-trade read incomplete", None
+                    except Exception as ex:  # noqa: BLE001
+                        why_q, q = "last-trade read failed (%s)" % _why(ex), None
+                if q:
+                    last, prev = q["last"], q["prev"]
+                    qt = dt.datetime.fromtimestamp(int(q["time"]), tz=dt.timezone.utc)
+                    row.update({"quote_time": iso(qt), "asof": to_et(qt).date().isoformat()})
+                else:
+                    bars = [b for b in daily.get(sym) or [] if b[3] is not None]
+                    if len(bars) < 2:
+                        raise ValueError("no quote" + ("; " + why_q if why_q else ""))
+                    last, prev = bars[-1][3], bars[-2][3]
+                    row["asof"] = bars[-1][0]
+                    if why_q:
+                        errors["macro.%s" % key] = why_q + "; daily bar used, no quote time"
                 chg = (last - prev) if unit == "pp" else pct(last, prev)
                 row.update({"last": round(last, dec), "chg": _rnd(chg, 3 if unit == "pp" else 2),
-                            "asof": bars[-1][0], "intraday": True, "source": "Yahoo"})
+                            "intraday": True, "source": "Yahoo"})
         except Exception as ex:  # noqa: BLE001
             errors["macro.%s" % key] = _why(ex)
         out.append(row)
@@ -709,10 +752,33 @@ def _norm_headline(s):
     return re.sub(r"[^a-z0-9]+", " ", (s or "").lower()).strip()
 
 
+# The relevance rule (2026-12-08 review section 7). Finnhub's general feed mixes market
+# news with personal finance, stock-picking shows and lifestyle pieces. Dropped:
+# those URL sections and headline words. Kept: a wire/financial-press source, or a
+# macro or market word in the headline. No top-up: fewer than HEADLINES_MAX is fine.
+DROP_PATHS = ("/make-it/", "/investingclub/", "/video/")
+DROP_HEAD = re.compile(r"^PODCAST|Cramer|retire|CFP", re.I)
+KEEP_SOURCES = {"reuters", "bloomberg", "wsj", "ft", "marketwatch"}
+# The review's word list, with the stems completed so they can match at a word end
+# (Treasur -> Treasury/Treasuries, unemploy -> unemployment, sanction -> sanctions).
+KEEP_HEAD = re.compile(r"\b(Fed|FOMC|rates?|yields?|Treasur[a-z]*|inflation|CPI|PCE|jobs|payrolls?|unemploy[a-z]*|"
+                       r"GDP|tariffs?|oil|OPEC|dollar|stocks?|S&P|Nasdaq|Dow|markets?|earnings|sanctions?|"
+                       r"shutdown|deficit|bonds?|ECB|BOJ|recession)\b", re.I)
+
+
+def relevant(item):
+    """True when a headline passes the relevance rule."""
+    url, head = item.get("url") or "", item.get("headline") or ""
+    if any(p in url for p in DROP_PATHS) or DROP_HEAD.search(head):
+        return False
+    return (item.get("source") or "").strip().lower() in KEEP_SOURCES or bool(KEEP_HEAD.search(head))
+
+
 def select_headlines(raw, now, window_h=HEADLINE_WINDOW_H, cap=HEADLINES_MAX):
-    """Window -> newest first -> de-duplicate (same url, or the same headline
-    text up to case and punctuation) -> cap. Items with no time, url or
-    headline are dropped."""
+    """(items, dropped). Window -> newest first -> de-duplicate (same url, or the
+    same headline text up to case and punctuation) -> the relevance rule ->
+    cap. Items with no time, url or headline are dropped silently; ``dropped``
+    counts the in-window, de-duplicated items the relevance rule removed."""
     cutoff = now.timestamp() - window_h * 3600
     rows = []
     for it in raw or []:
@@ -732,7 +798,7 @@ def select_headlines(raw, now, window_h=HEADLINE_WINDOW_H, cap=HEADLINES_MAX):
         rows.append((ts, {"t": iso(dt.datetime.fromtimestamp(ts, tz=dt.timezone.utc)), "headline": head,
                           "source": str(it.get("source") or "").strip(), "url": url, "summary": summ}))
     rows.sort(key=lambda r: -r[0])
-    out, urls, heads = [], set(), set()
+    out, urls, heads, dropped = [], set(), set(), 0
     for _ts, item in rows:
         h = _norm_headline(item["headline"])
         dup = item["url"] in urls or h in heads
@@ -740,10 +806,12 @@ def select_headlines(raw, now, window_h=HEADLINE_WINDOW_H, cap=HEADLINES_MAX):
         heads.add(h)
         if dup:
             continue
-        out.append(item)
-        if len(out) >= cap:
-            break
-    return out
+        if not relevant(item):
+            dropped += 1
+            continue
+        if len(out) < cap:
+            out.append(item)
+    return out, dropped
 
 
 # ==========================================================================
@@ -751,7 +819,7 @@ def select_headlines(raw, now, window_h=HEADLINE_WINDOW_H, cap=HEADLINES_MAX):
 # ==========================================================================
 
 def build(now=None, members_prev=None, member_fetchers=None, daily_fn=None, intraday_fn=None,
-          quote_fn=None, treasury_fn=None, news_fn=None, token=None, log=print):
+          quote_fn=None, treasury_fn=None, news_fn=None, token=None, log=print, last_fn=None):
     """(payload, members doc). Every fetcher is injected so the tests run offline."""
     now = now or dt.datetime.now(dt.timezone.utc)
     state, session = market_state(now)
@@ -790,30 +858,41 @@ def build(now=None, members_prev=None, member_fetchers=None, daily_fn=None, intr
         errors["indices"] = _why(ex)
         degraded.append("indices")
 
-    asof = iso(min(now, session_close_utc(session)))
+    # movers.asof: a real quote time. Closed or pre-market, the members' figures are the
+    # session's official closes, so it is the session's close. Open, the member quotes come
+    # from the same Yahoo pass as the index's own, so it is that index's last-trade time.
+    basis = "today" if session == to_et(now).date() else "previous session"
+    close_iso = iso(session_close_utc(session))
+    qt_by = {r["key"]: r.get("quote_time") for r in sections["indices"]}
+    asof = {k: ((qt_by.get(k) or iso(now)) if state == "open" else close_iso) for k in MOVER_INDEX}
     try:
         sections["movers"] = build_movers(members, daily_members, quote_fn, sess, asof, errors, degraded)
+        for blk in sections["movers"].values():
+            blk["basis"] = basis
     except Exception as ex:  # noqa: BLE001
         sections["movers"] = {}
         errors["movers"] = _why(ex)
         degraded.append("movers")
+    for r in sections["indices"]:
+        r["basis"] = basis
 
     try:
-        sections["macro_strip"] = build_macro(daily_small, treasury_fn, now.date(), errors)
+        sections["macro_strip"] = build_macro(daily_small, treasury_fn, now.date(), errors, last_fn=last_fn)
     except Exception as ex:  # noqa: BLE001
         sections["macro_strip"] = []
         errors["macro_strip"] = _why(ex)
         degraded.append("macro_strip")
 
-    sections["headlines"] = []
+    sections["headlines"], dropped, hnote = [], 0, ""
     if not token:
         errors["headlines"] = "FINNHUB_API_KEY is not set; no headlines"
         degraded.append("headlines")
     else:
         try:
-            sections["headlines"] = select_headlines(news_fn(token), now)
+            sections["headlines"], dropped = select_headlines(news_fn(token), now)
             if not sections["headlines"]:
-                errors["headlines"] = "Finnhub returned no headlines in the last %d hours" % HEADLINE_WINDOW_H
+                hnote = ("No economy or markets headlines in the last %d hours passed the relevance rule "
+                         "(%d other items left out)." % (HEADLINE_WINDOW_H, dropped))
         except Exception as ex:  # noqa: BLE001
             errors["headlines"] = _why(ex, token)
             degraded.append("headlines")
@@ -833,16 +912,46 @@ def build(now=None, members_prev=None, member_fetchers=None, daily_fn=None, intr
                  "percent priced, no top or bottom list is published; a move over 35 percent that a second "
                  "quote does not confirm within 2 points is dropped. Yields change in percentage points "
                  "(pp), everything else in percent; the 2-year is the Treasury's end-of-day par yield, "
-                 "dated in its asof. Futures, FX and bitcoin compare against their own previous daily bar."),
+                 "dated in its asof. Futures, FX and bitcoin are the last trade (quote_time) against "
+                 "Yahoo's previous close or settle. basis says which day a figure describes: 'today' or "
+                 "'previous session' (pre-market, weekends, holidays). movers asof is the session close, "
+                 "or while open the index's own last-quote time from the same pass. Headlines keep wire and "
+                 "financial-press sources and headlines naming a macro or market subject; "
+                 "headlines_dropped counts the rest. next_refresh is the next scheduled pass (nominal slot; "
+                 "it usually lands 5 to 20 minutes later)."),
+        "next_refresh": iso(next_refresh(now)),
         "indices": sections["indices"],
         "movers": sections["movers"],
         "members_asof": {k: (srcs.get(k) or {}).get("asof") for k in MOVER_INDEX},
         "macro_strip": sections["macro_strip"],
         "headlines": sections["headlines"],
+        "headlines_dropped": dropped,
         "errors": errors,
         "degraded": degraded,
     }
+    if hnote:
+        payload["headlines_note"] = hnote
     return payload, members_doc
+
+
+def next_refresh(now):
+    """The next nominal slot of a workflow that runs home.py, all dispatched by the
+    cron-dispatch Worker on weekdays (Mon-Fri, holidays included): overnight.yml
+    11:30 UTC, intraday-prices.yml :03 and :33 from 09:03 to 15:33 ET,
+    daily-prices.yml 22:00 UTC."""
+    for i in range(8):
+        d = (now + dt.timedelta(days=i)).date()
+        if d.weekday() >= 5:
+            continue
+        slots = [dt.datetime.combine(d, dt.time(11, 30), tzinfo=dt.timezone.utc),
+                 dt.datetime.combine(d, dt.time(22, 0), tzinfo=dt.timezone.utc)]
+        for h in range(9, 16):
+            for m in (3, 33):
+                slots.append(et_to_utc(dt.datetime.combine(d, dt.time(h, m))))
+        later = sorted(s for s in slots if s > now)
+        if later:
+            return later[0]
+    return now + dt.timedelta(days=1)
 
 
 def print_table(p):
@@ -863,6 +972,19 @@ def print_table(p):
         print("  error %s: %s" % (k, v))
 
 
+def write_outputs(payload, mdoc, prev, out_path, members_path):
+    """The members file (when it changed), then home.json. A members write that
+    fails -- its text would trip the public repo's guard, or the disk -- is
+    recorded in the payload's errors and never stops home.json."""
+    changed = any(mdoc.get(k) != (prev or {}).get(k) for k in ("indices", "sources"))
+    if mdoc.get("indices") and changed:
+        try:
+            write_atomic(members_path, members_text(mdoc, dt.datetime.now(dt.timezone.utc)))
+        except Exception as ex:  # noqa: BLE001
+            payload["errors"]["members"] = "member list not written (%s); previous file kept" % _why(ex)
+    write_atomic(out_path, json.dumps(payload, indent=1, ensure_ascii=False) + "\n")
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Write data/home.json.")
     ap.add_argument("--out", default=OUT_PATH)
@@ -874,15 +996,12 @@ def main(argv=None):
     t0 = time.time()
     payload, mdoc = build(members_prev=prev, member_fetchers=default_member_fetchers(), daily_fn=yahoo_daily,
                           intraday_fn=yahoo_intraday, quote_fn=yahoo_quote, treasury_fn=treasury_csv,
-                          news_fn=finnhub_general, token=token)
+                          news_fn=finnhub_general, token=token, last_fn=yahoo_last)
     secs = time.time() - t0
     if a.stdout:
         print(json.dumps(payload, indent=1))
         return 0
-    changed = any(mdoc.get(k) != (prev or {}).get(k) for k in ("indices", "sources"))
-    if mdoc.get("indices") and changed:
-        write_atomic(a.members, members_text(mdoc, dt.datetime.now(dt.timezone.utc)))
-    write_atomic(a.out, json.dumps(payload, indent=1, ensure_ascii=False) + "\n")
+    write_outputs(payload, mdoc, prev, a.out, a.members)
     print_table(payload)
     print("home: built in %.1f s -> %s" % (secs, a.out))
     ok = any(r["last"] is not None for r in payload["indices"]) or any(

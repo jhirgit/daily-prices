@@ -88,11 +88,15 @@ jobs:
   # keep publishing intraday.json even if Yahoo or this job breaks. `needs: fetch`
   # serialises the two pushes (no race inside one run) and `always()` runs this
   # one even when fetch failed. Same commit pattern as fetch: whole-file
-  # snapshots, `-X theirs`, the jittered retry loop. A failure here turns the run
-  # red but does not open the fetch job's alert issue.
+  # snapshots, `-X theirs`, the jittered retry loop. Job-level continue-on-error
+  # (2026-12-08 review item 7): a failure here shows on the job but keeps the RUN
+  # green, because the cron-dispatch Worker records the run's conclusion for this
+  # cron and the Brief shows FAILED-RUN on it; intraday.json is what that row
+  # promises. What failed is in home.json's errors and in health.json's warnings.
   home:
     needs: fetch
     if: always()
+    continue-on-error: true
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:

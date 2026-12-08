@@ -226,6 +226,12 @@ check("an old member list warns, a fresh one does not",
       [w for w in h["warnings"] if "index_members" in w],
       ["index_members.json: the spx member list is from 2020-01-02 (over 7 days old)"])
 
+h = run(healthy(), steps="home=failure flows=success")
+check("a failed home step is informational: status stays ok", h["status"], "ok")
+check("...and is reported as a warning", [w for w in h["warnings"] if w.startswith("step home")],
+      ["step home failed (informational; its payload says what failed)"])
+check("...while any other failed step still degrades", run(healthy(), steps="flows=failure")["status"], "degraded")
+
 print("\n# main(): writes the file; --strict exits 1 only when degraded")
 d = tempfile.mkdtemp(prefix="health_main_")
 for name, j in healthy().items():
