@@ -348,6 +348,15 @@ jobs:
           # not open as a pair. `-A` + the quoted glob (git expands it) stages
           # a new archive part or a removed one too.
           python pricedb.py verify
+          # home.py's two files must parse before `git add -A data/` stages them (2026-12-08,
+          # review N6; the intraday and overnight jobs check the same). One that does not is
+          # restored to the committed copy and logged, never committed.
+          for f in data/home.json data/index_members.json; do
+            if [ -f "$f" ] && ! python -c 'import json,sys; json.load(open(sys.argv[1], encoding="utf-8"))' "$f"; then
+              echo "::warning::$f does not parse; restored to the committed copy"
+              git checkout -- "$f" 2>/dev/null || rm -f "$f"
+            fi
+          done
           git add -A -- 'prices-*.db' data/
           if git diff --staged --quiet; then
             echo "No price changes to commit."
