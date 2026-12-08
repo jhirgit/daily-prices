@@ -132,7 +132,7 @@ BAD_TICK_PCT = 35.0
 AGREE_PTS = 2.0
 STALE_OPEN_MIN = 40          # an index quote older than this while the market is open is stale
 SPARK_MAX = 80
-HEADLINES_MAX = 12
+HEADLINES_MAX = 20
 HEADLINE_WINDOW_H = 24
 SUMMARY_MAX = 300
 UA = {"User-Agent": "Mozilla/5.0 (compatible; daily-prices market reader)"}   # generic, no owner or project
@@ -758,14 +758,27 @@ def _norm_headline(s):
 # names a macro or market subject -- no source is admitted wholesale (a wire also
 # carries world news with no market angle). No top-up: fewer than HEADLINES_MAX is fine.
 DROP_PATHS = ("/make-it/", "/investingclub/", "/video/")
-DROP_HEAD = re.compile(r"^PODCAST|Cramer|retire|CFP", re.I)
+DROP_HEAD = re.compile(r"^PODCAST|Cramer|retire|CFP|Kalshi|Polymarket|sports index", re.I)
 # The review's word list, with the stems completed so they can match at a word end
 # (Treasur -> Treasury/Treasuries, unemploy -> unemployment, sanction -> sanctions),
 # plus commodities and central banks (gold, copper, crude, commodities, central bank).
 KEEP_HEAD = re.compile(r"\b(Fed|FOMC|rates?|yields?|Treasur[a-z]*|inflation|CPI|PCE|jobs|payrolls?|unemploy[a-z]*|"
                        r"GDP|tariffs?|oil|OPEC|dollar|stocks?|S&P|Nasdaq|Dow|markets?|earnings|sanctions?|"
                        r"shutdown|deficit|bonds?|ECB|BOJ|recession|gold|copper|crude|commodit[a-z]*|"
-                       r"central banks?)\b", re.I)
+                       r"central banks?|"
+                       # widened 2026-12-08 (owner: "too thin"): economy, trade, credit, corporate actions,
+                       # other central banks and currencies, energy and metals, market moves
+                       r"econom[a-z]*|growth|trade|exports?|imports?|manufactur[a-z]*|PMI|retail sales|"
+                       r"consumers?|spending|housing|mortgages?|wages?|layoffs?|hiring|labor|labour|"
+                       r"budget|tax(?:es)?|debt|credit|banks?|lenders?|loans?|defaults?|bankruptc[a-z]*|"
+                       r"downgrades?|Moody's|Fitch|IMF|World Bank|stimulus|bailout|"
+                       r"BoE|Bank of England|Bank of Japan|PBOC|RBA|SNB|Powell|Lagarde|Bessent|"
+                       r"euro|yen|yuan|sterling|pound|currenc[a-z]*|forex|bitcoin|crypto[a-z]*|"
+                       r"shares|equit[a-z]*|futures|Wall Street|investors?|rall[a-z]*|sell-?off|"
+                       r"IPOs?|mergers?|acquisitions?|takeovers?|buyouts?|buybacks?|dividends?|"
+                       r"profits?|revenues?|forecasts?|guidance|"
+                       r"energy|natural gas|LNG|gasoline|refiner[a-z]*|mining|mines?|steel|silver|"
+                       r"chips?|semiconductors?|supply chains?|shipping|freight)\b", re.I)
 
 
 def relevant(item):

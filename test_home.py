@@ -242,7 +242,7 @@ check("newest copy of a repeated headline survives; repeated url dropped; old, e
 check("summary is capped", len(hl[1]["summary"]) <= H.SUMMARY_MAX, True)
 check("t is ISO UTC", hl[0]["t"], "2026-12-08T15:59:10Z")
 many = [{"datetime": t0 - i, "headline": "Stocks h%d" % i, "url": "u%d" % i} for i in range(30)]
-check("capped at 12", len(H.select_headlines(many, now)[0]), 12)
+check("capped at HEADLINES_MAX (20)", len(H.select_headlines(many, now)[0]), 20)
 
 print("\n# headlines: the relevance rule on real headline shapes (Finnhub general, 2026-12-08)")
 C = "https://www.cnbc.com/2026/12/08/"
@@ -286,7 +286,7 @@ check("must-drop: the Belgian fugitive and AfD Reuters items",
       [h for h in kept if "Belgian" in h["headline"] or "AfD" in h["headline"]], [])
 check("a central-bank item kept on its summary alone", kept[-1]["source"], "Reuters")
 check("dropped: robots, Investing Club, Make It, Kalshi, podcast, Cramer, Kai Cenat, KKR, video, 2 wire", nd, 11)
-check("no top-up: fewer than 12 is published as is", len(kept), 6)
+check("no top-up: fewer than the cap is published as is", len(kept), 6)
 check("all dropped -> empty list", H.select_headlines(rraw[:3], now), ([], 3))
 
 print("\n# Treasury CSV")
