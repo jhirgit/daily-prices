@@ -1,10 +1,10 @@
 {
- "generated_at": "2026-12-10T11:37:28Z",
+ "generated_at": "2026-12-10T14:17:24Z",
  "session": "2026-12-09",
  "market_state": "pre",
  "source": "Yahoo Finance via yfinance; index members from SPY/DIA (State Street) and QQQ (Invesco) daily files; 2-year yield from the US Treasury daily par yield curve; headlines from Finnhub market news",
  "note": "Index levels and member prices are Yahoo Finance quotes, delayed up to about 15 minutes (index feeds vary). chg_pct is the last price against the previous session's official close. session is the US session the figures belong to: before the 09:30 ET open, on weekends and on holidays it is the last completed session. Movers rank each index's members (from the tracking fund's daily file, dated in members_asof) by today's percent change; a member with no quote is counted in members but not in priced; under 90 percent priced, no top or bottom list is published; a move over 35 percent that a second quote does not confirm within 2 points is dropped. Yields change in percentage points (pp), everything else in percent; the 2-year is the Treasury's end-of-day par yield, dated in its asof. Futures, FX and bitcoin are the last trade (quote_time) against Yahoo's previous close or settle. basis says which day a figure describes: 'today' or 'previous session' (pre-market, weekends, holidays). movers asof is the session close, or while open the index's own last-quote time from the same pass. Headlines keep wire and financial-press sources and headlines naming a macro or market subject; headlines_dropped counts the rest. next_refresh is the next scheduled pass (nominal slot; it usually lands 5 to 20 minutes later).",
- "next_refresh": "2026-12-10T14:03:00Z",
+ "next_refresh": "2026-12-10T14:33:00Z",
  "indices": [
   {
    "key": "spx",
@@ -573,7 +573,7 @@
    "chg_pct": -5.04,
    "day_low": 20.47,
    "day_high": 23.33,
-   "quote_time": "2026-12-10T11:22:46Z",
+   "quote_time": "2026-12-10T14:03:01Z",
    "spark": [
     21.39,
     21.38,
@@ -902,11 +902,11 @@
    "key": "us10y",
    "name": "10-year Treasury yield",
    "sym": "^TNX",
-   "last": 4.937,
-   "chg": -0.067,
+   "last": 4.963,
+   "chg": 0.026,
    "unit": "pp",
-   "asof": "2026-12-09",
-   "quote_time": "2026-12-09T19:59:55Z",
+   "asof": "2026-12-10",
+   "quote_time": "2026-12-10T14:03:06Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -914,11 +914,11 @@
    "key": "us30y",
    "name": "30-year Treasury yield",
    "sym": "^TYX",
-   "last": 5.312,
-   "chg": -0.055,
+   "last": 5.323,
+   "chg": 0.011,
    "unit": "pp",
-   "asof": "2026-12-09",
-   "quote_time": "2026-12-09T19:59:55Z",
+   "asof": "2026-12-10",
+   "quote_time": "2026-12-10T14:03:06Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -926,11 +926,11 @@
    "key": "dxy",
    "name": "Dollar index",
    "sym": "DX-Y.NYB",
-   "last": 104.828,
-   "chg": 0.17,
+   "last": 105.135,
+   "chg": 0.46,
    "unit": "%",
    "asof": "2026-12-10",
-   "quote_time": "2026-12-10T11:27:45Z",
+   "quote_time": "2026-12-10T14:08:08Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -938,11 +938,11 @@
    "key": "wti",
    "name": "WTI crude",
    "sym": "CL=F",
-   "last": 82.25,
-   "chg": 0.29,
+   "last": 82.74,
+   "chg": 0.89,
    "unit": "%",
    "asof": "2026-12-10",
-   "quote_time": "2026-12-10T11:27:45Z",
+   "quote_time": "2026-12-10T14:08:09Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -950,11 +950,11 @@
    "key": "brent",
    "name": "Brent crude",
    "sym": "BZ=F",
-   "last": 90.03,
-   "chg": 0.37,
+   "last": 90.46,
+   "chg": 0.85,
    "unit": "%",
    "asof": "2026-12-10",
-   "quote_time": "2026-12-10T11:27:45Z",
+   "quote_time": "2026-12-10T14:08:01Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -962,11 +962,11 @@
    "key": "gold",
    "name": "Gold",
    "sym": "GC=F",
-   "last": 3804.1,
-   "chg": 0.06,
+   "last": 3799.5,
+   "chg": -0.06,
    "unit": "%",
    "asof": "2026-12-10",
-   "quote_time": "2026-12-10T11:27:45Z",
+   "quote_time": "2026-12-10T14:08:09Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -974,11 +974,11 @@
    "key": "copper",
    "name": "Copper",
    "sym": "HG=F",
-   "last": 5.628,
-   "chg": -0.52,
+   "last": 5.612,
+   "chg": -0.8,
    "unit": "%",
    "asof": "2026-12-10",
-   "quote_time": "2026-12-10T11:27:37Z",
+   "quote_time": "2026-12-10T14:08:09Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -986,11 +986,11 @@
    "key": "btc",
    "name": "Bitcoin",
    "sym": "BTC-USD",
-   "last": 48186.0,
-   "chg": -4.44,
+   "last": 48255.0,
+   "chg": -4.31,
    "unit": "%",
    "asof": "2026-12-10",
-   "quote_time": "2026-12-10T11:37:44Z",
+   "quote_time": "2026-12-10T14:18:08Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -998,11 +998,11 @@
    "key": "eurusd",
    "name": "EUR/USD",
    "sym": "EURUSD=X",
-   "last": 1.0868,
-   "chg": -0.26,
+   "last": 1.0835,
+   "chg": -0.56,
    "unit": "%",
    "asof": "2026-12-10",
-   "quote_time": "2026-12-10T11:37:08Z",
+   "quote_time": "2026-12-10T14:18:07Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -1010,16 +1010,37 @@
    "key": "usdjpy",
    "name": "USD/JPY",
    "sym": "JPY=X",
-   "last": 161.128,
-   "chg": 0.07,
+   "last": 161.315,
+   "chg": 0.19,
    "unit": "%",
    "asof": "2026-12-10",
-   "quote_time": "2026-12-10T11:37:46Z",
+   "quote_time": "2026-12-10T14:18:10Z",
    "intraday": true,
    "source": "Yahoo"
   }
  ],
  "headlines": [
+  {
+   "t": "2026-12-10T12:39:53Z",
+   "headline": "Gold bars and security patches: How the wealthy are protecting fortunes from AI hackers",
+   "source": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/10/how-the-wealthy-are-protecting-fortunes-from-ai-hackers.html",
+   "summary": "Six in ten family offices have experienced a cyberattack and AI will help fuel future attacks. Some families are taking steps to counter the hackers."
+  },
+  {
+   "t": "2026-12-10T12:02:22Z",
+   "headline": "Nvidia's late quarterly filing removes 'worst-case outcomes.' But Huang's troubles remain",
+   "source": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/10/nvidia-10-q-jensen-huang-investigations.html",
+   "summary": "Nvidia shares rose after the company belatedly filed its quarterly financials, but now CEO Jensen Huang heads back to Capitol Hill."
+  },
+  {
+   "t": "2026-12-10T10:39:33Z",
+   "headline": "Gold falls after 3-week peak as Fed's hawkish outlook dents appeal - Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxORldfMC1ycDBqODdPN3NQRTZYLVJnenY5YmxJcm1sUTN2aU50blFYUWxpSWRQUldWT0ZEWEJpMEI2eDBRSGxuc3k5NEx4TTFVTVZyNjhURHlaNmxZUjZxdnBUc3ppQ2tGTkpWWVVqNjFia2I4S0dmLWFBS3ZTM0V6QWtpcG92V29QV2lLTFhFZUtYWlJObWRJdXlNN3JCQTBuRmNR?oc=5",
+   "summary": "Gold falls after 3-week peak as Fed's hawkish outlook dents appeal  Reuters"
+  },
   {
    "t": "2026-12-10T09:57:27Z",
    "headline": "Japan deepens Middle East oil ties despite Iran war risks - Reuters",
@@ -1033,13 +1054,6 @@
    "source": "Reuters",
    "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNcmZRWlRfZW1EWVpBdklsYjBjc2VRbW0zRndGNUt5MzMydnl0SlAyNV9TWDVDbFYzNkVCOUluYVltRVhUNThhSmRtWUVRWWtsN2pzbi15cGZ5dWdsbzBlRFJKdTQwRnVBMlNMZzNBcHR3ektmTHJpd05vcVFSRE0waGpfYThjb3U4ZnRvd2dIeFdHb1hnSU4yTXFuUjdxWDg?oc=5",
    "summary": "Oil edges down on excess supply expectations  Reuters"
-  },
-  {
-   "t": "2026-12-10T09:02:25Z",
-   "headline": "Gold falls from 3-week peak as Fed's hawkish outlook dents appeal - Reuters",
-   "source": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxORldfMC1ycDBqODdPN3NQRTZYLVJnenY5YmxJcm1sUTN2aU50blFYUWxpSWRQUldWT0ZEWEJpMEI2eDBRSGxuc3k5NEx4TTFVTVZyNjhURHlaNmxZUjZxdnBUc3ppQ2tGTkpWWVVqNjFia2I4S0dmLWFBS3ZTM0V6QWtpcG92V29QV2lLTFhFZUtYWlJObWRJdXlNN3JCQTBuRmNR?oc=5",
-   "summary": "Gold falls from 3-week peak as Fed's hawkish outlook dents appeal  Reuters"
   },
   {
    "t": "2026-12-10T07:08:34Z",
@@ -1145,23 +1159,9 @@
    "source": "CNBC",
    "url": "https://www.cnbc.com/2026/12/09/november-home-sales-plunge-even-as-prices-finally-fall.html",
    "summary": "Existing home sales dropped sharply in November, as mortgage rates remained elevated and supply stayed lower. Prices, however, finally started to drop."
-  },
-  {
-   "t": "2026-12-09T14:48:27Z",
-   "headline": "ECB to hike rates on December 17 and again next quarter, economists say - Reuters",
-   "source": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQQlV0NUZzbWpZZFhVWlRmTkZ1Y3VQYnV6SVJjb2ZrV042d3MzRHhWYTh2TEQwYlJmVTdtTmVfeXFPZGNtT1VkeUhDdGNGTVRQOTNleElGNE5zNmdGY0U5RVRxN0V4RndJT0JyMmZhY1hmV1dpcmd5NXlpdEQ2N0JuU3ZnMXFBa0dRZGhPSnRHaUpkeENWQ1pvZ2Q5TDNhbFdtem91Wg?oc=5",
-   "summary": "ECB to hike rates on December 17 and again next quarter, economists say  Reuters"
-  },
-  {
-   "t": "2026-12-09T13:32:19Z",
-   "headline": "Gold rises as dollar pauses ahead of Fed rate decision - Reuters",
-   "source": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPdDZnZV9vOHJ6R3l6NXlzZXIwU0dXd2xxRlJWb3MtUDcxWXp6Z1RXck9mUS1kZmJFbXlxcTQ1WDBCR2g4MWVLTEhLajd6aTlOLWd2dk5kZnd6dVdtZ0pDNkhpNk1IcE9pN1NHZ3JzdXJIZFotTnU2Sjk4c0NweTBRa1RkQzFiLXZrbkRoWkowSGs?oc=5",
-   "summary": "Gold rises as dollar pauses ahead of Fed rate decision  Reuters"
   }
  ],
- "headlines_dropped": 28,
+ "headlines_dropped": 20,
  "errors": {},
  "degraded": []
 }
