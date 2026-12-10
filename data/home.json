@@ -1,10 +1,10 @@
 {
- "generated_at": "2026-12-10T10:35:27Z",
+ "generated_at": "2026-12-10T11:37:28Z",
  "session": "2026-12-09",
  "market_state": "pre",
  "source": "Yahoo Finance via yfinance; index members from SPY/DIA (State Street) and QQQ (Invesco) daily files; 2-year yield from the US Treasury daily par yield curve; headlines from Finnhub market news",
  "note": "Index levels and member prices are Yahoo Finance quotes, delayed up to about 15 minutes (index feeds vary). chg_pct is the last price against the previous session's official close. session is the US session the figures belong to: before the 09:30 ET open, on weekends and on holidays it is the last completed session. Movers rank each index's members (from the tracking fund's daily file, dated in members_asof) by today's percent change; a member with no quote is counted in members but not in priced; under 90 percent priced, no top or bottom list is published; a move over 35 percent that a second quote does not confirm within 2 points is dropped. Yields change in percentage points (pp), everything else in percent; the 2-year is the Treasury's end-of-day par yield, dated in its asof. Futures, FX and bitcoin are the last trade (quote_time) against Yahoo's previous close or settle. basis says which day a figure describes: 'today' or 'previous session' (pre-market, weekends, holidays). movers asof is the session close, or while open the index's own last-quote time from the same pass. Headlines keep wire and financial-press sources and headlines naming a macro or market subject; headlines_dropped counts the rest. next_refresh is the next scheduled pass (nominal slot; it usually lands 5 to 20 minutes later).",
- "next_refresh": "2026-12-10T11:30:00Z",
+ "next_refresh": "2026-12-10T14:03:00Z",
  "indices": [
   {
    "key": "spx",
@@ -573,7 +573,7 @@
    "chg_pct": -5.04,
    "day_low": 20.47,
    "day_high": 23.33,
-   "quote_time": "2026-12-10T10:20:46Z",
+   "quote_time": "2026-12-10T11:22:46Z",
    "spark": [
     21.39,
     21.38,
@@ -926,11 +926,11 @@
    "key": "dxy",
    "name": "Dollar index",
    "sym": "DX-Y.NYB",
-   "last": 104.759,
-   "chg": 0.1,
+   "last": 104.828,
+   "chg": 0.17,
    "unit": "%",
    "asof": "2026-12-10",
-   "quote_time": "2026-12-10T10:25:52Z",
+   "quote_time": "2026-12-10T11:27:45Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -938,11 +938,11 @@
    "key": "wti",
    "name": "WTI crude",
    "sym": "CL=F",
-   "last": 82.57,
-   "chg": 0.68,
+   "last": 82.25,
+   "chg": 0.29,
    "unit": "%",
    "asof": "2026-12-10",
-   "quote_time": "2026-12-10T10:25:52Z",
+   "quote_time": "2026-12-10T11:27:45Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -950,11 +950,11 @@
    "key": "brent",
    "name": "Brent crude",
    "sym": "BZ=F",
-   "last": 90.41,
-   "chg": 0.79,
+   "last": 90.03,
+   "chg": 0.37,
    "unit": "%",
    "asof": "2026-12-10",
-   "quote_time": "2026-12-10T10:25:20Z",
+   "quote_time": "2026-12-10T11:27:45Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -962,11 +962,11 @@
    "key": "gold",
    "name": "Gold",
    "sym": "GC=F",
-   "last": 3796.4,
-   "chg": -0.14,
+   "last": 3804.1,
+   "chg": 0.06,
    "unit": "%",
    "asof": "2026-12-10",
-   "quote_time": "2026-12-10T10:25:52Z",
+   "quote_time": "2026-12-10T11:27:45Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -978,7 +978,7 @@
    "chg": -0.52,
    "unit": "%",
    "asof": "2026-12-10",
-   "quote_time": "2026-12-10T10:25:42Z",
+   "quote_time": "2026-12-10T11:27:37Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -986,11 +986,11 @@
    "key": "btc",
    "name": "Bitcoin",
    "sym": "BTC-USD",
-   "last": 47844.0,
-   "chg": -5.12,
+   "last": 48186.0,
+   "chg": -4.44,
    "unit": "%",
    "asof": "2026-12-10",
-   "quote_time": "2026-12-10T10:35:48Z",
+   "quote_time": "2026-12-10T11:37:44Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -998,11 +998,11 @@
    "key": "eurusd",
    "name": "EUR/USD",
    "sym": "EURUSD=X",
-   "last": 1.0872,
-   "chg": -0.22,
+   "last": 1.0868,
+   "chg": -0.26,
    "unit": "%",
    "asof": "2026-12-10",
-   "quote_time": "2026-12-10T10:35:07Z",
+   "quote_time": "2026-12-10T11:37:08Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -1010,16 +1010,23 @@
    "key": "usdjpy",
    "name": "USD/JPY",
    "sym": "JPY=X",
-   "last": 161.101,
-   "chg": 0.06,
+   "last": 161.128,
+   "chg": 0.07,
    "unit": "%",
    "asof": "2026-12-10",
-   "quote_time": "2026-12-10T10:35:53Z",
+   "quote_time": "2026-12-10T11:37:46Z",
    "intraday": true,
    "source": "Yahoo"
   }
  ],
  "headlines": [
+  {
+   "t": "2026-12-10T09:57:27Z",
+   "headline": "Japan deepens Middle East oil ties despite Iran war risks - Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNSEtkbUlQa2NseEFUNnJxNGhfWHlSMjMyampIZFp3d054dWxyX09kd1UzUnRfWlQybzRtTHQxX21Vc3pydkJodUhXVUhMbk9UTWtnR045ZE1VTnlvRXp5cUZkWjRpQ2V2X2RLM0R5Z2tEZkxIWUxKZXJTOEl4ZUdmZ1JRNmV2dXJLT2JTVDllbk1MbVdheUFsLUhoNi12SWFtZ2lGZF9uMlUxdGMyelE?oc=5",
+   "summary": "Japan deepens Middle East oil ties despite Iran war risks  Reuters"
+  },
   {
    "t": "2026-12-10T09:39:27Z",
    "headline": "Oil edges down on excess supply expectations - Reuters",
@@ -1126,6 +1133,13 @@
    "summary": "Most Gulf markets fall after Houthis attack Riyadh landmark  Reuters"
   },
   {
+   "t": "2026-12-09T15:39:39Z",
+   "headline": "Tanker owners steer windfall profits to fossil-fuel ships, not green vessels, executive says - Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNa0pPdHlZZ1QwcjYyVkdBMHVpNEcwSDFGclFjX1VpSEZzZ1pJb3JIOUJIeDZPano2RnE3ZWJtMjNKa3JIcnlWdmhwQWh5UlFpbEFad2dXVUJxcXlWVEJUaU54dFg0UzZqSVNaQnVHYTlGaXpzT3hHTnlZaHhOYWNUTTNveVRmejJteGRobGxqZ1RZR3VmM19yWkZKWXI5N2RaYkhWWUZKQ2FScHphLUtNOERKVHI3V2FDVWQtMEdVWXFJUQ?oc=5",
+   "summary": "Tanker owners steer windfall profits to fossil-fuel ships, not green vessels, executive says  Reuters"
+  },
+  {
    "t": "2026-12-09T15:02:52Z",
    "headline": "November home sales plunge nearly 15%, even as prices finally fall",
    "source": "CNBC",
@@ -1145,23 +1159,9 @@
    "source": "Reuters",
    "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPdDZnZV9vOHJ6R3l6NXlzZXIwU0dXd2xxRlJWb3MtUDcxWXp6Z1RXck9mUS1kZmJFbXlxcTQ1WDBCR2g4MWVLTEhLajd6aTlOLWd2dk5kZnd6dVdtZ0pDNkhpNk1IcE9pN1NHZ3JzdXJIZFotTnU2Sjk4c0NweTBRa1RkQzFiLXZrbkRoWkowSGs?oc=5",
    "summary": "Gold rises as dollar pauses ahead of Fed rate decision  Reuters"
-  },
-  {
-   "t": "2026-12-09T13:27:13Z",
-   "headline": "South Africa agrees $1 billion New Development Bank loan for passenger rail upgrades - Reuters",
-   "source": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQMmZDa21BbGF2WmJtOElCOEVidHdCV2c2N0N6aFdDSWdGdXFEYkpCT2I0TGpnZ05SVjJBUUtXYnA1Z1NvaDdkb3FfWE4tTjZnbFFjbE9MU3V5bVhnRUFuWHVSdlFDZF9GOC1XWHdnaEZOZU1ieVBzT3VUSFdibl9iU1VRQ2c2LXQyQlpVYk9OeDRnaUZjaEpiQU4tLWtseC1EeFJaQ2dXVXZVTGw5T2NXRm02dk9nT2xkWjlBQVZOMTNGYXFQQ3dF?oc=5",
-   "summary": "South Africa agrees $1 billion New Development Bank loan for passenger rail upgrades  Reuters"
-  },
-  {
-   "t": "2026-12-09T13:00:01Z",
-   "headline": "CNBC to launch new digital subscriptions and AI-powered investing tools on Jan. 11",
-   "source": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/09/cnbc-alpha-subscription-ai-investing-tools.html",
-   "summary": "CNBC's revamped offerings will give users access to on-air and digital reporting as well as AI-powered tools, including stock recommendations and a chatbot."
   }
  ],
- "headlines_dropped": 31,
+ "headlines_dropped": 28,
  "errors": {},
  "degraded": []
 }
