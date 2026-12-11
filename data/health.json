@@ -1,9 +1,9 @@
 {
- "generated_at": "2026-12-11T11:47:26Z",
- "session": "2026-12-10",
+ "generated_at": "2026-12-11T22:22:31Z",
+ "session": "2026-12-11",
  "status": "degraded",
  "degraded": [
-  "macro.json: core series busloans: stale"
+  "options_flow.json speaks for 2026-12-10, behind the 2026-12-11 session"
  ],
  "warnings": [],
  "steps": {
@@ -24,41 +24,43 @@
  "payloads": {
   "latest.json": {
    "present": true,
-   "bytes": 125962,
-   "generated_at": "2026-12-11T11:34:00Z",
+   "bytes": 126354,
+   "generated_at": "2026-12-11T22:09:53Z",
    "rows": 357,
-   "asof": "2026-12-10",
+   "asof": "2026-12-11",
    "errors": {
-    "lagging": []
+    "lagging": [
+     "MRAAF"
+    ]
    }
   },
   "technicals.json": {
    "present": true,
-   "bytes": 2103293,
-   "generated_at": "2026-12-11T11:34:14Z",
+   "bytes": 2107885,
+   "generated_at": "2026-12-11T22:10:11Z",
    "rows": 318,
-   "asof": "2026-12-10"
+   "asof": "2026-12-11"
   },
   "closes.json": {
    "present": true,
-   "bytes": 1923036,
-   "generated_at": "2026-12-11T11:34:17Z",
+   "bytes": 1923055,
+   "generated_at": "2026-12-11T22:10:14Z",
    "rows": 355,
-   "asof": "2026-12-10"
+   "asof": "2026-12-11"
   },
   "crowd.json": {
    "present": true,
-   "bytes": 49313,
-   "generated_at": "2026-12-11T11:34:16Z",
+   "bytes": 49302,
+   "generated_at": "2026-12-11T22:10:14Z",
    "rows": 355,
    "asof": "2026-12-11"
   },
   "rotation_members.json": {
    "present": true,
-   "bytes": 1541000,
-   "generated_at": "2026-12-11T11:43:31Z",
+   "bytes": 1542097,
+   "generated_at": "2026-12-11T22:18:24Z",
    "rows": 81,
-   "asof": "2026-12-10",
+   "asof": "2026-12-11",
    "errors": {
     "rows": [
      "COPX",
@@ -70,45 +72,45 @@
   },
   "rotation_phase.json": {
    "present": true,
-   "bytes": 397662,
-   "generated_at": "2026-12-11T11:43:37Z",
+   "bytes": 398706,
+   "generated_at": "2026-12-11T22:18:30Z",
    "rows": 81,
-   "asof": "2026-12-10"
+   "asof": "2026-12-11"
   },
   "rotation_corr.json": {
    "present": true,
-   "bytes": 454383,
-   "generated_at": "2026-12-11T11:43:38Z",
+   "bytes": 454319,
+   "generated_at": "2026-12-11T22:18:32Z",
    "rows": 86,
-   "asof": "2026-12-10"
+   "asof": "2026-12-11"
   },
   "rotation_fundamentals.json": {
    "present": true,
-   "bytes": 294372,
-   "generated_at": "2026-12-11T11:43:44Z",
+   "bytes": 294419,
+   "generated_at": "2026-12-11T22:18:35Z",
    "rows": 81,
-   "asof": "2026-12-10"
+   "asof": "2026-12-11"
   },
   "exhaustion.json": {
    "present": true,
-   "bytes": 275122,
-   "generated_at": "2026-12-11T11:44:19Z",
+   "bytes": 275012,
+   "generated_at": "2026-12-11T22:19:24Z",
    "rows": null,
-   "asof": "2026-12-10"
+   "asof": "2026-12-11"
   },
   "event_view.json": {
    "present": true,
-   "bytes": 7736,
-   "generated_at": "2026-12-11T11:44:19Z",
+   "bytes": 7735,
+   "generated_at": "2026-12-11T22:19:24Z",
    "rows": null,
-   "asof": "2026-12-10"
+   "asof": "2026-12-11"
   },
   "thesis_gauge.json": {
    "present": true,
-   "bytes": 98183,
-   "generated_at": "2026-12-11T11:34:16Z",
+   "bytes": 98185,
+   "generated_at": "2026-12-11T22:10:13Z",
    "rows": null,
-   "asof": "2026-12-10"
+   "asof": "2026-12-11"
   },
   "options_flow.json": {
    "present": true,
@@ -120,17 +122,17 @@
   },
   "earnings_dates.json": {
    "present": true,
-   "bytes": 13492,
-   "generated_at": "2026-12-10T22:22:46Z",
+   "bytes": 13491,
+   "generated_at": "2026-12-11T11:49:18Z",
    "rows": 140,
-   "asof": "2026-12-10"
+   "asof": "2026-12-11"
   },
   "earnings_detected.json": {
    "present": true,
-   "bytes": 1138,
-   "generated_at": "2026-12-10T22:22:46Z",
-   "rows": 1,
-   "asof": "2026-12-10",
+   "bytes": 760,
+   "generated_at": "2026-12-11T11:49:18Z",
+   "rows": 0,
+   "asof": "2026-12-11",
    "errors": {
     "edgar": 0,
     "overdue": 0
@@ -138,8 +140,8 @@
   },
   "overnight.json": {
    "present": true,
-   "bytes": 7253,
-   "generated_at": "2026-12-10T11:31:34Z",
+   "bytes": 7272,
+   "generated_at": "2026-12-11T11:31:31Z",
    "rows": 27,
    "errors": {
     "no_quote": []
@@ -147,9 +149,9 @@
   },
   "news.json": {
    "present": true,
-   "bytes": 936177,
-   "generated_at": "2026-12-10T11:31:35Z",
-   "rows": 211,
+   "bytes": 885257,
+   "generated_at": "2026-12-11T11:31:32Z",
+   "rows": 219,
    "errors": {
     "unavailable": 55,
     "of": 355
@@ -157,8 +159,8 @@
   },
   "intraday.json": {
    "present": true,
-   "bytes": 77446,
-   "generated_at": "2026-12-10T20:46:42.006821Z",
+   "bytes": 76970,
+   "generated_at": "2026-12-11T20:46:38.615434Z",
    "rows": 300
   },
   "insiders_12m.json": {
@@ -172,10 +174,10 @@
   },
   "home.json": {
    "present": true,
-   "bytes": 28016,
-   "generated_at": "2026-12-11T11:46:56Z",
+   "bytes": 26180,
+   "generated_at": "2026-12-11T22:22:06Z",
    "rows": null,
-   "asof": "2026-12-10",
+   "asof": "2026-12-11",
    "errors": {
     "degraded": [],
     "sections": []
@@ -183,18 +185,15 @@
   },
   "macro.json": {
    "present": true,
-   "bytes": 169800,
-   "generated_at": "2026-12-11T11:46:56Z",
+   "bytes": 169680,
+   "generated_at": "2026-12-11T22:22:06Z",
    "asof": "2026-12-11",
    "rows": 149,
    "errors": {
     "counts": {
-     "ok": 148,
-     "stale": 1
+     "ok": 149
     },
-    "not_ok": [
-     "busloans"
-    ]
+    "not_ok": []
    }
   },
   "intl_fx_weights.json": {
