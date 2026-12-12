@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-11T22:22:06Z",
+ "generated_at": "2026-12-12T12:04:55Z",
  "session": "2026-12-11",
  "market_state": "closed",
  "source": "Yahoo Finance via yfinance; index members from SPY/DIA (State Street) and QQQ (Invesco) daily files; 2-year yield from the US Treasury daily par yield curve; headlines from Finnhub market news",
@@ -97,7 +97,7 @@
     7065.27
    ],
    "stale": false,
-   "basis": "today"
+   "basis": "previous session"
   },
   {
    "key": "ndx",
@@ -190,7 +190,7 @@
     26301.58
    ],
    "stale": false,
-   "basis": "today"
+   "basis": "previous session"
   },
   {
    "key": "dow",
@@ -283,7 +283,7 @@
     48994.68
    ],
    "stale": false,
-   "basis": "today"
+   "basis": "previous session"
   },
   {
    "key": "rut",
@@ -376,7 +376,7 @@
     2646.58
    ],
    "stale": false,
-   "basis": "today"
+   "basis": "previous session"
   },
   {
    "key": "comp",
@@ -469,7 +469,7 @@
     23584.28
    ],
    "stale": false,
-   "basis": "today"
+   "basis": "previous session"
   },
   {
    "key": "sox",
@@ -562,7 +562,7 @@
     9159.58
    ],
    "stale": false,
-   "basis": "today"
+   "basis": "previous session"
   },
   {
    "key": "vix",
@@ -656,7 +656,7 @@
     23.56
    ],
    "stale": false,
-   "basis": "today"
+   "basis": "previous session"
   }
  ],
  "movers": {
@@ -731,7 +731,7 @@
      "last": 107.03
     }
    ],
-   "basis": "today"
+   "basis": "previous session"
   },
   "ndx": {
    "name": "Nasdaq 100",
@@ -804,7 +804,7 @@
      "last": 165.35
     }
    ],
-   "basis": "today"
+   "basis": "previous session"
   },
   "dow": {
    "name": "Dow Jones Industrials",
@@ -877,13 +877,13 @@
      "last": 268.85
     }
    ],
-   "basis": "today"
+   "basis": "previous session"
   }
  },
  "members_asof": {
-  "spx": "2026-12-09",
-  "ndx": "2026-12-09",
-  "dow": "2026-12-09"
+  "spx": "2026-12-10",
+  "ndx": "2026-12-10",
+  "dow": "2026-12-10"
  },
  "macro_strip": [
   {
@@ -927,7 +927,7 @@
    "name": "Dollar index",
    "sym": "DX-Y.NYB",
    "last": 105.493,
-   "chg": -0.17,
+   "chg": -0.01,
    "unit": "%",
    "asof": "2026-12-11",
    "quote_time": "2026-12-11T21:59:59Z",
@@ -938,8 +938,8 @@
    "key": "wti",
    "name": "WTI crude",
    "sym": "CL=F",
-   "last": 76.95,
-   "chg": -6.06,
+   "last": 77.2,
+   "chg": -5.75,
    "unit": "%",
    "asof": "2026-12-11",
    "quote_time": "2026-12-11T21:59:58Z",
@@ -950,8 +950,8 @@
    "key": "brent",
    "name": "Brent crude",
    "sym": "BZ=F",
-   "last": 82.74,
-   "chg": -6.16,
+   "last": 83.04,
+   "chg": -5.82,
    "unit": "%",
    "asof": "2026-12-11",
    "quote_time": "2026-12-11T21:59:33Z",
@@ -962,8 +962,8 @@
    "key": "gold",
    "name": "Gold",
    "sym": "GC=F",
-   "last": 3753.4,
-   "chg": 0.2,
+   "last": 3743.7,
+   "chg": -0.06,
    "unit": "%",
    "asof": "2026-12-11",
    "quote_time": "2026-12-11T21:59:55Z",
@@ -974,8 +974,8 @@
    "key": "copper",
    "name": "Copper",
    "sym": "HG=F",
-   "last": 5.489,
-   "chg": -1.13,
+   "last": 5.464,
+   "chg": -1.59,
    "unit": "%",
    "asof": "2026-12-11",
    "quote_time": "2026-12-11T21:59:58Z",
@@ -986,11 +986,11 @@
    "key": "btc",
    "name": "Bitcoin",
    "sym": "BTC-USD",
-   "last": 46638.0,
-   "chg": -0.51,
+   "last": 47663.0,
+   "chg": 1.55,
    "unit": "%",
-   "asof": "2026-12-11",
-   "quote_time": "2026-12-11T22:22:28Z",
+   "asof": "2026-12-12",
+   "quote_time": "2026-12-12T12:05:15Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -1002,7 +1002,7 @@
    "chg": 0.2,
    "unit": "%",
    "asof": "2026-12-11",
-   "quote_time": "2026-12-11T22:22:09Z",
+   "quote_time": "2026-12-11T22:29:09Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -1020,6 +1020,20 @@
   }
  ],
  "headlines": [
+  {
+   "t": "2026-12-12T01:16:40Z",
+   "headline": "Nasdaq, S&P 500 end higher with pause in tech selling, decline in oil - Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPRzJiWG9BSUExTUhDVHpHZDVkR05DYmk1TEppdVV4X01yb0FFMDVZSkQ0ME9kUGduUzZZX0o3dF80RUZTWmhMUGJOMTlabWJFM1kzQk9NTm9QN1NJb3kwVld4M0RudXd1X3ZnaXRFWnVfRmh0MjlIdGNzSlREWnRJWEl1RjIwUi1MYVlBQ0dOaXlpX3YzbEJpcTBJNzBOX3BCSUNEbUEwY0NuM053UG1R?oc=5",
+   "summary": "Nasdaq, S&P 500 end higher with pause in tech selling, decline in oil  Reuters"
+  },
+  {
+   "t": "2026-12-11T23:32:38Z",
+   "headline": "US stocks end mostly higher and bonds gain as oil drops - Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE15dE56NEt0ZENsY081YmJuaHhqdUlzQTFXaEg4Wmt6NWZOYzlSNklWWDM0NHVsblpsanp1aDNibDNUdnZDWFhDRmtyeDI0a21tdE9wc1lnZ3d3NTc5X25WckxmSnFxVUs4U1VwZ2dGblktWGZ2cFpyVktoTQ?oc=5",
+   "summary": "US stocks end mostly higher and bonds gain as oil drops  Reuters"
+  },
   {
    "t": "2026-12-11T19:50:59Z",
    "headline": "Iran announces second shutdown on Saturday to face gas shortages, flu spread - Reuters",
@@ -1042,25 +1056,11 @@
    "summary": "US Senate poised to pass spending bill to avert government shutdown  Reuters"
   },
   {
-   "t": "2026-12-11T17:28:47Z",
-   "headline": "Oil falls after US House vote to curb Iran war, Netanyahu ouster - Reuters",
-   "source": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPYzdESk9pZUNLZ0JCMVBVLTNXQ2VyOTBCdFFyUEdZRkZseV95S2U2UFhtTjhKelp5aDF1ejVjeXFEXzlhMTB2VEVnbkZweGQ5bDcxbWZYdm53UWQ1eGZPT1F4YjJQSmJiNHlnOWYtUm5yZDBaejRRSWlsT3ZqSWNiMDhPTGlQMTRKSGxwTHBTZDUzNXJpX2ZiUFRDY3M1UWI1eGYtdDRKS3l2S0Vsc1hiZ0xvaHA?oc=5",
-   "summary": "Oil falls after US House vote to curb Iran war, Netanyahu ouster  Reuters"
-  },
-  {
    "t": "2026-12-11T16:23:44Z",
    "headline": "Chicago Fed President Goolsbee worries that inflation is 'getting worse'",
    "source": "CNBC",
    "url": "https://www.cnbc.com/2026/12/11/chicago-fed-president-goolsbee-worries-that-inflation-is-getting-worse.html",
    "summary": "Goolsbee cited services inflation and items that are tied to the artificial intelligence buildout as worrying areas."
-  },
-  {
-   "t": "2026-12-11T16:23:03Z",
-   "headline": "US stocks bounce back as oil prices tumble - Reuters",
-   "source": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE15dE56NEt0ZENsY081YmJuaHhqdUlzQTFXaEg4Wmt6NWZOYzlSNklWWDM0NHVsblpsanp1aDNibDNUdnZDWFhDRmtyeDI0a21tdE9wc1lnZ3d3NTc5X25WckxmSnFxVUs4U1VwZ2dGblktWGZ2cFpyVktoTQ?oc=5",
-   "summary": "US stocks bounce back as oil prices tumble  Reuters"
   },
   {
    "t": "2026-12-11T16:07:17Z",
@@ -1077,70 +1077,21 @@
    "summary": "Russia oil output plunges as refinery production hits post-Soviet lows on Ukraine strikes  Reuters"
   },
   {
+   "t": "2026-12-11T12:55:26Z",
+   "headline": "US housing market to stay depressed as mortgage rates stick above 7% - Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNTWtHR1I1bEpxaFdsR3lLVjRTdVpKZWl4TzJYald1REpHYnFValBXTERSdXNoeUJHaHpSOHFQTGpnVlhMdDZJWHBsMHJvLWU4TUd4SG04UFppQW5YSkt3U0JZdDMwMmw2SEFLSjA2NUlXOTVPNXBmOG5IVzB3V1Y0ekRvay14VThnZ3VUSFhNOVBXRDJsa0FtWlNsSW1USkc0S0VqZW43NU1RZw?oc=5",
+   "summary": "US housing market to stay depressed as mortgage rates stick above 7%  Reuters"
+  },
+  {
    "t": "2026-12-11T12:14:57Z",
    "headline": "COMMENTARY: Weekend Reads: Iran oil sanctions buster, critical minerals gap, AI threat to GDP - Reuters",
    "source": "Reuters",
    "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxNbUF0bUpGTVpCUVNwNFk4eUhUT283NjJPUmVobGZoTXFOZktMalhLSTVrS3RyUHpuU2JBWG9tUzNqT2xsVTNaOUl0bTFIWUhlNmR6NVVmdHlWeXNsNTNCcm5fbWhsZld2TFV5YUJya1ZYZnVDN2xfWWYyXzVXVVFZVXhOUUdGQUhUWHBuTnpidmp4MEZuYWdxR0lGYmlQek95UWZwMHk0emxIVnlOUDd3V1NEeTU1Ym1hWHBuak8tU3ZUTVBBcGRBUm54UlozQ1FEYjlJYURIcV9wSGhG?oc=5",
    "summary": "COMMENTARY: Weekend Reads: Iran oil sanctions buster, critical minerals gap, AI threat to GDP  Reuters"
-  },
-  {
-   "t": "2026-12-11T12:00:01Z",
-   "headline": "Last-mile delivery companies gain ground as retailers diversify carriers",
-   "source": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/11/why-retailers-are-turning-to-more-last-mile-delivery-companies.html",
-   "summary": "The number of last-mile delivery companies has grown as more players have entered the market in a race to get packages to doorsteps as fast as possible."
-  },
-  {
-   "t": "2026-12-11T11:21:20Z",
-   "headline": "French PM rams another budget bill through parliament after surviving no-confidence votes - Reuters",
-   "source": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNZzJVTUpxZ2wxWk13MVNFallVb0JEaDFrUGJJMG9fTmM4VnJfdFRLYzZZd09xS3R0bUI5a3B4WmlzSjdkQk9CMk5uUS1BOU1EMk96dUE0b2xwQVBYa0VMSUlyYzVCWVlsN1pGRDNGUkRyck1sYVdsSERkdm1sZnRrSUVmNmx6aVVFa2JBdzR2OHB2eDFYWEl2MGdOQXN1RS1yRWdIRDFpbDF0eFN4RnkxcjFNQTRCMGtCdlMweVV1ZlFMbTg?oc=5",
-   "summary": "French PM rams another budget bill through parliament after surviving no-confidence votes  Reuters"
-  },
-  {
-   "t": "2026-12-11T10:04:40Z",
-   "headline": "Indian rupee gains on week as oil prices drop, AI worries draw foreign flows - Reuters",
-   "source": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPVmNpMlM4Nno4bGh4ZFlBYXlLWTdDeU05MHgwSDFuTlRSZTBRblZBdTZ3c0g2X1MtcjJuMm8zVlp0S1ItTXk3NlZTanEyY2ZyN1BUeDAwbEtVWDhwcU5WMURyUHk1cjI0dmV0UWtreXZnRkpFVDdvVm1pVG43VjQxVVR3NHVOSTVnY1RWTUduRmg5MW9VTjlncXYxUlRyTmtQOXY4VDl1aGFFV3YxeG4wR2dTYjNlRDZCeVRkM3VyeW9LR28?oc=5",
-   "summary": "Indian rupee gains on week as oil prices drop, AI worries draw foreign flows  Reuters"
-  },
-  {
-   "t": "2026-12-11T10:02:26Z",
-   "headline": "Dollar set for seventh consecutive weekly rise as investors sour on AI trade - Reuters",
-   "source": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOQXV1Q3Q2R3JNLUpITFdVN05OTFJNcHVkOXdpV2VFNVFQTi1tVzhRVjBMaTgza3RnT3NsT3dKelNwdDBfdGFWbjRSbkZuSV96UExVcEctWnE0YmExOUdQdjBaSDF1ZUo2MmlYQjU4QXN4OGRNWThLTEZ0cy1HNmR5Zzlvb0VoR3dzclUxZFRqeFE?oc=5",
-   "summary": "Dollar set for seventh consecutive weekly rise as investors sour on AI trade  Reuters"
-  },
-  {
-   "t": "2026-12-11T08:25:56Z",
-   "headline": "Sharp decline in China's oil consumption cements last year as demand peak, think tank says - Reuters",
-   "source": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNekVhdGE1dnNkeUNRVi1FR2dKUHJYR3h6eExENXAtaWJHV2lJLWl2dnJkbWt4Nm5Gd0dkWURZT0VRR0lVTWNVSDY2MlYwQmxUNXdFOWN4ei1XWGJKNVdRUkJSQ3RUSjlKWEhBbUFjMFFyMVFLQXpNT00yX0Jra096TTl4WVdCYVoyaWRaLXlCUEhnZnVrem00RWp4MUtYd0hvSmp4MnpoaF9pUG05RTNUcHVJWk1rVVlzQk4xLVhQV210RWFMTlFQQg?oc=5",
-   "summary": "Sharp decline in China's oil consumption cements last year as demand peak, think tank says  Reuters"
-  },
-  {
-   "t": "2026-12-11T05:21:34Z",
-   "headline": "South Africa offers US minerals deal, LNG buys to reset ties, FT reports - Reuters",
-   "source": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQanBiNGtiUGcwdU1rUlJ0aS1RVGpkbHotN0NIb1NCcS1xTk1OeHpXWkxaYUJNRG53ejZuUEFld1dCbk9Dek9HcjJYVjh3YlAtRkxQMERlVGdHQ28yRDZYLS1lb2ZwVmZrMVZNbW1DQzNhWm5lUjRMblZjRDJxeHZaVU5LeWFWTTlXX0o3OEo4OExHYm9EMTl1V1MtV1BzbmdMTEpwblNHRExHdjBiMTR3dTh5ZWJkNHNWWGNz?oc=5",
-   "summary": "South Africa offers US minerals deal, LNG buys to reset ties, FT reports  Reuters"
-  },
-  {
-   "t": "2026-12-10T23:00:59Z",
-   "headline": "Stocks sell off with AI shares, bonds get safe-haven bid - Reuters",
-   "source": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1PbVRRbzZDZXZrUXNNOVNteFhjMDZlejdqMFREclFDS3V4cGtyQjVSWXlIVUJLVlk1Sk10MmRYZFVsV0hCX0VGR2VSbWQ2WDVZbmVfZVd0ZGdwOHVOWVNTVVVVRTdRSEFqN2o0OGxQTHpUUzBUellvZmZVaw?oc=5",
-   "summary": "Stocks sell off with AI shares, bonds get safe-haven bid  Reuters"
-  },
-  {
-   "t": "2026-12-10T22:32:00Z",
-   "headline": "FTSE 100 ends lower as financial, commodity-linked stocks drag - Reuters",
-   "source": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNMXJtd2VNSE82Qnd1WUpaX2wxdTR6ZG9nNlBkVmU0azNJWHdqalQ4LW9kbVJSamtjazltRUtWd3Q5Q3F6eDBfZDFBYTVCakI1OXZ0TFVjbkhwTDdzUVlVajE1eE9WekVBYU02b1hOVG9uanRINGlfLUpBSWlqUkVTRGFMaHZuQWpqVy1PVUc4Q0l1LVk?oc=5",
-   "summary": "FTSE 100 ends lower as financial, commodity-linked stocks drag  Reuters"
   }
  ],
- "headlines_dropped": 31,
+ "headlines_dropped": 19,
  "errors": {},
  "degraded": []
 }
