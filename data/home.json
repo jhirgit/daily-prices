@@ -1,10 +1,10 @@
 {
- "generated_at": "2026-12-12T12:04:55Z",
+ "generated_at": "2026-12-14T11:37:29Z",
  "session": "2026-12-11",
- "market_state": "closed",
+ "market_state": "pre",
  "source": "Yahoo Finance via yfinance; index members from SPY/DIA (State Street) and QQQ (Invesco) daily files; 2-year yield from the US Treasury daily par yield curve; headlines from Finnhub market news",
  "note": "Index levels and member prices are Yahoo Finance quotes, delayed up to about 15 minutes (index feeds vary). chg_pct is the last price against the previous session's official close. session is the US session the figures belong to: before the 09:30 ET open, on weekends and on holidays it is the last completed session. Movers rank each index's members (from the tracking fund's daily file, dated in members_asof) by today's percent change; a member with no quote is counted in members but not in priced; under 90 percent priced, no top or bottom list is published; a move over 35 percent that a second quote does not confirm within 2 points is dropped. Yields change in percentage points (pp), everything else in percent; the 2-year is the Treasury's end-of-day par yield, dated in its asof. Futures, FX and bitcoin are the last trade (quote_time) against Yahoo's previous close or settle. basis says which day a figure describes: 'today' or 'previous session' (pre-market, weekends, holidays). movers asof is the session close, or while open the index's own last-quote time from the same pass. Headlines keep wire and financial-press sources and headlines naming a macro or market subject; headlines_dropped counts the rest. next_refresh is the next scheduled pass (nominal slot; it usually lands 5 to 20 minutes later).",
- "next_refresh": "2026-12-14T11:30:00Z",
+ "next_refresh": "2026-12-14T14:03:00Z",
  "indices": [
   {
    "key": "spx",
@@ -201,7 +201,7 @@
    "chg_pct": -0.31,
    "day_low": 48968.95,
    "day_high": 49501.76,
-   "quote_time": "2026-12-11T21:40:00Z",
+   "quote_time": "2026-12-11T21:40:01Z",
    "spark": [
     49220.4,
     49192.83,
@@ -573,7 +573,7 @@
    "chg_pct": -11.36,
    "day_low": 22.68,
    "day_high": 27.95,
-   "quote_time": "2026-12-11T21:15:01Z",
+   "quote_time": "2026-12-14T11:22:46Z",
    "spark": [
     25.18,
     25.84,
@@ -881,9 +881,9 @@
   }
  },
  "members_asof": {
-  "spx": "2026-12-10",
+  "spx": "2026-12-11",
   "ndx": "2026-12-10",
-  "dow": "2026-12-10"
+  "dow": "2026-12-11"
  },
  "macro_strip": [
   {
@@ -926,11 +926,11 @@
    "key": "dxy",
    "name": "Dollar index",
    "sym": "DX-Y.NYB",
-   "last": 105.493,
-   "chg": -0.01,
+   "last": 105.779,
+   "chg": 0.26,
    "unit": "%",
-   "asof": "2026-12-11",
-   "quote_time": "2026-12-11T21:59:59Z",
+   "asof": "2026-12-14",
+   "quote_time": "2026-12-14T11:27:47Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -938,11 +938,11 @@
    "key": "wti",
    "name": "WTI crude",
    "sym": "CL=F",
-   "last": 77.2,
-   "chg": -5.75,
+   "last": 78.24,
+   "chg": 1.35,
    "unit": "%",
-   "asof": "2026-12-11",
-   "quote_time": "2026-12-11T21:59:58Z",
+   "asof": "2026-12-14",
+   "quote_time": "2026-12-14T11:27:46Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -950,11 +950,11 @@
    "key": "brent",
    "name": "Brent crude",
    "sym": "BZ=F",
-   "last": 83.04,
-   "chg": -5.82,
+   "last": 85.82,
+   "chg": 1.24,
    "unit": "%",
-   "asof": "2026-12-11",
-   "quote_time": "2026-12-11T21:59:33Z",
+   "asof": "2026-12-14",
+   "quote_time": "2026-12-14T11:27:42Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -962,11 +962,11 @@
    "key": "gold",
    "name": "Gold",
    "sym": "GC=F",
-   "last": 3743.7,
-   "chg": -0.06,
+   "last": 3708.3,
+   "chg": -0.95,
    "unit": "%",
-   "asof": "2026-12-11",
-   "quote_time": "2026-12-11T21:59:55Z",
+   "asof": "2026-12-14",
+   "quote_time": "2026-12-14T11:27:30Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -974,11 +974,11 @@
    "key": "copper",
    "name": "Copper",
    "sym": "HG=F",
-   "last": 5.464,
-   "chg": -1.59,
+   "last": 5.384,
+   "chg": -1.46,
    "unit": "%",
-   "asof": "2026-12-11",
-   "quote_time": "2026-12-11T21:59:58Z",
+   "asof": "2026-12-14",
+   "quote_time": "2026-12-14T11:27:38Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -986,11 +986,11 @@
    "key": "btc",
    "name": "Bitcoin",
    "sym": "BTC-USD",
-   "last": 47663.0,
-   "chg": 1.55,
+   "last": 46812.0,
+   "chg": -1.62,
    "unit": "%",
-   "asof": "2026-12-12",
-   "quote_time": "2026-12-12T12:05:15Z",
+   "asof": "2026-12-14",
+   "quote_time": "2026-12-14T11:37:44Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -998,11 +998,11 @@
    "key": "eurusd",
    "name": "EUR/USD",
    "sym": "EURUSD=X",
-   "last": 1.0791,
-   "chg": 0.2,
+   "last": 1.0761,
+   "chg": -0.28,
    "unit": "%",
-   "asof": "2026-12-11",
-   "quote_time": "2026-12-11T22:29:09Z",
+   "asof": "2026-12-14",
+   "quote_time": "2026-12-14T11:37:43Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -1010,88 +1010,137 @@
    "key": "usdjpy",
    "name": "USD/JPY",
    "sym": "JPY=X",
-   "last": 161.37,
-   "chg": -0.09,
+   "last": 161.951,
+   "chg": 0.36,
    "unit": "%",
-   "asof": "2026-12-11",
-   "quote_time": "2026-12-11T21:59:47Z",
+   "asof": "2026-12-14",
+   "quote_time": "2026-12-14T11:37:47Z",
    "intraday": true,
    "source": "Yahoo"
   }
  ],
  "headlines": [
   {
-   "t": "2026-12-12T01:16:40Z",
-   "headline": "Nasdaq, S&P 500 end higher with pause in tech selling, decline in oil - Reuters",
+   "t": "2026-12-14T10:45:09Z",
+   "headline": "Oil rebounds from 4-month lows on continued attacks in Middle East - Reuters",
    "source": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPRzJiWG9BSUExTUhDVHpHZDVkR05DYmk1TEppdVV4X01yb0FFMDVZSkQ0ME9kUGduUzZZX0o3dF80RUZTWmhMUGJOMTlabWJFM1kzQk9NTm9QN1NJb3kwVld4M0RudXd1X3ZnaXRFWnVfRmh0MjlIdGNzSlREWnRJWEl1RjIwUi1MYVlBQ0dOaXlpX3YzbEJpcTBJNzBOX3BCSUNEbUEwY0NuM053UG1R?oc=5",
-   "summary": "Nasdaq, S&P 500 end higher with pause in tech selling, decline in oil  Reuters"
+   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNcFlmTG1pZkViOENRS1BubGd1S1d2RkRFNm5sbFdYRTdhSVI1Q0RwbHJ1SkZVUGJ4T1luZnFVbkdoWUMtdXdIR3kxbndIM1dPMjd3MjFQOFR2LXpBUFRMekFqckxGNUNydGZtRkFrVW1DNHplbHJvOHZGU2VWREtwZDBzY2ZQT2pSdnBmY3JUTWcwQThIZTE4Z0l1WXAyWnBDMkRlZzlrZ3A?oc=5",
+   "summary": "Oil rebounds from 4-month lows on continued attacks in Middle East  Reuters"
   },
   {
-   "t": "2026-12-11T23:32:38Z",
-   "headline": "US stocks end mostly higher and bonds gain as oil drops - Reuters",
+   "t": "2026-12-14T08:17:56Z",
+   "headline": "Trump says he may veto defense spending bill if it restricts military action in Iran - Reuters",
    "source": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE15dE56NEt0ZENsY081YmJuaHhqdUlzQTFXaEg4Wmt6NWZOYzlSNklWWDM0NHVsblpsanp1aDNibDNUdnZDWFhDRmtyeDI0a21tdE9wc1lnZ3d3NTc5X25WckxmSnFxVUs4U1VwZ2dGblktWGZ2cFpyVktoTQ?oc=5",
-   "summary": "US stocks end mostly higher and bonds gain as oil drops  Reuters"
+   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQdV9aMzRoVFdzSjJRQWtaQm5mUjd4Wm00SVJXYU1aZm1tU21JTkI3UzdVR2pHN2ZyYXgzbXI2dFhidEdoVGo4ekozd2d5Z3k1cERmN3RrQXJVNVlKX0d3QTRUejRpQk5SQ3h5X0pScHBxS1lSX000c1EzWDFBbGVsNDdXei1kNWs2U0YtclNNcmp5SG9sRDUwOGhTYXphQWdRenhXOHZRaER1X1FzQzE0VmdrcVRMNFd0SmtvUWxB?oc=5",
+   "summary": "Trump says he may veto defense spending bill if it restricts military action in Iran  Reuters"
   },
   {
-   "t": "2026-12-11T19:50:59Z",
-   "headline": "Iran announces second shutdown on Saturday to face gas shortages, flu spread - Reuters",
+   "t": "2026-12-14T07:56:55Z",
+   "headline": "EU to postpone lifting sanctions on Venezuela's Rodriguez at Spain's request, Kallas says - Reuters",
    "source": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNR3Y2eDhuNzlja2ItRnFuZ2thS0k4cnJXMmZhX3h6YThjVUdQN1QyN3BTaUR0ZkR4el92MldBeHhYRFRTaGpOMWtiZDZuQlJyWDFfemYyR3c4SnhUd2dwdGt4MDVCMGxtMWVnUUdXTU1MYktKMnYxVnhFYk1Jc21WYWpxdU9yYmc2WG1CLXp0OGlnWGdYN2xjcXVTMTNEVEV0dTktNGljTUkwVWFaaGR6MVZlRnUyd29nYUVhTV9LTXA?oc=5",
-   "summary": "Iran announces second shutdown on Saturday to face gas shortages, flu spread  Reuters"
+   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQNnhzaHM2U040S29EWTc3NzdSb3lGampYNEpCLTdsOFBYM0VNSF83RU55TGNETXpMUDJFa0VVTEppWVRQM1hFR0ZvMk13a21UbTFnMi1pNElROW55SkNoQjdodlJ5V0hUc3NvcG9ZZVIzTVFJRVduTEdvZy1PczUxY1Y1Sy0wdUoyRDBEZzBicElBYXRwanZCblplc3NFUTNBOXZZcWVkMmIzR1VwUVNLNUVrSFRHcjgtb3VHd1ZONFkyNHJOaEt3?oc=5",
+   "summary": "EU to postpone lifting sanctions on Venezuela's Rodriguez at Spain's request, Kallas says  Reuters"
   },
   {
-   "t": "2026-12-11T18:52:51Z",
-   "headline": "U.S. naval blockade against Iran could trigger escalation as Tehran runs out of oil revenue",
+   "t": "2026-12-14T07:23:21Z",
+   "headline": "Bank of England set to raise rates again to tackle Iran war inflation risks - Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxNZEdiZUlfZ0tEOTNlWHh0UEpqeW9fMWNjY2ozMDRvcGl2dV9selFLdEI4cUtubV9nc1hyZkJLREllV19VQ2UxazIyODk5RTlSWGNVbVpJNXVscXBuc0RDZzZjbWlLQjFrdS1ZOUpJMHEwMGFtVTFaUmVHMUpLVjh6VmRUNWhBLS1zS1E1WFduSzFyTjBBM2JDUHhMUmY1dTNHQndlWFpkMzFiLTdrZXZ4VkctV1B4eTIwM0ltVUVKdTViMDJ4N3llNHFBcXp2N0NMdm5zeEtTWHJMeWZIdXRsUQ?oc=5",
+   "summary": "Bank of England set to raise rates again to tackle Iran war inflation risks  Reuters"
+  },
+  {
+   "t": "2026-12-14T07:13:43Z",
+   "headline": "Pro-Hezbollah protesters block roads near Lebanon's Central Bank as rallies expand - Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOQ2pyWG40WFlSODFkX01kM1J5VFFoUlA1SFozMjhoTXQxMVpuMGpaUUdFVjZ6WXVtOTYtYW1iZ09VZXNkeGhwejNHSUk4M2xFQzhfSTFhZEJqQ2x1aV9sRnVNczdCNlNkTUxpQU50V1M5aktXalc2dlpUY1dDYTl1ZUJoR3RrY2g0dEtFS0NrS2ZOZE5JeVNHZ1BOMWJCdzVjWFhZYlZSdDhYMEVtZmZmdHFLZ0YxZ05YVUZBSXF5aEhzcVRWWXpxU2FKdkI?oc=5",
+   "summary": "Pro-Hezbollah protesters block roads near Lebanon's Central Bank as rallies expand  Reuters"
+  },
+  {
+   "t": "2026-12-14T07:06:05Z",
+   "headline": "COMMENTARY: Gulf oil exports stall as Iran expands tanker strike range - Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQSTMwMmgtM3Z6cmZaUlFQVWJ0UVNkT0NhVlE4VUlZUi1seWdNcTNLb0xlLThkaklPby1NZS0yMjhkQjluU0dQLTZXeTEtU1kwdU41dC12a0Z5STdHdVFJM0dURVotVmNMekozZXJDQjhwUWVZSklJMjQ4LUFSaGZfLVlIMnh3NnhlR1ZhdldvbDV6YTBfcjBQOVlvLXJwNlJONjJ2cEFSb1RxWm93RUhDUUpZS0lsMkY3dXZHU3pZOEhnZw?oc=5",
+   "summary": "COMMENTARY: Gulf oil exports stall as Iran expands tanker strike range  Reuters"
+  },
+  {
+   "t": "2026-12-14T05:54:28Z",
+   "headline": "Dollar advances as traders await slew of key central bank decisions - Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPM1ZuUGYwSEtEc3d3RUtreXp1YmpsSEZWYzUxT0p2azQ2Sm5PVWdZR3pPUmlOR3ZZMVJORGF4N3BfZXBQTWVrRmo3Zk1xeEVYQTF1WTlzTTA5WXFSYzdpLU9xUnJLTXVSUWlaUF9ObHZwVlZndm9LTDlXTmFrTlVuS1o0X3dscGZ1OEk5c1NPRHVuT29qN1ZFT1dUNkx2VkVaT1ZEOTd4SGdEdlE?oc=5",
+   "summary": "Dollar advances as traders await slew of key central bank decisions  Reuters"
+  },
+  {
+   "t": "2026-12-14T05:43:24Z",
+   "headline": "Morning Bid: Fistful of central banks shoot it out with Nvidia - Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1WTERCZlVWSnFsMHlPVnYtaTVUZnhlaXd3TlFaaGtYcDR5Wmg1Y0lBRXZUSTJiLUVGYlUtQU9XOW1UalRYMDVHamRuSlpvdTNJYlllNVFpcW5tME1DY2dKam5PdF82VGdzanhBSDMwRmNJQ2M4aExRVTNpZHdrSVU?oc=5",
+   "summary": "Morning Bid: Fistful of central banks shoot it out with Nvidia  Reuters"
+  },
+  {
+   "t": "2026-12-14T05:32:53Z",
+   "headline": "China's Xi says EU's trade diversification push should not mean excluding China - Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPeFpoUlQ5VVNnY1U3aVhEdDVpOEVSZlBfLWRVeURZTlZobzVsNVdYNF9CbWd5YndQVlFKY0pzT0FYQTVDWkJOS1g1b3dpR05YSzFxcFQxTW1iMFltNi1pZEZraXRoSkpVcTRqT2RYbkVFVEY4MUZFZnlSZVFCNGpLb0NtVWpQdnhPQ05SVmNyOGUwaG9fQnJERA?oc=5",
+   "summary": "China's Xi says EU's trade diversification push should not mean excluding China  Reuters"
+  },
+  {
+   "t": "2026-12-14T05:13:03Z",
+   "headline": "COMMENTARY: Asia's fuel imports remain soft. Is weak demand replacing supply concerns? - Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxOT1lkQ1FlSk9VTlZ5Tjh3bEdOWFJIMTRoc1d4aWFXUmZFMTJtMFhtcFN5VFEwOWFRTk4yMWUxang0WmY2SHJOSjZOdVYwd2dVdlZZMklWa3NuTWFTdC00UWJLSUNOTUlBUUs2MGxjRThiQW9oa05hZ1ZDNTNodFNGWko0bVlfX3VtLVNoZldIcmd1NkVUZG5tcHB2RThGSE5sdWFtQ2V1VktFYWx4YlBGbjNyck9fSWJ2cEtwS0s4VTh1V1RjOXYxckg2TnFIem5raGdvdHVkRQ?oc=5",
+   "summary": "COMMENTARY: Asia's fuel imports remain soft. Is weak demand replacing supply concerns?  Reuters"
+  },
+  {
+   "t": "2026-12-14T04:03:17Z",
+   "headline": "Gold slips on Fed rate-hike fears; inflation data in focus - Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNSXRObjVLaVl3djVRaFFNb2tlNm1ZM0hCNF9QN05aRVo4dk9FRGJlSmw2c3JqVUpuQzNzRUJyLVBmb3hTZzA4WkxqWEhDS0pOZjJoZXhJRU9SbDNaTVRwYjU1dUFnTEpobWl1WGtsWnJITEx1d1kweDBoSlFyanJTa0NYdGcyRUdteWZtNW1WMTdKcTBOenc?oc=5",
+   "summary": "Gold slips on Fed rate-hike fears; inflation data in focus  Reuters"
+  },
+  {
+   "t": "2026-12-14T01:32:38Z",
+   "headline": "Exxon to approve major LNG plants in Mozambique, Papua New Guinea, FT reports - Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNWmkyUHRaVWU4UkVYVHBVVkhHTVJObjlLcTdZR253MVh6RTluWkhpdGt1VXZCakNNWmxHWDBnWmJpME12S0N5QWVDOTN6NVFwbjBXbWhHQ29MdzhUSVJkMi1QM0RYdnF6a0g4RmlGeGVoNzBseHlwYnIzSHEzdjNPNjFmQ083Tjlfb3pxeVBGaW1uU1hHNU9MQmRDNnhISHJiblpfVkFORGllMHc4enQzUGs1bktVbU5keTRNd1N3?oc=5",
+   "summary": "Exxon to approve major LNG plants in Mozambique, Papua New Guinea, FT reports  Reuters"
+  },
+  {
+   "t": "2026-12-14T01:27:21Z",
+   "headline": "Iran says mines hit five tankers in Strait of Hormuz, US denies any ships hit - Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNLVVUTDR5ckRsMlczQTJzTlY4RGItVEo5Zm5CeUdfUVViN2hzU2xjbEgxbUN6U2RmbDlUMW5FS0ZrQ2VLZ1lWTFVDeTRhUlNteF9tQmdzZ1hKZTc4b1FNM1JtQTRlTkVUUkVxaDRpTWQwV2pFdTBES3YzbGFiSS1GZ2ZfV01pOWJOMHpMZnpDYkZ1M1U1ejZ1a0VRN2EyTWdKSVFINngzc0pNdw?oc=5",
+   "summary": "Iran says mines hit five tankers in Strait of Hormuz, US denies any ships hit  Reuters"
+  },
+  {
+   "t": "2026-12-14T00:53:22Z",
+   "headline": "Asia stocks bounce, eyes on central banks and Nvidia - Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOclhuUzRMVU9qQk41RV9OOFFBb3kzbGhtQnZ5UlA5RVR3ZUZrc2FGRmNRUkVLTVZheDAxSWczU19rUEdnYUtjQ1RjbmozZkhoM1BPY1QtX0lUTGgtT0xsaTJuY29mZUJUYWV6dEFBdF85VDRtVWlZQTdLZnJoUUlNT1lpRQ?oc=5",
+   "summary": "Asia stocks bounce, eyes on central banks and Nvidia  Reuters"
+  },
+  {
+   "t": "2026-12-13T17:48:47Z",
+   "headline": "Lee Majors, star of TV's 'Six Million Dollar Man' and 'Fall Guy,' dies at 87 - Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQX2loMTd2RDJhdy12TXZlWml2SUlnVnZ0WXBmVE1HcHNwMUhoWDVrak5pZmNHb3dhaFhGX2ZRQ191V2prZ19aWG1BbWxpaXRwSFFvYnJyTFI5VFB0c0FaYUROSzZEajlLbkVSbjA5WnhSRi1nQklUM05mMmF2R3k5WlR1SEhycTFXZlZZTmZyM2hJREk4Q0JidVpiaHEzNWo4bl9CY2ZR?oc=5",
+   "summary": "Lee Majors, star of TV's 'Six Million Dollar Man' and 'Fall Guy,' dies at 87  Reuters"
+  },
+  {
+   "t": "2026-12-13T13:37:55Z",
+   "headline": "Hedge funds gave an early hint about the rapid repricing of risk in the 2026 stock market",
    "source": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/11/iran-oil-trump-blockade-strait-hormuz.html",
-   "summary": "A major military escalation in the Middle East would erase oil supply forecasts that have pushed crude prices lower."
+   "url": "https://www.cnbc.com/2026/12/13/hedge-funds-stock-market-selling.html",
+   "summary": "Heavy days of stock selling and high market volatility have led some investing experts to take a closer look at mass hedge fund moves as a swing factor."
   },
   {
-   "t": "2026-12-11T17:41:43Z",
-   "headline": "US Senate poised to pass spending bill to avert government shutdown - Reuters",
-   "source": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPVk4yNTRGY0Nxdjc3SWxaLUx2RDNqZGZoTERYZEpoN2k1TjRWd1daZ3YwS3lGdWtFVjdva2I0TVVSUThqN0hWUmQzYnkzblRfVENtZVVjMjVZc2UwQnBRcndEUWtEX1hoTVlXcy11SGpJSFo0TGpyWnVCcVh2UnFrSERjV3V4dzdVVGZIbnoxUFVGZjhTbVBla084aE5kNk1NVW9pQUctUWY2cDc3U1NmM1pIR0w?oc=5",
-   "summary": "US Senate poised to pass spending bill to avert government shutdown  Reuters"
-  },
-  {
-   "t": "2026-12-11T16:23:44Z",
-   "headline": "Chicago Fed President Goolsbee worries that inflation is 'getting worse'",
+   "t": "2026-12-13T13:00:01Z",
+   "headline": "AI is changing how shoppers find gifts this holiday season",
    "source": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/11/chicago-fed-president-goolsbee-worries-that-inflation-is-getting-worse.html",
-   "summary": "Goolsbee cited services inflation and items that are tied to the artificial intelligence buildout as worrying areas."
-  },
-  {
-   "t": "2026-12-11T16:07:17Z",
-   "headline": "U.S. hemp THC restrictions take effect after shoppers rush to stock up",
-   "source": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/11/federal-hemp-thc-limits-take-effect.html",
-   "summary": "The restrictions threaten an industry for hemp-based THC products that grew rapidly in recent years."
-  },
-  {
-   "t": "2026-12-11T14:36:52Z",
-   "headline": "Russia oil output plunges as refinery production hits post-Soviet lows on Ukraine strikes - Reuters",
-   "source": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOaW9jVTVoQmpzdzZORmprMUcwNGJJNEppQ3BFRng1Y01pQjZoYXdsckx1U2xqYWc5U3ZlcXVlaGZtc2RiOVl5eVlTc2dsNW1KR09hZEQ4Wl9wVmZSMEY5X2dTbmNnQzAxbEtrdVpaLTNuaDZ0OEliU2RCNWEyTVhueXlLcERneTNGSm9ENmNQa3VDeGVsUUdmOVZtZWdMTkg5T1BiMFF3cXdabFp6dU1FeXdjWl9BRmtOV1NBSTR2b0s?oc=5",
-   "summary": "Russia oil output plunges as refinery production hits post-Soviet lows on Ukraine strikes  Reuters"
-  },
-  {
-   "t": "2026-12-11T12:55:26Z",
-   "headline": "US housing market to stay depressed as mortgage rates stick above 7% - Reuters",
-   "source": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNTWtHR1I1bEpxaFdsR3lLVjRTdVpKZWl4TzJYald1REpHYnFValBXTERSdXNoeUJHaHpSOHFQTGpnVlhMdDZJWHBsMHJvLWU4TUd4SG04UFppQW5YSkt3U0JZdDMwMmw2SEFLSjA2NUlXOTVPNXBmOG5IVzB3V1Y0ekRvay14VThnZ3VUSFhNOVBXRDJsa0FtWlNsSW1USkc0S0VqZW43NU1RZw?oc=5",
-   "summary": "US housing market to stay depressed as mortgage rates stick above 7%  Reuters"
-  },
-  {
-   "t": "2026-12-11T12:14:57Z",
-   "headline": "COMMENTARY: Weekend Reads: Iran oil sanctions buster, critical minerals gap, AI threat to GDP - Reuters",
-   "source": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxNbUF0bUpGTVpCUVNwNFk4eUhUT283NjJPUmVobGZoTXFOZktMalhLSTVrS3RyUHpuU2JBWG9tUzNqT2xsVTNaOUl0bTFIWUhlNmR6NVVmdHlWeXNsNTNCcm5fbWhsZld2TFV5YUJya1ZYZnVDN2xfWWYyXzVXVVFZVXhOUUdGQUhUWHBuTnpidmp4MEZuYWdxR0lGYmlQek95UWZwMHk0emxIVnlOUDd3V1NEeTU1Ym1hWHBuak8tU3ZUTVBBcGRBUm54UlozQ1FEYjlJYURIcV9wSGhG?oc=5",
-   "summary": "COMMENTARY: Weekend Reads: Iran oil sanctions buster, critical minerals gap, AI threat to GDP  Reuters"
+   "url": "https://www.cnbc.com/2026/12/13/ai-shopping-product-discovery-holiday-retail.html",
+   "summary": "As more consumers shop using artificial intelligence, it's changing the way they're interacting with retailers and their products."
   }
  ],
- "headlines_dropped": 19,
+ "headlines_dropped": 32,
  "errors": {},
  "degraded": []
 }
