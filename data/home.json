@@ -1,10 +1,10 @@
 {
- "generated_at": "2026-12-15T11:36:55Z",
+ "generated_at": "2026-12-15T14:18:30Z",
  "session": "2026-12-14",
  "market_state": "pre",
  "source": "Yahoo Finance via yfinance; index members from SPY/DIA (State Street) and QQQ (Invesco) daily files; 2-year yield from the US Treasury daily par yield curve; headlines from Finnhub market news",
  "note": "Index levels and member prices are Yahoo Finance quotes, delayed up to about 15 minutes (index feeds vary). chg_pct is the last price against the previous session's official close. session is the US session the figures belong to: before the 09:30 ET open, on weekends and on holidays it is the last completed session. Movers rank each index's members (from the tracking fund's daily file, dated in members_asof) by today's percent change; a member with no quote is counted in members but not in priced; under 90 percent priced, no top or bottom list is published; a move over 35 percent that a second quote does not confirm within 2 points is dropped. Yields change in percentage points (pp), everything else in percent; the 2-year is the Treasury's end-of-day par yield, dated in its asof. Futures, FX and bitcoin are the last trade (quote_time) against Yahoo's previous close or settle. basis says which day a figure describes: 'today' or 'previous session' (pre-market, weekends, holidays). movers asof is the session close, or while open the index's own last-quote time from the same pass. Headlines keep wire and financial-press sources and headlines naming a macro or market subject; headlines_dropped counts the rest. next_refresh is the next scheduled pass (nominal slot; it usually lands 5 to 20 minutes later).",
- "next_refresh": "2026-12-15T14:03:00Z",
+ "next_refresh": "2026-12-15T14:33:00Z",
  "indices": [
   {
    "key": "spx",
@@ -573,7 +573,7 @@
    "chg_pct": 5.85,
    "day_low": 21.97,
    "day_high": 25.3,
-   "quote_time": "2026-12-15T11:22:16Z",
+   "quote_time": "2026-12-15T14:03:46Z",
    "spark": [
     22.76,
     22.49,
@@ -902,11 +902,11 @@
    "key": "us10y",
    "name": "10-year Treasury yield",
    "sym": "^TNX",
-   "last": 4.859,
-   "chg": -0.024,
+   "last": 4.867,
+   "chg": 0.008,
    "unit": "pp",
-   "asof": "2026-12-14",
-   "quote_time": "2026-12-14T19:59:52Z",
+   "asof": "2026-12-15",
+   "quote_time": "2026-12-15T14:03:44Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -914,11 +914,11 @@
    "key": "us30y",
    "name": "30-year Treasury yield",
    "sym": "^TYX",
-   "last": 5.242,
-   "chg": -0.025,
+   "last": 5.252,
+   "chg": 0.01,
    "unit": "pp",
-   "asof": "2026-12-14",
-   "quote_time": "2026-12-14T19:59:52Z",
+   "asof": "2026-12-15",
+   "quote_time": "2026-12-15T14:03:44Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -926,11 +926,11 @@
    "key": "dxy",
    "name": "Dollar index",
    "sym": "DX-Y.NYB",
-   "last": 105.995,
-   "chg": 0.07,
+   "last": 106.01,
+   "chg": 0.09,
    "unit": "%",
    "asof": "2026-12-15",
-   "quote_time": "2026-12-15T11:27:16Z",
+   "quote_time": "2026-12-15T14:08:48Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -938,11 +938,11 @@
    "key": "wti",
    "name": "WTI crude",
    "sym": "CL=F",
-   "last": 77.11,
-   "chg": -0.53,
+   "last": 76.87,
+   "chg": -0.84,
    "unit": "%",
    "asof": "2026-12-15",
-   "quote_time": "2026-12-15T11:27:16Z",
+   "quote_time": "2026-12-15T14:08:48Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -954,7 +954,7 @@
    "chg": -0.79,
    "unit": "%",
    "asof": "2026-12-15",
-   "quote_time": "2026-12-15T11:26:57Z",
+   "quote_time": "2026-12-15T14:08:26Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -962,11 +962,11 @@
    "key": "gold",
    "name": "Gold",
    "sym": "GC=F",
-   "last": 3717.9,
-   "chg": 0.77,
+   "last": 3701.5,
+   "chg": 0.32,
    "unit": "%",
    "asof": "2026-12-15",
-   "quote_time": "2026-12-15T11:27:07Z",
+   "quote_time": "2026-12-15T14:08:50Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -974,11 +974,11 @@
    "key": "copper",
    "name": "Copper",
    "sym": "HG=F",
-   "last": 5.2965,
-   "chg": -0.23,
+   "last": 5.261,
+   "chg": -0.89,
    "unit": "%",
    "asof": "2026-12-15",
-   "quote_time": "2026-12-15T11:26:25Z",
+   "quote_time": "2026-12-15T14:08:46Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -986,11 +986,11 @@
    "key": "btc",
    "name": "Bitcoin",
    "sym": "BTC-USD",
-   "last": 45359.0,
-   "chg": -0.74,
+   "last": 45356.0,
+   "chg": -0.75,
    "unit": "%",
    "asof": "2026-12-15",
-   "quote_time": "2026-12-15T11:37:14Z",
+   "quote_time": "2026-12-15T14:18:44Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -998,11 +998,11 @@
    "key": "eurusd",
    "name": "EUR/USD",
    "sym": "EURUSD=X",
-   "last": 1.0738,
-   "chg": -0.08,
+   "last": 1.074,
+   "chg": -0.07,
    "unit": "%",
    "asof": "2026-12-15",
-   "quote_time": "2026-12-15T11:36:42Z",
+   "quote_time": "2026-12-15T14:18:41Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -1010,16 +1010,72 @@
    "key": "usdjpy",
    "name": "USD/JPY",
    "sym": "JPY=X",
-   "last": 161.924,
-   "chg": 0.13,
+   "last": 162.039,
+   "chg": 0.2,
    "unit": "%",
    "asof": "2026-12-15",
-   "quote_time": "2026-12-15T11:37:16Z",
+   "quote_time": "2026-12-15T14:18:49Z",
    "intraday": true,
    "source": "Yahoo"
   }
  ],
  "headlines": [
+  {
+   "t": "2026-12-15T13:30:01Z",
+   "headline": "GM promotes product chief Anderson, president Reuss amid Barra succession speculation",
+   "source": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/15/gm-sterling-anderson-president-mark-reuss-vice-chair.html",
+   "summary": "General Motors on Tuesday named Sterling Anderson to succeed Mark Reuss as president. Reuss will become vice chair. Both moves are effective Jan. 11."
+  },
+  {
+   "t": "2026-12-15T12:25:25Z",
+   "headline": "Gold gains 1% as US yields ease ahead of inflation data - Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQdjlDZGVwQXNYcTZPSVZkSldjRnhHclgtQ3FJOWJTTjdkUndZU1NDdUZ3SUxkUXNmUnREM0VlWjU5M1ctV3lRWDRtcldLMm5PSmVCVnhETTItZlFBTGx0b3ByYzU1WHRzZldCRlhva2tlMUZyRFh0QktjaWwtY0dSS1Jmdm9VclFnWE13Nm1uRDNaUnFh?oc=5",
+   "summary": "Gold gains 1% as US yields ease ahead of inflation data  Reuters"
+  },
+  {
+   "t": "2026-12-15T12:24:43Z",
+   "headline": "Santoli: How the stock market lost its mojo instead of getting a normal year-end bid",
+   "source": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/15/santoli-how-stock-market-lost-mojo.html",
+   "summary": "Why everything in the stock market eventually ends up in a boring place... and inevitably so will AI."
+  },
+  {
+   "t": "2026-12-15T12:13:43Z",
+   "headline": "Pfizer unveils soft 2027 forecast, expecting $5 billion hit from patent expirations",
+   "source": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/15/pfizer-2027-earnings-guidance.html",
+   "summary": "The company specifically cited a $5 billion year-over-year revenue hit next year from the loss of exclusivity of certain older products."
+  },
+  {
+   "t": "2026-12-15T12:00:01Z",
+   "headline": "Apple starts shipping first U.S.-made Mac minis from Houston",
+   "source": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/15/apple-starts-shipping-first-us-made-mac-minis-from-houston.html",
+   "summary": "Apple is starting to ship Mac minis from its Houston factory, after brining some production of the computers to the U.S. early this year."
+  },
+  {
+   "t": "2026-12-15T11:53:11Z",
+   "headline": "No contact with 50 miners trapped in India coal mine over 40 hours after blast - Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOOXVBZnVaRXBhNzFlWHlhc01GQy15LVdRX2tEdDhEZERBM0w2Vm5ENlFNNTY4OHlTWlFEWXhXOTcwSm93WlRNZWhnUVIxTU1hT2hzUXNfSkR2WEhuZzUzYTEteWJTaVVUZmNrRlNqU2sxdURqcjUwOFRYdkFBWDhGanVOSE1oWkxwMVJBYXlBdWRHMTFvaFRENkxQUDNWRmQ4XzAyeG85YlhSZW9rOVB1SA?oc=5",
+   "summary": "No contact with 50 miners trapped in India coal mine over 40 hours after blast  Reuters"
+  },
+  {
+   "t": "2026-12-15T09:33:45Z",
+   "headline": "LNG tanker hit in Strait of Hormuz, Iran says two tankers struck naval mines - Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxORWl1N0M2VkUxQVdnNVY0cWt2bjZXUjRXTDhwM25FTmRaaWVWQmVaTHNTdWpzQjdMM0ZnRTdfYVg4SlgtZ3ZmdHMxRVltQm03dGlNdEtqLVRwdF83V0hpbklXZ2NGYnU0NGtWdDhUcmFPMVNSOFhuTkozbWtPR3Noc1k4c2hlclZxWkVsZFBYX1h5WmRrdTdnejB5RlN0QkNCVUl6ZFpKdFcxbm1KX1FvUjY0WFljcFU4ZVYxcEJqcXI?oc=5",
+   "summary": "LNG tanker hit in Strait of Hormuz, Iran says two tankers struck naval mines  Reuters"
+  },
+  {
+   "t": "2026-12-15T09:28:01Z",
+   "headline": "Oil prices edge lower on surplus concerns, even as Saudi Arabia cuts output - Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQQThWa2w2VEJsZ1RtUHE5SzY1cGdTMlJvZXJXUDJUVlltYWg0RV9wajJNTG1LV2NUWXUwQ0hXRk80blJucko4bUNaVUdxZ3d1ckd3RUR2Ty1QUjN1TE1QbkFEWGNtcnppcnVOMVZ6dnBBSlhvaHhNSDYtTWFnRWhPOU1aMlNFcWpCaEVfSFNNSW04SmtMQ25MQm9BaU41RGJWMU9BSEp4b2ZITkli?oc=5",
+   "summary": "Oil prices edge lower on surplus concerns, even as Saudi Arabia cuts output  Reuters"
+  },
   {
    "t": "2026-12-15T09:12:38Z",
    "headline": "UK job market softens ahead of BoE decision, data worries resurface - Reuters",
@@ -1033,6 +1089,13 @@
    "source": "Reuters",
    "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNNHlBOGJSVk1PRVZRcW04NUJfdlBKVExNWHIxNXVZZ29vMjd0cGhGVzJTcUptZ0ZNWS1vMlNENTAyV25ZUzFoY2UzU1RQYi1GcjM2eWpoU2twaVo2VEdHRXVKSk85MmZvUjlVOVJCSXJwRHlaUFU1ZU5jQ0lDTmtFaF9PYUlQVFluUjROQ1FCcmw5V3dORDJNMUJYMmd4YnRCMXJMNzBLR3AzUkxBRlZ3?oc=5",
    "summary": "Berlin's economic reform drive stalls as pressure from far right rises  Reuters"
+  },
+  {
+   "t": "2026-12-14T20:29:23Z",
+   "headline": "Oil steady, near 4-month lows on forecasts of oil surplus - Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNcFlmTG1pZkViOENRS1BubGd1S1d2RkRFNm5sbFdYRTdhSVI1Q0RwbHJ1SkZVUGJ4T1luZnFVbkdoWUMtdXdIR3kxbndIM1dPMjd3MjFQOFR2LXpBUFRMekFqckxGNUNydGZtRkFrVW1DNHplbHJvOHZGU2VWREtwZDBzY2ZQT2pSdnBmY3JUTWcwQThIZTE4Z0l1WXAyWnBDMkRlZzlrZ3A?oc=5",
+   "summary": "Oil steady, near 4-month lows on forecasts of oil surplus  Reuters"
   },
   {
    "t": "2026-12-14T19:36:26Z",
@@ -1082,65 +1145,9 @@
    "source": "Reuters",
    "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQdmxKZTlFX0w5cHpFejMtRnZjSGlDazF6X1E3Rkl2bF9WQ0hpYmk3Z0c3X1NYaUJMU0h4Z3F3U0lFQmthNm5rNXh3b0dTblU3S1FnekpsU0NSeUhPM1VwYUVMQzd0ZDQtSGNmWmhiTG9BdXNoUV9YenJZZ28zU3BzQ1ZSRHA3TzB5WndaV0lDdzZ4NUd3UUZXa1FmWVE0M1dHaXc?oc=5",
    "summary": "Fed's Musalem tells CNBC that interest rates need to rise  Reuters"
-  },
-  {
-   "t": "2026-12-14T14:01:20Z",
-   "headline": "Should you add gold to your portfolio in 2027?",
-   "source": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/14/should-you-invest-in-gold-in-2027.html",
-   "summary": "A strong dollar and higher interest rates can weigh on gold prices. Here’s what investors should consider before adding gold to their portfolios."
-  },
-  {
-   "t": "2026-12-14T14:00:44Z",
-   "headline": "St. Louis Fed President Musalem sees 'a few more' rate hikes to control inflation",
-   "source": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/14/fed-alberto-musalem-interest-rate-hikes-inflation.html",
-   "summary": "Musalem spoke Monday to CNBC and voiced a hawkish tone on inflation."
-  },
-  {
-   "t": "2026-12-14T13:19:17Z",
-   "headline": "Pro-Hezbollah protesters block roads near Lebanon's central bank as rallies spread - Reuters",
-   "source": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOQ2pyWG40WFlSODFkX01kM1J5VFFoUlA1SFozMjhoTXQxMVpuMGpaUUdFVjZ6WXVtOTYtYW1iZ09VZXNkeGhwejNHSUk4M2xFQzhfSTFhZEJqQ2x1aV9sRnVNczdCNlNkTUxpQU50V1M5aktXalc2dlpUY1dDYTl1ZUJoR3RrY2g0dEtFS0NrS2ZOZE5JeVNHZ1BOMWJCdzVjWFhZYlZSdDhYMEVtZmZmdHFLZ0YxZ05YVUZBSXF5aEhzcVRWWXpxU2FKdkI?oc=5",
-   "summary": "Pro-Hezbollah protesters block roads near Lebanon's central bank as rallies spread  Reuters"
-  },
-  {
-   "t": "2026-12-14T13:14:07Z",
-   "headline": "AI is not making hedge funds better investors, but allowing them to cut back-office staff, Goldman finds",
-   "source": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/14/goldman-sachs-hedge-funds-generative-ai-survey.html",
-   "summary": "Goldman Sachs found hedge funds mainly adopt generative AI for efficiency. About half of managers surveyed in November used it to broaden research coverage."
-  },
-  {
-   "t": "2026-12-14T12:23:09Z",
-   "headline": "Sterling dips as Bank of England comes into focus - Reuters",
-   "source": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPMVczNmJCTWt6UzMySzBjMmhNeXZ5a09SM0NLWE5YbTd4dUthMGw5S2djSFVvaGNZM0RPejdWZDVsUFgtZ0RzUXdYY3lPbjdtVmpwbjh1eHBkODJ3a3FtZ2xsQmdmZFgxMTFVLWU3emZROGY0ejlaeE5jZ3lUWEhRZXBoX0U3VlRrRW9YSUo3cV81UQ?oc=5",
-   "summary": "Sterling dips as Bank of England comes into focus  Reuters"
-  },
-  {
-   "t": "2026-12-14T12:14:24Z",
-   "headline": "EU adopts sanctions against Iran over French supermarket cyber attack - Reuters",
-   "source": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNS19EMFVONXJNR1RDcU50bWdDRjJEMTdjbnBhU084SFEtUzFLbnNJcUhDaHkyMlViVXUyazNfa2U4TVNBTjJtMEhSOHpENldtX3VBTDNIYWlaMHdrcEViUk9WMkoxT1FOU25aR1pXelh1QUl1VEMwcl96OUVFT1k2TDB4ZUMtb3RBR1ZDQmJSc0h4NHhfMHNtdVhjTzZxaDNDb19NZS1ROGpZUk9GVGdsSkUxNzIyM1JpbEh0OGdSckI?oc=5",
-   "summary": "EU adopts sanctions against Iran over French supermarket cyber attack  Reuters"
-  },
-  {
-   "t": "2026-12-14T12:10:47Z",
-   "headline": "India's inflation stays above tolerance band, backing RBI’s steep rate hike - Reuters",
-   "source": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQNzhiUHVDYjc5QXhaUUt1Z3FWN2hFWEJnVVlOWDdycFluN05weEdadmNlNDM0X3F0SXpjTWI4Y3I1N0ZTZi1zWUhCV1JQTjNmVloxY1VmdFNQX0hGQnJ1U2R6NDh5YWRKUGdvSjYwN1FoRGp3cU9VeS1raDRaNHk1c3JDZzdvSUdHMWZDNHo0bldLWkFBQXp3?oc=5",
-   "summary": "India's inflation stays above tolerance band, backing RBI’s steep rate hike  Reuters"
-  },
-  {
-   "t": "2026-12-14T11:57:02Z",
-   "headline": "Rio Tinto bets $4 billion on copper growth despite AI jitters",
-   "source": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/14/rio-tinto-copper-investment-ai-data-centers-simon-trott.html",
-   "summary": "Rio Tinto plans to invest an extra $4 billion in copper projects as CEO Simon Trott sees opportunity in data center demand despite the AI sell-off."
   }
  ],
- "headlines_dropped": 31,
+ "headlines_dropped": 24,
  "errors": {},
  "degraded": []
 }
