@@ -1,21 +1,21 @@
 {
- "generated_at": "2026-12-16T19:47:48Z",
+ "generated_at": "2026-12-16T20:18:03Z",
  "session": "2026-12-16",
  "market_state": "open",
  "source": "Yahoo Finance via yfinance; index members from SPY/DIA (State Street) and QQQ (Invesco) daily files; 2-year yield from the US Treasury daily par yield curve; headlines from Finnhub market news",
  "note": "Index levels and member prices are Yahoo Finance quotes, delayed up to about 15 minutes (index feeds vary). chg_pct is the last price against the previous session's official close. session is the US session the figures belong to: before the 09:30 ET open, on weekends and on holidays it is the last completed session. Movers rank each index's members (from the tracking fund's daily file, dated in members_asof) by today's percent change; a member with no quote is counted in members but not in priced; under 90 percent priced, no top or bottom list is published; a move over 35 percent that a second quote does not confirm within 2 points is dropped. Yields change in percentage points (pp), everything else in percent; the 2-year is the Treasury's end-of-day par yield, dated in its asof. Futures, FX and bitcoin are the last trade (quote_time) against Yahoo's previous close or settle. basis says which day a figure describes: 'today' or 'previous session' (pre-market, weekends, holidays). movers asof is the session close, or while open the index's own last-quote time from the same pass. Headlines keep wire and financial-press sources and headlines naming a macro or market subject; headlines_dropped counts the rest. next_refresh is the next scheduled pass (nominal slot; it usually lands 5 to 20 minutes later).",
- "next_refresh": "2026-12-16T20:03:00Z",
+ "next_refresh": "2026-12-16T20:33:00Z",
  "indices": [
   {
    "key": "spx",
    "name": "S&P 500",
    "sym": "^GSPC",
-   "last": 6970.32,
+   "last": 6990.19,
    "prev_close": 6893.46,
-   "chg_pct": 1.11,
+   "chg_pct": 1.4,
    "day_low": 6885.91,
    "day_high": 6993.77,
-   "quote_time": "2026-12-16T19:48:19Z",
+   "quote_time": "2026-12-16T20:18:28Z",
    "spark": [
     6928.26,
     6929.05,
@@ -80,7 +80,13 @@
     6980.93,
     6975.78,
     6971.13,
-    6970.14
+    6975.52,
+    6974.35,
+    6984.5,
+    6987.55,
+    6983.61,
+    6984.02,
+    6990.44
    ],
    "stale": false,
    "basis": "today"
@@ -89,12 +95,12 @@
    "key": "ndx",
    "name": "Nasdaq 100",
    "sym": "^NDX",
-   "last": 26224.65,
+   "last": 26337.71,
    "prev_close": 25728.48,
-   "chg_pct": 1.93,
+   "chg_pct": 2.37,
    "day_low": 25786.48,
-   "day_high": 26320.36,
-   "quote_time": "2026-12-16T19:48:17Z",
+   "day_high": 26337.71,
+   "quote_time": "2026-12-16T20:18:26Z",
    "spark": [
     26110.77,
     26102.83,
@@ -159,7 +165,13 @@
     26266.58,
     26243.88,
     26227.97,
-    26225.03
+    26256.25,
+    26243.92,
+    26290.57,
+    26312.24,
+    26287.84,
+    26302.21,
+    26339.08
    ],
    "stale": false,
    "basis": "today"
@@ -168,12 +180,12 @@
    "key": "dow",
    "name": "Dow Jones Industrials",
    "sym": "^DJI",
-   "last": 47953.16,
+   "last": 48051.86,
    "prev_close": 47713.51,
-   "chg_pct": 0.5,
+   "chg_pct": 0.71,
    "day_low": 47513.97,
    "day_high": 48094.78,
-   "quote_time": "2026-12-16T19:48:19Z",
+   "quote_time": "2026-12-16T20:18:28Z",
    "spark": [
     47622.45,
     47717.01,
@@ -238,7 +250,13 @@
     48004.45,
     47974.24,
     47947.87,
-    47945.59
+    47976.03,
+    47975.0,
+    48034.31,
+    48046.94,
+    48026.18,
+    48026.53,
+    48047.4
    ],
    "stale": false,
    "basis": "today"
@@ -247,12 +265,12 @@
    "key": "rut",
    "name": "Russell 2000",
    "sym": "^RUT",
-   "last": 2608.64,
+   "last": 2611.01,
    "prev_close": 2585.55,
-   "chg_pct": 0.89,
+   "chg_pct": 0.98,
    "day_low": 2576.3,
-   "day_high": 2609.97,
-   "quote_time": "2026-12-16T19:33:15Z",
+   "day_high": 2611.54,
+   "quote_time": "2026-12-16T20:03:25Z",
    "spark": [
     2587.61,
     2591.68,
@@ -314,7 +332,13 @@
     2607.78,
     2608.0,
     2608.63,
-    2608.79
+    2608.65,
+    2607.99,
+    2607.35,
+    2608.73,
+    2608.33,
+    2611.25,
+    2611.3
    ],
    "stale": false,
    "basis": "today"
@@ -323,12 +347,12 @@
    "key": "comp",
    "name": "Nasdaq Composite",
    "sym": "^IXIC",
-   "last": 23443.24,
+   "last": 23523.12,
    "prev_close": 23106.43,
-   "chg_pct": 1.46,
+   "chg_pct": 1.8,
    "day_low": 23045.12,
-   "day_high": 23527.02,
-   "quote_time": "2026-12-16T19:48:19Z",
+   "day_high": 23532.36,
+   "quote_time": "2026-12-16T20:18:25Z",
    "spark": [
     23339.28,
     23333.67,
@@ -393,7 +417,13 @@
     23475.01,
     23457.13,
     23443.3,
-    23444.87
+    23469.13,
+    23458.49,
+    23496.91,
+    23514.3,
+    23497.42,
+    23499.34,
+    23523.86
    ],
    "stale": false,
    "basis": "today"
@@ -402,12 +432,12 @@
    "key": "sox",
    "name": "PHLX Semiconductor",
    "sym": "^SOX",
-   "last": 9330.3,
+   "last": 9416.02,
    "prev_close": 8840.19,
-   "chg_pct": 5.54,
+   "chg_pct": 6.51,
    "day_low": 9061.21,
-   "day_high": 9374.28,
-   "quote_time": "2026-12-16T19:48:18Z",
+   "day_high": 9416.05,
+   "quote_time": "2026-12-16T20:18:28Z",
    "spark": [
     9308.88,
     9296.12,
@@ -472,7 +502,13 @@
     9346.34,
     9340.57,
     9327.46,
-    9333.83
+    9351.79,
+    9345.91,
+    9364.27,
+    9388.19,
+    9361.92,
+    9381.16,
+    9419.4
    ],
    "stale": false,
    "basis": "today"
@@ -481,12 +517,12 @@
    "key": "vix",
    "name": "VIX",
    "sym": "^VIX",
-   "last": 23.53,
+   "last": 23.38,
    "prev_close": 25.4,
-   "chg_pct": -7.36,
-   "day_low": 23.34,
+   "chg_pct": -7.95,
+   "day_low": 23.29,
    "day_high": 25.36,
-   "quote_time": "2026-12-16T19:33:16Z",
+   "quote_time": "2026-12-16T20:03:16Z",
    "spark": [
     24.44,
     24.28,
@@ -548,7 +584,13 @@
     23.5,
     23.49,
     23.47,
-    23.51
+    23.5,
+    23.56,
+    23.58,
+    23.5,
+    23.45,
+    23.33,
+    23.37
    ],
    "stale": false,
    "basis": "today"
@@ -559,71 +601,71 @@
    "name": "S&P 500",
    "members": 503,
    "priced": 503,
-   "asof": "2026-12-16T19:48:19Z",
-   "adv": 319,
-   "dec": 180,
+   "asof": "2026-12-16T20:18:28Z",
+   "adv": 331,
+   "dec": 169,
    "top": [
     {
      "t": "JBL",
      "name": "Jabil",
-     "chg_pct": 18.93,
-     "last": 282.52
+     "chg_pct": 19.48,
+     "last": 283.84
     },
     {
      "t": "CIEN",
      "name": "Ciena",
-     "chg_pct": 12.36,
-     "last": 276.16
+     "chg_pct": 12.95,
+     "last": 277.63
     },
     {
      "t": "SNDK",
      "name": "Sandisk",
-     "chg_pct": 10.46,
-     "last": 90.85
+     "chg_pct": 12.04,
+     "last": 92.15
     },
     {
      "t": "P",
      "name": "Everpure",
-     "chg_pct": 10.19,
-     "last": 119.32
+     "chg_pct": 11.96,
+     "last": 121.24
     },
     {
      "t": "STX",
      "name": "Seagate Technology Holdings",
-     "chg_pct": 9.58,
-     "last": 559.63
+     "chg_pct": 11.08,
+     "last": 567.27
     }
    ],
    "bottom": [
     {
      "t": "LVS",
      "name": "Las Vegas Sands",
-     "chg_pct": -5.66,
-     "last": 34.4
-    },
-    {
-     "t": "COIN",
-     "name": "Coinbase Global",
-     "chg_pct": -4.41,
-     "last": 86.32
+     "chg_pct": -6.03,
+     "last": 34.26
     },
     {
      "t": "ACN",
      "name": "Accenture",
-     "chg_pct": -4.12,
-     "last": 218.39
+     "chg_pct": -4.1,
+     "last": 218.43
+    },
+    {
+     "t": "PFE",
+     "name": "Pfizer",
+     "chg_pct": -3.97,
+     "last": 25.53
     },
     {
      "t": "LYB",
      "name": "Lyondellbasell Indu",
-     "chg_pct": -3.97,
-     "last": 44.58
+     "chg_pct": -3.88,
+     "last": 44.62
     },
     {
-     "t": "CMG",
-     "name": "Chipotle Mexican Grill",
-     "chg_pct": -3.83,
-     "last": 35.68
+     "t": "COIN",
+     "name": "Coinbase Global",
+     "chg_pct": -3.62,
+     "last": 87.03
     }
    ],
    "basis": "today"
@@ -632,71 +674,71 @@
    "name": "Nasdaq 100",
    "members": 101,
    "priced": 101,
-   "asof": "2026-12-16T19:48:17Z",
-   "adv": 70,
-   "dec": 31,
+   "asof": "2026-12-16T20:18:26Z",
+   "adv": 75,
+   "dec": 26,
    "top": [
     {
      "t": "CRWV",
      "name": "CoreWeave",
-     "chg_pct": 11.23,
-     "last": 45.87
+     "chg_pct": 12.89,
+     "last": 46.56
     },
     {
      "t": "SNDK",
      "name": "Sandisk",
-     "chg_pct": 10.46,
-     "last": 90.85
-    },
-    {
-     "t": "STX",
-     "name": "Seagate Technology Holdings",
-     "chg_pct": 9.58,
-     "last": 559.63
-    },
-    {
-     "t": "WDC",
-     "name": "Western Digital",
-     "chg_pct": 9.43,
-     "last": 342.71
+     "chg_pct": 12.04,
+     "last": 92.15
     },
     {
      "t": "ALAB",
      "name": "Astera Labs",
-     "chg_pct": 9.2,
-     "last": 205.09
+     "chg_pct": 11.2,
+     "last": 208.84
+    },
+    {
+     "t": "STX",
+     "name": "Seagate Technology Holdings",
+     "chg_pct": 11.08,
+     "last": 567.27
+    },
+    {
+     "t": "WDC",
+     "name": "Western Digital",
+     "chg_pct": 10.77,
+     "last": 346.9
     }
    ],
    "bottom": [
     {
      "t": "MSTR",
      "name": "Strategy",
-     "chg_pct": -6.29,
-     "last": 53.19
+     "chg_pct": -5.23,
+     "last": 53.79
     },
     {
      "t": "RKLB",
      "name": "Rocket Lab",
-     "chg_pct": -4.59,
-     "last": 54.4
+     "chg_pct": -4.52,
+     "last": 54.44
     },
     {
      "t": "TTWO",
      "name": "Take-Two Interactive Software",
-     "chg_pct": -2.54,
-     "last": 202.4
+     "chg_pct": -2.58,
+     "last": 202.32
+    },
+    {
+     "t": "SBUX",
+     "name": "Starbucks",
+     "chg_pct": -1.61,
+     "last": 101.24
     },
     {
      "t": "SHOP",
      "name": "Shopify",
-     "chg_pct": -1.76,
-     "last": 165.55
-    },
-    {
-     "t": "CMCSA",
-     "name": "Comcast",
-     "chg_pct": -1.34,
-     "last": 25.44
+     "chg_pct": -1.55,
+     "last": 165.91
     }
    ],
    "basis": "today"
@@ -705,71 +747,71 @@
    "name": "Dow Jones Industrials",
    "members": 30,
    "priced": 30,
-   "asof": "2026-12-16T19:48:19Z",
-   "adv": 15,
-   "dec": 14,
+   "asof": "2026-12-16T20:18:28Z",
+   "adv": 16,
+   "dec": 13,
    "top": [
     {
      "t": "NVDA",
      "name": "Nvidia",
-     "chg_pct": 2.68,
-     "last": 122.42
-    },
-    {
-     "t": "GS",
-     "name": "Goldman Sachs Group",
-     "chg_pct": 2.38,
-     "last": 792.2
+     "chg_pct": 3.25,
+     "last": 123.1
     },
     {
      "t": "CAT",
      "name": "Caterpillar",
-     "chg_pct": 2.29,
-     "last": 540.58
+     "chg_pct": 3.01,
+     "last": 544.42
+    },
+    {
+     "t": "GS",
+     "name": "Goldman Sachs Group",
+     "chg_pct": 2.81,
+     "last": 795.52
     },
     {
      "t": "CSCO",
      "name": "Cisco Systems",
-     "chg_pct": 1.64,
-     "last": 120.38
+     "chg_pct": 1.95,
+     "last": 120.75
     },
     {
      "t": "IBM",
      "name": "Intl Business Machines",
-     "chg_pct": 1.5,
-     "last": 269.63
+     "chg_pct": 1.44,
+     "last": 269.47
     }
    ],
    "bottom": [
     {
      "t": "DIS",
      "name": "Walt Disney",
-     "chg_pct": -2.88,
-     "last": 125.99
+     "chg_pct": -2.59,
+     "last": 126.36
     },
     {
      "t": "CRM",
      "name": "Salesforce",
-     "chg_pct": -2.45,
-     "last": 157.16
+     "chg_pct": -2.1,
+     "last": 157.71
+    },
+    {
+     "t": "NKE",
+     "name": "Nike",
+     "chg_pct": -0.99,
+     "last": 33.47
     },
     {
      "t": "MRK",
      "name": "Merck",
-     "chg_pct": -0.77,
-     "last": 134.89
+     "chg_pct": -0.87,
+     "last": 134.76
     },
     {
      "t": "MCD",
      "name": "Mcdonald's",
-     "chg_pct": -0.75,
-     "last": 280.59
-    },
-    {
-     "t": "HON",
-     "name": "Honeywell International",
-     "chg_pct": -0.7,
-     "last": 215.76
+     "chg_pct": -0.72,
+     "last": 280.68
     }
    ],
    "basis": "today"
@@ -797,11 +839,11 @@
    "key": "us10y",
    "name": "10-year Treasury yield",
    "sym": "^TNX",
-   "last": 4.891,
-   "chg": 0.052,
+   "last": 4.895,
+   "chg": 0.056,
    "unit": "pp",
    "asof": "2026-12-16",
-   "quote_time": "2026-12-16T19:33:15Z",
+   "quote_time": "2026-12-16T19:59:55Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -809,11 +851,11 @@
    "key": "us30y",
    "name": "30-year Treasury yield",
    "sym": "^TYX",
-   "last": 5.291,
-   "chg": 0.048,
+   "last": 5.298,
+   "chg": 0.055,
    "unit": "pp",
    "asof": "2026-12-16",
-   "quote_time": "2026-12-16T19:33:15Z",
+   "quote_time": "2026-12-16T19:59:55Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -821,11 +863,11 @@
    "key": "dxy",
    "name": "Dollar index",
    "sym": "DX-Y.NYB",
-   "last": 106.614,
-   "chg": 0.84,
+   "last": 106.601,
+   "chg": 0.64,
    "unit": "%",
    "asof": "2026-12-16",
-   "quote_time": "2026-12-16T19:38:16Z",
+   "quote_time": "2026-12-16T20:08:27Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -833,11 +875,11 @@
    "key": "wti",
    "name": "WTI crude",
    "sym": "CL=F",
-   "last": 78.44,
-   "chg": 3.1,
+   "last": 78.82,
+   "chg": 3.6,
    "unit": "%",
    "asof": "2026-12-16",
-   "quote_time": "2026-12-16T19:38:17Z",
+   "quote_time": "2026-12-16T20:08:25Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -845,11 +887,11 @@
    "key": "brent",
    "name": "Brent crude",
    "sym": "BZ=F",
-   "last": 84.69,
-   "chg": 3.56,
+   "last": 85.03,
+   "chg": 3.97,
    "unit": "%",
    "asof": "2026-12-16",
-   "quote_time": "2026-12-16T19:38:16Z",
+   "quote_time": "2026-12-16T20:07:56Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -857,11 +899,11 @@
    "key": "gold",
    "name": "Gold",
    "sym": "GC=F",
-   "last": 3659.2,
-   "chg": -2.11,
+   "last": 3666.7,
+   "chg": -1.91,
    "unit": "%",
    "asof": "2026-12-16",
-   "quote_time": "2026-12-16T19:38:07Z",
+   "quote_time": "2026-12-16T20:08:28Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -869,11 +911,11 @@
    "key": "copper",
    "name": "Copper",
    "sym": "HG=F",
-   "last": 5.328,
-   "chg": 0.24,
+   "last": 5.336,
+   "chg": 0.39,
    "unit": "%",
    "asof": "2026-12-16",
-   "quote_time": "2026-12-16T19:38:07Z",
+   "quote_time": "2026-12-16T20:08:15Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -881,11 +923,11 @@
    "key": "btc",
    "name": "Bitcoin",
    "sym": "BTC-USD",
-   "last": 43593.0,
-   "chg": -1.46,
+   "last": 43757.0,
+   "chg": -1.09,
    "unit": "%",
    "asof": "2026-12-16",
-   "quote_time": "2026-12-16T19:48:18Z",
+   "quote_time": "2026-12-16T20:18:27Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -893,11 +935,11 @@
    "key": "eurusd",
    "name": "EUR/USD",
    "sym": "EURUSD=X",
-   "last": 1.0668,
-   "chg": -0.92,
+   "last": 1.0669,
+   "chg": -0.91,
    "unit": "%",
    "asof": "2026-12-16",
-   "quote_time": "2026-12-16T19:47:43Z",
+   "quote_time": "2026-12-16T20:17:44Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -905,16 +947,23 @@
    "key": "usdjpy",
    "name": "USD/JPY",
    "sym": "JPY=X",
-   "last": 162.24,
-   "chg": 0.29,
+   "last": 162.216,
+   "chg": 0.28,
    "unit": "%",
    "asof": "2026-12-16",
-   "quote_time": "2026-12-16T19:48:20Z",
+   "quote_time": "2026-12-16T20:18:30Z",
    "intraday": true,
    "source": "Yahoo"
   }
  ],
  "headlines": [
+  {
+   "t": "2026-12-16T19:41:14Z",
+   "headline": "Two oil tankers hit by drones near Iraq's Basra port, third targeted further offshore, sources say - Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNLTRKeWxZenBHZDVzMmVqeVBXYlVfcllqUkJOVnF4bDBRcFY3Vy1yQ1BPSjlXN1lSVmp6OGU4cTNtVGtaN0hnZGswczU3UEtnTmlDLWV2MzdoS1c2OUJFc3F0bTNCLVJzdGlNOFRiYURrWVRLbFhXRjdkOUJPLVpKSU9nZC01VjZ6VUtIeElHbmlBc01yWTVyNjFvcVZERV8yNGZ1V3h3MUJaRDdVQm5STmU1OVUwbmZxUjJpN0h0SQ?oc=5",
+   "summary": "Two oil tankers hit by drones near Iraq's Basra port, third targeted further offshore, sources say  Reuters"
+  },
   {
    "t": "2026-12-16T19:28:56Z",
    "headline": "A massive trade just happened in Anthropic. Watch Options Action live",
@@ -937,11 +986,25 @@
    "summary": "Canadian oil and gas M&A surges in 2026, boosted by high crude prices, policy shifts  Reuters"
   },
   {
+   "t": "2026-12-16T16:28:46Z",
+   "headline": "G20 leaders diverge from Trump, US and China discuss trade - Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQZGNEU0pmYTFPc3FTZWR4Z1JLbkE2dzVreHFucUY3SlRXSWw3UjdYbDZHUDVTa0hvbXNTcjBPRlFZTklsWTkzZ3pJS2Zhb21LQ0trQnpkVUdCUGNjOUFvNmNSd3BZelZnX2w5c3o4Zy1VZkllcEU5WmRRTS01dldhdGJveC1rWTNEUk1jN1NnV0Q5ajVOU2MxNThHZmZsT2RCeWw0aUZn?oc=5",
+   "summary": "G20 leaders diverge from Trump, US and China discuss trade  Reuters"
+  },
+  {
    "t": "2026-12-16T16:05:33Z",
    "headline": "No boom, no bust: GM, Ford lose U.S. share as Cox forecasts slow sales growth in 2027",
    "source": "CNBC",
    "url": "https://www.cnbc.com/2026/12/16/gm-ford-lose-us-share-as-cox-forecasts-slow-sales-growth-in-2027.html",
    "summary": "Cox Automotive forecasts 16.2 million U.S. new-vehicle sales in 2027, up slightly from an estimated 16.08 million in 2026."
+  },
+  {
+   "t": "2026-12-16T15:32:15Z",
+   "headline": "Mexico's strengthening Brazil, Canada ties won't replace US trade relationship - Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQeklMcmloN3dvUGVvU3daYzVPZWh5alV3bG56UW1GQzR2TW9RTXVCQXNNamY0bFN6RFJVbUhBR3c1VENOaGFtVUVRNlhrY25DM2xqbzJocHF4NzVnX01GdUNKX1dzaXhqU2FiNGFJUjk3QXQ0RWloX1I4Tzc5dlJ6Rk51OWgwYmlTYVBnazNLcWxxNEdjUEFocHpaZkx6dTRib2JYU25OLTVPYmktaU1hWVNVMGlKQUh5?oc=5",
+   "summary": "Mexico's strengthening Brazil, Canada ties won't replace US trade relationship  Reuters"
   },
   {
    "t": "2026-12-16T15:21:43Z",
@@ -963,13 +1026,6 @@
    "source": "CNBC",
    "url": "https://www.cnbc.com/2026/12/16/apple-micron-memory-deal.html",
    "summary": "Micron will manufacture specialty memory for Apple's cellular modems at its facility in Virginia."
-  },
-  {
-   "t": "2026-12-16T13:59:59Z",
-   "headline": "Two oil tankers hit by drones near Iraq's Basra port, third targeted further offshore, sources say - Reuters",
-   "source": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNLTRKeWxZenBHZDVzMmVqeVBXYlVfcllqUkJOVnF4bDBRcFY3Vy1yQ1BPSjlXN1lSVmp6OGU4cTNtVGtaN0hnZGswczU3UEtnTmlDLWV2MzdoS1c2OUJFc3F0bTNCLVJzdGlNOFRiYURrWVRLbFhXRjdkOUJPLVpKSU9nZC01VjZ6VUtIeElHbmlBc01yWTVyNjFvcVZERV8yNGZ1V3h3MUJaRDdVQm5STmU1OVUwbmZxUjJpN0h0SQ?oc=5",
-   "summary": "Two oil tankers hit by drones near Iraq's Basra port, third targeted further offshore, sources say  Reuters"
   },
   {
    "t": "2026-12-16T12:56:12Z",
@@ -1040,23 +1096,9 @@
    "source": "Reuters",
    "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNMDMtczZTVlgxSmVUWXdHejJjdEFuNnBaNDZjeXM4OUc0NmtHX1lhWDRaOUVSNXNQNFRLNkY0Y25tS2lrQlB2VTlUZklvTTdTMDZmS05NNGpXTng3SFlKODhkcExBRzdORGdDWlpXTDgwc3pyRmF1ZXFONXlrbHU5SWJlYXk2TG04MXR0eVlzc1lmbW5QZk56a0EyY2ZoNHotNlN2SVBKNVI4MWVaQXBJWU55ODlndw?oc=5",
    "summary": "Japan's November oil import price in yen hits record as Iran war drags on  Reuters"
-  },
-  {
-   "t": "2026-12-16T04:05:14Z",
-   "headline": "India sees focus on tech, energy in US ties after striking trade deal - Reuters",
-   "source": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNZEpHZl9lXzZFRWVNQUZDQzAxVlh5bXVpOHVwTTFtNHJhcDFXSWVjTnJDQlcwVURnbnhyNjV3UkMyTGdzN2ZHUUdoX2ZxYWhjSE92X1NCbUF1ZUVXNUNxZDJwWWRxN2JQZGc0Q1o4b1FEaFp5eFdYM3V1cEN4LXUyZjlTTnoya085RlZDbjY2cnUtZktPQ3ZacEZTUU1Od3hFUHc3RVA4cWdVbENYNUhZ?oc=5",
-   "summary": "India sees focus on tech, energy in US ties after striking trade deal  Reuters"
-  },
-  {
-   "t": "2026-12-16T03:32:02Z",
-   "headline": "TSMC picks Texas for new $22.6 billion chip campus, governor says - Reuters",
-   "source": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQTWhDQ0lzWEVKbF9GejJNQ1hCVEFzRk5HbWp5cDByVzFac3p4ejExWGdzSmJvbXdyVS1idnlnM2g5ODE2bWR2b2NoMzFQelBWV2huNGpMTDV5QXJ3UEl1M1Z1VjhUczd2ODZIeVI3WGdnWi1SeTByVFdhYTVoaXkzQ01vb2ZqbWp6ZUVBNHdqS3FIYVJGSTMxaUJzU09ta2lDdkpKbEt2SlRNd2lpNmx3X0RuNA?oc=5",
-   "summary": "TSMC picks Texas for new $22.6 billion chip campus, governor says  Reuters"
   }
  ],
- "headlines_dropped": 44,
+ "headlines_dropped": 51,
  "errors": {},
  "degraded": []
 }
