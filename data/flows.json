@@ -1,5 +1,5 @@
 {
-"generated_at":"2026-12-16T09:57:10Z",
+"generated_at":"2026-12-16T22:20:07Z",
 "asof":"2026-12-16",
 "scope":"public",
 "method":{
@@ -142,10 +142,10 @@
 "options":{
 "class":"options",
 "label":"Options on the fund",
-"value":2.1,
+"value":0.9,
 "unit":"vol points (implied − realised)",
-"direction":"up",
-"what":"put/call 0.60 by volume; 0.90 by open interest; 30-day implied volatility 17.9, 2.1 points above the last 21 sessions' realised 15.7",
+"direction":"flat",
+"what":"put/call 0.60 by volume; 0.90 by open interest; 30-day implied volatility 17.9, 0.9 points above the last 21 sessions' realised 16.9",
 "size":{
 "pct_1y":0.313,
 "n_1y":67,
@@ -164,7 +164,7 @@
 "pc_oi":0.9012,
 "iv30":17.85,
 "iv60":21.48,
-"rv21":15.7,
+"rv21":16.9,
 "term_gap":-3.63,
 "skew":null,
 "skew_note":"the chain snapshot carries no put-versus-call skew; only the 30- vs 60-day gap",
@@ -232,7 +232,7 @@
 "unit":"quarterly history since 2019",
 "why":"quarterly share counts are not kept yet"
 },
-"asof":"2026-12-15",
+"asof":"2026-12-16",
 "published":"2026-12-16",
 "stale":false,
 "stale_after_days":10,
@@ -579,10 +579,10 @@
 "options":{
 "class":"options",
 "label":"Options on the fund",
-"value":-14.4,
+"value":-17.2,
 "unit":"vol points (implied − realised)",
 "direction":"down",
-"what":"put/call 0.67 by volume; 0.32 by open interest; 30-day implied volatility 68.1, 14.4 points below the last 21 sessions' realised 82.5",
+"what":"put/call 0.67 by volume; 0.32 by open interest; 30-day implied volatility 68.1, 17.2 points below the last 21 sessions' realised 85.3",
 "size":{
 "pct_1y":0.939,
 "n_1y":66,
@@ -601,7 +601,7 @@
 "pc_oi":0.3179,
 "iv30":68.06,
 "iv60":null,
-"rv21":82.5,
+"rv21":85.3,
 "term_gap":null,
 "skew":null,
 "skew_note":"the chain snapshot carries no put-versus-call skew; only the 30- vs 60-day gap",
@@ -1070,10 +1070,10 @@ null
 "options":{
 "class":"options",
 "label":"Options on the fund",
-"value":27.1,
+"value":28.4,
 "unit":"vol points (implied − realised)",
 "direction":"up",
-"what":"put/call 0.44 by volume; 0.13 by open interest; 30-day implied volatility 72.9, 27.1 points above the last 21 sessions' realised 45.8",
+"what":"put/call 0.44 by volume; 0.13 by open interest; 30-day implied volatility 72.9, 28.4 points above the last 21 sessions' realised 44.5",
 "size":{
 "pct_1y":0.955,
 "n_1y":67,
@@ -1092,7 +1092,7 @@ null
 "pc_oi":0.1293,
 "iv30":72.91,
 "iv60":67.42,
-"rv21":45.8,
+"rv21":44.5,
 "term_gap":5.49,
 "skew":null,
 "skew_note":"the chain snapshot carries no put-versus-call skew; only the 30- vs 60-day gap",
@@ -1162,7 +1162,7 @@ null
 }
 },
 "CIBR":{
-"lines_source":"First Trust daily holdings page, 2026-12-14",
+"lines_source":"First Trust daily holdings page, 2026-12-15",
 "lines":{
 "flows":{
 "class":"flows",
@@ -1233,10 +1233,10 @@ null
 "options":{
 "class":"options",
 "label":"Options on the fund",
-"value":-2.7,
+"value":-2.1,
 "unit":"vol points (implied − realised)",
 "direction":"down",
-"what":"put/call 1.08 by volume; 0.60 by open interest; 30-day implied volatility 47.7, 2.7 points below the last 21 sessions' realised 50.4",
+"what":"put/call 1.08 by volume; 0.60 by open interest; 30-day implied volatility 47.7, 2.1 points below the last 21 sessions' realised 49.8",
 "size":{
 "pct_1y":0.731,
 "n_1y":67,
@@ -1255,7 +1255,7 @@ null
 "pc_oi":0.6046,
 "iv30":47.67,
 "iv60":45.35,
-"rv21":50.4,
+"rv21":49.8,
 "term_gap":2.32,
 "skew":null,
 "skew_note":"the chain snapshot carries no put-versus-call skew; only the 30- vs 60-day gap",
@@ -1286,7 +1286,7 @@ null
 "size":{
 "pct_1y":0.115,
 "n_1y":52,
-"pct_5y":0.212,
+"pct_5y":0.204,
 "n_5y":260,
 "unit":"weighted buyer ratio, 30 days"
 },
@@ -1311,10 +1311,10 @@ null
 "supply":{
 "class":"supply",
 "label":"Companies as a source of shares",
-"value":0.025,
+"value":0.0256,
 "unit":"change in share count, four quarters",
 "direction":"up",
-"what":"the companies' combined share count grew over four quarters (+2.5%), net issuance",
+"what":"the companies' combined share count grew over four quarters (+2.6%), net issuance",
 "size":{
 "pct_1y":null,
 "n_1y":0,
@@ -1323,14 +1323,14 @@ null
 "unit":"quarterly history since 2019",
 "why":"quarterly share counts are not kept yet"
 },
-"asof":"2026-12-15",
+"asof":"2026-12-16",
 "published":"2026-12-16",
 "stale":false,
 "stale_after_days":10,
 "source":"rotation_fundamentals.json (SEC share counts)",
 "evidence":"tested: follows price, no lead (n=193 up-turns, 186 down-turns)",
 "detail":{
-"coverage_w":0.9196,
+"coverage_w":0.921,
 "filings_count":null,
 "filings_note":"new shelf, at-the-market and follow-on filings are not counted in this pass: the filings queue does not index them by company"
 }
@@ -1742,10 +1742,10 @@ null
 "options":{
 "class":"options",
 "label":"Options on the fund",
-"value":0.4,
+"value":3.0,
 "unit":"vol points (implied − realised)",
-"direction":"flat",
-"what":"put/call 1.53 by volume; 0.79 by open interest; 30-day implied volatility 56.0, 0.4 points above the last 21 sessions' realised 55.6",
+"direction":"up",
+"what":"put/call 1.53 by volume; 0.79 by open interest; 30-day implied volatility 56.0, 3.0 points above the last 21 sessions' realised 52.9",
 "size":{
 "pct_1y":0.955,
 "n_1y":67,
@@ -1764,7 +1764,7 @@ null
 "pc_oi":0.7938,
 "iv30":55.96,
 "iv60":53.97,
-"rv21":55.6,
+"rv21":52.9,
 "term_gap":1.99,
 "skew":null,
 "skew_note":"the chain snapshot carries no put-versus-call skew; only the 30- vs 60-day gap",
@@ -2125,10 +2125,10 @@ null
 "options":{
 "class":"options",
 "label":"Options on the fund",
-"value":28.1,
+"value":29.4,
 "unit":"vol points (implied − realised)",
 "direction":"up",
-"what":"put/call 0.17 by volume; 0.09 by open interest; 30-day implied volatility 73.3, 28.1 points above the last 21 sessions' realised 45.2",
+"what":"put/call 0.17 by volume; 0.09 by open interest; 30-day implied volatility 73.3, 29.4 points above the last 21 sessions' realised 43.9",
 "size":{
 "pct_1y":0.776,
 "n_1y":67,
@@ -2147,7 +2147,7 @@ null
 "pc_oi":0.0851,
 "iv30":73.32,
 "iv60":60.16,
-"rv21":45.2,
+"rv21":43.9,
 "term_gap":13.16,
 "skew":null,
 "skew_note":"the chain snapshot carries no put-versus-call skew; only the 30- vs 60-day gap",
@@ -2614,10 +2614,10 @@ null
 "options":{
 "class":"options",
 "label":"Options on the fund",
-"value":6.5,
+"value":6.6,
 "unit":"vol points (implied − realised)",
 "direction":"up",
-"what":"put/call 0.51 by volume; 0.22 by open interest; 30-day implied volatility 41.3, 6.5 points above the last 21 sessions' realised 34.8",
+"what":"put/call 0.51 by volume; 0.22 by open interest; 30-day implied volatility 41.3, 6.6 points above the last 21 sessions' realised 34.7",
 "size":{
 "pct_1y":0.544,
 "n_1y":68,
@@ -2636,7 +2636,7 @@ null
 "pc_oi":0.2184,
 "iv30":41.31,
 "iv60":42.51,
-"rv21":34.8,
+"rv21":34.7,
 "term_gap":-1.2,
 "skew":null,
 "skew_note":"the chain snapshot carries no put-versus-call skew; only the 30- vs 60-day gap",
@@ -3103,10 +3103,10 @@ null
 "options":{
 "class":"options",
 "label":"Options on the fund",
-"value":-1.7,
+"value":-2.4,
 "unit":"vol points (implied − realised)",
-"direction":"flat",
-"what":"put/call 1.40 by volume; 0.06 by open interest; 30-day implied volatility 23.0, 1.7 points below the last 21 sessions' realised 24.7",
+"direction":"down",
+"what":"put/call 1.40 by volume; 0.06 by open interest; 30-day implied volatility 23.0, 2.4 points below the last 21 sessions' realised 25.4",
 "size":{
 "pct_1y":0.15,
 "n_1y":60,
@@ -3125,7 +3125,7 @@ null
 "pc_oi":0.0566,
 "iv30":23.0,
 "iv60":20.33,
-"rv21":24.7,
+"rv21":25.4,
 "term_gap":2.67,
 "skew":null,
 "skew_note":"the chain snapshot carries no put-versus-call skew; only the 30- vs 60-day gap",
@@ -3266,10 +3266,10 @@ null
 "options":{
 "class":"options",
 "label":"Options on the fund",
-"value":-29.7,
+"value":-30.9,
 "unit":"vol points (implied − realised)",
 "direction":"down",
-"what":"put/call 0.02 by volume; 0.50 by open interest; 30-day implied volatility 56.7, 29.7 points below the last 21 sessions' realised 86.4",
+"what":"put/call 0.02 by volume; 0.50 by open interest; 30-day implied volatility 56.7, 30.9 points below the last 21 sessions' realised 87.6",
 "size":{
 "pct_1y":0.682,
 "n_1y":66,
@@ -3288,7 +3288,7 @@ null
 "pc_oi":0.4987,
 "iv30":56.72,
 "iv60":null,
-"rv21":86.4,
+"rv21":87.6,
 "term_gap":null,
 "skew":null,
 "skew_note":"the chain snapshot carries no put-versus-call skew; only the 30- vs 60-day gap",
@@ -3333,7 +3333,7 @@ null
 }
 },
 "FDN":{
-"lines_source":"First Trust daily holdings page, 2026-12-14",
+"lines_source":"First Trust daily holdings page, 2026-12-15",
 "lines":{
 "flows":{
 "class":"flows",
@@ -3404,10 +3404,10 @@ null
 "options":{
 "class":"options",
 "label":"Options on the fund",
-"value":36.4,
+"value":37.4,
 "unit":"vol points (implied − realised)",
 "direction":"up",
-"what":"put/call 13.51 by volume; 0.58 by open interest; 30-day implied volatility 71.6, 36.4 points above the last 21 sessions' realised 35.2",
+"what":"put/call 13.51 by volume; 0.58 by open interest; 30-day implied volatility 71.6, 37.4 points above the last 21 sessions' realised 34.2",
 "size":{
 "pct_1y":1.0,
 "n_1y":69,
@@ -3426,7 +3426,7 @@ null
 "pc_oi":0.5845,
 "iv30":71.63,
 "iv60":59.09,
-"rv21":35.2,
+"rv21":34.2,
 "term_gap":12.54,
 "skew":null,
 "skew_note":"the chain snapshot carries no put-versus-call skew; only the 30- vs 60-day gap",
@@ -3450,14 +3450,14 @@ null
 "insiders":{
 "class":"insiders",
 "label":"Insiders at its companies",
-"value":0.068,
+"value":0.065,
 "unit":"weighted buyer ratio, 30 days",
 "direction":"down",
-"what":"1 open-market buyers and 27 sellers over 30 days (4 and 67 over 90) across the fund's companies; buyers 7% of the weighted count",
+"what":"1 open-market buyers and 27 sellers over 30 days (4 and 67 over 90) across the fund's companies; buyers 6% of the weighted count",
 "size":{
 "pct_1y":0.519,
 "n_1y":52,
-"pct_5y":0.812,
+"pct_5y":0.796,
 "n_5y":260,
 "unit":"weighted buyer ratio, 30 days"
 },
@@ -3472,7 +3472,7 @@ null
 "n_sellers_30":27,
 "n_buyers_90":4,
 "n_sellers_90":67,
-"ratio_90":0.051,
+"ratio_90":0.049,
 "coverage_w":1.0,
 "window_end":"2026-09-30",
 "note":"counts by filing date; net insider dollars are not shown",
@@ -3482,10 +3482,10 @@ null
 "supply":{
 "class":"supply",
 "label":"Companies as a source of shares",
-"value":-0.009,
+"value":-0.0082,
 "unit":"change in share count, four quarters",
 "direction":"down",
-"what":"the companies' combined share count shrank over four quarters (−0.9%), net of buybacks",
+"what":"the companies' combined share count shrank over four quarters (−0.8%), net of buybacks",
 "size":{
 "pct_1y":null,
 "n_1y":0,
@@ -3494,14 +3494,14 @@ null
 "unit":"quarterly history since 2019",
 "why":"quarterly share counts are not kept yet"
 },
-"asof":"2026-12-15",
+"asof":"2026-12-16",
 "published":"2026-12-16",
 "stale":false,
 "stale_after_days":10,
 "source":"rotation_fundamentals.json (SEC share counts)",
 "evidence":"tested: follows price, no lead (n=193 up-turns, 186 down-turns)",
 "detail":{
-"coverage_w":0.9789,
+"coverage_w":0.9795,
 "filings_count":null,
 "filings_note":"new shelf, at-the-market and follow-on filings are not counted in this pass: the filings queue does not index them by company"
 }
@@ -3906,10 +3906,10 @@ null
 "options":{
 "class":"options",
 "label":"Options on the fund",
-"value":29.9,
+"value":30.0,
 "unit":"vol points (implied − realised)",
 "direction":"up",
-"what":"put/call 0.76 by volume; 0.04 by open interest; 30-day implied volatility 65.3, 29.9 points above the last 21 sessions' realised 35.4",
+"what":"put/call 0.76 by volume; 0.04 by open interest; 30-day implied volatility 65.3, 30.0 points above the last 21 sessions' realised 35.3",
 "size":{
 "pct_1y":0.761,
 "n_1y":67,
@@ -3928,7 +3928,7 @@ null
 "pc_oi":0.0426,
 "iv30":65.3,
 "iv60":46.91,
-"rv21":35.4,
+"rv21":35.3,
 "term_gap":18.39,
 "skew":null,
 "skew_note":"the chain snapshot carries no put-versus-call skew; only the 30- vs 60-day gap",
@@ -3996,7 +3996,7 @@ null
 "unit":"quarterly history since 2019",
 "why":"quarterly share counts are not kept yet"
 },
-"asof":"2026-12-15",
+"asof":"2026-12-16",
 "published":"2026-12-16",
 "stale":false,
 "stale_after_days":10,
@@ -4417,10 +4417,10 @@ null
 "options":{
 "class":"options",
 "label":"Options on the fund",
-"value":-11.5,
+"value":-10.4,
 "unit":"vol points (implied − realised)",
 "direction":"down",
-"what":"put/call 1.58 by volume; 1.02 by open interest; 30-day implied volatility 48.4, 11.5 points below the last 21 sessions' realised 59.9",
+"what":"put/call 1.58 by volume; 1.02 by open interest; 30-day implied volatility 48.4, 10.4 points below the last 21 sessions' realised 58.8",
 "size":{
 "pct_1y":0.851,
 "n_1y":67,
@@ -4439,7 +4439,7 @@ null
 "pc_oi":1.019,
 "iv30":48.44,
 "iv60":46.96,
-"rv21":59.9,
+"rv21":58.8,
 "term_gap":1.48,
 "skew":null,
 "skew_note":"the chain snapshot carries no put-versus-call skew; only the 30- vs 60-day gap",
@@ -4967,10 +4967,10 @@ null
 "options":{
 "class":"options",
 "label":"Options on the fund",
-"value":-14.1,
+"value":-12.8,
 "unit":"vol points (implied − realised)",
 "direction":"down",
-"what":"put/call 1.24 by volume; 0.64 by open interest; 30-day implied volatility 52.0, 14.1 points below the last 21 sessions' realised 66.1",
+"what":"put/call 1.24 by volume; 0.64 by open interest; 30-day implied volatility 52.0, 12.8 points below the last 21 sessions' realised 64.8",
 "size":{
 "pct_1y":0.493,
 "n_1y":67,
@@ -4989,7 +4989,7 @@ null
 "pc_oi":0.6449,
 "iv30":52.0,
 "iv60":51.8,
-"rv21":66.1,
+"rv21":64.8,
 "term_gap":0.2,
 "skew":null,
 "skew_note":"the chain snapshot carries no put-versus-call skew; only the 30- vs 60-day gap",
@@ -5449,7 +5449,7 @@ null
 }
 },
 "GRID":{
-"lines_source":"First Trust daily holdings page, 2026-12-14",
+"lines_source":"First Trust daily holdings page, 2026-12-15",
 "lines":{
 "flows":{
 "class":"flows",
@@ -5520,10 +5520,10 @@ null
 "options":{
 "class":"options",
 "label":"Options on the fund",
-"value":-2.6,
+"value":-2.4,
 "unit":"vol points (implied − realised)",
 "direction":"down",
-"what":"put/call 0.52 by volume; 0.74 by open interest; 30-day implied volatility 36.3, 2.6 points below the last 21 sessions' realised 38.9",
+"what":"put/call 0.52 by volume; 0.74 by open interest; 30-day implied volatility 36.3, 2.4 points below the last 21 sessions' realised 38.7",
 "size":{
 "pct_1y":0.687,
 "n_1y":67,
@@ -5542,7 +5542,7 @@ null
 "pc_oi":0.7384,
 "iv30":36.31,
 "iv60":34.3,
-"rv21":38.9,
+"rv21":38.7,
 "term_gap":2.01,
 "skew":null,
 "skew_note":"the chain snapshot carries no put-versus-call skew; only the 30- vs 60-day gap",
@@ -5573,7 +5573,7 @@ null
 "size":{
 "pct_1y":0.385,
 "n_1y":52,
-"pct_5y":0.533,
+"pct_5y":0.525,
 "n_5y":257,
 "unit":"weighted buyer ratio, 30 days"
 },
@@ -5588,8 +5588,8 @@ null
 "n_sellers_30":5,
 "n_buyers_90":7,
 "n_sellers_90":35,
-"ratio_90":0.122,
-"coverage_w":0.456,
+"ratio_90":0.121,
+"coverage_w":0.455,
 "window_end":"2026-09-30",
 "note":"counts by filing date; net insider dollars are not shown",
 "history_note":"today's companies at today's weights carried back"
@@ -5598,7 +5598,7 @@ null
 "supply":{
 "class":"supply",
 "label":"Companies as a source of shares",
-"absent":"no share-count figure for GRID (46 pct of the weight is covered by SEC filings (the rule is 70); the largest gap is: listed outside the US (no SEC filer under this symbol))",
+"absent":"no share-count figure for GRID (45 pct of the weight is covered by SEC filings (the rule is 70); the largest gap is: listed outside the US (no SEC filer under this symbol))",
 "source":"rotation_fundamentals.json (SEC share counts)",
 "evidence":"tested: follows price, no lead (n=193 up-turns, 186 down-turns)"
 },
@@ -5683,10 +5683,10 @@ null
 "options":{
 "class":"options",
 "label":"Options on the fund",
-"value":-8.0,
+"value":-7.6,
 "unit":"vol points (implied − realised)",
 "direction":"down",
-"what":"put/call 1.00 by volume; 0.42 by open interest; 30-day implied volatility 47.4, 8.0 points below the last 21 sessions' realised 55.3",
+"what":"put/call 1.00 by volume; 0.42 by open interest; 30-day implied volatility 47.4, 7.6 points below the last 21 sessions' realised 55.0",
 "size":{
 "pct_1y":0.731,
 "n_1y":67,
@@ -5705,7 +5705,7 @@ null
 "pc_oi":0.4242,
 "iv30":47.38,
 "iv60":47.49,
-"rv21":55.3,
+"rv21":55.0,
 "term_gap":-0.11,
 "skew":null,
 "skew_note":"the chain snapshot carries no put-versus-call skew; only the 30- vs 60-day gap",
@@ -5773,7 +5773,7 @@ null
 "unit":"quarterly history since 2019",
 "why":"quarterly share counts are not kept yet"
 },
-"asof":"2026-12-15",
+"asof":"2026-12-16",
 "published":"2026-12-16",
 "stale":false,
 "stale_after_days":10,
@@ -6184,10 +6184,10 @@ null
 "options":{
 "class":"options",
 "label":"Options on the fund",
-"value":35.0,
+"value":34.7,
 "unit":"vol points (implied − realised)",
 "direction":"up",
-"what":"put/call 0.18 by volume; 0.23 by open interest; 30-day implied volatility 60.4, 35.0 points above the last 21 sessions' realised 25.4",
+"what":"put/call 0.18 by volume; 0.23 by open interest; 30-day implied volatility 60.4, 34.7 points above the last 21 sessions' realised 25.7",
 "size":{
 "pct_1y":0.97,
 "n_1y":67,
@@ -6206,7 +6206,7 @@ null
 "pc_oi":0.2303,
 "iv30":60.39,
 "iv60":46.21,
-"rv21":25.4,
+"rv21":25.7,
 "term_gap":14.18,
 "skew":null,
 "skew_note":"the chain snapshot carries no put-versus-call skew; only the 30- vs 60-day gap",
@@ -6274,7 +6274,7 @@ null
 "unit":"quarterly history since 2019",
 "why":"quarterly share counts are not kept yet"
 },
-"asof":"2026-12-15",
+"asof":"2026-12-16",
 "published":"2026-12-16",
 "stale":false,
 "stale_after_days":10,
@@ -6672,10 +6672,10 @@ null
 "options":{
 "class":"options",
 "label":"Options on the fund",
-"value":-2.7,
+"value":-2.1,
 "unit":"vol points (implied − realised)",
 "direction":"down",
-"what":"put/call 3.25 by volume; 2.24 by open interest; 30-day implied volatility 28.4, 2.7 points below the last 21 sessions' realised 31.1",
+"what":"put/call 3.25 by volume; 2.24 by open interest; 30-day implied volatility 28.4, 2.1 points below the last 21 sessions' realised 30.5",
 "size":{
 "pct_1y":0.179,
 "n_1y":67,
@@ -6694,7 +6694,7 @@ null
 "pc_oi":2.2441,
 "iv30":28.41,
 "iv60":28.57,
-"rv21":31.1,
+"rv21":30.5,
 "term_gap":-0.16,
 "skew":null,
 "skew_note":"the chain snapshot carries no put-versus-call skew; only the 30- vs 60-day gap",
@@ -6762,7 +6762,7 @@ null
 "unit":"quarterly history since 2019",
 "why":"quarterly share counts are not kept yet"
 },
-"asof":"2026-12-15",
+"asof":"2026-12-16",
 "published":"2026-12-16",
 "stale":false,
 "stale_after_days":10,
@@ -7181,10 +7181,10 @@ null
 "options":{
 "class":"options",
 "label":"Options on the fund",
-"value":31.4,
+"value":32.6,
 "unit":"vol points (implied − realised)",
 "direction":"up",
-"what":"put/call 0.34 by volume; 0.56 by open interest; 30-day implied volatility 66.1, 31.4 points above the last 21 sessions' realised 34.7",
+"what":"put/call 0.34 by volume; 0.56 by open interest; 30-day implied volatility 66.1, 32.6 points above the last 21 sessions' realised 33.5",
 "size":{
 "pct_1y":0.687,
 "n_1y":67,
@@ -7203,7 +7203,7 @@ null
 "pc_oi":0.5598,
 "iv30":66.11,
 "iv60":60.8,
-"rv21":34.7,
+"rv21":33.5,
 "term_gap":5.31,
 "skew":null,
 "skew_note":"the chain snapshot carries no put-versus-call skew; only the 30- vs 60-day gap",
@@ -7344,10 +7344,10 @@ null
 "options":{
 "class":"options",
 "label":"Options on the fund",
-"value":27.3,
+"value":29.5,
 "unit":"vol points (implied − realised)",
 "direction":"up",
-"what":"put/call 2.94 by volume; 4.00 by open interest; 30-day implied volatility 79.8, 27.3 points above the last 21 sessions' realised 52.4",
+"what":"put/call 2.94 by volume; 4.00 by open interest; 30-day implied volatility 79.8, 29.5 points above the last 21 sessions' realised 50.2",
 "size":{
 "pct_1y":1.0,
 "n_1y":42,
@@ -7366,7 +7366,7 @@ null
 "pc_oi":4.0,
 "iv30":79.76,
 "iv60":51.41,
-"rv21":52.4,
+"rv21":50.2,
 "term_gap":28.35,
 "skew":null,
 "skew_note":"the chain snapshot carries no put-versus-call skew; only the 30- vs 60-day gap",
@@ -7567,7 +7567,7 @@ null
 "value":4.7,
 "unit":"vol points (implied − realised)",
 "direction":"up",
-"what":"put/call 0.74 by volume; 0.69 by open interest; 30-day implied volatility 53.6, 4.7 points above the last 21 sessions' realised 48.9",
+"what":"put/call 0.74 by volume; 0.69 by open interest; 30-day implied volatility 53.6, 4.7 points above the last 21 sessions' realised 48.8",
 "size":{
 "pct_1y":0.583,
 "n_1y":36,
@@ -7586,7 +7586,7 @@ null
 "pc_oi":0.6949,
 "iv30":53.57,
 "iv60":40.97,
-"rv21":48.9,
+"rv21":48.8,
 "term_gap":12.6,
 "skew":null,
 "skew_note":"the chain snapshot carries no put-versus-call skew; only the 30- vs 60-day gap",
@@ -7654,7 +7654,7 @@ null
 "unit":"quarterly history since 2019",
 "why":"quarterly share counts are not kept yet"
 },
-"asof":"2026-12-15",
+"asof":"2026-12-16",
 "published":"2026-12-16",
 "stale":false,
 "stale_after_days":10,
@@ -8080,10 +8080,10 @@ null
 "options":{
 "class":"options",
 "label":"Options on the fund",
-"value":0.8,
+"value":1.2,
 "unit":"vol points (implied − realised)",
 "direction":"flat",
-"what":"put/call 1.89 by volume; 2.20 by open interest; 30-day implied volatility 37.3, 0.8 points above the last 21 sessions' realised 36.5",
+"what":"put/call 1.89 by volume; 2.20 by open interest; 30-day implied volatility 37.3, 1.2 points above the last 21 sessions' realised 36.1",
 "size":{
 "pct_1y":0.791,
 "n_1y":67,
@@ -8102,7 +8102,7 @@ null
 "pc_oi":2.2016,
 "iv30":37.34,
 "iv60":36.87,
-"rv21":36.5,
+"rv21":36.1,
 "term_gap":0.47,
 "skew":null,
 "skew_note":"the chain snapshot carries no put-versus-call skew; only the 30- vs 60-day gap",
@@ -8170,7 +8170,7 @@ null
 "unit":"quarterly history since 2019",
 "why":"quarterly share counts are not kept yet"
 },
-"asof":"2026-12-15",
+"asof":"2026-12-16",
 "published":"2026-12-16",
 "stale":false,
 "stale_after_days":10,
@@ -8573,10 +8573,10 @@ null
 "options":{
 "class":"options",
 "label":"Options on the fund",
-"value":26.4,
+"value":26.5,
 "unit":"vol points (implied − realised)",
 "direction":"up",
-"what":"put/call 0.43 by volume; 1.51 by open interest; 30-day implied volatility 56.4, 26.4 points above the last 21 sessions' realised 30.0",
+"what":"put/call 0.43 by volume; 1.51 by open interest; 30-day implied volatility 56.4, 26.5 points above the last 21 sessions' realised 29.9",
 "size":{
 "pct_1y":0.94,
 "n_1y":67,
@@ -8595,7 +8595,7 @@ null
 "pc_oi":1.5109,
 "iv30":56.41,
 "iv60":47.63,
-"rv21":30.0,
+"rv21":29.9,
 "term_gap":8.78,
 "skew":null,
 "skew_note":"the chain snapshot carries no put-versus-call skew; only the 30- vs 60-day gap",
@@ -8663,7 +8663,7 @@ null
 "unit":"quarterly history since 2019",
 "why":"quarterly share counts are not kept yet"
 },
-"asof":"2026-12-15",
+"asof":"2026-12-16",
 "published":"2026-12-16",
 "stale":false,
 "stale_after_days":10,
@@ -9061,10 +9061,10 @@ null
 "options":{
 "class":"options",
 "label":"Options on the fund",
-"value":5.8,
+"value":5.6,
 "unit":"vol points (implied − realised)",
 "direction":"up",
-"what":"put/call 5.21 by volume; 8.48 by open interest; 30-day implied volatility 26.4, 5.8 points above the last 21 sessions' realised 20.6",
+"what":"put/call 5.21 by volume; 8.48 by open interest; 30-day implied volatility 26.4, 5.6 points above the last 21 sessions' realised 20.8",
 "size":{
 "pct_1y":0.388,
 "n_1y":67,
@@ -9083,7 +9083,7 @@ null
 "pc_oi":8.4802,
 "iv30":26.4,
 "iv60":27.07,
-"rv21":20.6,
+"rv21":20.8,
 "term_gap":-0.67,
 "skew":null,
 "skew_note":"the chain snapshot carries no put-versus-call skew; only the 30- vs 60-day gap",
@@ -9151,7 +9151,7 @@ null
 "unit":"quarterly history since 2019",
 "why":"quarterly share counts are not kept yet"
 },
-"asof":"2026-12-15",
+"asof":"2026-12-16",
 "published":"2026-12-16",
 "stale":false,
 "stale_after_days":10,
@@ -9568,10 +9568,10 @@ null
 "options":{
 "class":"options",
 "label":"Options on the fund",
-"value":7.1,
+"value":6.9,
 "unit":"vol points (implied − realised)",
 "direction":"up",
-"what":"put/call 0.64 by volume; 0.68 by open interest; 30-day implied volatility 34.0, 7.1 points above the last 21 sessions' realised 26.9",
+"what":"put/call 0.64 by volume; 0.68 by open interest; 30-day implied volatility 34.0, 6.9 points above the last 21 sessions' realised 27.1",
 "size":{
 "pct_1y":0.731,
 "n_1y":67,
@@ -9590,7 +9590,7 @@ null
 "pc_oi":0.6833,
 "iv30":33.97,
 "iv60":32.62,
-"rv21":26.9,
+"rv21":27.1,
 "term_gap":1.35,
 "skew":null,
 "skew_note":"the chain snapshot carries no put-versus-call skew; only the 30- vs 60-day gap",
@@ -9658,7 +9658,7 @@ null
 "unit":"quarterly history since 2019",
 "why":"quarterly share counts are not kept yet"
 },
-"asof":"2026-12-15",
+"asof":"2026-12-16",
 "published":"2026-12-16",
 "stale":false,
 "stale_after_days":10,
@@ -10058,10 +10058,10 @@ null
 "options":{
 "class":"options",
 "label":"Options on the fund",
-"value":8.4,
+"value":6.8,
 "unit":"vol points (implied − realised)",
 "direction":"up",
-"what":"put/call 1.39 by volume; 1.61 by open interest; 30-day implied volatility 39.2, 8.4 points above the last 21 sessions' realised 30.8",
+"what":"put/call 1.39 by volume; 1.61 by open interest; 30-day implied volatility 39.2, 6.8 points above the last 21 sessions' realised 32.4",
 "size":{
 "pct_1y":0.594,
 "n_1y":64,
@@ -10080,7 +10080,7 @@ null
 "pc_oi":1.6125,
 "iv30":39.2,
 "iv60":38.43,
-"rv21":30.8,
+"rv21":32.4,
 "term_gap":0.77,
 "skew":null,
 "skew_note":"the chain snapshot carries no put-versus-call skew; only the 30- vs 60-day gap",
@@ -10148,7 +10148,7 @@ null
 "unit":"quarterly history since 2019",
 "why":"quarterly share counts are not kept yet"
 },
-"asof":"2026-12-15",
+"asof":"2026-12-16",
 "published":"2026-12-16",
 "stale":false,
 "stale_after_days":10,
@@ -10546,10 +10546,10 @@ null
 "options":{
 "class":"options",
 "label":"Options on the fund",
-"value":-2.6,
+"value":-2.9,
 "unit":"vol points (implied − realised)",
 "direction":"down",
-"what":"put/call 0.48 by volume; 2.21 by open interest; 30-day implied volatility 21.8, 2.6 points below the last 21 sessions' realised 24.5",
+"what":"put/call 0.48 by volume; 2.21 by open interest; 30-day implied volatility 21.8, 2.9 points below the last 21 sessions' realised 24.7",
 "size":{
 "pct_1y":0.791,
 "n_1y":67,
@@ -10568,7 +10568,7 @@ null
 "pc_oi":2.2108,
 "iv30":21.84,
 "iv60":22.03,
-"rv21":24.5,
+"rv21":24.7,
 "term_gap":-0.19,
 "skew":null,
 "skew_note":"the chain snapshot carries no put-versus-call skew; only the 30- vs 60-day gap",
@@ -11101,10 +11101,10 @@ null
 "options":{
 "class":"options",
 "label":"Options on the fund",
-"value":17.0,
+"value":16.3,
 "unit":"vol points (implied − realised)",
 "direction":"up",
-"what":"put/call 0.52 by volume; 0.90 by open interest; 30-day implied volatility 42.2, 17.0 points above the last 21 sessions' realised 25.1",
+"what":"put/call 0.52 by volume; 0.90 by open interest; 30-day implied volatility 42.2, 16.3 points above the last 21 sessions' realised 25.8",
 "size":{
 "pct_1y":0.882,
 "n_1y":68,
@@ -11123,7 +11123,7 @@ null
 "pc_oi":0.9036,
 "iv30":42.16,
 "iv60":34.96,
-"rv21":25.1,
+"rv21":25.8,
 "term_gap":7.2,
 "skew":null,
 "skew_note":"the chain snapshot carries no put-versus-call skew; only the 30- vs 60-day gap",
@@ -11191,7 +11191,7 @@ null
 "unit":"quarterly history since 2019",
 "why":"quarterly share counts are not kept yet"
 },
-"asof":"2026-12-15",
+"asof":"2026-12-16",
 "published":"2026-12-16",
 "stale":false,
 "stale_after_days":10,
@@ -11594,10 +11594,10 @@ null
 "options":{
 "class":"options",
 "label":"Options on the fund",
-"value":-4.4,
+"value":-5.0,
 "unit":"vol points (implied − realised)",
 "direction":"down",
-"what":"put/call 5.48 by volume; 1.95 by open interest; 30-day implied volatility 38.2, 4.4 points below the last 21 sessions' realised 42.7",
+"what":"put/call 5.48 by volume; 1.95 by open interest; 30-day implied volatility 38.2, 5.0 points below the last 21 sessions' realised 43.2",
 "size":{
 "pct_1y":0.254,
 "n_1y":67,
@@ -11616,7 +11616,7 @@ null
 "pc_oi":1.952,
 "iv30":38.25,
 "iv60":38.02,
-"rv21":42.7,
+"rv21":43.2,
 "term_gap":0.23,
 "skew":null,
 "skew_note":"the chain snapshot carries no put-versus-call skew; only the 30- vs 60-day gap",
@@ -11684,7 +11684,7 @@ null
 "unit":"quarterly history since 2019",
 "why":"quarterly share counts are not kept yet"
 },
-"asof":"2026-12-15",
+"asof":"2026-12-16",
 "published":"2026-12-16",
 "stale":false,
 "stale_after_days":10,
@@ -12037,7 +12037,7 @@ null
 }
 },
 "KBE":{
-"lines_source":"State Street daily holdings file, 2026-12-14",
+"lines_source":"State Street daily holdings file, 2026-12-15",
 "lines":{
 "flows":{
 "class":"flows",
@@ -12108,10 +12108,10 @@ null
 "options":{
 "class":"options",
 "label":"Options on the fund",
-"value":80.4,
+"value":79.1,
 "unit":"vol points (implied − realised)",
 "direction":"up",
-"what":"put/call 1.33 by volume; 7.96 by open interest; 30-day implied volatility 97.4, 80.4 points above the last 21 sessions' realised 17.1",
+"what":"put/call 1.33 by volume; 7.96 by open interest; 30-day implied volatility 97.4, 79.1 points above the last 21 sessions' realised 18.3",
 "size":{
 "pct_1y":1.0,
 "n_1y":66,
@@ -12130,7 +12130,7 @@ null
 "pc_oi":7.9585,
 "iv30":97.43,
 "iv60":69.44,
-"rv21":17.1,
+"rv21":18.3,
 "term_gap":27.99,
 "skew":null,
 "skew_note":"the chain snapshot carries no put-versus-call skew; only the 30- vs 60-day gap",
@@ -12154,14 +12154,14 @@ null
 "insiders":{
 "class":"insiders",
 "label":"Insiders at its companies",
-"value":0.255,
+"value":0.256,
 "unit":"weighted buyer ratio, 30 days",
 "direction":"down",
 "what":"9 open-market buyers and 26 sellers over 30 days (41 and 151 over 90) across the fund's companies; buyers 26% of the weighted count",
 "size":{
 "pct_1y":0.481,
 "n_1y":52,
-"pct_5y":0.404,
+"pct_5y":0.408,
 "n_5y":260,
 "unit":"weighted buyer ratio, 30 days"
 },
@@ -12526,7 +12526,7 @@ null
 }
 },
 "KCE":{
-"lines_source":"State Street daily holdings file, 2026-12-14",
+"lines_source":"State Street daily holdings file, 2026-12-15",
 "lines":{
 "flows":{
 "class":"flows",
@@ -12597,10 +12597,10 @@ null
 "options":{
 "class":"options",
 "label":"Options on the fund",
-"value":26.8,
+"value":26.0,
 "unit":"vol points (implied − realised)",
 "direction":"up",
-"what":"put/call 0.70 by volume; 0.47 by open interest; 30-day implied volatility 53.5, 26.8 points above the last 21 sessions' realised 26.7",
+"what":"put/call 0.70 by volume; 0.47 by open interest; 30-day implied volatility 53.5, 26.0 points above the last 21 sessions' realised 27.5",
 "size":{
 "pct_1y":0.884,
 "n_1y":69,
@@ -12619,7 +12619,7 @@ null
 "pc_oi":0.4714,
 "iv30":53.54,
 "iv60":46.38,
-"rv21":26.7,
+"rv21":27.5,
 "term_gap":7.16,
 "skew":null,
 "skew_note":"the chain snapshot carries no put-versus-call skew; only the 30- vs 60-day gap",
@@ -12643,14 +12643,14 @@ null
 "insiders":{
 "class":"insiders",
 "label":"Insiders at its companies",
-"value":0.161,
+"value":0.16,
 "unit":"weighted buyer ratio, 30 days",
 "direction":"down",
 "what":"4 open-market buyers and 25 sellers over 30 days (11 and 85 over 90) across the fund's companies; buyers 16% of the weighted count",
 "size":{
-"pct_1y":0.308,
+"pct_1y":0.288,
 "n_1y":52,
-"pct_5y":0.712,
+"pct_5y":0.708,
 "n_5y":260,
 "unit":"weighted buyer ratio, 30 days"
 },
@@ -12675,7 +12675,7 @@ null
 "supply":{
 "class":"supply",
 "label":"Companies as a source of shares",
-"value":0.0093,
+"value":0.0092,
 "unit":"change in share count, four quarters",
 "direction":"up",
 "what":"the companies' combined share count grew over four quarters (+0.9%), net issuance",
@@ -12687,14 +12687,14 @@ null
 "unit":"quarterly history since 2019",
 "why":"quarterly share counts are not kept yet"
 },
-"asof":"2026-12-15",
+"asof":"2026-12-16",
 "published":"2026-12-16",
 "stale":false,
 "stale_after_days":10,
 "source":"rotation_fundamentals.json (SEC share counts)",
 "evidence":"tested: follows price, no lead (n=193 up-turns, 186 down-turns)",
 "detail":{
-"coverage_w":0.9142,
+"coverage_w":0.913,
 "filings_count":null,
 "filings_note":"new shelf, at-the-market and follow-on filings are not counted in this pass: the filings queue does not index them by company"
 }
@@ -13019,7 +13019,7 @@ null
 }
 },
 "KIE":{
-"lines_source":"State Street daily holdings file, 2026-12-14",
+"lines_source":"State Street daily holdings file, 2026-12-15",
 "lines":{
 "flows":{
 "class":"flows",
@@ -13090,10 +13090,10 @@ null
 "options":{
 "class":"options",
 "label":"Options on the fund",
-"value":8.7,
+"value":8.8,
 "unit":"vol points (implied − realised)",
 "direction":"up",
-"what":"put/call 30.26 by volume; 5.49 by open interest; 30-day implied volatility 26.2, 8.7 points above the last 21 sessions' realised 17.6",
+"what":"put/call 30.26 by volume; 5.49 by open interest; 30-day implied volatility 26.2, 8.8 points above the last 21 sessions' realised 17.5",
 "size":{
 "pct_1y":0.309,
 "n_1y":68,
@@ -13112,7 +13112,7 @@ null
 "pc_oi":5.4943,
 "iv30":26.24,
 "iv60":26.46,
-"rv21":17.6,
+"rv21":17.5,
 "term_gap":-0.22,
 "skew":null,
 "skew_note":"the chain snapshot carries no put-versus-call skew; only the 30- vs 60-day gap",
@@ -13136,14 +13136,14 @@ null
 "insiders":{
 "class":"insiders",
 "label":"Insiders at its companies",
-"value":0.128,
+"value":0.127,
 "unit":"weighted buyer ratio, 30 days",
 "direction":"down",
 "what":"2 open-market buyers and 17 sellers over 30 days (8 and 71 over 90) across the fund's companies; buyers 13% of the weighted count",
 "size":{
 "pct_1y":0.25,
 "n_1y":52,
-"pct_5y":0.396,
+"pct_5y":0.388,
 "n_5y":260,
 "unit":"weighted buyer ratio, 30 days"
 },
@@ -13158,7 +13158,7 @@ null
 "n_sellers_30":17,
 "n_buyers_90":8,
 "n_sellers_90":71,
-"ratio_90":0.109,
+"ratio_90":0.106,
 "coverage_w":1.0,
 "window_end":"2026-09-30",
 "note":"counts by filing date; net insider dollars are not shown",
@@ -13168,7 +13168,7 @@ null
 "supply":{
 "class":"supply",
 "label":"Companies as a source of shares",
-"value":-0.0119,
+"value":-0.0118,
 "unit":"change in share count, four quarters",
 "direction":"down",
 "what":"the companies' combined share count shrank over four quarters (−1.2%), net of buybacks",
@@ -13180,14 +13180,14 @@ null
 "unit":"quarterly history since 2019",
 "why":"quarterly share counts are not kept yet"
 },
-"asof":"2026-12-15",
+"asof":"2026-12-16",
 "published":"2026-12-16",
 "stale":false,
 "stale_after_days":10,
 "source":"rotation_fundamentals.json (SEC share counts)",
 "evidence":"tested: follows price, no lead (n=193 up-turns, 186 down-turns)",
 "detail":{
-"coverage_w":0.9571,
+"coverage_w":0.9576,
 "filings_count":null,
 "filings_note":"new shelf, at-the-market and follow-on filings are not counted in this pass: the filings queue does not index them by company"
 }
@@ -13520,7 +13520,7 @@ null
 }
 },
 "KRE":{
-"lines_source":"State Street daily holdings file, 2026-12-14",
+"lines_source":"State Street daily holdings file, 2026-12-15",
 "lines":{
 "flows":{
 "class":"flows",
@@ -13591,10 +13591,10 @@ null
 "options":{
 "class":"options",
 "label":"Options on the fund",
-"value":14.0,
+"value":12.7,
 "unit":"vol points (implied − realised)",
 "direction":"up",
-"what":"put/call 1.80 by volume; 3.32 by open interest; 30-day implied volatility 30.2, 14.0 points above the last 21 sessions' realised 16.1",
+"what":"put/call 1.80 by volume; 3.32 by open interest; 30-day implied volatility 30.2, 12.7 points above the last 21 sessions' realised 17.4",
 "size":{
 "pct_1y":0.269,
 "n_1y":67,
@@ -13613,7 +13613,7 @@ null
 "pc_oi":3.3227,
 "iv30":30.18,
 "iv60":30.23,
-"rv21":16.1,
+"rv21":17.4,
 "term_gap":-0.05,
 "skew":null,
 "skew_note":"the chain snapshot carries no put-versus-call skew; only the 30- vs 60-day gap",
@@ -13637,7 +13637,7 @@ null
 "insiders":{
 "class":"insiders",
 "label":"Insiders at its companies",
-"value":0.242,
+"value":0.243,
 "unit":"weighted buyer ratio, 30 days",
 "direction":"down",
 "what":"20 open-market buyers and 53 sellers over 30 days (84 and 227 over 90) across the fund's companies; buyers 24% of the weighted count",
@@ -13659,8 +13659,8 @@ null
 "n_sellers_30":53,
 "n_buyers_90":84,
 "n_sellers_90":227,
-"ratio_90":0.228,
-"coverage_w":0.973,
+"ratio_90":0.229,
+"coverage_w":0.972,
 "window_end":"2026-09-30",
 "note":"counts by filing date; net insider dollars are not shown",
 "history_note":"today's companies at today's weights carried back"
@@ -14076,10 +14076,10 @@ null
 "options":{
 "class":"options",
 "label":"Options on the fund",
-"value":19.5,
+"value":20.5,
 "unit":"vol points (implied − realised)",
 "direction":"up",
-"what":"put/call 1.30 by volume; 0.39 by open interest; 30-day implied volatility 57.7, 19.5 points above the last 21 sessions' realised 38.2",
+"what":"put/call 1.30 by volume; 0.39 by open interest; 30-day implied volatility 57.7, 20.5 points above the last 21 sessions' realised 37.3",
 "size":{
 "pct_1y":0.812,
 "n_1y":69,
@@ -14098,7 +14098,7 @@ null
 "pc_oi":0.3906,
 "iv30":57.73,
 "iv60":55.09,
-"rv21":38.2,
+"rv21":37.3,
 "term_gap":2.64,
 "skew":null,
 "skew_note":"the chain snapshot carries no put-versus-call skew; only the 30- vs 60-day gap",
@@ -14239,10 +14239,10 @@ null
 "options":{
 "class":"options",
 "label":"Options on the fund",
-"value":11.8,
+"value":13.2,
 "unit":"vol points (implied − realised)",
 "direction":"up",
-"what":"put/call 2.96 by volume; 0.78 by open interest; 30-day implied volatility 54.7, 11.8 points above the last 21 sessions' realised 42.9",
+"what":"put/call 2.96 by volume; 0.78 by open interest; 30-day implied volatility 54.7, 13.2 points above the last 21 sessions' realised 41.4",
 "size":{
 "pct_1y":0.94,
 "n_1y":67,
@@ -14261,7 +14261,7 @@ null
 "pc_oi":0.7789,
 "iv30":54.67,
 "iv60":53.91,
-"rv21":42.9,
+"rv21":41.4,
 "term_gap":0.76,
 "skew":null,
 "skew_note":"the chain snapshot carries no put-versus-call skew; only the 30- vs 60-day gap",
@@ -14730,10 +14730,10 @@ null
 "options":{
 "class":"options",
 "label":"Options on the fund",
-"value":1.6,
+"value":2.6,
 "unit":"vol points (implied − realised)",
-"direction":"flat",
-"what":"put/call 0.71 by volume; 2.14 by open interest; 30-day implied volatility 41.3, 1.6 points above the last 21 sessions' realised 39.7",
+"direction":"up",
+"what":"put/call 0.71 by volume; 2.14 by open interest; 30-day implied volatility 41.3, 2.6 points above the last 21 sessions' realised 38.7",
 "size":{
 "pct_1y":0.896,
 "n_1y":67,
@@ -14752,7 +14752,7 @@ null
 "pc_oi":2.1424,
 "iv30":41.28,
 "iv60":38.07,
-"rv21":39.7,
+"rv21":38.7,
 "term_gap":3.21,
 "skew":null,
 "skew_note":"the chain snapshot carries no put-versus-call skew; only the 30- vs 60-day gap",
@@ -14877,7 +14877,7 @@ null
 "unit":"quarterly history since 2019",
 "why":"quarterly share counts are not kept yet"
 },
-"asof":"2026-12-15",
+"asof":"2026-12-16",
 "published":"2026-12-16",
 "stale":false,
 "stale_after_days":10,
@@ -15296,10 +15296,10 @@ null
 "options":{
 "class":"options",
 "label":"Options on the fund",
-"value":11.0,
+"value":10.9,
 "unit":"vol points (implied − realised)",
 "direction":"up",
-"what":"put/call 0.27 by volume; 0.23 by open interest; 30-day implied volatility 45.7, 11.0 points above the last 21 sessions' realised 34.7",
+"what":"put/call 0.27 by volume; 0.23 by open interest; 30-day implied volatility 45.7, 10.9 points above the last 21 sessions' realised 34.8",
 "size":{
 "pct_1y":0.97,
 "n_1y":67,
@@ -15318,7 +15318,7 @@ null
 "pc_oi":0.2347,
 "iv30":45.73,
 "iv60":39.42,
-"rv21":34.7,
+"rv21":34.8,
 "term_gap":6.31,
 "skew":null,
 "skew_note":"the chain snapshot carries no put-versus-call skew; only the 30- vs 60-day gap",
@@ -15386,7 +15386,7 @@ null
 "unit":"quarterly history since 2019",
 "why":"quarterly share counts are not kept yet"
 },
-"asof":"2026-12-15",
+"asof":"2026-12-16",
 "published":"2026-12-16",
 "stale":false,
 "stale_after_days":10,
@@ -15810,10 +15810,10 @@ null
 "options":{
 "class":"options",
 "label":"Options on the fund",
-"value":165.9,
+"value":165.1,
 "unit":"vol points (implied − realised)",
 "direction":"up",
-"what":"put/call 4.50 by volume; 0.00 by open interest; 30-day implied volatility 179.1, 165.9 points above the last 21 sessions' realised 13.2",
+"what":"put/call 4.50 by volume; 0.00 by open interest; 30-day implied volatility 179.1, 165.1 points above the last 21 sessions' realised 14.0",
 "size":{
 "pct_1y":1.0,
 "n_1y":69,
@@ -15832,7 +15832,7 @@ null
 "pc_oi":0.0,
 "iv30":179.14,
 "iv60":84.14,
-"rv21":13.2,
+"rv21":14.0,
 "term_gap":95.0,
 "skew":null,
 "skew_note":"the chain snapshot carries no put-versus-call skew; only the 30- vs 60-day gap",
@@ -15900,7 +15900,7 @@ null
 "unit":"quarterly history since 2019",
 "why":"quarterly share counts are not kept yet"
 },
-"asof":"2026-12-15",
+"asof":"2026-12-16",
 "published":"2026-12-16",
 "stale":false,
 "stale_after_days":10,
@@ -16303,10 +16303,10 @@ null
 "options":{
 "class":"options",
 "label":"Options on the fund",
-"value":42.0,
+"value":40.6,
 "unit":"vol points (implied − realised)",
 "direction":"up",
-"what":"put/call 0.11 by volume; 26.07 by open interest; 30-day implied volatility 63.8, 42.0 points above the last 21 sessions' realised 21.8",
+"what":"put/call 0.11 by volume; 26.07 by open interest; 30-day implied volatility 63.8, 40.6 points above the last 21 sessions' realised 23.2",
 "size":{
 "pct_1y":0.971,
 "n_1y":69,
@@ -16325,7 +16325,7 @@ null
 "pc_oi":26.0714,
 "iv30":63.82,
 "iv60":60.4,
-"rv21":21.8,
+"rv21":23.2,
 "term_gap":3.42,
 "skew":null,
 "skew_note":"the chain snapshot carries no put-versus-call skew; only the 30- vs 60-day gap",
@@ -16393,7 +16393,7 @@ null
 "unit":"quarterly history since 2019",
 "why":"quarterly share counts are not kept yet"
 },
-"asof":"2026-12-15",
+"asof":"2026-12-16",
 "published":"2026-12-16",
 "stale":false,
 "stale_after_days":10,
@@ -16796,10 +16796,10 @@ null
 "options":{
 "class":"options",
 "label":"Options on the fund",
-"value":36.8,
+"value":36.7,
 "unit":"vol points (implied − realised)",
 "direction":"up",
-"what":"put/call 0.30 by volume; 0.27 by open interest; 30-day implied volatility 58.8, 36.8 points above the last 21 sessions' realised 22.0",
+"what":"put/call 0.30 by volume; 0.27 by open interest; 30-day implied volatility 58.8, 36.7 points above the last 21 sessions' realised 22.1",
 "size":{
 "pct_1y":0.899,
 "n_1y":69,
@@ -16818,7 +16818,7 @@ null
 "pc_oi":0.2716,
 "iv30":58.81,
 "iv60":46.31,
-"rv21":22.0,
+"rv21":22.1,
 "term_gap":12.5,
 "skew":null,
 "skew_note":"the chain snapshot carries no put-versus-call skew; only the 30- vs 60-day gap",
@@ -16886,7 +16886,7 @@ null
 "unit":"quarterly history since 2019",
 "why":"quarterly share counts are not kept yet"
 },
-"asof":"2026-12-15",
+"asof":"2026-12-16",
 "published":"2026-12-16",
 "stale":false,
 "stale_after_days":10,
@@ -17293,10 +17293,10 @@ null
 "options":{
 "class":"options",
 "label":"Options on the fund",
-"value":16.0,
+"value":16.7,
 "unit":"vol points (implied − realised)",
 "direction":"up",
-"what":"put/call 0.36 by volume; 0.24 by open interest; 30-day implied volatility 43.1, 16.0 points above the last 21 sessions' realised 27.1",
+"what":"put/call 0.36 by volume; 0.24 by open interest; 30-day implied volatility 43.1, 16.7 points above the last 21 sessions' realised 26.4",
 "size":{
 "pct_1y":0.806,
 "n_1y":67,
@@ -17315,7 +17315,7 @@ null
 "pc_oi":0.2358,
 "iv30":43.11,
 "iv60":36.63,
-"rv21":27.1,
+"rv21":26.4,
 "term_gap":6.48,
 "skew":null,
 "skew_note":"the chain snapshot carries no put-versus-call skew; only the 30- vs 60-day gap",
@@ -17383,7 +17383,7 @@ null
 "unit":"quarterly history since 2019",
 "why":"quarterly share counts are not kept yet"
 },
-"asof":"2026-12-15",
+"asof":"2026-12-16",
 "published":"2026-12-16",
 "stale":false,
 "stale_after_days":10,
@@ -17724,7 +17724,7 @@ null
 }
 },
 "QQQ":{
-"lines_source":"Invesco daily holdings feed, 2026-12-14",
+"lines_source":"Invesco daily holdings feed, 2026-12-15",
 "lines":{
 "flows":{
 "class":"flows",
@@ -17795,10 +17795,10 @@ null
 "options":{
 "class":"options",
 "label":"Options on the fund",
-"value":-13.0,
+"value":-12.9,
 "unit":"vol points (implied − realised)",
 "direction":"down",
-"what":"put/call 1.37 by volume; 0.98 by open interest; 30-day implied volatility 27.8, 13.0 points below the last 21 sessions' realised 40.8",
+"what":"put/call 1.37 by volume; 0.98 by open interest; 30-day implied volatility 27.8, 12.9 points below the last 21 sessions' realised 40.7",
 "size":{
 "pct_1y":0.731,
 "n_1y":67,
@@ -17817,7 +17817,7 @@ null
 "pc_oi":0.9824,
 "iv30":27.79,
 "iv60":27.48,
-"rv21":40.8,
+"rv21":40.7,
 "term_gap":0.31,
 "skew":null,
 "skew_note":"the chain snapshot carries no put-versus-call skew; only the 30- vs 60-day gap",
@@ -17930,10 +17930,10 @@ null
 "supply":{
 "class":"supply",
 "label":"Companies as a source of shares",
-"value":0.0113,
+"value":0.0117,
 "unit":"change in share count, four quarters",
 "direction":"up",
-"what":"the companies' combined share count grew over four quarters (+1.1%), net issuance",
+"what":"the companies' combined share count grew over four quarters (+1.2%), net issuance",
 "size":{
 "pct_1y":null,
 "n_1y":0,
@@ -17942,14 +17942,14 @@ null
 "unit":"quarterly history since 2019",
 "why":"quarterly share counts are not kept yet"
 },
-"asof":"2026-12-15",
+"asof":"2026-12-16",
 "published":"2026-12-16",
 "stale":false,
 "stale_after_days":10,
 "source":"rotation_fundamentals.json (SEC share counts)",
 "evidence":"tested: follows price, no lead (n=193 up-turns, 186 down-turns)",
 "detail":{
-"coverage_w":0.9318,
+"coverage_w":0.9309,
 "filings_count":null,
 "filings_note":"new shelf, at-the-market and follow-on filings are not counted in this pass: the filings queue does not index them by company"
 }
@@ -18374,10 +18374,10 @@ null
 "options":{
 "class":"options",
 "label":"Options on the fund",
-"value":16.1,
+"value":19.7,
 "unit":"vol points (implied − realised)",
 "direction":"up",
-"what":"put/call 1.06 by volume; 0.50 by open interest; 30-day implied volatility 67.9, 16.1 points above the last 21 sessions' realised 51.8",
+"what":"put/call 1.06 by volume; 0.50 by open interest; 30-day implied volatility 67.9, 19.7 points above the last 21 sessions' realised 48.2",
 "size":{
 "pct_1y":0.925,
 "n_1y":67,
@@ -18396,7 +18396,7 @@ null
 "pc_oi":0.4973,
 "iv30":67.89,
 "iv60":63.81,
-"rv21":51.8,
+"rv21":48.2,
 "term_gap":4.08,
 "skew":null,
 "skew_note":"the chain snapshot carries no put-versus-call skew; only the 30- vs 60-day gap",
@@ -18537,10 +18537,10 @@ null
 "options":{
 "class":"options",
 "label":"Options on the fund",
-"value":1.9,
+"value":2.8,
 "unit":"vol points (implied − realised)",
-"direction":"flat",
-"what":"put/call 1.21 by volume; 0.54 by open interest; 30-day implied volatility 62.5, 1.9 points above the last 21 sessions' realised 60.6",
+"direction":"up",
+"what":"put/call 1.21 by volume; 0.54 by open interest; 30-day implied volatility 62.5, 2.8 points above the last 21 sessions' realised 59.7",
 "size":{
 "pct_1y":0.385,
 "n_1y":39,
@@ -18559,7 +18559,7 @@ null
 "pc_oi":0.5411,
 "iv30":62.5,
 "iv60":51.38,
-"rv21":60.6,
+"rv21":59.7,
 "term_gap":11.12,
 "skew":null,
 "skew_note":"the chain snapshot carries no put-versus-call skew; only the 30- vs 60-day gap",
@@ -19028,10 +19028,10 @@ null
 "options":{
 "class":"options",
 "label":"Options on the fund",
-"value":-6.7,
+"value":-4.7,
 "unit":"vol points (implied − realised)",
 "direction":"down",
-"what":"put/call 1.14 by volume; 0.12 by open interest; 30-day implied volatility 59.3, 6.7 points below the last 21 sessions' realised 66.0",
+"what":"put/call 1.14 by volume; 0.12 by open interest; 30-day implied volatility 59.3, 4.7 points below the last 21 sessions' realised 64.0",
 "size":{
 "pct_1y":0.896,
 "n_1y":67,
@@ -19050,7 +19050,7 @@ null
 "pc_oi":0.1243,
 "iv30":59.33,
 "iv60":57.91,
-"rv21":66.0,
+"rv21":64.0,
 "term_gap":1.42,
 "skew":null,
 "skew_note":"the chain snapshot carries no put-versus-call skew; only the 30- vs 60-day gap",
@@ -19532,10 +19532,10 @@ null
 "options":{
 "class":"options",
 "label":"Options on the fund",
-"value":-13.2,
+"value":-11.6,
 "unit":"vol points (implied − realised)",
 "direction":"down",
-"what":"put/call 1.31 by volume; 0.33 by open interest; 30-day implied volatility 49.4, 13.2 points below the last 21 sessions' realised 62.6",
+"what":"put/call 1.31 by volume; 0.33 by open interest; 30-day implied volatility 49.4, 11.6 points below the last 21 sessions' realised 61.0",
 "size":{
 "pct_1y":0.836,
 "n_1y":67,
@@ -19554,7 +19554,7 @@ null
 "pc_oi":0.3338,
 "iv30":49.37,
 "iv60":48.66,
-"rv21":62.6,
+"rv21":61.0,
 "term_gap":0.71,
 "skew":null,
 "skew_note":"the chain snapshot carries no put-versus-call skew; only the 30- vs 60-day gap",
@@ -19727,10 +19727,10 @@ null
 "options":{
 "class":"options",
 "label":"Options on the fund",
-"value":20.0,
+"value":21.1,
 "unit":"vol points (implied − realised)",
 "direction":"up",
-"what":"put/call 1.17 by volume; 1.31 by open interest; 30-day implied volatility 52.9, 20.0 points above the last 21 sessions' realised 32.9",
+"what":"put/call 1.17 by volume; 1.31 by open interest; 30-day implied volatility 52.9, 21.1 points above the last 21 sessions' realised 31.7",
 "size":{
 "pct_1y":0.588,
 "n_1y":68,
@@ -19749,7 +19749,7 @@ null
 "pc_oi":1.3065,
 "iv30":52.87,
 "iv60":46.65,
-"rv21":32.9,
+"rv21":31.7,
 "term_gap":6.22,
 "skew":null,
 "skew_note":"the chain snapshot carries no put-versus-call skew; only the 30- vs 60-day gap",
@@ -20216,10 +20216,10 @@ null
 "options":{
 "class":"options",
 "label":"Options on the fund",
-"value":-32.4,
+"value":-33.5,
 "unit":"vol points (implied − realised)",
 "direction":"down",
-"what":"put/call 1.96 by volume; 1.16 by open interest; 30-day implied volatility 51.8, 32.4 points below the last 21 sessions' realised 84.3",
+"what":"put/call 1.96 by volume; 1.16 by open interest; 30-day implied volatility 51.8, 33.5 points below the last 21 sessions' realised 85.3",
 "size":{
 "pct_1y":0.746,
 "n_1y":67,
@@ -20238,7 +20238,7 @@ null
 "pc_oi":1.157,
 "iv30":51.83,
 "iv60":50.94,
-"rv21":84.3,
+"rv21":85.3,
 "term_gap":0.89,
 "skew":null,
 "skew_note":"the chain snapshot carries no put-versus-call skew; only the 30- vs 60-day gap",
@@ -20306,7 +20306,7 @@ null
 "unit":"quarterly history since 2019",
 "why":"quarterly share counts are not kept yet"
 },
-"asof":"2026-12-15",
+"asof":"2026-12-16",
 "published":"2026-12-16",
 "stale":false,
 "stale_after_days":10,
@@ -20714,10 +20714,10 @@ null
 "options":{
 "class":"options",
 "label":"Options on the fund",
-"value":-31.0,
+"value":-32.3,
 "unit":"vol points (implied − realised)",
 "direction":"down",
-"what":"put/call 2.44 by volume; 0.96 by open interest; 30-day implied volatility 56.0, 31.0 points below the last 21 sessions' realised 86.9",
+"what":"put/call 2.44 by volume; 0.96 by open interest; 30-day implied volatility 56.0, 32.3 points below the last 21 sessions' realised 88.3",
 "size":{
 "pct_1y":0.731,
 "n_1y":67,
@@ -20736,7 +20736,7 @@ null
 "pc_oi":0.9645,
 "iv30":55.95,
 "iv60":54.17,
-"rv21":86.9,
+"rv21":88.3,
 "term_gap":1.78,
 "skew":null,
 "skew_note":"the chain snapshot carries no put-versus-call skew; only the 30- vs 60-day gap",
@@ -20804,7 +20804,7 @@ null
 "unit":"quarterly history since 2019",
 "why":"quarterly share counts are not kept yet"
 },
-"asof":"2026-12-15",
+"asof":"2026-12-16",
 "published":"2026-12-16",
 "stale":false,
 "stale_after_days":10,
@@ -21145,7 +21145,7 @@ null
 }
 },
 "SPY":{
-"lines_source":"State Street daily holdings file, 2026-12-14",
+"lines_source":"State Street daily holdings file, 2026-12-15",
 "lines":{
 "flows":{
 "class":"flows",
@@ -21171,10 +21171,10 @@ null
 "options":{
 "class":"options",
 "label":"Options on the fund",
-"value":-6.3,
+"value":-6.4,
 "unit":"vol points (implied − realised)",
 "direction":"down",
-"what":"put/call 1.14 by volume; 1.90 by open interest; 30-day implied volatility 20.8, 6.3 points below the last 21 sessions' realised 27.1",
+"what":"put/call 1.14 by volume; 1.90 by open interest; 30-day implied volatility 20.8, 6.4 points below the last 21 sessions' realised 27.2",
 "size":{
 "pct_1y":0.881,
 "n_1y":67,
@@ -21193,7 +21193,7 @@ null
 "pc_oi":1.9044,
 "iv30":20.8,
 "iv60":20.54,
-"rv21":27.1,
+"rv21":27.2,
 "term_gap":0.26,
 "skew":null,
 "skew_note":"the chain snapshot carries no put-versus-call skew; only the 30- vs 60-day gap",
@@ -21274,14 +21274,14 @@ null
 "insiders":{
 "class":"insiders",
 "label":"Insiders at its companies",
-"value":0.075,
+"value":0.074,
 "unit":"weighted buyer ratio, 30 days",
 "direction":"down",
 "what":"29 open-market buyers and 152 sellers over 30 days (75 and 602 over 90) across the fund's companies; buyers 7% of the weighted count",
 "size":{
-"pct_1y":0.25,
+"pct_1y":0.231,
 "n_1y":52,
-"pct_5y":0.658,
+"pct_5y":0.646,
 "n_5y":260,
 "unit":"weighted buyer ratio, 30 days"
 },
@@ -21306,7 +21306,7 @@ null
 "supply":{
 "class":"supply",
 "label":"Companies as a source of shares",
-"value":0.0005,
+"value":0.0007,
 "unit":"change in share count, four quarters",
 "direction":"flat",
 "what":"the companies' combined share count little changed over four quarters (+0.1%)",
@@ -21318,14 +21318,14 @@ null
 "unit":"quarterly history since 2019",
 "why":"quarterly share counts are not kept yet"
 },
-"asof":"2026-12-15",
+"asof":"2026-12-16",
 "published":"2026-12-16",
 "stale":false,
 "stale_after_days":10,
 "source":"rotation_fundamentals.json (SEC share counts)",
 "evidence":"tested: follows price, no lead (n=193 up-turns, 186 down-turns)",
 "detail":{
-"coverage_w":0.9219,
+"coverage_w":0.9222,
 "filings_count":null,
 "filings_note":"new shelf, at-the-market and follow-on filings are not counted in this pass: the filings queue does not index them by company"
 }
@@ -21757,10 +21757,10 @@ null
 "options":{
 "class":"options",
 "label":"Options on the fund",
-"value":-4.5,
+"value":-3.6,
 "unit":"vol points (implied − realised)",
 "direction":"down",
-"what":"put/call 0.64 by volume; 0.43 by open interest; 30-day implied volatility 47.0, 4.5 points below the last 21 sessions' realised 51.5",
+"what":"put/call 0.64 by volume; 0.43 by open interest; 30-day implied volatility 47.0, 3.6 points below the last 21 sessions' realised 50.6",
 "size":{
 "pct_1y":0.687,
 "n_1y":67,
@@ -21779,7 +21779,7 @@ null
 "pc_oi":0.428,
 "iv30":46.99,
 "iv60":48.19,
-"rv21":51.5,
+"rv21":50.6,
 "term_gap":-1.2,
 "skew":null,
 "skew_note":"the chain snapshot carries no put-versus-call skew; only the 30- vs 60-day gap",
@@ -22246,10 +22246,10 @@ null
 "options":{
 "class":"options",
 "label":"Options on the fund",
-"value":9.5,
+"value":11.1,
 "unit":"vol points (implied − realised)",
 "direction":"up",
-"what":"put/call 0.28 by volume; 0.09 by open interest; 30-day implied volatility 47.0, 9.5 points above the last 21 sessions' realised 37.5",
+"what":"put/call 0.28 by volume; 0.09 by open interest; 30-day implied volatility 47.0, 11.1 points above the last 21 sessions' realised 35.9",
 "size":{
 "pct_1y":0.299,
 "n_1y":67,
@@ -22268,7 +22268,7 @@ null
 "pc_oi":0.0896,
 "iv30":47.04,
 "iv60":46.21,
-"rv21":37.5,
+"rv21":35.9,
 "term_gap":0.83,
 "skew":null,
 "skew_note":"the chain snapshot carries no put-versus-call skew; only the 30- vs 60-day gap",
@@ -22336,7 +22336,7 @@ null
 "unit":"quarterly history since 2019",
 "why":"quarterly share counts are not kept yet"
 },
-"asof":"2026-12-15",
+"asof":"2026-12-16",
 "published":"2026-12-16",
 "stale":false,
 "stale_after_days":10,
@@ -22762,10 +22762,10 @@ null
 "options":{
 "class":"options",
 "label":"Options on the fund",
-"value":-0.1,
+"value":2.1,
 "unit":"vol points (implied − realised)",
-"direction":"flat",
-"what":"put/call 3.43 by volume; 0.39 by open interest; 30-day implied volatility 50.7, 0.1 points below the last 21 sessions' realised 50.8",
+"direction":"up",
+"what":"put/call 3.43 by volume; 0.39 by open interest; 30-day implied volatility 50.7, 2.1 points above the last 21 sessions' realised 48.7",
 "size":{
 "pct_1y":0.642,
 "n_1y":67,
@@ -22784,7 +22784,7 @@ null
 "pc_oi":0.3862,
 "iv30":50.74,
 "iv60":50.65,
-"rv21":50.8,
+"rv21":48.7,
 "term_gap":0.09,
 "skew":null,
 "skew_note":"the chain snapshot carries no put-versus-call skew; only the 30- vs 60-day gap",
@@ -23247,7 +23247,7 @@ null
 "value":3.7,
 "unit":"vol points (implied − realised)",
 "direction":"up",
-"what":"put/call 0.93 by volume; 1.45 by open interest; 30-day implied volatility 18.5, 3.7 points above the last 21 sessions' realised 14.8",
+"what":"put/call 0.93 by volume; 1.45 by open interest; 30-day implied volatility 18.5, 3.7 points above the last 21 sessions' realised 14.7",
 "size":{
 "pct_1y":0.448,
 "n_1y":67,
@@ -23266,7 +23266,7 @@ null
 "pc_oi":1.4465,
 "iv30":18.49,
 "iv60":18.74,
-"rv21":14.8,
+"rv21":14.7,
 "term_gap":-0.25,
 "skew":null,
 "skew_note":"the chain snapshot carries no put-versus-call skew; only the 30- vs 60-day gap",
@@ -23723,10 +23723,10 @@ null
 "options":{
 "class":"options",
 "label":"Options on the fund",
-"value":49.9,
+"value":49.8,
 "unit":"vol points (implied − realised)",
 "direction":"up",
-"what":"put/call 2.60 by volume; 5.01 by open interest; 30-day implied volatility 86.1, 49.9 points above the last 21 sessions' realised 36.2",
+"what":"put/call 2.60 by volume; 5.01 by open interest; 30-day implied volatility 86.1, 49.8 points above the last 21 sessions' realised 36.3",
 "size":{
 "pct_1y":1.0,
 "n_1y":67,
@@ -23745,7 +23745,7 @@ null
 "pc_oi":5.0061,
 "iv30":86.12,
 "iv60":70.35,
-"rv21":36.2,
+"rv21":36.3,
 "term_gap":15.77,
 "skew":null,
 "skew_note":"the chain snapshot carries no put-versus-call skew; only the 30- vs 60-day gap",
@@ -23813,7 +23813,7 @@ null
 "unit":"quarterly history since 2019",
 "why":"quarterly share counts are not kept yet"
 },
-"asof":"2026-12-15",
+"asof":"2026-12-16",
 "published":"2026-12-16",
 "stale":false,
 "stale_after_days":10,
@@ -24161,7 +24161,7 @@ null
 }
 },
 "XAR":{
-"lines_source":"State Street daily holdings file, 2026-12-14",
+"lines_source":"State Street daily holdings file, 2026-12-15",
 "lines":{
 "flows":{
 "class":"flows",
@@ -24232,10 +24232,10 @@ null
 "options":{
 "class":"options",
 "label":"Options on the fund",
-"value":2.0,
+"value":3.5,
 "unit":"vol points (implied − realised)",
 "direction":"up",
-"what":"put/call 2.42 by volume; 9.83 by open interest; 30-day implied volatility 38.7, 2.0 points above the last 21 sessions' realised 36.7",
+"what":"put/call 2.42 by volume; 9.83 by open interest; 30-day implied volatility 38.7, 3.5 points above the last 21 sessions' realised 35.2",
 "size":{
 "pct_1y":0.317,
 "n_1y":63,
@@ -24254,7 +24254,7 @@ null
 "pc_oi":9.8307,
 "iv30":38.68,
 "iv60":37.72,
-"rv21":36.7,
+"rv21":35.2,
 "term_gap":0.96,
 "skew":null,
 "skew_note":"the chain snapshot carries no put-versus-call skew; only the 30- vs 60-day gap",
@@ -24278,7 +24278,7 @@ null
 "insiders":{
 "class":"insiders",
 "label":"Insiders at its companies",
-"value":0.465,
+"value":0.467,
 "unit":"weighted buyer ratio, 30 days",
 "direction":"down",
 "what":"5 open-market buyers and 7 sellers over 30 days (7 and 47 over 90) across the fund's companies; buyers 47% of the weighted count",
@@ -24300,7 +24300,7 @@ null
 "n_sellers_30":7,
 "n_buyers_90":7,
 "n_sellers_90":47,
-"ratio_90":0.16,
+"ratio_90":0.161,
 "coverage_w":1.0,
 "window_end":"2026-09-30",
 "note":"counts by filing date; net insider dollars are not shown",
@@ -24322,14 +24322,14 @@ null
 "unit":"quarterly history since 2019",
 "why":"quarterly share counts are not kept yet"
 },
-"asof":"2026-12-15",
+"asof":"2026-12-16",
 "published":"2026-12-16",
 "stale":false,
 "stale_after_days":10,
 "source":"rotation_fundamentals.json (SEC share counts)",
 "evidence":"tested: follows price, no lead (n=193 up-turns, 186 down-turns)",
 "detail":{
-"coverage_w":0.9636,
+"coverage_w":0.9628,
 "filings_count":null,
 "filings_note":"new shelf, at-the-market and follow-on filings are not counted in this pass: the filings queue does not index them by company"
 }
@@ -24651,7 +24651,7 @@ null
 }
 },
 "XBI":{
-"lines_source":"State Street daily holdings file, 2026-12-14",
+"lines_source":"State Street daily holdings file, 2026-12-15",
 "lines":{
 "flows":{
 "class":"flows",
@@ -24722,10 +24722,10 @@ null
 "options":{
 "class":"options",
 "label":"Options on the fund",
-"value":-1.4,
+"value":0.4,
 "unit":"vol points (implied − realised)",
 "direction":"flat",
-"what":"put/call 1.42 by volume; 0.82 by open interest; 30-day implied volatility 35.8, 1.4 points below the last 21 sessions' realised 37.2",
+"what":"put/call 1.42 by volume; 0.82 by open interest; 30-day implied volatility 35.8, 0.4 points above the last 21 sessions' realised 35.4",
 "size":{
 "pct_1y":0.493,
 "n_1y":67,
@@ -24744,7 +24744,7 @@ null
 "pc_oi":0.8206,
 "iv30":35.77,
 "iv60":35.21,
-"rv21":37.2,
+"rv21":35.4,
 "term_gap":0.56,
 "skew":null,
 "skew_note":"the chain snapshot carries no put-versus-call skew; only the 30- vs 60-day gap",
@@ -24768,14 +24768,14 @@ null
 "insiders":{
 "class":"insiders",
 "label":"Insiders at its companies",
-"value":0.177,
+"value":0.181,
 "unit":"weighted buyer ratio, 30 days",
 "direction":"down",
 "what":"11 open-market buyers and 28 sellers over 30 days (18 and 101 over 90) across the fund's companies; buyers 18% of the weighted count",
 "size":{
-"pct_1y":0.942,
+"pct_1y":0.981,
 "n_1y":52,
-"pct_5y":0.885,
+"pct_5y":0.915,
 "n_5y":260,
 "unit":"weighted buyer ratio, 30 days"
 },
@@ -24790,7 +24790,7 @@ null
 "n_sellers_30":28,
 "n_buyers_90":18,
 "n_sellers_90":101,
-"ratio_90":0.09,
+"ratio_90":0.089,
 "coverage_w":0.999,
 "window_end":"2026-09-30",
 "note":"counts by filing date; net insider dollars are not shown",
@@ -24800,10 +24800,10 @@ null
 "supply":{
 "class":"supply",
 "label":"Companies as a source of shares",
-"value":0.0761,
+"value":0.0771,
 "unit":"change in share count, four quarters",
 "direction":"up",
-"what":"the companies' combined share count grew over four quarters (+7.6%), net issuance",
+"what":"the companies' combined share count grew over four quarters (+7.7%), net issuance",
 "size":{
 "pct_1y":null,
 "n_1y":0,
@@ -24812,14 +24812,14 @@ null
 "unit":"quarterly history since 2019",
 "why":"quarterly share counts are not kept yet"
 },
-"asof":"2026-12-15",
+"asof":"2026-12-16",
 "published":"2026-12-16",
 "stale":false,
 "stale_after_days":10,
 "source":"rotation_fundamentals.json (SEC share counts)",
 "evidence":"tested: follows price, no lead (n=193 up-turns, 186 down-turns)",
 "detail":{
-"coverage_w":0.7372,
+"coverage_w":0.7351,
 "filings_count":null,
 "filings_note":"new shelf, at-the-market and follow-on filings are not counted in this pass: the filings queue does not index them by company"
 }
@@ -25158,7 +25158,7 @@ null
 }
 },
 "XES":{
-"lines_source":"State Street daily holdings file, 2026-12-14",
+"lines_source":"State Street daily holdings file, 2026-12-15",
 "lines":{
 "flows":{
 "class":"flows",
@@ -25229,10 +25229,10 @@ null
 "options":{
 "class":"options",
 "label":"Options on the fund",
-"value":12.7,
+"value":13.6,
 "unit":"vol points (implied − realised)",
 "direction":"up",
-"what":"put/call 0.69 by volume; 0.29 by open interest; 30-day implied volatility 56.0, 12.7 points above the last 21 sessions' realised 43.3",
+"what":"put/call 0.69 by volume; 0.29 by open interest; 30-day implied volatility 56.0, 13.6 points above the last 21 sessions' realised 42.4",
 "size":{
 "pct_1y":0.866,
 "n_1y":67,
@@ -25251,7 +25251,7 @@ null
 "pc_oi":0.2916,
 "iv30":56.0,
 "iv60":51.68,
-"rv21":43.3,
+"rv21":42.4,
 "term_gap":4.32,
 "skew":null,
 "skew_note":"the chain snapshot carries no put-versus-call skew; only the 30- vs 60-day gap",
@@ -25332,7 +25332,7 @@ null
 "insiders":{
 "class":"insiders",
 "label":"Insiders at its companies",
-"value":0.178,
+"value":0.179,
 "unit":"weighted buyer ratio, 30 days",
 "direction":"down",
 "what":"2 open-market buyers and 11 sellers over 30 days (6 and 40 over 90) across the fund's companies; buyers 18% of the weighted count",
@@ -25354,7 +25354,7 @@ null
 "n_sellers_30":11,
 "n_buyers_90":6,
 "n_sellers_90":40,
-"ratio_90":0.124,
+"ratio_90":0.125,
 "coverage_w":0.984,
 "window_end":"2026-09-30",
 "note":"counts by filing date; net insider dollars are not shown",
@@ -25364,10 +25364,10 @@ null
 "supply":{
 "class":"supply",
 "label":"Companies as a source of shares",
-"value":0.0145,
+"value":0.0144,
 "unit":"change in share count, four quarters",
 "direction":"up",
-"what":"the companies' combined share count grew over four quarters (+1.5%), net issuance",
+"what":"the companies' combined share count grew over four quarters (+1.4%), net issuance",
 "size":{
 "pct_1y":null,
 "n_1y":0,
@@ -25376,14 +25376,14 @@ null
 "unit":"quarterly history since 2019",
 "why":"quarterly share counts are not kept yet"
 },
-"asof":"2026-12-15",
+"asof":"2026-12-16",
 "published":"2026-12-16",
 "stale":false,
 "stale_after_days":10,
 "source":"rotation_fundamentals.json (SEC share counts)",
 "evidence":"tested: follows price, no lead (n=193 up-turns, 186 down-turns)",
 "detail":{
-"coverage_w":0.8421,
+"coverage_w":0.842,
 "filings_count":null,
 "filings_note":"new shelf, at-the-market and follow-on filings are not counted in this pass: the filings queue does not index them by company"
 }
@@ -25724,7 +25724,7 @@ null
 }
 },
 "XHB":{
-"lines_source":"State Street daily holdings file, 2026-12-14",
+"lines_source":"State Street daily holdings file, 2026-12-15",
 "lines":{
 "flows":{
 "class":"flows",
@@ -25795,10 +25795,10 @@ null
 "options":{
 "class":"options",
 "label":"Options on the fund",
-"value":5.0,
+"value":4.2,
 "unit":"vol points (implied − realised)",
 "direction":"up",
-"what":"put/call 0.90 by volume; 1.59 by open interest; 30-day implied volatility 34.7, 5.0 points above the last 21 sessions' realised 29.7",
+"what":"put/call 0.90 by volume; 1.59 by open interest; 30-day implied volatility 34.7, 4.2 points above the last 21 sessions' realised 30.6",
 "size":{
 "pct_1y":0.075,
 "n_1y":67,
@@ -25817,7 +25817,7 @@ null
 "pc_oi":1.5945,
 "iv30":34.73,
 "iv60":33.31,
-"rv21":29.7,
+"rv21":30.6,
 "term_gap":1.42,
 "skew":null,
 "skew_note":"the chain snapshot carries no put-versus-call skew; only the 30- vs 60-day gap",
@@ -25841,7 +25841,7 @@ null
 "insiders":{
 "class":"insiders",
 "label":"Insiders at its companies",
-"value":0.267,
+"value":0.266,
 "unit":"weighted buyer ratio, 30 days",
 "direction":"down",
 "what":"4 open-market buyers and 5 sellers over 30 days (7 and 28 over 90) across the fund's companies; buyers 27% of the weighted count",
@@ -25863,7 +25863,7 @@ null
 "n_sellers_30":5,
 "n_buyers_90":7,
 "n_sellers_90":28,
-"ratio_90":0.138,
+"ratio_90":0.137,
 "coverage_w":1.0,
 "window_end":"2026-09-30",
 "note":"counts by filing date; net insider dollars are not shown",
@@ -25873,7 +25873,7 @@ null
 "supply":{
 "class":"supply",
 "label":"Companies as a source of shares",
-"value":-0.0284,
+"value":-0.0283,
 "unit":"change in share count, four quarters",
 "direction":"down",
 "what":"the companies' combined share count shrank over four quarters (−2.8%), net of buybacks",
@@ -25885,14 +25885,14 @@ null
 "unit":"quarterly history since 2019",
 "why":"quarterly share counts are not kept yet"
 },
-"asof":"2026-12-15",
+"asof":"2026-12-16",
 "published":"2026-12-16",
 "stale":false,
 "stale_after_days":10,
 "source":"rotation_fundamentals.json (SEC share counts)",
 "evidence":"tested: follows price, no lead (n=193 up-turns, 186 down-turns)",
 "detail":{
-"coverage_w":0.9695,
+"coverage_w":0.9699,
 "filings_count":null,
 "filings_note":"new shelf, at-the-market and follow-on filings are not counted in this pass: the filings queue does not index them by company"
 }
@@ -26225,7 +26225,7 @@ null
 }
 },
 "XLB":{
-"lines_source":"State Street daily holdings file, 2026-12-14",
+"lines_source":"State Street daily holdings file, 2026-12-15",
 "lines":{
 "flows":{
 "class":"flows",
@@ -26296,10 +26296,10 @@ null
 "options":{
 "class":"options",
 "label":"Options on the fund",
-"value":-3.4,
+"value":-3.8,
 "unit":"vol points (implied − realised)",
 "direction":"down",
-"what":"put/call 0.59 by volume; 1.86 by open interest; 30-day implied volatility 23.4, 3.4 points below the last 21 sessions' realised 26.7",
+"what":"put/call 0.59 by volume; 1.86 by open interest; 30-day implied volatility 23.4, 3.8 points below the last 21 sessions' realised 27.2",
 "size":{
 "pct_1y":0.015,
 "n_1y":67,
@@ -26318,7 +26318,7 @@ null
 "pc_oi":1.8609,
 "iv30":23.36,
 "iv60":23.39,
-"rv21":26.7,
+"rv21":27.2,
 "term_gap":-0.03,
 "skew":null,
 "skew_note":"the chain snapshot carries no put-versus-call skew; only the 30- vs 60-day gap",
@@ -26342,7 +26342,7 @@ null
 "insiders":{
 "class":"insiders",
 "label":"Insiders at its companies",
-"value":0.816,
+"value":0.817,
 "unit":"weighted buyer ratio, 30 days",
 "direction":"up",
 "what":"2 open-market buyers and 1 sellers over 30 days (3 and 28 over 90) across the fund's companies; buyers 82% of the weighted count",
@@ -26364,7 +26364,7 @@ null
 "n_sellers_30":1,
 "n_buyers_90":3,
 "n_sellers_90":28,
-"ratio_90":0.171,
+"ratio_90":0.17,
 "coverage_w":1.0,
 "window_end":"2026-09-30",
 "note":"counts by filing date; net insider dollars are not shown",
@@ -26386,14 +26386,14 @@ null
 "unit":"quarterly history since 2019",
 "why":"quarterly share counts are not kept yet"
 },
-"asof":"2026-12-15",
+"asof":"2026-12-16",
 "published":"2026-12-16",
 "stale":false,
 "stale_after_days":10,
 "source":"rotation_fundamentals.json (SEC share counts)",
 "evidence":"tested: follows price, no lead (n=193 up-turns, 186 down-turns)",
 "detail":{
-"coverage_w":0.9701,
+"coverage_w":0.9699,
 "filings_count":null,
 "filings_note":"new shelf, at-the-market and follow-on filings are not counted in this pass: the filings queue does not index them by company"
 }
@@ -26736,7 +26736,7 @@ null
 }
 },
 "XLC":{
-"lines_source":"State Street daily holdings file, 2026-12-14",
+"lines_source":"State Street daily holdings file, 2026-12-15",
 "lines":{
 "flows":{
 "class":"flows",
@@ -26807,10 +26807,10 @@ null
 "options":{
 "class":"options",
 "label":"Options on the fund",
-"value":-1.4,
+"value":-0.9,
 "unit":"vol points (implied − realised)",
 "direction":"flat",
-"what":"put/call 4.03 by volume; 1.16 by open interest; 30-day implied volatility 26.1, 1.4 points below the last 21 sessions' realised 27.5",
+"what":"put/call 4.03 by volume; 1.16 by open interest; 30-day implied volatility 26.1, 0.9 points below the last 21 sessions' realised 27.0",
 "size":{
 "pct_1y":0.03,
 "n_1y":67,
@@ -26829,7 +26829,7 @@ null
 "pc_oi":1.1567,
 "iv30":26.1,
 "iv60":27.07,
-"rv21":27.5,
+"rv21":27.0,
 "term_gap":-0.97,
 "skew":null,
 "skew_note":"the chain snapshot carries no put-versus-call skew; only the 30- vs 60-day gap",
@@ -26853,7 +26853,7 @@ null
 "insiders":{
 "class":"insiders",
 "label":"Insiders at its companies",
-"value":0.332,
+"value":0.333,
 "unit":"weighted buyer ratio, 30 days",
 "direction":"down",
 "what":"1 open-market buyers and 2 sellers over 30 days (1 and 20 over 90) across the fund's companies; buyers 33% of the weighted count",
@@ -26885,10 +26885,10 @@ null
 "supply":{
 "class":"supply",
 "label":"Companies as a source of shares",
-"value":-0.0061,
+"value":-0.0067,
 "unit":"change in share count, four quarters",
 "direction":"down",
-"what":"the companies' combined share count shrank over four quarters (−0.6%), net of buybacks",
+"what":"the companies' combined share count shrank over four quarters (−0.7%), net of buybacks",
 "size":{
 "pct_1y":null,
 "n_1y":0,
@@ -26897,14 +26897,14 @@ null
 "unit":"quarterly history since 2019",
 "why":"quarterly share counts are not kept yet"
 },
-"asof":"2026-12-15",
+"asof":"2026-12-16",
 "published":"2026-12-16",
 "stale":false,
 "stale_after_days":10,
 "source":"rotation_fundamentals.json (SEC share counts)",
 "evidence":"tested: follows price, no lead (n=193 up-turns, 186 down-turns)",
 "detail":{
-"coverage_w":0.9944,
+"coverage_w":0.9943,
 "filings_count":null,
 "filings_note":"new shelf, at-the-market and follow-on filings are not counted in this pass: the filings queue does not index them by company"
 }
@@ -27224,7 +27224,7 @@ null
 }
 },
 "XLE":{
-"lines_source":"State Street daily holdings file, 2026-12-14",
+"lines_source":"State Street daily holdings file, 2026-12-15",
 "lines":{
 "flows":{
 "class":"flows",
@@ -27295,10 +27295,10 @@ null
 "options":{
 "class":"options",
 "label":"Options on the fund",
-"value":0.9,
+"value":0.6,
 "unit":"vol points (implied − realised)",
 "direction":"flat",
-"what":"put/call 1.24 by volume; 1.48 by open interest; 30-day implied volatility 25.6, 0.9 points above the last 21 sessions' realised 24.7",
+"what":"put/call 1.24 by volume; 1.48 by open interest; 30-day implied volatility 25.6, 0.6 points above the last 21 sessions' realised 25.0",
 "size":{
 "pct_1y":0.0,
 "n_1y":67,
@@ -27317,7 +27317,7 @@ null
 "pc_oi":1.4765,
 "iv30":25.61,
 "iv60":25.47,
-"rv21":24.7,
+"rv21":25.0,
 "term_gap":0.14,
 "skew":null,
 "skew_note":"the chain snapshot carries no put-versus-call skew; only the 30- vs 60-day gap",
@@ -27430,10 +27430,10 @@ null
 "supply":{
 "class":"supply",
 "label":"Companies as a source of shares",
-"value":0.0015,
+"value":0.0016,
 "unit":"change in share count, four quarters",
 "direction":"flat",
-"what":"the companies' combined share count little changed over four quarters (+0.1%)",
+"what":"the companies' combined share count little changed over four quarters (+0.2%)",
 "size":{
 "pct_1y":null,
 "n_1y":0,
@@ -27442,14 +27442,14 @@ null
 "unit":"quarterly history since 2019",
 "why":"quarterly share counts are not kept yet"
 },
-"asof":"2026-12-15",
+"asof":"2026-12-16",
 "published":"2026-12-16",
 "stale":false,
 "stale_after_days":10,
 "source":"rotation_fundamentals.json (SEC share counts)",
 "evidence":"tested: follows price, no lead (n=193 up-turns, 186 down-turns)",
 "detail":{
-"coverage_w":0.7543,
+"coverage_w":0.7562,
 "filings_count":null,
 "filings_note":"new shelf, at-the-market and follow-on filings are not counted in this pass: the filings queue does not index them by company"
 }
@@ -27769,7 +27769,7 @@ null
 }
 },
 "XLF":{
-"lines_source":"State Street daily holdings file, 2026-12-14",
+"lines_source":"State Street daily holdings file, 2026-12-15",
 "lines":{
 "flows":{
 "class":"flows",
@@ -27840,10 +27840,10 @@ null
 "options":{
 "class":"options",
 "label":"Options on the fund",
-"value":3.0,
+"value":2.4,
 "unit":"vol points (implied − realised)",
 "direction":"up",
-"what":"put/call 2.98 by volume; 1.84 by open interest; 30-day implied volatility 21.1, 3.0 points above the last 21 sessions' realised 18.1",
+"what":"put/call 2.98 by volume; 1.84 by open interest; 30-day implied volatility 21.1, 2.4 points above the last 21 sessions' realised 18.7",
 "size":{
 "pct_1y":0.701,
 "n_1y":67,
@@ -27862,7 +27862,7 @@ null
 "pc_oi":1.8398,
 "iv30":21.09,
 "iv60":21.37,
-"rv21":18.1,
+"rv21":18.7,
 "term_gap":-0.28,
 "skew":null,
 "skew_note":"the chain snapshot carries no put-versus-call skew; only the 30- vs 60-day gap",
@@ -27918,7 +27918,7 @@ null
 "supply":{
 "class":"supply",
 "label":"Companies as a source of shares",
-"value":-0.0254,
+"value":-0.0255,
 "unit":"change in share count, four quarters",
 "direction":"down",
 "what":"the companies' combined share count shrank over four quarters (−2.5%), net of buybacks",
@@ -27930,14 +27930,14 @@ null
 "unit":"quarterly history since 2019",
 "why":"quarterly share counts are not kept yet"
 },
-"asof":"2026-12-15",
+"asof":"2026-12-16",
 "published":"2026-12-16",
 "stale":false,
 "stale_after_days":10,
 "source":"rotation_fundamentals.json (SEC share counts)",
 "evidence":"tested: follows price, no lead (n=193 up-turns, 186 down-turns)",
 "detail":{
-"coverage_w":0.7068,
+"coverage_w":0.7077,
 "filings_count":null,
 "filings_note":"new shelf, at-the-market and follow-on filings are not counted in this pass: the filings queue does not index them by company"
 }
@@ -28270,7 +28270,7 @@ null
 }
 },
 "XLI":{
-"lines_source":"State Street daily holdings file, 2026-12-14",
+"lines_source":"State Street daily holdings file, 2026-12-15",
 "lines":{
 "flows":{
 "class":"flows",
@@ -28341,10 +28341,10 @@ null
 "options":{
 "class":"options",
 "label":"Options on the fund",
-"value":-3.0,
+"value":-3.1,
 "unit":"vol points (implied − realised)",
 "direction":"down",
-"what":"put/call 14.89 by volume; 2.56 by open interest; 30-day implied volatility 25.0, 3.0 points below the last 21 sessions' realised 28.0",
+"what":"put/call 14.89 by volume; 2.56 by open interest; 30-day implied volatility 25.0, 3.1 points below the last 21 sessions' realised 28.0",
 "size":{
 "pct_1y":0.119,
 "n_1y":67,
@@ -28387,7 +28387,7 @@ null
 "insiders":{
 "class":"insiders",
 "label":"Insiders at its companies",
-"value":0.324,
+"value":0.322,
 "unit":"weighted buyer ratio, 30 days",
 "direction":"down",
 "what":"5 open-market buyers and 10 sellers over 30 days (9 and 97 over 90) across the fund's companies; buyers 32% of the weighted count",
@@ -28419,7 +28419,7 @@ null
 "supply":{
 "class":"supply",
 "label":"Companies as a source of shares",
-"value":-0.0092,
+"value":-0.0091,
 "unit":"change in share count, four quarters",
 "direction":"down",
 "what":"the companies' combined share count shrank over four quarters (−0.9%), net of buybacks",
@@ -28431,14 +28431,14 @@ null
 "unit":"quarterly history since 2019",
 "why":"quarterly share counts are not kept yet"
 },
-"asof":"2026-12-15",
+"asof":"2026-12-16",
 "published":"2026-12-16",
 "stale":false,
 "stale_after_days":10,
 "source":"rotation_fundamentals.json (SEC share counts)",
 "evidence":"tested: follows price, no lead (n=193 up-turns, 186 down-turns)",
 "detail":{
-"coverage_w":0.9531,
+"coverage_w":0.9526,
 "filings_count":null,
 "filings_note":"new shelf, at-the-market and follow-on filings are not counted in this pass: the filings queue does not index them by company"
 }
@@ -28783,7 +28783,7 @@ null
 }
 },
 "XLK":{
-"lines_source":"State Street daily holdings file, 2026-12-14",
+"lines_source":"State Street daily holdings file, 2026-12-15",
 "lines":{
 "flows":{
 "class":"flows",
@@ -28854,10 +28854,10 @@ null
 "options":{
 "class":"options",
 "label":"Options on the fund",
-"value":-16.2,
+"value":-16.5,
 "unit":"vol points (implied − realised)",
 "direction":"down",
-"what":"put/call 2.92 by volume; 1.77 by open interest; 30-day implied volatility 35.9, 16.2 points below the last 21 sessions' realised 52.1",
+"what":"put/call 2.92 by volume; 1.77 by open interest; 30-day implied volatility 35.9, 16.5 points below the last 21 sessions' realised 52.5",
 "size":{
 "pct_1y":0.582,
 "n_1y":67,
@@ -28876,7 +28876,7 @@ null
 "pc_oi":1.7733,
 "iv30":35.92,
 "iv60":36.72,
-"rv21":52.1,
+"rv21":52.5,
 "term_gap":-0.8,
 "skew":null,
 "skew_note":"the chain snapshot carries no put-versus-call skew; only the 30- vs 60-day gap",
@@ -28900,14 +28900,14 @@ null
 "insiders":{
 "class":"insiders",
 "label":"Insiders at its companies",
-"value":0.017,
+"value":0.016,
 "unit":"weighted buyer ratio, 30 days",
 "direction":"down",
 "what":"1 open-market buyers and 61 sellers over 30 days (5 and 119 over 90) across the fund's companies; buyers 2% of the weighted count",
 "size":{
-"pct_1y":0.346,
+"pct_1y":0.365,
 "n_1y":52,
-"pct_5y":0.338,
+"pct_5y":0.335,
 "n_5y":260,
 "unit":"weighted buyer ratio, 30 days"
 },
@@ -28932,10 +28932,10 @@ null
 "supply":{
 "class":"supply",
 "label":"Companies as a source of shares",
-"value":0.0052,
+"value":0.0056,
 "unit":"change in share count, four quarters",
 "direction":"up",
-"what":"the companies' combined share count grew over four quarters (+0.5%), net issuance",
+"what":"the companies' combined share count grew over four quarters (+0.6%), net issuance",
 "size":{
 "pct_1y":null,
 "n_1y":0,
@@ -28944,7 +28944,7 @@ null
 "unit":"quarterly history since 2019",
 "why":"quarterly share counts are not kept yet"
 },
-"asof":"2026-12-15",
+"asof":"2026-12-16",
 "published":"2026-12-16",
 "stale":false,
 "stale_after_days":10,
@@ -29293,7 +29293,7 @@ null
 }
 },
 "XLP":{
-"lines_source":"State Street daily holdings file, 2026-12-14",
+"lines_source":"State Street daily holdings file, 2026-12-15",
 "lines":{
 "flows":{
 "class":"flows",
@@ -29364,10 +29364,10 @@ null
 "options":{
 "class":"options",
 "label":"Options on the fund",
-"value":3.8,
+"value":3.4,
 "unit":"vol points (implied − realised)",
 "direction":"up",
-"what":"put/call 18.85 by volume; 6.46 by open interest; 30-day implied volatility 18.2, 3.8 points above the last 21 sessions' realised 14.4",
+"what":"put/call 18.85 by volume; 6.46 by open interest; 30-day implied volatility 18.2, 3.4 points above the last 21 sessions' realised 14.8",
 "size":{
 "pct_1y":0.075,
 "n_1y":67,
@@ -29386,7 +29386,7 @@ null
 "pc_oi":6.4642,
 "iv30":18.19,
 "iv60":18.52,
-"rv21":14.4,
+"rv21":14.8,
 "term_gap":-0.33,
 "skew":null,
 "skew_note":"the chain snapshot carries no put-versus-call skew; only the 30- vs 60-day gap",
@@ -29432,7 +29432,7 @@ null
 "n_sellers_30":12,
 "n_buyers_90":5,
 "n_sellers_90":50,
-"ratio_90":0.043,
+"ratio_90":0.042,
 "coverage_w":0.986,
 "window_end":"2026-09-30",
 "note":"counts by filing date; net insider dollars are not shown",
@@ -29454,7 +29454,7 @@ null
 "unit":"quarterly history since 2019",
 "why":"quarterly share counts are not kept yet"
 },
-"asof":"2026-12-15",
+"asof":"2026-12-16",
 "published":"2026-12-16",
 "stale":false,
 "stale_after_days":10,
@@ -29786,7 +29786,7 @@ null
 }
 },
 "XLRE":{
-"lines_source":"State Street daily holdings file, 2026-12-14",
+"lines_source":"State Street daily holdings file, 2026-12-15",
 "lines":{
 "flows":{
 "class":"flows",
@@ -29860,7 +29860,7 @@ null
 "value":2.7,
 "unit":"vol points (implied − realised)",
 "direction":"up",
-"what":"put/call 0.42 by volume; 1.35 by open interest; 30-day implied volatility 17.4, 2.7 points above the last 21 sessions' realised 14.6",
+"what":"put/call 0.42 by volume; 1.35 by open interest; 30-day implied volatility 17.4, 2.7 points above the last 21 sessions' realised 14.7",
 "size":{
 "pct_1y":0.03,
 "n_1y":67,
@@ -29879,7 +29879,7 @@ null
 "pc_oi":1.3505,
 "iv30":17.39,
 "iv60":20.25,
-"rv21":14.6,
+"rv21":14.7,
 "term_gap":-2.86,
 "skew":null,
 "skew_note":"the chain snapshot carries no put-versus-call skew; only the 30- vs 60-day gap",
@@ -29910,7 +29910,7 @@ null
 "size":{
 "pct_1y":0.077,
 "n_1y":52,
-"pct_5y":0.204,
+"pct_5y":0.208,
 "n_5y":260,
 "unit":"weighted buyer ratio, 30 days"
 },
@@ -29925,7 +29925,7 @@ null
 "n_sellers_30":5,
 "n_buyers_90":4,
 "n_sellers_90":21,
-"ratio_90":0.206,
+"ratio_90":0.204,
 "coverage_w":1.0,
 "window_end":"2026-09-30",
 "note":"counts by filing date; net insider dollars are not shown",
@@ -29935,7 +29935,7 @@ null
 "supply":{
 "class":"supply",
 "label":"Companies as a source of shares",
-"value":0.0163,
+"value":0.0162,
 "unit":"change in share count, four quarters",
 "direction":"up",
 "what":"the companies' combined share count grew over four quarters (+1.6%), net issuance",
@@ -29947,14 +29947,14 @@ null
 "unit":"quarterly history since 2019",
 "why":"quarterly share counts are not kept yet"
 },
-"asof":"2026-12-15",
+"asof":"2026-12-16",
 "published":"2026-12-16",
 "stale":false,
 "stale_after_days":10,
 "source":"rotation_fundamentals.json (SEC share counts)",
 "evidence":"tested: follows price, no lead (n=193 up-turns, 186 down-turns)",
 "detail":{
-"coverage_w":0.7966,
+"coverage_w":0.7961,
 "filings_count":null,
 "filings_note":"new shelf, at-the-market and follow-on filings are not counted in this pass: the filings queue does not index them by company"
 }
@@ -30274,7 +30274,7 @@ null
 }
 },
 "XLU":{
-"lines_source":"State Street daily holdings file, 2026-12-14",
+"lines_source":"State Street daily holdings file, 2026-12-15",
 "lines":{
 "flows":{
 "class":"flows",
@@ -30391,10 +30391,10 @@ null
 "insiders":{
 "class":"insiders",
 "label":"Insiders at its companies",
-"value":0.284,
+"value":0.285,
 "unit":"weighted buyer ratio, 30 days",
 "direction":"down",
-"what":"3 open-market buyers and 5 sellers over 30 days (8 and 14 over 90) across the fund's companies; buyers 28% of the weighted count",
+"what":"3 open-market buyers and 5 sellers over 30 days (8 and 14 over 90) across the fund's companies; buyers 29% of the weighted count",
 "size":{
 "pct_1y":0.659,
 "n_1y":44,
@@ -30413,7 +30413,7 @@ null
 "n_sellers_30":5,
 "n_buyers_90":8,
 "n_sellers_90":14,
-"ratio_90":0.379,
+"ratio_90":0.382,
 "coverage_w":1.0,
 "window_end":"2026-09-30",
 "note":"counts by filing date; net insider dollars are not shown",
@@ -30437,7 +30437,7 @@ null
 }
 },
 "XLV":{
-"lines_source":"State Street daily holdings file, 2026-12-14",
+"lines_source":"State Street daily holdings file, 2026-12-15",
 "lines":{
 "flows":{
 "class":"flows",
@@ -30508,10 +30508,10 @@ null
 "options":{
 "class":"options",
 "label":"Options on the fund",
-"value":1.9,
+"value":1.7,
 "unit":"vol points (implied − realised)",
 "direction":"flat",
-"what":"put/call 13.52 by volume; 2.14 by open interest; 30-day implied volatility 22.9, 1.9 points above the last 21 sessions' realised 21.0",
+"what":"put/call 13.52 by volume; 2.14 by open interest; 30-day implied volatility 22.9, 1.7 points above the last 21 sessions' realised 21.2",
 "size":{
 "pct_1y":0.164,
 "n_1y":67,
@@ -30530,7 +30530,7 @@ null
 "pc_oi":2.141,
 "iv30":22.92,
 "iv60":22.16,
-"rv21":21.0,
+"rv21":21.2,
 "term_gap":0.76,
 "skew":null,
 "skew_note":"the chain snapshot carries no put-versus-call skew; only the 30- vs 60-day gap",
@@ -30554,14 +30554,14 @@ null
 "insiders":{
 "class":"insiders",
 "label":"Insiders at its companies",
-"value":0.09,
+"value":0.091,
 "unit":"weighted buyer ratio, 30 days",
 "direction":"down",
 "what":"4 open-market buyers and 13 sellers over 30 days (14 and 70 over 90) across the fund's companies; buyers 9% of the weighted count",
 "size":{
-"pct_1y":0.5,
+"pct_1y":0.519,
 "n_1y":52,
-"pct_5y":0.669,
+"pct_5y":0.673,
 "n_5y":260,
 "unit":"weighted buyer ratio, 30 days"
 },
@@ -30576,7 +30576,7 @@ null
 "n_sellers_30":13,
 "n_buyers_90":14,
 "n_sellers_90":70,
-"ratio_90":0.092,
+"ratio_90":0.091,
 "coverage_w":1.0,
 "window_end":"2026-09-30",
 "note":"counts by filing date; net insider dollars are not shown",
@@ -30598,14 +30598,14 @@ null
 "unit":"quarterly history since 2019",
 "why":"quarterly share counts are not kept yet"
 },
-"asof":"2026-12-15",
+"asof":"2026-12-16",
 "published":"2026-12-16",
 "stale":false,
 "stale_after_days":10,
 "source":"rotation_fundamentals.json (SEC share counts)",
 "evidence":"tested: follows price, no lead (n=193 up-turns, 186 down-turns)",
 "detail":{
-"coverage_w":0.9904,
+"coverage_w":0.9903,
 "filings_count":null,
 "filings_note":"new shelf, at-the-market and follow-on filings are not counted in this pass: the filings queue does not index them by company"
 }
@@ -30934,7 +30934,7 @@ null
 }
 },
 "XLY":{
-"lines_source":"State Street daily holdings file, 2026-12-14",
+"lines_source":"State Street daily holdings file, 2026-12-15",
 "lines":{
 "flows":{
 "class":"flows",
@@ -31005,10 +31005,10 @@ null
 "options":{
 "class":"options",
 "label":"Options on the fund",
-"value":-0.3,
+"value":-0.2,
 "unit":"vol points (implied − realised)",
 "direction":"flat",
-"what":"put/call 1.05 by volume; 2.63 by open interest; 30-day implied volatility 25.9, 0.3 points below the last 21 sessions' realised 26.2",
+"what":"put/call 1.05 by volume; 2.63 by open interest; 30-day implied volatility 25.9, 0.2 points below the last 21 sessions' realised 26.1",
 "size":{
 "pct_1y":0.06,
 "n_1y":67,
@@ -31027,7 +31027,7 @@ null
 "pc_oi":2.6347,
 "iv30":25.89,
 "iv60":26.19,
-"rv21":26.2,
+"rv21":26.1,
 "term_gap":-0.3,
 "skew":null,
 "skew_note":"the chain snapshot carries no put-versus-call skew; only the 30- vs 60-day gap",
@@ -31073,7 +31073,7 @@ null
 "n_sellers_30":16,
 "n_buyers_90":11,
 "n_sellers_90":56,
-"ratio_90":0.048,
+"ratio_90":0.047,
 "coverage_w":1.0,
 "window_end":"2026-09-30",
 "note":"counts by filing date; net insider dollars are not shown",
@@ -31083,10 +31083,10 @@ null
 "supply":{
 "class":"supply",
 "label":"Companies as a source of shares",
-"value":0.0218,
+"value":0.0229,
 "unit":"change in share count, four quarters",
 "direction":"up",
-"what":"the companies' combined share count grew over four quarters (+2.2%), net issuance",
+"what":"the companies' combined share count grew over four quarters (+2.3%), net issuance",
 "size":{
 "pct_1y":null,
 "n_1y":0,
@@ -31095,14 +31095,14 @@ null
 "unit":"quarterly history since 2019",
 "why":"quarterly share counts are not kept yet"
 },
-"asof":"2026-12-15",
+"asof":"2026-12-16",
 "published":"2026-12-16",
 "stale":false,
 "stale_after_days":10,
 "source":"rotation_fundamentals.json (SEC share counts)",
 "evidence":"tested: follows price, no lead (n=193 up-turns, 186 down-turns)",
 "detail":{
-"coverage_w":0.982,
+"coverage_w":0.9821,
 "filings_count":null,
 "filings_note":"new shelf, at-the-market and follow-on filings are not counted in this pass: the filings queue does not index them by company"
 }
@@ -31446,7 +31446,7 @@ null
 }
 },
 "XME":{
-"lines_source":"State Street daily holdings file, 2026-12-14",
+"lines_source":"State Street daily holdings file, 2026-12-15",
 "lines":{
 "flows":{
 "class":"flows",
@@ -31517,10 +31517,10 @@ null
 "options":{
 "class":"options",
 "label":"Options on the fund",
-"value":22.8,
+"value":24.4,
 "unit":"vol points (implied − realised)",
 "direction":"up",
-"what":"put/call 0.47 by volume; 0.95 by open interest; 30-day implied volatility 70.3, 22.8 points above the last 21 sessions' realised 47.6",
+"what":"put/call 0.47 by volume; 0.95 by open interest; 30-day implied volatility 70.3, 24.4 points above the last 21 sessions' realised 45.9",
 "size":{
 "pct_1y":0.94,
 "n_1y":67,
@@ -31539,7 +31539,7 @@ null
 "pc_oi":0.955,
 "iv30":70.35,
 "iv60":44.03,
-"rv21":47.6,
+"rv21":45.9,
 "term_gap":26.32,
 "skew":null,
 "skew_note":"the chain snapshot carries no put-versus-call skew; only the 30- vs 60-day gap",
@@ -31627,7 +31627,7 @@ null
 "size":{
 "pct_1y":0.712,
 "n_1y":52,
-"pct_5y":0.547,
+"pct_5y":0.543,
 "n_5y":258,
 "unit":"weighted buyer ratio, 30 days"
 },
@@ -31642,7 +31642,7 @@ null
 "n_sellers_30":6,
 "n_buyers_90":10,
 "n_sellers_90":41,
-"ratio_90":0.1,
+"ratio_90":0.101,
 "coverage_w":1.0,
 "window_end":"2026-09-30",
 "note":"counts by filing date; net insider dollars are not shown",
@@ -31652,10 +31652,10 @@ null
 "supply":{
 "class":"supply",
 "label":"Companies as a source of shares",
-"value":0.1172,
+"value":0.1135,
 "unit":"change in share count, four quarters",
 "direction":"up",
-"what":"the companies' combined share count grew over four quarters (+11.7%), net issuance",
+"what":"the companies' combined share count grew over four quarters (+11.3%), net issuance",
 "size":{
 "pct_1y":null,
 "n_1y":0,
@@ -31664,14 +31664,14 @@ null
 "unit":"quarterly history since 2019",
 "why":"quarterly share counts are not kept yet"
 },
-"asof":"2026-12-15",
+"asof":"2026-12-16",
 "published":"2026-12-16",
 "stale":false,
 "stale_after_days":10,
 "source":"rotation_fundamentals.json (SEC share counts)",
 "evidence":"tested: follows price, no lead (n=193 up-turns, 186 down-turns)",
 "detail":{
-"coverage_w":0.9717,
+"coverage_w":0.9712,
 "filings_count":null,
 "filings_note":"new shelf, at-the-market and follow-on filings are not counted in this pass: the filings queue does not index them by company"
 }
@@ -31993,7 +31993,7 @@ null
 }
 },
 "XOP":{
-"lines_source":"State Street daily holdings file, 2026-12-14",
+"lines_source":"State Street daily holdings file, 2026-12-15",
 "lines":{
 "flows":{
 "class":"flows",
@@ -32064,10 +32064,10 @@ null
 "options":{
 "class":"options",
 "label":"Options on the fund",
-"value":39.7,
+"value":39.6,
 "unit":"vol points (implied − realised)",
 "direction":"up",
-"what":"put/call 1.26 by volume; 1.50 by open interest; 30-day implied volatility 68.0, 39.7 points above the last 21 sessions' realised 28.4",
+"what":"put/call 1.26 by volume; 1.50 by open interest; 30-day implied volatility 68.0, 39.6 points above the last 21 sessions' realised 28.5",
 "size":{
 "pct_1y":1.0,
 "n_1y":67,
@@ -32086,7 +32086,7 @@ null
 "pc_oi":1.5036,
 "iv30":68.05,
 "iv60":38.76,
-"rv21":28.4,
+"rv21":28.5,
 "term_gap":29.29,
 "skew":null,
 "skew_note":"the chain snapshot carries no put-versus-call skew; only the 30- vs 60-day gap",
@@ -32189,7 +32189,7 @@ null
 "n_sellers_30":25,
 "n_buyers_90":12,
 "n_sellers_90":73,
-"ratio_90":0.119,
+"ratio_90":0.12,
 "coverage_w":1.0,
 "window_end":"2026-09-30",
 "note":"counts by filing date; net insider dollars are not shown",
@@ -32199,7 +32199,7 @@ null
 "supply":{
 "class":"supply",
 "label":"Companies as a source of shares",
-"value":0.0836,
+"value":0.0842,
 "unit":"change in share count, four quarters",
 "direction":"up",
 "what":"the companies' combined share count grew over four quarters (+8.4%), net issuance",
@@ -32211,14 +32211,14 @@ null
 "unit":"quarterly history since 2019",
 "why":"quarterly share counts are not kept yet"
 },
-"asof":"2026-12-15",
+"asof":"2026-12-16",
 "published":"2026-12-16",
 "stale":false,
 "stale_after_days":10,
 "source":"rotation_fundamentals.json (SEC share counts)",
 "evidence":"tested: follows price, no lead (n=193 up-turns, 186 down-turns)",
 "detail":{
-"coverage_w":0.94,
+"coverage_w":0.9407,
 "filings_count":null,
 "filings_note":"new shelf, at-the-market and follow-on filings are not counted in this pass: the filings queue does not index them by company"
 }
@@ -32538,7 +32538,7 @@ null
 }
 },
 "XPH":{
-"lines_source":"State Street daily holdings file, 2026-12-14",
+"lines_source":"State Street daily holdings file, 2026-12-15",
 "lines":{
 "flows":{
 "class":"flows",
@@ -32609,10 +32609,10 @@ null
 "options":{
 "class":"options",
 "label":"Options on the fund",
-"value":39.5,
+"value":40.6,
 "unit":"vol points (implied − realised)",
 "direction":"up",
-"what":"put/call 0.38 by volume; 0.60 by open interest; 30-day implied volatility 70.8, 39.5 points above the last 21 sessions' realised 31.4",
+"what":"put/call 0.38 by volume; 0.60 by open interest; 30-day implied volatility 70.8, 40.6 points above the last 21 sessions' realised 30.2",
 "size":{
 "pct_1y":0.971,
 "n_1y":69,
@@ -32631,7 +32631,7 @@ null
 "pc_oi":0.5982,
 "iv30":70.81,
 "iv60":53.82,
-"rv21":31.4,
+"rv21":30.2,
 "term_gap":16.99,
 "skew":null,
 "skew_note":"the chain snapshot carries no put-versus-call skew; only the 30- vs 60-day gap",
@@ -32655,14 +32655,14 @@ null
 "insiders":{
 "class":"insiders",
 "label":"Insiders at its companies",
-"value":0.063,
+"value":0.065,
 "unit":"weighted buyer ratio, 30 days",
 "direction":"down",
 "what":"3 open-market buyers and 19 sellers over 30 days (12 and 64 over 90) across the fund's companies; buyers 6% of the weighted count",
 "size":{
-"pct_1y":0.096,
+"pct_1y":0.115,
 "n_1y":52,
-"pct_5y":0.123,
+"pct_5y":0.131,
 "n_5y":260,
 "unit":"weighted buyer ratio, 30 days"
 },
@@ -32677,7 +32677,7 @@ null
 "n_sellers_30":19,
 "n_buyers_90":12,
 "n_sellers_90":64,
-"ratio_90":0.149,
+"ratio_90":0.145,
 "coverage_w":1.0,
 "window_end":"2026-09-30",
 "note":"counts by filing date; net insider dollars are not shown",
@@ -32687,10 +32687,10 @@ null
 "supply":{
 "class":"supply",
 "label":"Companies as a source of shares",
-"value":0.0402,
+"value":0.0411,
 "unit":"change in share count, four quarters",
 "direction":"up",
-"what":"the companies' combined share count grew over four quarters (+4.0%), net issuance",
+"what":"the companies' combined share count grew over four quarters (+4.1%), net issuance",
 "size":{
 "pct_1y":null,
 "n_1y":0,
@@ -32699,14 +32699,14 @@ null
 "unit":"quarterly history since 2019",
 "why":"quarterly share counts are not kept yet"
 },
-"asof":"2026-12-15",
+"asof":"2026-12-16",
 "published":"2026-12-16",
 "stale":false,
 "stale_after_days":10,
 "source":"rotation_fundamentals.json (SEC share counts)",
 "evidence":"tested: follows price, no lead (n=193 up-turns, 186 down-turns)",
 "detail":{
-"coverage_w":0.7455,
+"coverage_w":0.7404,
 "filings_count":null,
 "filings_note":"new shelf, at-the-market and follow-on filings are not counted in this pass: the filings queue does not index them by company"
 }
@@ -33043,7 +33043,7 @@ null
 }
 },
 "XRT":{
-"lines_source":"State Street daily holdings file, 2026-12-14",
+"lines_source":"State Street daily holdings file, 2026-12-15",
 "lines":{
 "flows":{
 "class":"flows",
@@ -33114,10 +33114,10 @@ null
 "options":{
 "class":"options",
 "label":"Options on the fund",
-"value":7.6,
+"value":6.3,
 "unit":"vol points (implied − realised)",
 "direction":"up",
-"what":"put/call 0.84 by volume; 4.96 by open interest; 30-day implied volatility 30.7, 7.6 points above the last 21 sessions' realised 23.1",
+"what":"put/call 0.84 by volume; 4.96 by open interest; 30-day implied volatility 30.7, 6.3 points above the last 21 sessions' realised 24.4",
 "size":{
 "pct_1y":0.015,
 "n_1y":67,
@@ -33136,7 +33136,7 @@ null
 "pc_oi":4.9628,
 "iv30":30.71,
 "iv60":29.23,
-"rv21":23.1,
+"rv21":24.4,
 "term_gap":1.48,
 "skew":null,
 "skew_note":"the chain snapshot carries no put-versus-call skew; only the 30- vs 60-day gap",
@@ -33160,14 +33160,14 @@ null
 "insiders":{
 "class":"insiders",
 "label":"Insiders at its companies",
-"value":0.2,
+"value":0.204,
 "unit":"weighted buyer ratio, 30 days",
 "direction":"down",
 "what":"8 open-market buyers and 32 sellers over 30 days (22 and 74 over 90) across the fund's companies; buyers 20% of the weighted count",
 "size":{
 "pct_1y":0.731,
 "n_1y":52,
-"pct_5y":0.877,
+"pct_5y":0.881,
 "n_5y":260,
 "unit":"weighted buyer ratio, 30 days"
 },
@@ -33182,7 +33182,7 @@ null
 "n_sellers_30":32,
 "n_buyers_90":22,
 "n_sellers_90":74,
-"ratio_90":0.227,
+"ratio_90":0.228,
 "coverage_w":1.0,
 "window_end":"2026-09-30",
 "note":"counts by filing date; net insider dollars are not shown",
@@ -33192,7 +33192,7 @@ null
 "supply":{
 "class":"supply",
 "label":"Companies as a source of shares",
-"value":-0.0144,
+"value":-0.0137,
 "unit":"change in share count, four quarters",
 "direction":"down",
 "what":"the companies' combined share count shrank over four quarters (−1.4%), net of buybacks",
@@ -33204,14 +33204,14 @@ null
 "unit":"quarterly history since 2019",
 "why":"quarterly share counts are not kept yet"
 },
-"asof":"2026-12-15",
+"asof":"2026-12-16",
 "published":"2026-12-16",
 "stale":false,
 "stale_after_days":10,
 "source":"rotation_fundamentals.json (SEC share counts)",
 "evidence":"tested: follows price, no lead (n=193 up-turns, 186 down-turns)",
 "detail":{
-"coverage_w":0.9043,
+"coverage_w":0.9057,
 "filings_count":null,
 "filings_note":"new shelf, at-the-market and follow-on filings are not counted in this pass: the filings queue does not index them by company"
 }
@@ -33536,7 +33536,7 @@ null
 }
 },
 "XSD":{
-"lines_source":"State Street daily holdings file, 2026-12-14",
+"lines_source":"State Street daily holdings file, 2026-12-15",
 "lines":{
 "flows":{
 "class":"flows",
@@ -33607,10 +33607,10 @@ null
 "options":{
 "class":"options",
 "label":"Options on the fund",
-"value":-24.7,
+"value":-25.2,
 "unit":"vol points (implied − realised)",
 "direction":"down",
-"what":"put/call 0.65 by volume; 0.90 by open interest; 30-day implied volatility 55.2, 24.7 points below the last 21 sessions' realised 80.0",
+"what":"put/call 0.65 by volume; 0.90 by open interest; 30-day implied volatility 55.2, 25.2 points below the last 21 sessions' realised 80.4",
 "size":{
 "pct_1y":0.627,
 "n_1y":67,
@@ -33629,7 +33629,7 @@ null
 "pc_oi":0.9003,
 "iv30":55.25,
 "iv60":53.97,
-"rv21":80.0,
+"rv21":80.4,
 "term_gap":1.28,
 "skew":null,
 "skew_note":"the chain snapshot carries no put-versus-call skew; only the 30- vs 60-day gap",
@@ -33685,7 +33685,7 @@ null
 "supply":{
 "class":"supply",
 "label":"Companies as a source of shares",
-"value":0.0464,
+"value":0.0458,
 "unit":"change in share count, four quarters",
 "direction":"up",
 "what":"the companies' combined share count grew over four quarters (+4.6%), net issuance",
@@ -33697,14 +33697,14 @@ null
 "unit":"quarterly history since 2019",
 "why":"quarterly share counts are not kept yet"
 },
-"asof":"2026-12-15",
+"asof":"2026-12-16",
 "published":"2026-12-16",
 "stale":false,
 "stale_after_days":10,
 "source":"rotation_fundamentals.json (SEC share counts)",
 "evidence":"tested: follows price, no lead (n=193 up-turns, 186 down-turns)",
 "detail":{
-"coverage_w":0.9626,
+"coverage_w":0.9616,
 "filings_count":null,
 "filings_note":"new shelf, at-the-market and follow-on filings are not counted in this pass: the filings queue does not index them by company"
 }
@@ -34031,7 +34031,7 @@ null
 }
 },
 "XTN":{
-"lines_source":"State Street daily holdings file, 2026-12-14",
+"lines_source":"State Street daily holdings file, 2026-12-15",
 "lines":{
 "flows":{
 "class":"flows",
@@ -34102,10 +34102,10 @@ null
 "options":{
 "class":"options",
 "label":"Options on the fund",
-"value":18.1,
+"value":17.5,
 "unit":"vol points (implied − realised)",
 "direction":"up",
-"what":"put/call 1.80 by volume; 1.07 by open interest; 30-day implied volatility 48.5, 18.1 points above the last 21 sessions' realised 30.4",
+"what":"put/call 1.80 by volume; 1.07 by open interest; 30-day implied volatility 48.5, 17.5 points above the last 21 sessions' realised 31.0",
 "size":{
 "pct_1y":0.632,
 "n_1y":68,
@@ -34124,7 +34124,7 @@ null
 "pc_oi":1.0731,
 "iv30":48.47,
 "iv60":46.03,
-"rv21":30.4,
+"rv21":31.0,
 "term_gap":2.44,
 "skew":null,
 "skew_note":"the chain snapshot carries no put-versus-call skew; only the 30- vs 60-day gap",
@@ -34148,10 +34148,10 @@ null
 "insiders":{
 "class":"insiders",
 "label":"Insiders at its companies",
-"value":0.435,
+"value":0.431,
 "unit":"weighted buyer ratio, 30 days",
 "direction":"down",
-"what":"2 open-market buyers and 4 sellers over 30 days (3 and 54 over 90) across the fund's companies; buyers 44% of the weighted count",
+"what":"2 open-market buyers and 4 sellers over 30 days (3 and 54 over 90) across the fund's companies; buyers 43% of the weighted count",
 "size":{
 "pct_1y":0.981,
 "n_1y":52,
@@ -34180,7 +34180,7 @@ null
 "supply":{
 "class":"supply",
 "label":"Companies as a source of shares",
-"value":0.0028,
+"value":0.0029,
 "unit":"change in share count, four quarters",
 "direction":"flat",
 "what":"the companies' combined share count little changed over four quarters (+0.3%)",
@@ -34192,14 +34192,14 @@ null
 "unit":"quarterly history since 2019",
 "why":"quarterly share counts are not kept yet"
 },
-"asof":"2026-12-15",
+"asof":"2026-12-16",
 "published":"2026-12-16",
 "stale":false,
 "stale_after_days":10,
 "source":"rotation_fundamentals.json (SEC share counts)",
 "evidence":"tested: follows price, no lead (n=193 up-turns, 186 down-turns)",
 "detail":{
-"coverage_w":0.9122,
+"coverage_w":0.913,
 "filings_count":null,
 "filings_note":"new shelf, at-the-market and follow-on filings are not counted in this pass: the filings queue does not index them by company"
 }
@@ -34630,6 +34630,6 @@ null
 },
 "calls":{
 "cftc":0,
-"edgar":29
+"edgar":0
 }
 }
