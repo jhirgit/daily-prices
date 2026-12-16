@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T16:05:15Z",
+  "generated_at": "2026-12-16T09:51:18Z",
   "method": {
     "regime_gate": "Over the last 90 sessions: trending if log-price R^2 >= 0.85; mean_reverting if R^2 < 0.35 and SMA20 crossings <= 7.0 per 100 sessions; else neither.",
     "regime_calibration": "Thresholds are Monte-Carlo calibrated against a random-walk null (2,000 draws, 90-session windows). R^2 >= 0.85 is the p90 of that null -- note that R^2 >= 0.50 would be met by 44.7% of pure random walks, which is why the common 'it looks trendy' threshold is useless. The Lo-MacKinlay variance ratio is reported as a diagnostic but does NOT classify: a sinusoid is locally smooth, so cyclical data returns VR of 3.9-11.3, far above 1, not below it.",
@@ -125,7 +125,7 @@
   "skipped": [
     {
       "ticker": "6981.T",
-      "bars": 88,
+      "bars": 90,
       "reason": "insufficient_history"
     },
     {
@@ -193,15 +193,15 @@
       "ticker": "000660.KS",
       "group": "Memory & storage",
       "proxy": "SMH",
-      "bars": 2528,
+      "bars": 2530,
       "first_date": "2016-08-16",
-      "last_date": "2026-12-14",
-      "close": 1191000.0,
+      "last_date": "2026-12-16",
+      "close": 1176000.0,
       "regime": {
         "regime": "neither",
-        "r2": 0.5581,
+        "r2": 0.578,
         "r2_vs_null_pct": 60,
-        "vr": 0.9857,
+        "vr": 1.0378,
         "cross_rate": 16.9,
         "slope": "down",
         "trend_ok": false,
@@ -210,33 +210,33 @@
         "window": 90
       },
       "indicators": {
-        "macd": -17271.7165,
-        "macd_signal": -27751.942,
-        "macd_hist": 10480.2255,
-        "macd_hist_prev": 14451.4434,
-        "rsi": 46.71,
-        "mfi": 60.43,
-        "vpvma": -7384855498.378326,
-        "vpvma_signal": -4745033200.533331
+        "macd": -22015.8555,
+        "macd_signal": -25525.2596,
+        "macd_hist": 3509.4041,
+        "macd_hist_prev": 5397.3255,
+        "rsi": 46.09,
+        "mfi": 60.91,
+        "vpvma": -4092462342.031815,
+        "vpvma_signal": -4203481117.570017
       },
       "momentum": {
-        "mom_12_1": 1.184071,
-        "mom_6_1": -0.421102,
-        "ret_12m": 1.180585,
-        "ret_3m": -0.344814,
-        "ret_1m": -0.001596,
-        "dist_52w_high": -0.591984,
-        "dist_52w_low": 1.24717,
-        "vs_200dma": -0.234101,
-        "vs_50dma": -0.083084,
+        "mom_12_1": 1.030348,
+        "mom_6_1": -0.520001,
+        "ret_12m": 1.216682,
+        "ret_3m": -0.293595,
+        "ret_1m": 0.091775,
+        "dist_52w_high": -0.597122,
+        "dist_52w_low": 1.218868,
+        "vs_200dma": -0.244658,
+        "vs_50dma": -0.076387,
         "tsmom_12m": 1,
-        "rank_universe": 0.972,
+        "rank_universe": 0.969,
         "rank_group": 0.571,
-        "rs_126_vs_proxy": -0.140207
+        "rs_126_vs_proxy": -0.220422
       },
       "ma_200w": {
-        "avg": 518823.5,
-        "vs": 1.295578,
+        "avg": 518748.5,
+        "vs": 1.266995,
         "weeks": 539,
         "why": null,
         "cross_date": "2023-05-26",
@@ -244,55 +244,55 @@
       },
       "setup": {
         "stack": "aligned_down",
-        "ema200_slope_63d": -0.0165,
+        "ema200_slope_63d": -0.0243,
         "swing": "mixed",
-        "close_pos_20": 0.422,
-        "atr_pct": 7.83,
+        "close_pos_20": 0.455,
+        "atr_pct": 7.86,
         "atr_pct_rank_1y": 0.71,
         "vol_state": "normal",
-        "ud_vol_50d": 0.9,
-        "vol_10v50": 0.94,
-        "rvol": 0.68,
+        "ud_vol_50d": 0.91,
+        "vol_10v50": 0.88,
+        "rvol": 0.95,
         "obv_63d": "confirms",
         "in_setup": false
       },
       "backtest": {
         "macd_crossover_sig": {
-          "strategy_return": 6.5497,
-          "buy_hold_return": 34.3412,
-          "excess_vs_hold": -27.7916,
+          "strategy_return": 6.4546,
+          "buy_hold_return": 33.8961,
+          "excess_vs_hold": -27.4415,
           "beat_hold": false,
           "n_trades": 98,
           "win_rate": 0.408
         },
         "macd_sig_above_zero": {
           "strategy_return": 8.2907,
-          "buy_hold_return": 34.3412,
-          "excess_vs_hold": -26.0505,
+          "buy_hold_return": 33.8961,
+          "excess_vs_hold": -25.6054,
           "beat_hold": false,
           "n_trades": 10,
           "win_rate": 0.8
         },
         "macd_rsi": {
           "strategy_return": 0.0,
-          "buy_hold_return": 34.3412,
-          "excess_vs_hold": -34.3412,
+          "buy_hold_return": 33.8961,
+          "excess_vs_hold": -33.8961,
           "beat_hold": false,
           "n_trades": 0,
           "win_rate": null
         },
         "macd_mfi": {
           "strategy_return": 0.0,
-          "buy_hold_return": 34.3412,
-          "excess_vs_hold": -34.3412,
+          "buy_hold_return": 33.8961,
+          "excess_vs_hold": -33.8961,
           "beat_hold": false,
           "n_trades": 0,
           "win_rate": null
         },
         "vpvma": {
           "strategy_return": 17.2118,
-          "buy_hold_return": 34.3412,
-          "excess_vs_hold": -17.1295,
+          "buy_hold_return": 33.8961,
+          "excess_vs_hold": -16.6844,
           "beat_hold": false,
           "n_trades": 162,
           "win_rate": 0.481
@@ -303,16 +303,16 @@
       "ticker": "005930.KS",
       "group": "Memory & storage",
       "proxy": "SMH",
-      "bars": 2528,
+      "bars": 2530,
       "first_date": "2016-08-16",
-      "last_date": "2026-12-14",
-      "close": 175500.0,
+      "last_date": "2026-12-16",
+      "close": 174000.0,
       "regime": {
         "regime": "neither",
-        "r2": 0.6893,
-        "r2_vs_null_pct": 70,
-        "vr": 0.888,
-        "cross_rate": 12.68,
+        "r2": 0.7303,
+        "r2_vs_null_pct": 75,
+        "vr": 0.9155,
+        "cross_rate": 11.27,
         "slope": "down",
         "trend_ok": false,
         "oscillator_ok": false,
@@ -320,33 +320,33 @@
         "window": 90
       },
       "indicators": {
-        "macd": -7521.7677,
-        "macd_signal": -7997.3952,
-        "macd_hist": 475.6275,
-        "macd_hist_prev": 925.3337,
+        "macd": -8097.1274,
+        "macd_signal": -8017.4955,
+        "macd_hist": -79.6319,
+        "macd_hist_prev": -0.7691,
         "rsi": 39.47,
-        "mfi": 46.88,
-        "vpvma": -188167455.859208,
-        "vpvma_signal": -139756090.909032
+        "mfi": 46.48,
+        "vpvma": -164235227.291757,
+        "vpvma_signal": -138497368.338839
       },
       "momentum": {
-        "mom_12_1": 1.008304,
-        "mom_6_1": -0.310277,
-        "ret_12m": 0.710958,
-        "ret_3m": -0.347584,
-        "ret_1m": -0.148058,
-        "dist_52w_high": -0.515862,
-        "dist_52w_low": 0.707198,
-        "vs_200dma": -0.277602,
-        "vs_50dma": -0.1574,
+        "mom_12_1": 0.825235,
+        "mom_6_1": -0.434689,
+        "ret_12m": 0.668896,
+        "ret_3m": -0.301205,
+        "ret_1m": -0.085654,
+        "dist_52w_high": -0.52,
+        "dist_52w_low": 0.692607,
+        "vs_200dma": -0.283078,
+        "vs_50dma": -0.148053,
         "tsmom_12m": 1,
-        "rank_universe": 0.956,
-        "rank_group": 0.429,
-        "rs_126_vs_proxy": -0.125881
+        "rank_universe": 0.947,
+        "rank_group": 0.286,
+        "rs_126_vs_proxy": -0.231075
       },
       "ma_200w": {
-        "avg": 111132.75,
-        "vs": 0.579192,
+        "avg": 111125.25,
+        "vs": 0.565801,
         "weeks": 539,
         "why": null,
         "cross_date": "2025-08-01",
@@ -354,55 +354,55 @@
       },
       "setup": {
         "stack": "aligned_down",
-        "ema200_slope_63d": -0.014,
+        "ema200_slope_63d": -0.021,
         "swing": "LH/LL",
-        "close_pos_20": 0.43,
-        "atr_pct": 6.26,
-        "atr_pct_rank_1y": 0.647,
+        "close_pos_20": 0.462,
+        "atr_pct": 6.05,
+        "atr_pct_rank_1y": 0.583,
         "vol_state": "normal",
-        "ud_vol_50d": 0.75,
+        "ud_vol_50d": 0.77,
         "vol_10v50": 0.95,
-        "rvol": 0.85,
+        "rvol": 0.95,
         "obv_63d": "confirms",
         "in_setup": false
       },
       "backtest": {
         "macd_crossover_sig": {
-          "strategy_return": 1.9428,
-          "buy_hold_return": 4.5963,
-          "excess_vs_hold": -2.6535,
+          "strategy_return": 1.9176,
+          "buy_hold_return": 4.5485,
+          "excess_vs_hold": -2.6308,
           "beat_hold": false,
           "n_trades": 101,
           "win_rate": 0.376
         },
         "macd_sig_above_zero": {
           "strategy_return": 3.1358,
-          "buy_hold_return": 4.5963,
-          "excess_vs_hold": -1.4605,
+          "buy_hold_return": 4.5485,
+          "excess_vs_hold": -1.4127,
           "beat_hold": false,
           "n_trades": 10,
           "win_rate": 0.5
         },
         "macd_rsi": {
-          "strategy_return": 1.9796,
-          "buy_hold_return": 4.5963,
-          "excess_vs_hold": -2.6167,
+          "strategy_return": 1.9542,
+          "buy_hold_return": 4.5485,
+          "excess_vs_hold": -2.5943,
           "beat_hold": false,
           "n_trades": 1,
           "win_rate": 1.0
         },
         "macd_mfi": {
           "strategy_return": 0.0,
-          "buy_hold_return": 4.5963,
-          "excess_vs_hold": -4.5963,
+          "buy_hold_return": 4.5485,
+          "excess_vs_hold": -4.5485,
           "beat_hold": false,
           "n_trades": 0,
           "win_rate": null
         },
         "vpvma": {
           "strategy_return": 0.9459,
-          "buy_hold_return": 4.5963,
-          "excess_vs_hold": -3.6504,
+          "buy_hold_return": 4.5485,
+          "excess_vs_hold": -3.6026,
           "beat_hold": false,
           "n_trades": 160,
           "win_rate": 0.456
@@ -435,9 +435,9 @@
         "macd_hist": 0.7218,
         "macd_hist_prev": 0.8882,
         "rsi": 31.6,
-        "mfi": 40.88,
-        "vpvma": -56.654353,
-        "vpvma_signal": -70.708277
+        "mfi": 40.86,
+        "vpvma": -56.655122,
+        "vpvma_signal": -70.708414
       },
       "momentum": {
         "mom_12_1": 0.556145,
@@ -450,7 +450,7 @@
         "vs_200dma": -0.724782,
         "vs_50dma": -0.481104,
         "tsmom_12m": -1,
-        "rank_universe": 0.912,
+        "rank_universe": 0.906,
         "rank_group": 0.8,
         "rs_126_vs_proxy": -0.727677
       },
@@ -545,9 +545,9 @@
         "macd_hist": -2.7924,
         "macd_hist_prev": -2.2473,
         "rsi": 33.62,
-        "mfi": 41.28,
-        "vpvma": -1.864033,
-        "vpvma_signal": -30.559984
+        "mfi": 41.27,
+        "vpvma": -1.865671,
+        "vpvma_signal": -30.560305
       },
       "momentum": {
         "mom_12_1": 0.284717,
@@ -560,7 +560,7 @@
         "vs_200dma": 0.061234,
         "vs_50dma": -0.049972,
         "tsmom_12m": 1,
-        "rank_universe": 0.78,
+        "rank_universe": 0.783,
         "rank_group": 1.0,
         "rs_126_vs_proxy": 0.182996
       },
@@ -780,7 +780,7 @@
         "vs_200dma": -0.086238,
         "vs_50dma": -0.068682,
         "tsmom_12m": 1,
-        "rank_universe": 0.582,
+        "rank_universe": 0.579,
         "rank_group": 0.571,
         "rs_126_vs_proxy": -0.048244
       },
@@ -1110,7 +1110,7 @@
         "vs_200dma": -0.423076,
         "vs_50dma": -0.23602,
         "tsmom_12m": -1,
-        "rank_universe": 0.097,
+        "rank_universe": 0.094,
         "rank_group": 0.333,
         "rs_126_vs_proxy": -0.469355
       },
@@ -2085,9 +2085,9 @@
         "macd_hist": -1.1054,
         "macd_hist_prev": -1.2047,
         "rsi": 41.85,
-        "mfi": 50.43,
-        "vpvma": -1289.714937,
-        "vpvma_signal": -1097.07761
+        "mfi": 50.44,
+        "vpvma": -1289.726156,
+        "vpvma_signal": -1097.079789
       },
       "momentum": {
         "mom_12_1": 1.533732,
@@ -2415,9 +2415,9 @@
         "macd_hist": -0.5346,
         "macd_hist_prev": -0.6104,
         "rsi": 47.91,
-        "mfi": 63.01,
-        "vpvma": -74.382547,
-        "vpvma_signal": -55.345451
+        "mfi": 63.02,
+        "vpvma": -74.382989,
+        "vpvma_signal": -55.345522
       },
       "momentum": {
         "mom_12_1": 0.17892,
@@ -2540,7 +2540,7 @@
         "vs_200dma": 0.110971,
         "vs_50dma": 0.02433,
         "tsmom_12m": 1,
-        "rank_universe": 0.921,
+        "rank_universe": 0.918,
         "rank_group": 0.9,
         "rs_126_vs_proxy": 0.698773
       },
@@ -2745,9 +2745,9 @@
         "macd_hist": -0.1636,
         "macd_hist_prev": -0.145,
         "rsi": 34.83,
-        "mfi": 49.22,
-        "vpvma": -2.7193,
-        "vpvma_signal": -2.824821
+        "mfi": 49.21,
+        "vpvma": -2.719348,
+        "vpvma_signal": -2.82483
       },
       "momentum": {
         "mom_12_1": -0.426777,
@@ -3516,8 +3516,8 @@
         "macd_hist_prev": 3.0376,
         "rsi": 57.63,
         "mfi": 79.31,
-        "vpvma": 1.116159,
-        "vpvma_signal": -68.286671
+        "vpvma": 1.122762,
+        "vpvma_signal": -68.285364
       },
       "momentum": {
         "mom_12_1": -0.028727,
@@ -3625,9 +3625,9 @@
         "macd_hist": 0.4148,
         "macd_hist_prev": 0.4681,
         "rsi": 40.35,
-        "mfi": 56.13,
-        "vpvma": -31.697634,
-        "vpvma_signal": -37.311205
+        "mfi": 56.14,
+        "vpvma": -31.69778,
+        "vpvma_signal": -37.311232
       },
       "momentum": {
         "mom_12_1": 1.825118,
@@ -3736,8 +3736,8 @@
         "macd_hist_prev": -0.2333,
         "rsi": 20.75,
         "mfi": 21.2,
-        "vpvma": -1.252693,
-        "vpvma_signal": -2.036121
+        "vpvma": -1.25271,
+        "vpvma_signal": -2.036124
       },
       "momentum": {
         "mom_12_1": -0.059881,
@@ -3845,9 +3845,9 @@
         "macd_hist": -0.2033,
         "macd_hist_prev": -0.0035,
         "rsi": 46.04,
-        "mfi": 63.83,
-        "vpvma": -239.263882,
-        "vpvma_signal": -236.192403
+        "mfi": 63.84,
+        "vpvma": -239.269814,
+        "vpvma_signal": -236.193492
       },
       "momentum": {
         "mom_12_1": 1.021373,
@@ -3955,9 +3955,9 @@
         "macd_hist": 0.0323,
         "macd_hist_prev": 0.0303,
         "rsi": 44.44,
-        "mfi": 51.01,
-        "vpvma": -0.303149,
-        "vpvma_signal": -0.303306
+        "mfi": 51.02,
+        "vpvma": -0.30315,
+        "vpvma_signal": -0.303307
       },
       "momentum": {
         "mom_12_1": 1.019934,
@@ -4285,9 +4285,9 @@
         "macd_hist": 0.064,
         "macd_hist_prev": 0.0593,
         "rsi": 29.48,
-        "mfi": 27.11,
-        "vpvma": -3.342396,
-        "vpvma_signal": -3.416874
+        "mfi": 27.18,
+        "vpvma": -3.342432,
+        "vpvma_signal": -3.416881
       },
       "momentum": {
         "mom_12_1": -0.495697,
@@ -4520,7 +4520,7 @@
         "vs_200dma": 0.009367,
         "vs_50dma": -0.125898,
         "tsmom_12m": 1,
-        "rank_universe": 0.969,
+        "rank_universe": 0.972,
         "rank_group": 1.0,
         "rs_126_vs_proxy": null
       },
@@ -4703,16 +4703,16 @@
       "ticker": "BTC-USD",
       "group": "Macro / benchmarks",
       "proxy": null,
-      "bars": 3777,
+      "bars": 3778,
       "first_date": "2016-08-13",
-      "last_date": "2026-12-15",
-      "close": 44871.5781,
+      "last_date": "2026-12-16",
+      "close": 43824.75,
       "regime": {
         "regime": "neither",
-        "r2": 0.8048,
+        "r2": 0.824,
         "r2_vs_null_pct": 85,
-        "vr": 1.0175,
-        "cross_rate": 7.04,
+        "vr": 1.0046,
+        "cross_rate": 5.63,
         "slope": "down",
         "trend_ok": false,
         "oscillator_ok": false,
@@ -4720,33 +4720,33 @@
         "window": 90
       },
       "indicators": {
-        "macd": -5001.6075,
-        "macd_signal": -5223.788,
-        "macd_hist": 222.1805,
-        "macd_hist_prev": 229.6197,
-        "rsi": 28.45,
-        "mfi": 23.87,
-        "vpvma": -20720493.725317,
-        "vpvma_signal": -10906476.01029
+        "macd": -5029.6713,
+        "macd_signal": -5193.0973,
+        "macd_hist": 163.426,
+        "macd_hist_prev": 181.5169,
+        "rsi": 27.12,
+        "mfi": 23.93,
+        "vpvma": -22470034.960353,
+        "vpvma_signal": -13625494.433644
       },
       "momentum": {
-        "mom_12_1": -0.169486,
-        "mom_6_1": -0.059858,
-        "ret_12m": -0.37627,
-        "ret_3m": -0.459997,
-        "ret_1m": -0.248983,
-        "dist_52w_high": -0.48187,
-        "dist_52w_low": 0.04308,
-        "vs_200dma": -0.353626,
-        "vs_50dma": -0.287083,
+        "mom_12_1": -0.151078,
+        "mom_6_1": -0.047699,
+        "ret_12m": -0.383821,
+        "ret_3m": -0.462685,
+        "ret_1m": -0.274163,
+        "dist_52w_high": -0.493958,
+        "dist_52w_low": 0.018746,
+        "vs_200dma": -0.367312,
+        "vs_50dma": -0.295291,
         "tsmom_12m": -1,
-        "rank_universe": 0.135,
+        "rank_universe": 0.142,
         "rank_group": 0.12,
         "rs_126_vs_proxy": null
       },
       "ma_200w": {
-        "avg": 68695.7779,
-        "vs": -0.346807,
+        "avg": 68690.5437,
+        "vs": -0.361997,
         "weeks": 541,
         "why": null,
         "cross_date": "2026-11-15",
@@ -4754,55 +4754,55 @@
       },
       "setup": {
         "stack": "aligned_down",
-        "ema200_slope_63d": -0.0684,
+        "ema200_slope_63d": -0.0727,
         "swing": "LH/LL",
-        "close_pos_20": 0.424,
-        "atr_pct": 7.04,
-        "atr_pct_rank_1y": 0.96,
+        "close_pos_20": 0.399,
+        "atr_pct": 6.97,
+        "atr_pct_rank_1y": 0.956,
         "vol_state": "expanded",
-        "ud_vol_50d": 0.63,
-        "vol_10v50": 0.85,
-        "rvol": 1.0,
+        "ud_vol_50d": 0.59,
+        "vol_10v50": 0.82,
+        "rvol": 0.85,
         "obv_63d": "confirms",
         "in_setup": false
       },
       "backtest": {
         "macd_crossover_sig": {
-          "strategy_return": 116.809,
-          "buy_hold_return": 75.6265,
-          "excess_vs_hold": 41.1825,
+          "strategy_return": 114.0606,
+          "buy_hold_return": 73.8389,
+          "excess_vs_hold": 40.2217,
           "beat_hold": true,
           "n_trades": 131,
           "win_rate": 0.496
         },
         "macd_sig_above_zero": {
           "strategy_return": 82.4847,
-          "buy_hold_return": 75.6265,
-          "excess_vs_hold": 6.8582,
+          "buy_hold_return": 73.8389,
+          "excess_vs_hold": 8.6459,
           "beat_hold": true,
           "n_trades": 14,
           "win_rate": 0.429
         },
         "macd_rsi": {
-          "strategy_return": 3.5213,
-          "buy_hold_return": 75.6265,
-          "excess_vs_hold": -72.1052,
+          "strategy_return": 3.4158,
+          "buy_hold_return": 73.8389,
+          "excess_vs_hold": -70.4231,
           "beat_hold": false,
           "n_trades": 3,
           "win_rate": 0.667
         },
         "macd_mfi": {
-          "strategy_return": -0.414,
-          "buy_hold_return": 75.6265,
-          "excess_vs_hold": -76.0405,
+          "strategy_return": -0.4277,
+          "buy_hold_return": 73.8389,
+          "excess_vs_hold": -74.2665,
           "beat_hold": false,
           "n_trades": 2,
           "win_rate": 0.0
         },
         "vpvma": {
           "strategy_return": 33.1192,
-          "buy_hold_return": 75.6265,
-          "excess_vs_hold": -42.5073,
+          "buy_hold_return": 73.8389,
+          "excess_vs_hold": -40.7196,
           "beat_hold": false,
           "n_trades": 241,
           "win_rate": 0.51
@@ -4836,8 +4836,8 @@
         "macd_hist_prev": 0.1937,
         "rsi": 57.24,
         "mfi": 44.04,
-        "vpvma": 5.650455,
-        "vpvma_signal": 5.920894
+        "vpvma": 5.650381,
+        "vpvma_signal": 5.920881
       },
       "momentum": {
         "mom_12_1": 0.401043,
@@ -4923,15 +4923,15 @@
       "ticker": "BZ=F",
       "group": "Macro / benchmarks",
       "proxy": null,
-      "bars": 2604,
+      "bars": 2605,
       "first_date": "2016-08-15",
-      "last_date": "2026-12-15",
-      "close": 81.86,
+      "last_date": "2026-12-16",
+      "close": 82.05,
       "regime": {
         "regime": "neither",
-        "r2": 0.0101,
+        "r2": 0.0253,
         "r2_vs_null_pct": 5,
-        "vr": 1.0259,
+        "vr": 1.0537,
         "cross_rate": 7.04,
         "slope": "down",
         "trend_ok": false,
@@ -4940,33 +4940,33 @@
         "window": 90
       },
       "indicators": {
-        "macd": -3.53,
-        "macd_signal": -2.8433,
-        "macd_hist": -0.6866,
-        "macd_hist_prev": -0.4422,
-        "rsi": 28.62,
-        "mfi": 19.82,
-        "vpvma": -25.1862,
-        "vpvma_signal": -27.21979
+        "macd": -3.7199,
+        "macd_signal": -3.0019,
+        "macd_hist": -0.718,
+        "macd_hist_prev": -0.603,
+        "rsi": 28.74,
+        "mfi": 21.6,
+        "vpvma": -32.35277,
+        "vpvma_signal": -27.973425
       },
       "momentum": {
-        "mom_12_1": 0.545303,
-        "mom_6_1": 0.18665,
-        "ret_12m": 0.368439,
-        "ret_3m": -0.219042,
-        "ret_1m": -0.114453,
-        "dist_52w_high": -0.308323,
-        "dist_52w_low": 0.365244,
-        "vs_200dma": -0.149423,
-        "vs_50dma": -0.173702,
+        "mom_12_1": 0.540268,
+        "mom_6_1": 0.208355,
+        "ret_12m": 0.356871,
+        "ret_3m": -0.21007,
+        "ret_1m": -0.119068,
+        "dist_52w_high": -0.306717,
+        "dist_52w_low": 0.368412,
+        "vs_200dma": -0.146757,
+        "vs_50dma": -0.168959,
         "tsmom_12m": 1,
-        "rank_universe": 0.903,
-        "rank_group": 0.96,
+        "rank_universe": 0.896,
+        "rank_group": 0.92,
         "rs_126_vs_proxy": null
       },
       "ma_200w": {
-        "avg": 80.2499,
-        "vs": 0.020064,
+        "avg": 80.2509,
+        "vs": 0.022419,
         "weeks": 540,
         "why": null,
         "cross_date": "2026-07-17",
@@ -4974,55 +4974,55 @@
       },
       "setup": {
         "stack": "mixed",
-        "ema200_slope_63d": 0.0651,
+        "ema200_slope_63d": 0.0619,
         "swing": "LH/LL",
-        "close_pos_20": 0.483,
-        "atr_pct": 4.46,
-        "atr_pct_rank_1y": 0.44,
+        "close_pos_20": 0.49,
+        "atr_pct": 4.24,
+        "atr_pct_rank_1y": 0.353,
         "vol_state": "normal",
-        "ud_vol_50d": 0.98,
-        "vol_10v50": 0.8,
-        "rvol": 0.38,
+        "ud_vol_50d": 1.01,
+        "vol_10v50": 0.73,
+        "rvol": 0.1,
         "obv_63d": "confirms",
         "in_setup": false
       },
       "backtest": {
         "macd_crossover_sig": {
           "strategy_return": 0.1124,
-          "buy_hold_return": 0.6931,
-          "excess_vs_hold": -0.5807,
+          "buy_hold_return": 0.697,
+          "excess_vs_hold": -0.5846,
           "beat_hold": false,
           "n_trades": 102,
           "win_rate": 0.441
         },
         "macd_sig_above_zero": {
           "strategy_return": 0.2829,
-          "buy_hold_return": 0.6931,
-          "excess_vs_hold": -0.4102,
+          "buy_hold_return": 0.697,
+          "excess_vs_hold": -0.4141,
           "beat_hold": false,
           "n_trades": 13,
           "win_rate": 0.385
         },
         "macd_rsi": {
-          "strategy_return": 1.7341,
-          "buy_hold_return": 0.6931,
-          "excess_vs_hold": 1.0411,
+          "strategy_return": 1.7405,
+          "buy_hold_return": 0.697,
+          "excess_vs_hold": 1.0435,
           "beat_hold": true,
           "n_trades": 1,
           "win_rate": 1.0
         },
         "macd_mfi": {
           "strategy_return": 0.4646,
-          "buy_hold_return": 0.6931,
-          "excess_vs_hold": -0.2285,
+          "buy_hold_return": 0.697,
+          "excess_vs_hold": -0.2324,
           "beat_hold": false,
           "n_trades": 2,
           "win_rate": 1.0
         },
         "vpvma": {
-          "strategy_return": 0.7093,
-          "buy_hold_return": 0.6931,
-          "excess_vs_hold": 0.0162,
+          "strategy_return": 0.7366,
+          "buy_hold_return": 0.697,
+          "excess_vs_hold": 0.0396,
           "beat_hold": true,
           "n_trades": 198,
           "win_rate": 0.561
@@ -5143,15 +5143,15 @@
       "ticker": "CADUSD=X",
       "group": "Macro FX rates, USD per unit (valuation.py converts 20-F/40-F filers' statements; added 11/4/26)",
       "proxy": null,
-      "bars": 2632,
+      "bars": 2633,
       "first_date": "2016-11-04",
-      "last_date": "2026-12-15",
-      "close": 0.694,
+      "last_date": "2026-12-16",
+      "close": 0.6916,
       "regime": {
         "regime": "neither",
-        "r2": 0.664,
+        "r2": 0.6749,
         "r2_vs_null_pct": 70,
-        "vr": 1.3782,
+        "vr": 1.3854,
         "cross_rate": 9.86,
         "slope": "down",
         "trend_ok": false,
@@ -5160,25 +5160,25 @@
         "window": 90
       },
       "indicators": {
-        "macd": -0.0024,
-        "macd_signal": -0.002,
-        "macd_hist": -0.0004,
-        "macd_hist_prev": -0.0003,
-        "rsi": 33.97,
+        "macd": -0.0028,
+        "macd_signal": -0.0021,
+        "macd_hist": -0.0006,
+        "macd_hist_prev": -0.0005,
+        "rsi": 30.56,
         "mfi": 100.0,
-        "vpvma": 2e-05,
-        "vpvma_signal": 4.9e-05
+        "vpvma": 1.4e-05,
+        "vpvma_signal": 4.3e-05
       },
       "momentum": {
-        "mom_12_1": -0.044115,
-        "mom_6_1": -0.006259,
-        "ret_12m": -0.051484,
-        "ret_3m": -0.028875,
-        "ret_1m": -0.00771,
-        "dist_52w_high": -0.063719,
+        "mom_12_1": -0.04491,
+        "mom_6_1": -0.006671,
+        "ret_12m": -0.053411,
+        "ret_3m": -0.02951,
+        "ret_1m": -0.008901,
+        "dist_52w_high": -0.066911,
         "dist_52w_low": 0.0,
-        "vs_200dma": -0.02952,
-        "vs_50dma": -0.014844,
+        "vs_200dma": -0.03254,
+        "vs_50dma": -0.017861,
         "tsmom_12m": -1,
         "rank_universe": 0.242,
         "rank_group": 0.75,
@@ -5186,7 +5186,7 @@
       },
       "ma_200w": {
         "avg": 0.7257,
-        "vs": -0.043701,
+        "vs": -0.046946,
         "weeks": 529,
         "why": null,
         "cross_date": "2026-05-15",
@@ -5194,11 +5194,11 @@
       },
       "setup": {
         "stack": "aligned_down",
-        "ema200_slope_63d": -0.0103,
+        "ema200_slope_63d": -0.0105,
         "swing": "mixed",
-        "close_pos_20": 0.484,
+        "close_pos_20": 0.48,
         "atr_pct": 0.52,
-        "atr_pct_rank_1y": 0.794,
+        "atr_pct_rank_1y": 0.766,
         "vol_state": "normal",
         "ud_vol_50d": null,
         "vol_10v50": null,
@@ -5209,40 +5209,40 @@
       "backtest": {
         "macd_crossover_sig": {
           "strategy_return": 0.1955,
-          "buy_hold_return": -0.0707,
-          "excess_vs_hold": 0.2662,
+          "buy_hold_return": -0.0738,
+          "excess_vs_hold": 0.2693,
           "beat_hold": true,
           "n_trades": 108,
           "win_rate": 0.454
         },
         "macd_sig_above_zero": {
           "strategy_return": -0.1672,
-          "buy_hold_return": -0.0707,
-          "excess_vs_hold": -0.0965,
+          "buy_hold_return": -0.0738,
+          "excess_vs_hold": -0.0934,
           "beat_hold": false,
           "n_trades": 13,
           "win_rate": 0.077
         },
         "macd_rsi": {
-          "strategy_return": -0.0143,
-          "buy_hold_return": -0.0707,
-          "excess_vs_hold": 0.0564,
+          "strategy_return": -0.0177,
+          "buy_hold_return": -0.0738,
+          "excess_vs_hold": 0.0562,
           "beat_hold": true,
           "n_trades": 1,
           "win_rate": 0.0
         },
         "macd_mfi": {
           "strategy_return": 0.0,
-          "buy_hold_return": -0.0707,
-          "excess_vs_hold": 0.0707,
+          "buy_hold_return": -0.0738,
+          "excess_vs_hold": 0.0738,
           "beat_hold": true,
           "n_trades": 0,
           "win_rate": null
         },
         "vpvma": {
           "strategy_return": -0.0576,
-          "buy_hold_return": -0.0707,
-          "excess_vs_hold": 0.0131,
+          "buy_hold_return": -0.0738,
+          "excess_vs_hold": 0.0162,
           "beat_hold": true,
           "n_trades": 250,
           "win_rate": 0.472
@@ -5400,7 +5400,7 @@
         "vs_200dma": -0.27282,
         "vs_50dma": -0.098748,
         "tsmom_12m": -1,
-        "rank_universe": 0.126,
+        "rank_universe": 0.123,
         "rank_group": 0.312,
         "rs_126_vs_proxy": -0.237273
       },
@@ -5510,7 +5510,7 @@
         "vs_200dma": -0.112756,
         "vs_50dma": -0.066918,
         "tsmom_12m": -1,
-        "rank_universe": 0.119,
+        "rank_universe": 0.116,
         "rank_group": 0.5,
         "rs_126_vs_proxy": -0.020986
       },
@@ -5730,7 +5730,7 @@
         "vs_200dma": 0.205043,
         "vs_50dma": 0.046047,
         "tsmom_12m": 1,
-        "rank_universe": 0.786,
+        "rank_universe": 0.789,
         "rank_group": 0.583,
         "rs_126_vs_proxy": 0.180342
       },
@@ -5840,7 +5840,7 @@
         "vs_200dma": -0.368403,
         "vs_50dma": -0.16878,
         "tsmom_12m": 1,
-        "rank_universe": 0.777,
+        "rank_universe": 0.78,
         "rank_group": 0.5,
         "rs_126_vs_proxy": -0.121978
       },
@@ -5913,15 +5913,15 @@
       "ticker": "CL=F",
       "group": "Economy-read proxies: Europe, emerging-market and US size-segment ETFs, commodity futures (added 11/20/26)",
       "proxy": "SPY",
-      "bars": 521,
+      "bars": 522,
       "first_date": "2024-11-20",
-      "last_date": "2026-12-15",
-      "close": 76.2,
+      "last_date": "2026-12-16",
+      "close": 76.36,
       "regime": {
         "regime": "neither",
-        "r2": 0.0574,
-        "r2_vs_null_pct": 10,
-        "vr": 1.0681,
+        "r2": 0.0853,
+        "r2_vs_null_pct": 15,
+        "vr": 1.0804,
         "cross_rate": 7.04,
         "slope": "down",
         "trend_ok": false,
@@ -5930,29 +5930,29 @@
         "window": 90
       },
       "indicators": {
-        "macd": -3.0202,
-        "macd_signal": -2.6245,
-        "macd_hist": -0.3957,
-        "macd_hist_prev": -0.2636,
-        "rsi": 32.44,
-        "mfi": 25.82,
-        "vpvma": -23.804372,
-        "vpvma_signal": -23.529608
+        "macd": -3.1614,
+        "macd_signal": -2.7334,
+        "macd_hist": -0.4279,
+        "macd_hist_prev": -0.4033,
+        "rsi": 33.12,
+        "mfi": 23.07,
+        "vpvma": -27.620107,
+        "vpvma_signal": -24.113754
       },
       "momentum": {
-        "mom_12_1": 0.508624,
-        "mom_6_1": 0.116291,
-        "ret_12m": 0.341077,
-        "ret_3m": -0.252281,
-        "ret_1m": -0.111059,
-        "dist_52w_high": -0.325365,
-        "dist_52w_low": 0.378686,
-        "vs_200dma": -0.150382,
-        "vs_50dma": -0.150988,
+        "mom_12_1": 0.556179,
+        "mom_6_1": 0.122846,
+        "ret_12m": 0.381581,
+        "ret_3m": -0.238684,
+        "ret_1m": -0.112196,
+        "dist_52w_high": -0.323949,
+        "dist_52w_low": 0.365034,
+        "vs_200dma": -0.148673,
+        "vs_50dma": -0.146917,
         "tsmom_12m": 1,
-        "rank_universe": 0.893,
+        "rank_universe": 0.909,
         "rank_group": 0.9,
-        "rs_126_vs_proxy": 0.067353
+        "rs_126_vs_proxy": 0.072247
       },
       "ma_200w": {
         "avg": null,
@@ -5964,55 +5964,55 @@
       },
       "setup": {
         "stack": "mixed",
-        "ema200_slope_63d": 0.0436,
+        "ema200_slope_63d": 0.0402,
         "swing": "LH/LL",
-        "close_pos_20": 0.435,
-        "atr_pct": 4.31,
-        "atr_pct_rank_1y": 0.329,
+        "close_pos_20": 0.455,
+        "atr_pct": 4.13,
+        "atr_pct_rank_1y": 0.258,
         "vol_state": "normal",
-        "ud_vol_50d": 0.96,
-        "vol_10v50": 0.85,
-        "rvol": 0.37,
+        "ud_vol_50d": 0.97,
+        "vol_10v50": 0.79,
+        "rvol": 0.09,
         "obv_63d": "confirms",
         "in_setup": false
       },
       "backtest": {
         "macd_crossover_sig": {
           "strategy_return": -0.362,
-          "buy_hold_return": 0.1064,
-          "excess_vs_hold": -0.4684,
+          "buy_hold_return": 0.1088,
+          "excess_vs_hold": -0.4707,
           "beat_hold": false,
           "n_trades": 21,
           "win_rate": 0.381
         },
         "macd_sig_above_zero": {
           "strategy_return": 0.0447,
-          "buy_hold_return": 0.1064,
-          "excess_vs_hold": -0.0617,
+          "buy_hold_return": 0.1088,
+          "excess_vs_hold": -0.064,
           "beat_hold": false,
           "n_trades": 2,
           "win_rate": 0.5
         },
         "macd_rsi": {
           "strategy_return": 0.0,
-          "buy_hold_return": 0.1064,
-          "excess_vs_hold": -0.1064,
+          "buy_hold_return": 0.1088,
+          "excess_vs_hold": -0.1088,
           "beat_hold": false,
           "n_trades": 0,
           "win_rate": null
         },
         "macd_mfi": {
           "strategy_return": 0.0,
-          "buy_hold_return": 0.1064,
-          "excess_vs_hold": -0.1064,
+          "buy_hold_return": 0.1088,
+          "excess_vs_hold": -0.1088,
           "beat_hold": false,
           "n_trades": 0,
           "win_rate": null
         },
         "vpvma": {
-          "strategy_return": -0.0974,
-          "buy_hold_return": 0.1064,
-          "excess_vs_hold": -0.2038,
+          "strategy_return": -0.0988,
+          "buy_hold_return": 0.1088,
+          "excess_vs_hold": -0.2075,
           "beat_hold": false,
           "n_trades": 32,
           "win_rate": 0.344
@@ -6060,7 +6060,7 @@
         "vs_200dma": -0.366435,
         "vs_50dma": -0.203757,
         "tsmom_12m": -1,
-        "rank_universe": 0.107,
+        "rank_universe": 0.104,
         "rank_group": 0.2,
         "rs_126_vs_proxy": -0.209839
       },
@@ -6266,8 +6266,8 @@
         "macd_hist_prev": 3.0354,
         "rsi": 55.0,
         "mfi": 74.82,
-        "vpvma": 37.002762,
-        "vpvma_signal": -83.43167
+        "vpvma": 37.006164,
+        "vpvma_signal": -83.430984
       },
       "momentum": {
         "mom_12_1": 0.223225,
@@ -6280,7 +6280,7 @@
         "vs_200dma": -0.148305,
         "vs_50dma": 0.067759,
         "tsmom_12m": 1,
-        "rank_universe": 0.717,
+        "rank_universe": 0.714,
         "rank_group": 0.3,
         "rs_126_vs_proxy": -0.019116
       },
@@ -6610,8 +6610,8 @@
         "vs_200dma": -0.163911,
         "vs_50dma": -0.140994,
         "tsmom_12m": -1,
-        "rank_universe": 0.538,
-        "rank_group": 0.56,
+        "rank_universe": 0.541,
+        "rank_group": 0.6,
         "rs_126_vs_proxy": null
       },
       "ma_200w": {
@@ -6706,8 +6706,8 @@
         "macd_hist_prev": -0.8094,
         "rsi": 34.63,
         "mfi": 26.73,
-        "vpvma": -218.895432,
-        "vpvma_signal": -233.906567
+        "vpvma": -218.897731,
+        "vpvma_signal": -233.907034
       },
       "momentum": {
         "mom_12_1": -0.086165,
@@ -6830,7 +6830,7 @@
         "vs_200dma": -0.179626,
         "vs_50dma": -0.236194,
         "tsmom_12m": -1,
-        "rank_universe": 0.138,
+        "rank_universe": 0.135,
         "rank_group": 0.25,
         "rs_126_vs_proxy": -0.053937
       },
@@ -6925,9 +6925,9 @@
         "macd_hist": -0.7727,
         "macd_hist_prev": -0.2871,
         "rsi": 47.24,
-        "mfi": 52.4,
-        "vpvma": -19.31404,
-        "vpvma_signal": 20.648227
+        "mfi": 52.39,
+        "vpvma": -19.316319,
+        "vpvma_signal": 20.647808
       },
       "momentum": {
         "mom_12_1": 0.795713,
@@ -6940,7 +6940,7 @@
         "vs_200dma": 0.233344,
         "vs_50dma": -0.042072,
         "tsmom_12m": 1,
-        "rank_universe": 0.94,
+        "rank_universe": 0.937,
         "rank_group": 1.0,
         "rs_126_vs_proxy": 0.282396
       },
@@ -7035,9 +7035,9 @@
         "macd_hist": -0.0849,
         "macd_hist_prev": -0.0607,
         "rsi": 40.75,
-        "mfi": 44.8,
-        "vpvma": -26.890888,
-        "vpvma_signal": -28.345906
+        "mfi": 44.78,
+        "vpvma": -26.891541,
+        "vpvma_signal": -28.346035
       },
       "momentum": {
         "mom_12_1": -0.32396,
@@ -7145,9 +7145,9 @@
         "macd_hist": 2.0833,
         "macd_hist_prev": 2.3983,
         "rsi": 65.48,
-        "mfi": 76.88,
-        "vpvma": 36.880277,
-        "vpvma_signal": 14.930687
+        "mfi": 76.89,
+        "vpvma": 36.880541,
+        "vpvma_signal": 14.930735
       },
       "momentum": {
         "mom_12_1": 0.252064,
@@ -7453,16 +7453,16 @@
       "ticker": "DKKUSD=X",
       "group": "Macro FX rates, USD per unit (valuation.py converts 20-F/40-F filers' statements; added 11/4/26)",
       "proxy": null,
-      "bars": 2632,
+      "bars": 2633,
       "first_date": "2016-11-04",
-      "last_date": "2026-12-15",
-      "close": 0.1438,
+      "last_date": "2026-12-16",
+      "close": 0.1434,
       "regime": {
         "regime": "trending",
-        "r2": 0.9461,
+        "r2": 0.9517,
         "r2_vs_null_pct": 100,
-        "vr": 0.8206,
-        "cross_rate": 7.04,
+        "vr": 0.7939,
+        "cross_rate": 5.63,
         "slope": "down",
         "trend_ok": true,
         "oscillator_ok": false,
@@ -7472,31 +7472,31 @@
       "indicators": {
         "macd": -0.0011,
         "macd_signal": -0.0011,
-        "macd_hist": -0.0,
+        "macd_hist": -0.0001,
         "macd_hist_prev": -0.0,
-        "rsi": 28.84,
+        "rsi": 26.83,
         "mfi": 100.0,
-        "vpvma": -2e-06,
+        "vpvma": -1e-06,
         "vpvma_signal": -0.0
       },
       "momentum": {
-        "mom_12_1": -0.066886,
-        "mom_6_1": -0.033998,
-        "ret_12m": -0.087581,
-        "ret_3m": -0.063472,
-        "ret_1m": -0.022179,
-        "dist_52w_high": -0.106455,
+        "mom_12_1": -0.068775,
+        "mom_6_1": -0.033497,
+        "ret_12m": -0.090371,
+        "ret_3m": -0.065001,
+        "ret_1m": -0.023191,
+        "dist_52w_high": -0.10901,
         "dist_52w_low": 0.0,
-        "vs_200dma": -0.059283,
-        "vs_50dma": -0.027184,
+        "vs_200dma": -0.061639,
+        "vs_50dma": -0.029083,
         "tsmom_12m": -1,
-        "rank_universe": 0.214,
+        "rank_universe": 0.208,
         "rank_group": 0.25,
         "rs_126_vs_proxy": null
       },
       "ma_200w": {
         "avg": 0.149,
-        "vs": -0.034511,
+        "vs": -0.037258,
         "weeks": 529,
         "why": null,
         "cross_date": "2026-11-13",
@@ -7504,11 +7504,11 @@
       },
       "setup": {
         "stack": "aligned_down",
-        "ema200_slope_63d": -0.02,
+        "ema200_slope_63d": -0.0205,
         "swing": "LH/LL",
-        "close_pos_20": 0.572,
-        "atr_pct": 0.62,
-        "atr_pct_rank_1y": 0.667,
+        "close_pos_20": 0.553,
+        "atr_pct": 0.61,
+        "atr_pct_rank_1y": 0.639,
         "vol_state": "normal",
         "ud_vol_50d": null,
         "vol_10v50": null,
@@ -7519,23 +7519,23 @@
       "backtest": {
         "macd_crossover_sig": {
           "strategy_return": -0.0445,
-          "buy_hold_return": -0.036,
-          "excess_vs_hold": -0.0085,
+          "buy_hold_return": -0.0387,
+          "excess_vs_hold": -0.0058,
           "beat_hold": false,
           "n_trades": 114,
           "win_rate": 0.404
         },
         "macd_sig_above_zero": {
           "strategy_return": 0.0025,
-          "buy_hold_return": -0.036,
-          "excess_vs_hold": 0.0385,
+          "buy_hold_return": -0.0387,
+          "excess_vs_hold": 0.0413,
           "beat_hold": true,
           "n_trades": 14,
           "win_rate": 0.357
         },
         "macd_rsi": {
-          "strategy_return": -0.0415,
-          "buy_hold_return": -0.036,
+          "strategy_return": -0.0442,
+          "buy_hold_return": -0.0387,
           "excess_vs_hold": -0.0055,
           "beat_hold": false,
           "n_trades": 1,
@@ -7543,16 +7543,16 @@
         },
         "macd_mfi": {
           "strategy_return": 0.0,
-          "buy_hold_return": -0.036,
-          "excess_vs_hold": 0.036,
+          "buy_hold_return": -0.0387,
+          "excess_vs_hold": 0.0387,
           "beat_hold": true,
           "n_trades": 0,
           "win_rate": null
         },
         "vpvma": {
           "strategy_return": 0.0332,
-          "buy_hold_return": -0.036,
-          "excess_vs_hold": 0.0692,
+          "buy_hold_return": -0.0387,
+          "excess_vs_hold": 0.072,
           "beat_hold": true,
           "n_trades": 275,
           "win_rate": 0.484
@@ -7820,7 +7820,7 @@
         "vs_200dma": -0.142635,
         "vs_50dma": -0.059776,
         "tsmom_12m": 1,
-        "rank_universe": 0.708,
+        "rank_universe": 0.704,
         "rank_group": 0.739,
         "rs_126_vs_proxy": -0.193422
       },
@@ -7916,8 +7916,8 @@
         "macd_hist_prev": -0.0032,
         "rsi": 36.54,
         "mfi": 40.98,
-        "vpvma": -2.07172,
-        "vpvma_signal": -2.526957
+        "vpvma": -2.071738,
+        "vpvma_signal": -2.526961
       },
       "momentum": {
         "mom_12_1": 0.145151,
@@ -8150,7 +8150,7 @@
         "vs_200dma": -0.066106,
         "vs_50dma": -0.056964,
         "tsmom_12m": 1,
-        "rank_universe": 0.553,
+        "rank_universe": 0.557,
         "rank_group": 0.429,
         "rs_126_vs_proxy": -0.00765
       },
@@ -8700,7 +8700,7 @@
         "vs_200dma": -0.134513,
         "vs_50dma": -0.104404,
         "tsmom_12m": 1,
-        "rank_universe": 0.774,
+        "rank_universe": 0.777,
         "rank_group": 1.0,
         "rs_126_vs_proxy": -0.151736
       },
@@ -8810,7 +8810,7 @@
         "vs_200dma": -0.472155,
         "vs_50dma": -0.240078,
         "tsmom_12m": -1,
-        "rank_universe": 0.123,
+        "rank_universe": 0.119,
         "rank_group": 0.667,
         "rs_126_vs_proxy": -0.571551
       },
@@ -8920,7 +8920,7 @@
         "vs_200dma": -0.097795,
         "vs_50dma": -0.086048,
         "tsmom_12m": 1,
-        "rank_universe": 0.579,
+        "rank_universe": 0.575,
         "rank_group": 0.5,
         "rs_126_vs_proxy": -0.018727
       },
@@ -9213,16 +9213,16 @@
       "ticker": "ETH-USD",
       "group": "Macro / benchmarks",
       "proxy": null,
-      "bars": 3324,
+      "bars": 3325,
       "first_date": "2017-11-09",
-      "last_date": "2026-12-15",
-      "close": 1381.2,
+      "last_date": "2026-12-16",
+      "close": 1366.51,
       "regime": {
         "regime": "trending",
-        "r2": 0.9151,
+        "r2": 0.9273,
         "r2_vs_null_pct": 100,
-        "vr": 0.682,
-        "cross_rate": 4.23,
+        "vr": 0.6655,
+        "cross_rate": 2.82,
         "slope": "down",
         "trend_ok": true,
         "oscillator_ok": false,
@@ -9230,33 +9230,33 @@
         "window": 90
       },
       "indicators": {
-        "macd": -115.4869,
-        "macd_signal": -125.9506,
-        "macd_hist": 10.4636,
-        "macd_hist_prev": 11.9974,
-        "rsi": 30.89,
-        "mfi": 25.82,
-        "vpvma": -19377.113129,
-        "vpvma_signal": -13973.595657
+        "macd": -114.5943,
+        "macd_signal": -123.6999,
+        "macd_hist": 9.1056,
+        "macd_hist_prev": 10.3606,
+        "rsi": 30.07,
+        "mfi": 25.89,
+        "vpvma": -19811.535931,
+        "vpvma_signal": -15542.145685
       },
       "momentum": {
-        "mom_12_1": -0.251633,
-        "mom_6_1": -0.108261,
-        "ret_12m": -0.38389,
-        "ret_3m": -0.446773,
-        "ret_1m": -0.176728,
-        "dist_52w_high": -0.502533,
-        "dist_52w_low": 0.04015,
-        "vs_200dma": -0.326122,
-        "vs_50dma": -0.240448,
+        "mom_12_1": -0.228078,
+        "mom_6_1": -0.099762,
+        "ret_12m": -0.376118,
+        "ret_3m": -0.434908,
+        "ret_1m": -0.191782,
+        "dist_52w_high": -0.507824,
+        "dist_52w_low": 0.029087,
+        "vs_200dma": -0.332223,
+        "vs_50dma": -0.240314,
         "tsmom_12m": -1,
-        "rank_universe": 0.088,
+        "rank_universe": 0.097,
         "rank_group": 0.08,
         "rs_126_vs_proxy": null
       },
       "ma_200w": {
-        "avg": 2557.1202,
-        "vs": -0.459861,
+        "avg": 2557.0467,
+        "vs": -0.465591,
         "weeks": 476,
         "why": null,
         "cross_date": "2026-10-11",
@@ -9264,55 +9264,55 @@
       },
       "setup": {
         "stack": "aligned_down",
-        "ema200_slope_63d": -0.0878,
+        "ema200_slope_63d": -0.0915,
         "swing": "LH/LL",
-        "close_pos_20": 0.416,
-        "atr_pct": 6.93,
-        "atr_pct_rank_1y": 0.96,
+        "close_pos_20": 0.401,
+        "atr_pct": 6.87,
+        "atr_pct_rank_1y": 0.956,
         "vol_state": "expanded",
-        "ud_vol_50d": 0.6,
-        "vol_10v50": 0.79,
-        "rvol": 0.85,
+        "ud_vol_50d": 0.56,
+        "vol_10v50": 0.75,
+        "rvol": 0.76,
         "obv_63d": "confirms",
         "in_setup": false
       },
       "backtest": {
         "macd_crossover_sig": {
-          "strategy_return": 4.5645,
-          "buy_hold_return": 3.3044,
-          "excess_vs_hold": 1.2601,
+          "strategy_return": 4.5053,
+          "buy_hold_return": 3.2586,
+          "excess_vs_hold": 1.2467,
           "beat_hold": true,
           "n_trades": 119,
           "win_rate": 0.387
         },
         "macd_sig_above_zero": {
           "strategy_return": 13.9621,
-          "buy_hold_return": 3.3044,
-          "excess_vs_hold": 10.6578,
+          "buy_hold_return": 3.2586,
+          "excess_vs_hold": 10.7036,
           "beat_hold": true,
           "n_trades": 12,
           "win_rate": 0.583
         },
         "macd_rsi": {
-          "strategy_return": 5.798,
-          "buy_hold_return": 3.3044,
-          "excess_vs_hold": 2.4936,
+          "strategy_return": 5.7257,
+          "buy_hold_return": 3.2586,
+          "excess_vs_hold": 2.4671,
           "beat_hold": true,
           "n_trades": 2,
           "win_rate": 0.5
         },
         "macd_mfi": {
-          "strategy_return": 2.035,
-          "buy_hold_return": 3.3044,
-          "excess_vs_hold": -1.2694,
+          "strategy_return": 2.0027,
+          "buy_hold_return": 3.2586,
+          "excess_vs_hold": -1.2559,
           "beat_hold": false,
           "n_trades": 2,
           "win_rate": 1.0
         },
         "vpvma": {
           "strategy_return": 1.3721,
-          "buy_hold_return": 3.3044,
-          "excess_vs_hold": -1.9323,
+          "buy_hold_return": 3.2586,
+          "excess_vs_hold": -1.8865,
           "beat_hold": false,
           "n_trades": 181,
           "win_rate": 0.53
@@ -9345,9 +9345,9 @@
         "macd_hist": 0.0528,
         "macd_hist_prev": 0.0616,
         "rsi": 25.42,
-        "mfi": 23.85,
-        "vpvma": -9.365507,
-        "vpvma_signal": -8.066006
+        "mfi": 23.89,
+        "vpvma": -9.365547,
+        "vpvma_signal": -8.066015
       },
       "momentum": {
         "mom_12_1": -0.369431,
@@ -9381,7 +9381,7 @@
         "atr_pct_rank_1y": 0.813,
         "vol_state": "expanded",
         "ud_vol_50d": 0.42,
-        "vol_10v50": 1.04,
+        "vol_10v50": 1.05,
         "rvol": 0.31,
         "obv_63d": "confirms",
         "in_setup": false
@@ -9653,15 +9653,15 @@
       "ticker": "EURUSD=X",
       "group": "Macro FX rates, USD per unit (valuation.py converts 20-F/40-F filers' statements; added 11/4/26)",
       "proxy": null,
-      "bars": 2630,
+      "bars": 2631,
       "first_date": "2016-11-04",
-      "last_date": "2026-12-15",
-      "close": 1.0753,
+      "last_date": "2026-12-16",
+      "close": 1.0723,
       "regime": {
         "regime": "trending",
-        "r2": 0.9338,
+        "r2": 0.9395,
         "r2_vs_null_pct": 100,
-        "vr": 0.8966,
+        "vr": 0.9024,
         "cross_rate": 7.04,
         "slope": "down",
         "trend_ok": true,
@@ -9670,25 +9670,25 @@
         "window": 90
       },
       "indicators": {
-        "macd": -0.0085,
-        "macd_signal": -0.0083,
-        "macd_hist": -0.0003,
-        "macd_hist_prev": -0.0001,
-        "rsi": 29.24,
+        "macd": -0.0089,
+        "macd_signal": -0.0084,
+        "macd_hist": -0.0005,
+        "macd_hist_prev": -0.0003,
+        "rsi": 27.41,
         "mfi": 100.0,
-        "vpvma": -6e-06,
-        "vpvma_signal": -2.5e-05
+        "vpvma": 2.5e-05,
+        "vpvma_signal": -1e-06
       },
       "momentum": {
-        "mom_12_1": -0.065333,
-        "mom_6_1": -0.038201,
-        "ret_12m": -0.088409,
-        "ret_3m": -0.062527,
-        "ret_1m": -0.024688,
-        "dist_52w_high": -0.105258,
+        "mom_12_1": -0.066792,
+        "mom_6_1": -0.037537,
+        "ret_12m": -0.090167,
+        "ret_3m": -0.065645,
+        "ret_1m": -0.025048,
+        "dist_52w_high": -0.107753,
         "dist_52w_low": 0.0,
-        "vs_200dma": -0.059474,
-        "vs_50dma": -0.028062,
+        "vs_200dma": -0.061728,
+        "vs_50dma": -0.029824,
         "tsmom_12m": -1,
         "rank_universe": 0.217,
         "rank_group": 0.5,
@@ -9696,7 +9696,7 @@
       },
       "ma_200w": {
         "avg": 1.1115,
-        "vs": -0.032639,
+        "vs": -0.035323,
         "weeks": 529,
         "why": null,
         "cross_date": "2026-11-13",
@@ -9704,11 +9704,11 @@
       },
       "setup": {
         "stack": "aligned_down",
-        "ema200_slope_63d": -0.0192,
-        "swing": "mixed",
-        "close_pos_20": 0.563,
-        "atr_pct": 0.66,
-        "atr_pct_rank_1y": 0.75,
+        "ema200_slope_63d": -0.0197,
+        "swing": "LH/LL",
+        "close_pos_20": 0.514,
+        "atr_pct": 0.65,
+        "atr_pct_rank_1y": 0.734,
         "vol_state": "normal",
         "ud_vol_50d": null,
         "vol_10v50": null,
@@ -9719,23 +9719,23 @@
       "backtest": {
         "macd_crossover_sig": {
           "strategy_return": -0.039,
-          "buy_hold_return": -0.0315,
-          "excess_vs_hold": -0.0075,
+          "buy_hold_return": -0.0342,
+          "excess_vs_hold": -0.0048,
           "beat_hold": false,
           "n_trades": 114,
           "win_rate": 0.386
         },
         "macd_sig_above_zero": {
           "strategy_return": 0.0055,
-          "buy_hold_return": -0.0315,
-          "excess_vs_hold": 0.0371,
+          "buy_hold_return": -0.0342,
+          "excess_vs_hold": 0.0398,
           "beat_hold": true,
           "n_trades": 14,
           "win_rate": 0.357
         },
         "macd_rsi": {
-          "strategy_return": -0.0413,
-          "buy_hold_return": -0.0315,
+          "strategy_return": -0.044,
+          "buy_hold_return": -0.0342,
           "excess_vs_hold": -0.0098,
           "beat_hold": false,
           "n_trades": 1,
@@ -9743,16 +9743,16 @@
         },
         "macd_mfi": {
           "strategy_return": 0.0,
-          "buy_hold_return": -0.0315,
-          "excess_vs_hold": 0.0315,
+          "buy_hold_return": -0.0342,
+          "excess_vs_hold": 0.0342,
           "beat_hold": true,
           "n_trades": 0,
           "win_rate": null
         },
         "vpvma": {
-          "strategy_return": 0.0325,
-          "buy_hold_return": -0.0315,
-          "excess_vs_hold": 0.064,
+          "strategy_return": 0.0296,
+          "buy_hold_return": -0.0342,
+          "excess_vs_hold": 0.0638,
           "beat_hold": true,
           "n_trades": 265,
           "win_rate": 0.487
@@ -10225,9 +10225,9 @@
         "macd_hist": -0.8308,
         "macd_hist_prev": -0.1331,
         "rsi": 31.74,
-        "mfi": 44.36,
-        "vpvma": -14.176186,
-        "vpvma_signal": -15.088312
+        "mfi": 44.21,
+        "vpvma": -14.182425,
+        "vpvma_signal": -15.089535
       },
       "momentum": {
         "mom_12_1": 0.588984,
@@ -10240,7 +10240,7 @@
         "vs_200dma": -0.258118,
         "vs_50dma": -0.263302,
         "tsmom_12m": 1,
-        "rank_universe": 0.925,
+        "rank_universe": 0.921,
         "rank_group": 0.95,
         "rs_126_vs_proxy": -0.26109
       },
@@ -10335,9 +10335,9 @@
         "macd_hist": -0.1601,
         "macd_hist_prev": -0.0454,
         "rsi": 34.18,
-        "mfi": 68.84,
-        "vpvma": 0.173584,
-        "vpvma_signal": -0.235205
+        "mfi": 68.46,
+        "vpvma": 0.173211,
+        "vpvma_signal": -0.235277
       },
       "momentum": {
         "mom_12_1": 0.145955,
@@ -10372,7 +10372,7 @@
         "vol_state": "expanded",
         "ud_vol_50d": 1.19,
         "vol_10v50": 1.35,
-        "rvol": 0.34,
+        "rvol": 0.33,
         "obv_63d": "bullish_divergence",
         "in_setup": false
       },
@@ -10460,8 +10460,8 @@
         "vs_200dma": -0.097361,
         "vs_50dma": -0.079111,
         "tsmom_12m": -1,
-        "rank_universe": 0.591,
-        "rank_group": 0.6,
+        "rank_universe": 0.588,
+        "rank_group": 0.55,
         "rs_126_vs_proxy": -0.060387
       },
       "ma_200w": {
@@ -10555,9 +10555,9 @@
         "macd_hist": -0.7988,
         "macd_hist_prev": 0.8083,
         "rsi": 34.57,
-        "mfi": 49.55,
-        "vpvma": -38.581451,
-        "vpvma_signal": -45.15953
+        "mfi": 49.49,
+        "vpvma": -38.584152,
+        "vpvma_signal": -45.160089
       },
       "momentum": {
         "mom_12_1": 0.575342,
@@ -10570,7 +10570,7 @@
         "vs_200dma": -0.271772,
         "vs_50dma": -0.196269,
         "tsmom_12m": 1,
-        "rank_universe": 0.915,
+        "rank_universe": 0.912,
         "rank_group": 1.0,
         "rs_126_vs_proxy": -0.373623
       },
@@ -10665,9 +10665,9 @@
         "macd_hist": 0.0058,
         "macd_hist_prev": 0.102,
         "rsi": 33.45,
-        "mfi": 36.13,
-        "vpvma": -2.120887,
-        "vpvma_signal": -1.655939
+        "mfi": 36.12,
+        "vpvma": -2.1209,
+        "vpvma_signal": -1.655941
       },
       "momentum": {
         "mom_12_1": 0.010399,
@@ -11120,7 +11120,7 @@
         "vs_200dma": -0.161007,
         "vs_50dma": -0.112634,
         "tsmom_12m": -1,
-        "rank_universe": 0.116,
+        "rank_universe": 0.113,
         "rank_group": 0.074,
         "rs_126_vs_proxy": -0.100239
       },
@@ -11560,7 +11560,7 @@
         "vs_200dma": 0.242653,
         "vs_50dma": 0.100426,
         "tsmom_12m": 1,
-        "rank_universe": 0.906,
+        "rank_universe": 0.899,
         "rank_group": 0.833,
         "rs_126_vs_proxy": 0.101233
       },
@@ -11765,7 +11765,7 @@
         "macd_hist": -0.0287,
         "macd_hist_prev": 0.011,
         "rsi": 32.33,
-        "mfi": 22.59,
+        "mfi": 22.58,
         "vpvma": -0.155938,
         "vpvma_signal": -0.322668
       },
@@ -11853,16 +11853,16 @@
       "ticker": "GC=F",
       "group": "Macro / benchmarks",
       "proxy": null,
-      "bars": 2602,
+      "bars": 2603,
       "first_date": "2016-08-15",
-      "last_date": "2026-12-15",
-      "close": 3723.5,
+      "last_date": "2026-12-16",
+      "close": 3679.3999,
       "regime": {
         "regime": "trending",
-        "r2": 0.8734,
+        "r2": 0.8794,
         "r2_vs_null_pct": 90,
-        "vr": 0.9274,
-        "cross_rate": 9.86,
+        "vr": 0.9144,
+        "cross_rate": 11.27,
         "slope": "down",
         "trend_ok": true,
         "oscillator_ok": false,
@@ -11870,33 +11870,33 @@
         "window": 90
       },
       "indicators": {
-        "macd": -45.1488,
-        "macd_signal": -63.6332,
-        "macd_hist": 18.4844,
-        "macd_hist_prev": 20.6579,
-        "rsi": 44.78,
-        "mfi": 53.76,
-        "vpvma": -11208.598437,
-        "vpvma_signal": -4860.796094
+        "macd": -45.3354,
+        "macd_signal": -59.7873,
+        "macd_hist": 14.4519,
+        "macd_hist_prev": 19.4162,
+        "rsi": 41.92,
+        "mfi": 55.3,
+        "vpvma": -13762.436972,
+        "vpvma_signal": -6070.731802
       },
       "momentum": {
-        "mom_12_1": -0.11211,
-        "mom_6_1": -0.078648,
-        "ret_12m": -0.141952,
-        "ret_3m": -0.153692,
-        "ret_1m": -0.03361,
-        "dist_52w_high": -0.299883,
-        "dist_52w_low": 0.059197,
-        "vs_200dma": -0.133819,
-        "vs_50dma": -0.048013,
+        "mom_12_1": -0.114,
+        "mom_6_1": -0.064336,
+        "ret_12m": -0.156372,
+        "ret_3m": -0.168478,
+        "ret_1m": -0.047824,
+        "dist_52w_high": -0.308175,
+        "dist_52w_low": 0.046652,
+        "vs_200dma": -0.142684,
+        "vs_50dma": -0.057135,
         "tsmom_12m": -1,
-        "rank_universe": 0.179,
+        "rank_universe": 0.176,
         "rank_group": 0.16,
         "rs_126_vs_proxy": null
       },
       "ma_200w": {
-        "avg": 3076.1915,
-        "vs": 0.210425,
+        "avg": 3075.971,
+        "vs": 0.196175,
         "weeks": 540,
         "why": null,
         "cross_date": "2022-11-11",
@@ -11904,55 +11904,55 @@
       },
       "setup": {
         "stack": "aligned_down",
-        "ema200_slope_63d": -0.0405,
+        "ema200_slope_63d": -0.0417,
         "swing": "LH/LL",
-        "close_pos_20": 0.481,
-        "atr_pct": 2.94,
-        "atr_pct_rank_1y": 0.825,
+        "close_pos_20": 0.486,
+        "atr_pct": 2.93,
+        "atr_pct_rank_1y": 0.821,
         "vol_state": "expanded",
-        "ud_vol_50d": 0.77,
-        "vol_10v50": 0.87,
-        "rvol": 0.41,
+        "ud_vol_50d": 0.8,
+        "vol_10v50": 0.83,
+        "rvol": 0.22,
         "obv_63d": "confirms",
         "in_setup": false
       },
       "backtest": {
         "macd_crossover_sig": {
-          "strategy_return": 0.6124,
-          "buy_hold_return": 1.7781,
-          "excess_vs_hold": -1.1657,
+          "strategy_return": 0.5933,
+          "buy_hold_return": 1.7452,
+          "excess_vs_hold": -1.1519,
           "beat_hold": false,
           "n_trades": 102,
           "win_rate": 0.471
         },
         "macd_sig_above_zero": {
           "strategy_return": 1.4782,
-          "buy_hold_return": 1.7781,
-          "excess_vs_hold": -0.2999,
+          "buy_hold_return": 1.7452,
+          "excess_vs_hold": -0.267,
           "beat_hold": false,
           "n_trades": 10,
           "win_rate": 0.7
         },
         "macd_rsi": {
-          "strategy_return": 2.2191,
-          "buy_hold_return": 1.7781,
-          "excess_vs_hold": 0.441,
+          "strategy_return": 2.1809,
+          "buy_hold_return": 1.7452,
+          "excess_vs_hold": 0.4357,
           "beat_hold": true,
           "n_trades": 1,
           "win_rate": 1.0
         },
         "macd_mfi": {
-          "strategy_return": 0.4184,
-          "buy_hold_return": 1.7781,
-          "excess_vs_hold": -1.3597,
+          "strategy_return": 0.4016,
+          "buy_hold_return": 1.7452,
+          "excess_vs_hold": -1.3436,
           "beat_hold": false,
           "n_trades": 13,
           "win_rate": 0.615
         },
         "vpvma": {
           "strategy_return": 0.9744,
-          "buy_hold_return": 1.7781,
-          "excess_vs_hold": -0.8037,
+          "buy_hold_return": 1.7452,
+          "excess_vs_hold": -0.7708,
           "beat_hold": false,
           "n_trades": 190,
           "win_rate": 0.558
@@ -11985,9 +11985,9 @@
         "macd_hist": 0.0939,
         "macd_hist_prev": 0.2633,
         "rsi": 44.99,
-        "mfi": 59.64,
-        "vpvma": -5.296036,
-        "vpvma_signal": -6.618191
+        "mfi": 59.62,
+        "vpvma": -5.296266,
+        "vpvma_signal": -6.618234
       },
       "momentum": {
         "mom_12_1": -0.040008,
@@ -12110,7 +12110,7 @@
         "vs_200dma": -0.169042,
         "vs_50dma": -0.071867,
         "tsmom_12m": -1,
-        "rank_universe": 0.176,
+        "rank_universe": 0.179,
         "rank_group": 0.429,
         "rs_126_vs_proxy": -0.076982
       },
@@ -12425,9 +12425,9 @@
         "macd_hist": 1.4693,
         "macd_hist_prev": 1.6472,
         "rsi": 44.71,
-        "mfi": 55.35,
-        "vpvma": -28.331761,
-        "vpvma_signal": 8.680984
+        "mfi": 55.3,
+        "vpvma": -28.333125,
+        "vpvma_signal": 8.680728
       },
       "momentum": {
         "mom_12_1": -0.101128,
@@ -12550,7 +12550,7 @@
         "vs_200dma": -0.349003,
         "vs_50dma": -0.169682,
         "tsmom_12m": 1,
-        "rank_universe": 0.792,
+        "rank_universe": 0.796,
         "rank_group": 0.7,
         "rs_126_vs_proxy": -0.156386
       },
@@ -12646,8 +12646,8 @@
         "macd_hist_prev": -0.6385,
         "rsi": 27.07,
         "mfi": 19.33,
-        "vpvma": 0.684163,
-        "vpvma_signal": 0.039259
+        "vpvma": 0.684124,
+        "vpvma_signal": 0.039253
       },
       "momentum": {
         "mom_12_1": 0.217617,
@@ -12660,7 +12660,7 @@
         "vs_200dma": -0.093897,
         "vs_50dma": -0.18025,
         "tsmom_12m": -1,
-        "rank_universe": 0.711,
+        "rank_universe": 0.708,
         "rank_group": 0.667,
         "rs_126_vs_proxy": 0.041033
       },
@@ -12865,9 +12865,9 @@
         "macd_hist": -0.8724,
         "macd_hist_prev": -0.4869,
         "rsi": 35.3,
-        "mfi": 41.17,
-        "vpvma": -124.978838,
-        "vpvma_signal": -96.513663
+        "mfi": 41.18,
+        "vpvma": -124.980891,
+        "vpvma_signal": -96.514043
       },
       "momentum": {
         "mom_12_1": -0.041853,
@@ -13173,15 +13173,15 @@
       "ticker": "HG=F",
       "group": "Economy-read proxies: Europe, emerging-market and US size-segment ETFs, commodity futures (added 11/20/26)",
       "proxy": "SPY",
-      "bars": 521,
+      "bars": 522,
       "first_date": "2024-11-20",
-      "last_date": "2026-12-15",
-      "close": 5.3115,
+      "last_date": "2026-12-16",
+      "close": 5.31,
       "regime": {
         "regime": "neither",
-        "r2": 0.6411,
-        "r2_vs_null_pct": 65,
-        "vr": 0.7716,
+        "r2": 0.6556,
+        "r2_vs_null_pct": 70,
+        "vr": 0.7902,
         "cross_rate": 12.68,
         "slope": "down",
         "trend_ok": false,
@@ -13190,29 +13190,29 @@
         "window": 90
       },
       "indicators": {
-        "macd": -0.193,
-        "macd_signal": -0.1994,
-        "macd_hist": 0.0064,
-        "macd_hist_prev": 0.0081,
-        "rsi": 35.55,
-        "mfi": 85.28,
-        "vpvma": 0.037046,
-        "vpvma_signal": 0.020631
+        "macd": -0.1952,
+        "macd_signal": -0.1995,
+        "macd_hist": 0.0042,
+        "macd_hist_prev": 0.0021,
+        "rsi": 35.72,
+        "mfi": 54.21,
+        "vpvma": 0.0137,
+        "vpvma_signal": 0.017361
       },
       "momentum": {
-        "mom_12_1": 0.123443,
-        "mom_6_1": -0.074674,
-        "ret_12m": -0.005058,
-        "ret_3m": -0.193578,
-        "ret_1m": -0.114381,
-        "dist_52w_high": -0.219299,
-        "dist_52w_low": 0.014613,
-        "vs_200dma": -0.142234,
-        "vs_50dma": -0.123192,
-        "tsmom_12m": -1,
-        "rank_universe": 0.572,
-        "rank_group": 0.55,
-        "rs_126_vs_proxy": -0.118547
+        "mom_12_1": 0.13032,
+        "mom_6_1": -0.062515,
+        "ret_12m": 0.00435,
+        "ret_3m": -0.197279,
+        "ret_1m": -0.111446,
+        "dist_52w_high": -0.219519,
+        "dist_52w_low": 0.014327,
+        "vs_200dma": -0.142051,
+        "vs_50dma": -0.119502,
+        "tsmom_12m": 1,
+        "rank_universe": 0.591,
+        "rank_group": 0.6,
+        "rs_126_vs_proxy": -0.104004
       },
       "ma_200w": {
         "avg": null,
@@ -13224,22 +13224,22 @@
       },
       "setup": {
         "stack": "aligned_down",
-        "ema200_slope_63d": 0.0045,
+        "ema200_slope_63d": 0.0022,
         "swing": "LH/LL",
-        "close_pos_20": 0.464,
-        "atr_pct": 2.65,
-        "atr_pct_rank_1y": 0.893,
+        "close_pos_20": 0.48,
+        "atr_pct": 2.5,
+        "atr_pct_rank_1y": 0.821,
         "vol_state": "expanded",
-        "ud_vol_50d": 1.83,
-        "vol_10v50": 1.32,
-        "rvol": 10.41,
+        "ud_vol_50d": 1.44,
+        "vol_10v50": 0.73,
+        "rvol": 4.26,
         "obv_63d": "bullish_divergence",
         "in_setup": false
       },
       "backtest": {
         "macd_crossover_sig": {
-          "strategy_return": 0.3063,
-          "buy_hold_return": 0.2819,
+          "strategy_return": 0.3059,
+          "buy_hold_return": 0.2815,
           "excess_vs_hold": 0.0244,
           "beat_hold": true,
           "n_trades": 18,
@@ -13247,35 +13247,35 @@
         },
         "macd_sig_above_zero": {
           "strategy_return": 0.3422,
-          "buy_hold_return": 0.2819,
-          "excess_vs_hold": 0.0604,
+          "buy_hold_return": 0.2815,
+          "excess_vs_hold": 0.0607,
           "beat_hold": true,
           "n_trades": 2,
           "win_rate": 1.0
         },
         "macd_rsi": {
-          "strategy_return": 0.1892,
-          "buy_hold_return": 0.2819,
+          "strategy_return": 0.1889,
+          "buy_hold_return": 0.2815,
           "excess_vs_hold": -0.0927,
           "beat_hold": false,
           "n_trades": 1,
           "win_rate": 1.0
         },
         "macd_mfi": {
-          "strategy_return": -0.15,
-          "buy_hold_return": 0.2819,
-          "excess_vs_hold": -0.4319,
+          "strategy_return": -0.1503,
+          "buy_hold_return": 0.2815,
+          "excess_vs_hold": -0.4318,
           "beat_hold": false,
           "n_trades": 1,
           "win_rate": 0.0
         },
         "vpvma": {
-          "strategy_return": 0.0881,
-          "buy_hold_return": 0.2819,
-          "excess_vs_hold": -0.1938,
+          "strategy_return": 0.1019,
+          "buy_hold_return": 0.2815,
+          "excess_vs_hold": -0.1797,
           "beat_hold": false,
           "n_trades": 24,
-          "win_rate": 0.417
+          "win_rate": 0.458
         }
       }
     },
@@ -13305,9 +13305,9 @@
         "macd_hist": 0.0885,
         "macd_hist_prev": 0.1339,
         "rsi": 21.19,
-        "mfi": 29.79,
-        "vpvma": -5.378515,
-        "vpvma_signal": -6.171456
+        "mfi": 29.78,
+        "vpvma": -5.378542,
+        "vpvma_signal": -6.171461
       },
       "momentum": {
         "mom_12_1": -0.469766,
@@ -13650,7 +13650,7 @@
         "vs_200dma": 0.026601,
         "vs_50dma": -0.112933,
         "tsmom_12m": 1,
-        "rank_universe": 0.736,
+        "rank_universe": 0.733,
         "rank_group": 0.75,
         "rs_126_vs_proxy": 0.21078
       },
@@ -13855,7 +13855,7 @@
         "macd_hist": -0.0012,
         "macd_hist_prev": -0.0045,
         "rsi": 37.86,
-        "mfi": 65.9,
+        "mfi": 65.91,
         "vpvma": -0.687442,
         "vpvma_signal": -0.628843
       },
@@ -14295,9 +14295,9 @@
         "macd_hist": -0.2307,
         "macd_hist_prev": -0.2703,
         "rsi": 22.02,
-        "mfi": 21.74,
-        "vpvma": -5.142672,
-        "vpvma_signal": -2.742375
+        "mfi": 21.77,
+        "vpvma": -5.142694,
+        "vpvma_signal": -2.742379
       },
       "momentum": {
         "mom_12_1": -0.239453,
@@ -14310,7 +14310,7 @@
         "vs_200dma": -0.369319,
         "vs_50dma": -0.353689,
         "tsmom_12m": -1,
-        "rank_universe": 0.091,
+        "rank_universe": 0.088,
         "rank_group": 0.13,
         "rs_126_vs_proxy": -0.265993
       },
@@ -14530,7 +14530,7 @@
         "vs_200dma": -0.226423,
         "vs_50dma": -0.153071,
         "tsmom_12m": -1,
-        "rank_universe": 0.503,
+        "rank_universe": 0.506,
         "rank_group": 0.348,
         "rs_126_vs_proxy": -0.249886
       },
@@ -14750,7 +14750,7 @@
         "vs_200dma": -0.270567,
         "vs_50dma": -0.136285,
         "tsmom_12m": 1,
-        "rank_universe": 0.796,
+        "rank_universe": 0.799,
         "rank_group": 0.412,
         "rs_126_vs_proxy": -0.213048
       },
@@ -15520,7 +15520,7 @@
         "vs_200dma": -0.051747,
         "vs_50dma": -0.043773,
         "tsmom_12m": 1,
-        "rank_universe": 0.535,
+        "rank_universe": 0.538,
         "rank_group": 0.5,
         "rs_126_vs_proxy": -0.012587
       },
@@ -15945,9 +15945,9 @@
         "macd_hist": 0.5494,
         "macd_hist_prev": 0.6894,
         "rsi": 38.22,
-        "mfi": 40.65,
-        "vpvma": -26.260468,
-        "vpvma_signal": -32.460558
+        "mfi": 40.64,
+        "vpvma": -26.260806,
+        "vpvma_signal": -32.460624
       },
       "momentum": {
         "mom_12_1": 0.577889,
@@ -15960,7 +15960,7 @@
         "vs_200dma": -0.411365,
         "vs_50dma": -0.273849,
         "tsmom_12m": 1,
-        "rank_universe": 0.918,
+        "rank_universe": 0.915,
         "rank_group": 0.765,
         "rs_126_vs_proxy": -0.338746
       },
@@ -16166,8 +16166,8 @@
         "macd_hist_prev": 0.4908,
         "rsi": 50.89,
         "mfi": 48.73,
-        "vpvma": -2.507198,
-        "vpvma_signal": -1.663849
+        "vpvma": -2.507265,
+        "vpvma_signal": -1.66386
       },
       "momentum": {
         "mom_12_1": -0.426415,
@@ -16275,9 +16275,9 @@
         "macd_hist": 0.2946,
         "macd_hist_prev": 0.3168,
         "rsi": 35.14,
-        "mfi": 53.11,
-        "vpvma": -6.903464,
-        "vpvma_signal": -8.099296
+        "mfi": 53.09,
+        "vpvma": -6.903557,
+        "vpvma_signal": -8.099313
       },
       "momentum": {
         "mom_12_1": -0.547222,
@@ -16620,7 +16620,7 @@
         "vs_200dma": -0.056012,
         "vs_50dma": -0.069335,
         "tsmom_12m": 1,
-        "rank_universe": 0.547,
+        "rank_universe": 0.55,
         "rank_group": 0.556,
         "rs_126_vs_proxy": 0.000591
       },
@@ -17045,9 +17045,9 @@
         "macd_hist": -1.1736,
         "macd_hist_prev": -0.8829,
         "rsi": 34.42,
-        "mfi": 50.73,
-        "vpvma": -16.87618,
-        "vpvma_signal": -26.562388
+        "mfi": 50.7,
+        "vpvma": -16.878376,
+        "vpvma_signal": -26.562809
       },
       "momentum": {
         "mom_12_1": 0.104431,
@@ -17060,7 +17060,7 @@
         "vs_200dma": -0.075427,
         "vs_50dma": -0.055259,
         "tsmom_12m": 1,
-        "rank_universe": 0.509,
+        "rank_universe": 0.513,
         "rank_group": 0.391,
         "rs_126_vs_proxy": -0.044008
       },
@@ -17390,7 +17390,7 @@
         "vs_200dma": -0.079586,
         "vs_50dma": -0.041996,
         "tsmom_12m": -1,
-        "rank_universe": 0.208,
+        "rank_universe": 0.211,
         "rank_group": 0.111,
         "rs_126_vs_proxy": -0.049708
       },
@@ -17610,7 +17610,7 @@
         "vs_200dma": -0.010823,
         "vs_50dma": -0.043512,
         "tsmom_12m": 1,
-        "rank_universe": 0.714,
+        "rank_universe": 0.711,
         "rank_group": 0.889,
         "rs_126_vs_proxy": 0.058894
       },
@@ -17720,7 +17720,7 @@
         "vs_200dma": -0.054702,
         "vs_50dma": -0.047185,
         "tsmom_12m": 1,
-        "rank_universe": 0.516,
+        "rank_universe": 0.519,
         "rank_group": 0.611,
         "rs_126_vs_proxy": -0.028509
       },
@@ -17925,9 +17925,9 @@
         "macd_hist": -2.519,
         "macd_hist_prev": -2.0796,
         "rsi": 23.67,
-        "mfi": 32.7,
-        "vpvma": -3.055387,
-        "vpvma_signal": -45.156029
+        "mfi": 32.69,
+        "vpvma": -3.060555,
+        "vpvma_signal": -45.157144
       },
       "momentum": {
         "mom_12_1": 0.107803,
@@ -17940,7 +17940,7 @@
         "vs_200dma": -0.108577,
         "vs_50dma": -0.115885,
         "tsmom_12m": -1,
-        "rank_universe": 0.522,
+        "rank_universe": 0.525,
         "rank_group": 0.583,
         "rs_126_vs_proxy": -0.048
       },
@@ -18256,8 +18256,8 @@
         "macd_hist_prev": 0.0889,
         "rsi": 39.23,
         "mfi": 46.01,
-        "vpvma": -0.76665,
-        "vpvma_signal": -0.942467
+        "vpvma": -0.766657,
+        "vpvma_signal": -0.942468
       },
       "momentum": {
         "mom_12_1": -0.253498,
@@ -18380,7 +18380,7 @@
         "vs_200dma": -0.01325,
         "vs_50dma": -0.058428,
         "tsmom_12m": 1,
-        "rank_universe": 0.506,
+        "rank_universe": 0.509,
         "rank_group": 0.593,
         "rs_126_vs_proxy": 0.101054
       },
@@ -18490,7 +18490,7 @@
         "vs_200dma": -0.255723,
         "vs_50dma": -0.12672,
         "tsmom_12m": 1,
-        "rank_universe": 0.767,
+        "rank_universe": 0.77,
         "rank_group": 0.353,
         "rs_126_vs_proxy": -0.151731
       },
@@ -18600,7 +18600,7 @@
         "vs_200dma": -0.140471,
         "vs_50dma": -0.126883,
         "tsmom_12m": -1,
-        "rank_universe": 0.531,
+        "rank_universe": 0.535,
         "rank_group": 0.8,
         "rs_126_vs_proxy": -0.08567
       },
@@ -18930,7 +18930,7 @@
         "vs_200dma": -0.265481,
         "vs_50dma": -0.150422,
         "tsmom_12m": 1,
-        "rank_universe": 0.947,
+        "rank_universe": 0.95,
         "rank_group": 1.0,
         "rs_126_vs_proxy": 0.010914
       },
@@ -19356,8 +19356,8 @@
         "macd_hist_prev": 0.0497,
         "rsi": 37.11,
         "mfi": 36.36,
-        "vpvma": -239.024015,
-        "vpvma_signal": -245.039021
+        "vpvma": -239.025162,
+        "vpvma_signal": -245.039233
       },
       "momentum": {
         "mom_12_1": 0.411603,
@@ -19700,7 +19700,7 @@
         "vs_200dma": -0.142514,
         "vs_50dma": -0.064311,
         "tsmom_12m": -1,
-        "rank_universe": 0.132,
+        "rank_universe": 0.129,
         "rank_group": 0.071,
         "rs_126_vs_proxy": -0.085139
       },
@@ -19795,9 +19795,9 @@
         "macd_hist": 6.3837,
         "macd_hist_prev": 6.8324,
         "rsi": 56.52,
-        "mfi": 80.41,
-        "vpvma": 232.948697,
-        "vpvma_signal": -128.507936
+        "mfi": 80.4,
+        "vpvma": 232.952281,
+        "vpvma_signal": -128.507163
       },
       "momentum": {
         "mom_12_1": -0.000564,
@@ -20235,9 +20235,9 @@
         "macd_hist": 3.4253,
         "macd_hist_prev": 3.3903,
         "rsi": 46.91,
-        "mfi": 55.11,
-        "vpvma": -217.918366,
-        "vpvma_signal": -269.953723
+        "mfi": 55.12,
+        "vpvma": -217.918283,
+        "vpvma_signal": -269.953701
       },
       "momentum": {
         "mom_12_1": 0.859817,
@@ -20250,7 +20250,7 @@
         "vs_200dma": -0.21608,
         "vs_50dma": -0.184273,
         "tsmom_12m": 1,
-        "rank_universe": 0.953,
+        "rank_universe": 0.956,
         "rank_group": 0.882,
         "rs_126_vs_proxy": -0.187894
       },
@@ -20346,8 +20346,8 @@
         "macd_hist_prev": -4.3313,
         "rsi": 28.83,
         "mfi": 18.0,
-        "vpvma": -246.843269,
-        "vpvma_signal": -227.459217
+        "vpvma": -246.848946,
+        "vpvma_signal": -227.460321
       },
       "momentum": {
         "mom_12_1": 0.101715,
@@ -20360,7 +20360,7 @@
         "vs_200dma": -0.048509,
         "vs_50dma": -0.157938,
         "tsmom_12m": -1,
-        "rank_universe": 0.497,
+        "rank_universe": 0.5,
         "rank_group": 0.667,
         "rs_126_vs_proxy": 0.171128
       },
@@ -20470,7 +20470,7 @@
         "vs_200dma": -0.134451,
         "vs_50dma": -0.091938,
         "tsmom_12m": 1,
-        "rank_universe": 0.487,
+        "rank_universe": 0.491,
         "rank_group": 0.375,
         "rs_126_vs_proxy": -0.166861
       },
@@ -20565,9 +20565,9 @@
         "macd_hist": 16.0162,
         "macd_hist_prev": 14.8154,
         "rsi": 52.45,
-        "mfi": 73.82,
-        "vpvma": -1815.865325,
-        "vpvma_signal": -2441.638266
+        "mfi": 73.84,
+        "vpvma": -1815.767994,
+        "vpvma_signal": -2441.617266
       },
       "momentum": {
         "mom_12_1": 2.231293,
@@ -20785,9 +20785,9 @@
         "macd_hist": 1.6393,
         "macd_hist_prev": 1.7365,
         "rsi": 38.7,
-        "mfi": 43.22,
-        "vpvma": -248.306674,
-        "vpvma_signal": -273.475021
+        "mfi": 43.21,
+        "vpvma": -248.309638,
+        "vpvma_signal": -273.47552
       },
       "momentum": {
         "mom_12_1": 0.321473,
@@ -20800,7 +20800,7 @@
         "vs_200dma": -0.521744,
         "vs_50dma": -0.379005,
         "tsmom_12m": -1,
-        "rank_universe": 0.799,
+        "rank_universe": 0.802,
         "rank_group": 1.0,
         "rs_126_vs_proxy": -0.518144
       },
@@ -20895,9 +20895,9 @@
         "macd_hist": -0.076,
         "macd_hist_prev": 0.2227,
         "rsi": 42.8,
-        "mfi": 47.33,
-        "vpvma": -3.150187,
-        "vpvma_signal": -9.746068
+        "mfi": 47.31,
+        "vpvma": -3.150637,
+        "vpvma_signal": -9.746157
       },
       "momentum": {
         "mom_12_1": 0.160284,
@@ -21005,9 +21005,9 @@
         "macd_hist": -1.9394,
         "macd_hist_prev": -1.6205,
         "rsi": 51.5,
-        "mfi": 43.72,
-        "vpvma": 666.218749,
-        "vpvma_signal": 375.33364
+        "mfi": 43.67,
+        "vpvma": 666.137506,
+        "vpvma_signal": 375.318993
       },
       "momentum": {
         "mom_12_1": 0.51062,
@@ -21020,7 +21020,7 @@
         "vs_200dma": 0.226651,
         "vs_50dma": 0.046281,
         "tsmom_12m": 1,
-        "rank_universe": 0.896,
+        "rank_universe": 0.893,
         "rank_group": 0.75,
         "rs_126_vs_proxy": 0.344851
       },
@@ -21093,16 +21093,16 @@
       "ticker": "NG=F",
       "group": "Economy-read proxies: Europe, emerging-market and US size-segment ETFs, commodity futures (added 11/20/26)",
       "proxy": "SPY",
-      "bars": 521,
+      "bars": 522,
       "first_date": "2024-11-20",
-      "last_date": "2026-12-15",
-      "close": 3.93,
+      "last_date": "2026-12-16",
+      "close": 3.941,
       "regime": {
         "regime": "neither",
-        "r2": 0.6062,
+        "r2": 0.6147,
         "r2_vs_null_pct": 65,
-        "vr": 0.7533,
-        "cross_rate": 8.45,
+        "vr": 0.7472,
+        "cross_rate": 7.04,
         "slope": "up",
         "trend_ok": false,
         "oscillator_ok": false,
@@ -21110,29 +21110,29 @@
         "window": 90
       },
       "indicators": {
-        "macd": 0.1992,
-        "macd_signal": 0.1624,
-        "macd_hist": 0.0368,
-        "macd_hist_prev": 0.0408,
-        "rsi": 65.85,
-        "mfi": 71.47,
-        "vpvma": 0.029125,
-        "vpvma_signal": 0.033156
+        "macd": 0.1971,
+        "macd_signal": 0.1683,
+        "macd_hist": 0.0288,
+        "macd_hist_prev": 0.0318,
+        "rsi": 64.68,
+        "mfi": 67.67,
+        "vpvma": 0.020223,
+        "vpvma_signal": 0.032105
       },
       "momentum": {
-        "mom_12_1": -0.221835,
-        "mom_6_1": -0.007313,
-        "ret_12m": -0.020439,
-        "ret_3m": 0.354705,
-        "ret_1m": 0.258808,
-        "dist_52w_high": -0.47319,
-        "dist_52w_low": 0.557669,
-        "vs_200dma": 0.304844,
-        "vs_50dma": 0.211311,
-        "tsmom_12m": -1,
-        "rank_universe": 0.104,
+        "mom_12_1": -0.174472,
+        "mom_6_1": -0.007733,
+        "ret_12m": 0.014153,
+        "ret_3m": 0.353365,
+        "ret_1m": 0.228491,
+        "dist_52w_high": -0.471716,
+        "dist_52w_low": 0.562029,
+        "vs_200dma": 0.306444,
+        "vs_50dma": 0.209779,
+        "tsmom_12m": 1,
+        "rank_universe": 0.132,
         "rank_group": 0.05,
-        "rs_126_vs_proxy": 0.344094
+        "rs_126_vs_proxy": 0.311168
       },
       "ma_200w": {
         "avg": null,
@@ -21144,55 +21144,55 @@
       },
       "setup": {
         "stack": "aligned_up",
-        "ema200_slope_63d": 0.0189,
+        "ema200_slope_63d": 0.0217,
         "swing": "mixed",
-        "close_pos_20": 0.498,
-        "atr_pct": 5.16,
-        "atr_pct_rank_1y": 0.548,
+        "close_pos_20": 0.476,
+        "atr_pct": 5.04,
+        "atr_pct_rank_1y": 0.532,
         "vol_state": "normal",
-        "ud_vol_50d": 1.05,
-        "vol_10v50": 1.12,
-        "rvol": 0.39,
+        "ud_vol_50d": 0.99,
+        "vol_10v50": 1.07,
+        "rvol": 0.08,
         "obv_63d": "confirms",
         "in_setup": false
       },
       "backtest": {
         "macd_crossover_sig": {
-          "strategy_return": -0.1367,
-          "buy_hold_return": 0.2308,
-          "excess_vs_hold": -0.3675,
+          "strategy_return": -0.1343,
+          "buy_hold_return": 0.2343,
+          "excess_vs_hold": -0.3686,
           "beat_hold": false,
           "n_trades": 17,
           "win_rate": 0.294
         },
         "macd_sig_above_zero": {
-          "strategy_return": 0.1658,
-          "buy_hold_return": 0.2308,
-          "excess_vs_hold": -0.065,
+          "strategy_return": 0.1691,
+          "buy_hold_return": 0.2343,
+          "excess_vs_hold": -0.0652,
           "beat_hold": false,
           "n_trades": 3,
           "win_rate": 0.667
         },
         "macd_rsi": {
           "strategy_return": 0.0,
-          "buy_hold_return": 0.2308,
-          "excess_vs_hold": -0.2308,
+          "buy_hold_return": 0.2343,
+          "excess_vs_hold": -0.2343,
           "beat_hold": false,
           "n_trades": 0,
           "win_rate": null
         },
         "macd_mfi": {
           "strategy_return": 0.0,
-          "buy_hold_return": 0.2308,
-          "excess_vs_hold": -0.2308,
+          "buy_hold_return": 0.2343,
+          "excess_vs_hold": -0.2343,
           "beat_hold": false,
           "n_trades": 0,
           "win_rate": null
         },
         "vpvma": {
-          "strategy_return": -0.2215,
-          "buy_hold_return": 0.2308,
-          "excess_vs_hold": -0.4523,
+          "strategy_return": -0.2193,
+          "buy_hold_return": 0.2343,
+          "excess_vs_hold": -0.4536,
           "beat_hold": false,
           "n_trades": 28,
           "win_rate": 0.5
@@ -21460,7 +21460,7 @@
         "vs_200dma": -0.278774,
         "vs_50dma": -0.105203,
         "tsmom_12m": 1,
-        "rank_universe": 0.783,
+        "rank_universe": 0.786,
         "rank_group": 0.6,
         "rs_126_vs_proxy": -0.199952
       },
@@ -21555,9 +21555,9 @@
         "macd_hist": 0.198,
         "macd_hist_prev": 0.1929,
         "rsi": 26.64,
-        "mfi": 18.47,
-        "vpvma": -54.317525,
-        "vpvma_signal": -60.301275
+        "mfi": 18.48,
+        "vpvma": -54.317634,
+        "vpvma_signal": -60.301294
       },
       "momentum": {
         "mom_12_1": -0.409001,
@@ -21775,9 +21775,9 @@
         "macd_hist": -0.3931,
         "macd_hist_prev": -0.3538,
         "rsi": 30.05,
-        "mfi": 34.9,
-        "vpvma": -152.054137,
-        "vpvma_signal": -143.974467
+        "mfi": 34.89,
+        "vpvma": -152.056797,
+        "vpvma_signal": -143.97498
       },
       "momentum": {
         "mom_12_1": -0.067358,
@@ -21790,7 +21790,7 @@
         "vs_200dma": -0.394218,
         "vs_50dma": -0.329067,
         "tsmom_12m": -1,
-        "rank_universe": 0.211,
+        "rank_universe": 0.214,
         "rank_group": 0.088,
         "rs_126_vs_proxy": -0.130156
       },
@@ -22105,9 +22105,9 @@
         "macd_hist": -0.0193,
         "macd_hist_prev": -0.0164,
         "rsi": 41.93,
-        "mfi": 53.05,
-        "vpvma": -0.576497,
-        "vpvma_signal": -0.570022
+        "mfi": 53.04,
+        "vpvma": -0.576507,
+        "vpvma_signal": -0.570023
       },
       "momentum": {
         "mom_12_1": 0.041909,
@@ -22230,7 +22230,7 @@
         "vs_200dma": -0.185845,
         "vs_50dma": -0.126716,
         "tsmom_12m": 1,
-        "rank_universe": 0.764,
+        "rank_universe": 0.767,
         "rank_group": 0.889,
         "rs_126_vs_proxy": -0.146026
       },
@@ -22450,7 +22450,7 @@
         "vs_200dma": -0.255508,
         "vs_50dma": -0.125116,
         "tsmom_12m": 1,
-        "rank_universe": 0.789,
+        "rank_universe": 0.792,
         "rank_group": 0.382,
         "rs_126_vs_proxy": -0.226323
       },
@@ -22545,9 +22545,9 @@
         "macd_hist": 0.6648,
         "macd_hist_prev": -0.0893,
         "rsi": 48.0,
-        "mfi": 50.82,
-        "vpvma": -53.961299,
-        "vpvma_signal": -71.767262
+        "mfi": 50.94,
+        "vpvma": -53.959845,
+        "vpvma_signal": -71.767011
       },
       "momentum": {
         "mom_12_1": -0.33133,
@@ -22580,7 +22580,7 @@
         "atr_pct": 6.58,
         "atr_pct_rank_1y": 0.806,
         "vol_state": "expanded",
-        "ud_vol_50d": 0.79,
+        "ud_vol_50d": 0.8,
         "vol_10v50": 1.07,
         "rvol": 1.26,
         "obv_63d": "confirms",
@@ -22670,7 +22670,7 @@
         "vs_200dma": -0.294553,
         "vs_50dma": -0.125131,
         "tsmom_12m": -1,
-        "rank_universe": 0.094,
+        "rank_universe": 0.091,
         "rank_group": 0.25,
         "rs_126_vs_proxy": -0.252972
       },
@@ -22780,7 +22780,7 @@
         "vs_200dma": 0.455539,
         "vs_50dma": 0.163745,
         "tsmom_12m": 1,
-        "rank_universe": 0.934,
+        "rank_universe": 0.931,
         "rank_group": 0.833,
         "rs_126_vs_proxy": 0.484619
       },
@@ -23110,7 +23110,7 @@
         "vs_200dma": -0.082842,
         "vs_50dma": -0.054319,
         "tsmom_12m": 1,
-        "rank_universe": 0.5,
+        "rank_universe": 0.503,
         "rank_group": 0.5,
         "rs_126_vs_proxy": -0.103689
       },
@@ -23220,7 +23220,7 @@
         "vs_200dma": 0.068589,
         "vs_50dma": 0.024614,
         "tsmom_12m": 1,
-        "rank_universe": 0.494,
+        "rank_universe": 0.497,
         "rank_group": 0.574,
         "rs_126_vs_proxy": 0.122712
       },
@@ -23550,7 +23550,7 @@
         "vs_200dma": -0.307137,
         "vs_50dma": -0.093406,
         "tsmom_12m": 1,
-        "rank_universe": 0.72,
+        "rank_universe": 0.717,
         "rank_group": 0.324,
         "rs_126_vs_proxy": -0.23544
       },
@@ -24086,8 +24086,8 @@
         "macd_hist_prev": 0.2083,
         "rsi": 46.49,
         "mfi": 51.33,
-        "vpvma": -0.662541,
-        "vpvma_signal": -0.711291
+        "vpvma": -0.662547,
+        "vpvma_signal": -0.711292
       },
       "momentum": {
         "mom_12_1": -0.633716,
@@ -24196,8 +24196,8 @@
         "macd_hist_prev": -1.4283,
         "rsi": 38.34,
         "mfi": 28.29,
-        "vpvma": -57.856527,
-        "vpvma_signal": -51.943691
+        "vpvma": -57.857388,
+        "vpvma_signal": -51.94386
       },
       "momentum": {
         "mom_12_1": -0.017518,
@@ -24415,9 +24415,9 @@
         "macd_hist": -0.225,
         "macd_hist_prev": 0.0915,
         "rsi": 40.71,
-        "mfi": 40.76,
-        "vpvma": -257.020566,
-        "vpvma_signal": -356.572573
+        "mfi": 40.72,
+        "vpvma": -257.047985,
+        "vpvma_signal": -356.577926
       },
       "momentum": {
         "mom_12_1": 0.113205,
@@ -24430,7 +24430,7 @@
         "vs_200dma": -0.079329,
         "vs_50dma": -0.075967,
         "tsmom_12m": 1,
-        "rank_universe": 0.541,
+        "rank_universe": 0.544,
         "rank_group": 0.478,
         "rs_126_vs_proxy": -0.066747
       },
@@ -24526,8 +24526,8 @@
         "macd_hist_prev": 0.0374,
         "rsi": 40.54,
         "mfi": 42.21,
-        "vpvma": -38.552214,
-        "vpvma_signal": -56.018039
+        "vpvma": -38.552938,
+        "vpvma_signal": -56.018181
       },
       "momentum": {
         "mom_12_1": 0.113877,
@@ -24540,7 +24540,7 @@
         "vs_200dma": -0.07932,
         "vs_50dma": -0.076055,
         "tsmom_12m": 1,
-        "rank_universe": 0.544,
+        "rank_universe": 0.547,
         "rank_group": 0.522,
         "rs_126_vs_proxy": -0.066794
       },
@@ -24745,9 +24745,9 @@
         "macd_hist": 0.0781,
         "macd_hist_prev": 0.0933,
         "rsi": 46.46,
-        "mfi": 51.8,
-        "vpvma": -0.152636,
-        "vpvma_signal": -0.124525
+        "mfi": 51.79,
+        "vpvma": -0.152637,
+        "vpvma_signal": -0.124526
       },
       "momentum": {
         "mom_12_1": -0.538589,
@@ -25185,9 +25185,9 @@
         "macd_hist": 0.1876,
         "macd_hist_prev": 0.2257,
         "rsi": 49.79,
-        "mfi": 50.02,
-        "vpvma": -0.559261,
-        "vpvma_signal": -0.527038
+        "mfi": 50.01,
+        "vpvma": -0.559265,
+        "vpvma_signal": -0.527039
       },
       "momentum": {
         "mom_12_1": -0.627709,
@@ -25516,8 +25516,8 @@
         "macd_hist_prev": 0.4723,
         "rsi": 63.46,
         "mfi": 64.45,
-        "vpvma": 3.152304,
-        "vpvma_signal": 2.555773
+        "vpvma": 3.152298,
+        "vpvma_signal": 2.555772
       },
       "momentum": {
         "mom_12_1": 0.472149,
@@ -25640,7 +25640,7 @@
         "vs_200dma": -0.068094,
         "vs_50dma": -0.051894,
         "tsmom_12m": 1,
-        "rank_universe": 0.491,
+        "rank_universe": 0.494,
         "rank_group": 0.357,
         "rs_126_vs_proxy": -0.013445
       },
@@ -26153,16 +26153,16 @@
       "ticker": "SI=F",
       "group": "Macro / benchmarks",
       "proxy": null,
-      "bars": 2602,
+      "bars": 2603,
       "first_date": "2016-08-15",
-      "last_date": "2026-12-15",
-      "close": 43.2,
+      "last_date": "2026-12-16",
+      "close": 42.11,
       "regime": {
         "regime": "trending",
-        "r2": 0.902,
+        "r2": 0.909,
         "r2_vs_null_pct": 100,
-        "vr": 0.7705,
-        "cross_rate": 14.08,
+        "vr": 0.7802,
+        "cross_rate": 12.68,
         "slope": "down",
         "trend_ok": true,
         "oscillator_ok": false,
@@ -26170,33 +26170,33 @@
         "window": 90
       },
       "indicators": {
-        "macd": -1.7333,
-        "macd_signal": -2.0642,
-        "macd_hist": 0.331,
-        "macd_hist_prev": 0.3451,
-        "rsi": 41.73,
-        "mfi": 86.58,
-        "vpvma": 1.732545,
-        "vpvma_signal": 2.784967
+        "macd": -1.7629,
+        "macd_signal": -2.0073,
+        "macd_hist": 0.2445,
+        "macd_hist_prev": 0.3143,
+        "rsi": 38.72,
+        "mfi": 10.17,
+        "vpvma": -0.721159,
+        "vpvma_signal": 1.907429
       },
       "momentum": {
-        "mom_12_1": -0.275684,
-        "mom_6_1": -0.28602,
-        "ret_12m": -0.331187,
-        "ret_3m": -0.340156,
-        "ret_1m": -0.076627,
-        "dist_52w_high": -0.624609,
-        "dist_52w_low": 0.078598,
-        "vs_200dma": -0.324242,
-        "vs_50dma": -0.131533,
+        "mom_12_1": -0.292572,
+        "mom_6_1": -0.237536,
+        "ret_12m": -0.370035,
+        "ret_3m": -0.3673,
+        "ret_1m": -0.109499,
+        "dist_52w_high": -0.634081,
+        "dist_52w_low": 0.051383,
+        "vs_200dma": -0.339112,
+        "vs_50dma": -0.147256,
         "tsmom_12m": -1,
         "rank_universe": 0.075,
         "rank_group": 0.04,
         "rs_126_vs_proxy": null
       },
       "ma_200w": {
-        "avg": 40.1473,
-        "vs": 0.076038,
+        "avg": 40.1418,
+        "vs": 0.049031,
         "weeks": 540,
         "why": null,
         "cross_date": "2024-03-08",
@@ -26204,55 +26204,55 @@
       },
       "setup": {
         "stack": "aligned_down",
-        "ema200_slope_63d": -0.1017,
+        "ema200_slope_63d": -0.1044,
         "swing": "LH/LL",
-        "close_pos_20": 0.524,
-        "atr_pct": 4.3,
-        "atr_pct_rank_1y": 0.627,
+        "close_pos_20": 0.521,
+        "atr_pct": 4.17,
+        "atr_pct_rank_1y": 0.583,
         "vol_state": "normal",
-        "ud_vol_50d": 1.26,
-        "vol_10v50": 1.18,
-        "rvol": 10.75,
-        "obv_63d": "bullish_divergence",
+        "ud_vol_50d": 0.67,
+        "vol_10v50": 0.56,
+        "rvol": 4.32,
+        "obv_63d": "confirms",
         "in_setup": false
       },
       "backtest": {
         "macd_crossover_sig": {
-          "strategy_return": 0.0315,
-          "buy_hold_return": 1.1795,
-          "excess_vs_hold": -1.148,
+          "strategy_return": 0.0055,
+          "buy_hold_return": 1.1245,
+          "excess_vs_hold": -1.119,
           "beat_hold": false,
           "n_trades": 104,
           "win_rate": 0.385
         },
         "macd_sig_above_zero": {
           "strategy_return": 0.2666,
-          "buy_hold_return": 1.1795,
-          "excess_vs_hold": -0.9129,
+          "buy_hold_return": 1.1245,
+          "excess_vs_hold": -0.8579,
           "beat_hold": false,
           "n_trades": 18,
           "win_rate": 0.444
         },
         "macd_rsi": {
-          "strategy_return": 1.3245,
-          "buy_hold_return": 1.1795,
-          "excess_vs_hold": 0.1449,
+          "strategy_return": 1.2658,
+          "buy_hold_return": 1.1245,
+          "excess_vs_hold": 0.1413,
           "beat_hold": true,
           "n_trades": 1,
           "win_rate": 1.0
         },
         "macd_mfi": {
           "strategy_return": 0.2216,
-          "buy_hold_return": 1.1795,
-          "excess_vs_hold": -0.9579,
+          "buy_hold_return": 1.1245,
+          "excess_vs_hold": -0.9029,
           "beat_hold": false,
           "n_trades": 16,
           "win_rate": 0.688
         },
         "vpvma": {
           "strategy_return": 0.3813,
-          "buy_hold_return": 1.1795,
-          "excess_vs_hold": -0.7982,
+          "buy_hold_return": 1.1245,
+          "excess_vs_hold": -0.7432,
           "beat_hold": false,
           "n_trades": 178,
           "win_rate": 0.5
@@ -26300,7 +26300,7 @@
         "vs_200dma": -0.091176,
         "vs_50dma": -0.078197,
         "tsmom_12m": -1,
-        "rank_universe": 0.513,
+        "rank_universe": 0.516,
         "rank_group": 0.6,
         "rs_126_vs_proxy": -0.074974
       },
@@ -26520,7 +26520,7 @@
         "vs_200dma": -0.243519,
         "vs_50dma": -0.099501,
         "tsmom_12m": -1,
-        "rank_universe": 0.142,
+        "rank_universe": 0.138,
         "rank_group": 0.286,
         "rs_126_vs_proxy": -0.198207
       },
@@ -26615,9 +26615,9 @@
         "macd_hist": 0.2581,
         "macd_hist_prev": 0.2958,
         "rsi": 40.66,
-        "mfi": 47.23,
-        "vpvma": -1.53345,
-        "vpvma_signal": -1.866033
+        "mfi": 47.2,
+        "vpvma": -1.533597,
+        "vpvma_signal": -1.86606
       },
       "momentum": {
         "mom_12_1": -0.213369,
@@ -26630,7 +26630,7 @@
         "vs_200dma": -0.333617,
         "vs_50dma": -0.145027,
         "tsmom_12m": -1,
-        "rank_universe": 0.113,
+        "rank_universe": 0.11,
         "rank_group": 0.143,
         "rs_126_vs_proxy": -0.305253
       },
@@ -26835,9 +26835,9 @@
         "macd_hist": 0.6352,
         "macd_hist_prev": 0.8074,
         "rsi": 40.15,
-        "mfi": 49.54,
-        "vpvma": -620.879113,
-        "vpvma_signal": -659.957482
+        "mfi": 49.51,
+        "vpvma": -620.89344,
+        "vpvma_signal": -659.960296
       },
       "momentum": {
         "mom_12_1": 0.378811,
@@ -26945,9 +26945,9 @@
         "macd_hist": 2.2505,
         "macd_hist_prev": 2.5183,
         "rsi": 38.33,
-        "mfi": 59.2,
-        "vpvma": -163.043936,
-        "vpvma_signal": -190.422783
+        "mfi": 59.21,
+        "vpvma": -163.044601,
+        "vpvma_signal": -190.422896
       },
       "momentum": {
         "mom_12_1": 3.292415,
@@ -27055,9 +27055,9 @@
         "macd_hist": 0.3524,
         "macd_hist_prev": 0.4018,
         "rsi": 42.66,
-        "mfi": 44.76,
-        "vpvma": -57.731805,
-        "vpvma_signal": -62.70417
+        "mfi": 44.75,
+        "vpvma": -57.732375,
+        "vpvma_signal": -62.704282
       },
       "momentum": {
         "mom_12_1": 0.500399,
@@ -27180,7 +27180,7 @@
         "vs_200dma": -0.010577,
         "vs_50dma": -0.027355,
         "tsmom_12m": 1,
-        "rank_universe": 0.557,
+        "rank_universe": 0.56,
         "rank_group": 0.75,
         "rs_126_vs_proxy": 0.079765
       },
@@ -27275,9 +27275,9 @@
         "macd_hist": -2.4294,
         "macd_hist_prev": -1.8937,
         "rsi": 32.98,
-        "mfi": 32.51,
-        "vpvma": -5.520873,
-        "vpvma_signal": -161.198455
+        "mfi": 32.47,
+        "vpvma": -5.550672,
+        "vpvma_signal": -161.20405
       },
       "momentum": {
         "mom_12_1": 0.118441,
@@ -27290,7 +27290,7 @@
         "vs_200dma": -0.056249,
         "vs_50dma": -0.069443,
         "tsmom_12m": 1,
-        "rank_universe": 0.56,
+        "rank_universe": 0.563,
         "rank_group": 0.565,
         "rs_126_vs_proxy": 0.0
       },
@@ -27400,7 +27400,7 @@
         "vs_200dma": -0.179059,
         "vs_50dma": -0.107371,
         "tsmom_12m": 1,
-        "rank_universe": 0.723,
+        "rank_universe": 0.72,
         "rank_group": 1.0,
         "rs_126_vs_proxy": -0.115668
       },
@@ -27730,8 +27730,8 @@
         "vs_200dma": -0.253515,
         "vs_50dma": -0.103771,
         "tsmom_12m": 1,
-        "rank_universe": 0.95,
-        "rank_group": 0.286,
+        "rank_universe": 0.953,
+        "rank_group": 0.429,
         "rs_126_vs_proxy": -0.231801
       },
       "ma_200w": {
@@ -28060,7 +28060,7 @@
         "vs_200dma": 0.608872,
         "vs_50dma": 0.15798,
         "tsmom_12m": 1,
-        "rank_universe": 0.909,
+        "rank_universe": 0.903,
         "rank_group": 0.917,
         "rs_126_vs_proxy": 0.850993
       },
@@ -28280,7 +28280,7 @@
         "vs_200dma": -0.081374,
         "vs_50dma": -0.103215,
         "tsmom_12m": 1,
-        "rank_universe": 0.77,
+        "rank_universe": 0.774,
         "rank_group": 0.783,
         "rs_126_vs_proxy": -0.078174
       },
@@ -28390,7 +28390,7 @@
         "vs_200dma": -0.061786,
         "vs_50dma": -0.073117,
         "tsmom_12m": 1,
-        "rank_universe": 0.525,
+        "rank_universe": 0.528,
         "rank_group": 0.435,
         "rs_126_vs_proxy": -0.020751
       },
@@ -28815,9 +28815,9 @@
         "macd_hist": 0.1587,
         "macd_hist_prev": 0.1476,
         "rsi": 58.73,
-        "mfi": 65.02,
-        "vpvma": -1.403811,
-        "vpvma_signal": -0.769915
+        "mfi": 65.03,
+        "vpvma": -1.403805,
+        "vpvma_signal": -0.769914
       },
       "momentum": {
         "mom_12_1": -0.055775,
@@ -28926,8 +28926,8 @@
         "macd_hist_prev": -1.5274,
         "rsi": 36.57,
         "mfi": 27.36,
-        "vpvma": -385.544584,
-        "vpvma_signal": -388.229078
+        "vpvma": -385.547849,
+        "vpvma_signal": -388.229709
       },
       "momentum": {
         "mom_12_1": 0.376062,
@@ -29016,12 +29016,12 @@
       "bars": 521,
       "first_date": "2024-11-20",
       "last_date": "2026-12-15",
-      "close": 71.5,
+      "close": 71.681,
       "regime": {
         "regime": "neither",
-        "r2": 0.4229,
+        "r2": 0.4236,
         "r2_vs_null_pct": 45,
-        "vr": 0.9051,
+        "vr": 0.9035,
         "cross_rate": 15.49,
         "slope": "up",
         "trend_ok": false,
@@ -29030,29 +29030,29 @@
         "window": 90
       },
       "indicators": {
-        "macd": -3.7286,
-        "macd_signal": -2.3883,
-        "macd_hist": -1.3403,
+        "macd": -3.7142,
+        "macd_signal": -2.3855,
+        "macd_hist": -1.3287,
         "macd_hist_prev": -1.3568,
-        "rsi": 38.15,
-        "mfi": 13.79,
-        "vpvma": -21.952767,
-        "vpvma_signal": -13.036262
+        "rsi": 38.4,
+        "mfi": 14.7,
+        "vpvma": -21.418308,
+        "vpvma_signal": -12.968778
       },
       "momentum": {
         "mom_12_1": 2.09021,
         "mom_6_1": 1.021925,
-        "ret_12m": 1.60711,
-        "ret_3m": -0.063548,
-        "ret_1m": -0.156332,
-        "dist_52w_high": -0.31213,
-        "dist_52w_low": 1.671499,
-        "vs_200dma": 0.135719,
-        "vs_50dma": -0.169781,
+        "ret_12m": 1.61371,
+        "ret_3m": -0.061177,
+        "ret_1m": -0.154197,
+        "dist_52w_high": -0.310388,
+        "dist_52w_low": 1.678262,
+        "vs_200dma": 0.138578,
+        "vs_50dma": -0.167714,
         "tsmom_12m": 1,
         "rank_universe": 0.987,
         "rank_group": 1.0,
-        "rs_126_vs_proxy": 0.834823
+        "rs_126_vs_proxy": 0.839468
       },
       "ma_200w": {
         "avg": null,
@@ -29067,52 +29067,52 @@
         "ema200_slope_63d": 0.3018,
         "swing": "LH/LL",
         "close_pos_20": 0.464,
-        "atr_pct": 5.62,
+        "atr_pct": 5.63,
         "atr_pct_rank_1y": 0.726,
         "vol_state": "normal",
-        "ud_vol_50d": 0.95,
-        "vol_10v50": 0.47,
-        "rvol": 0.3,
+        "ud_vol_50d": 0.98,
+        "vol_10v50": 0.41,
+        "rvol": 0.34,
         "obv_63d": "bullish_divergence",
         "in_setup": false
       },
       "backtest": {
         "macd_crossover_sig": {
           "strategy_return": 0.0886,
-          "buy_hold_return": 0.5279,
-          "excess_vs_hold": -0.4394,
+          "buy_hold_return": 0.5318,
+          "excess_vs_hold": -0.4432,
           "beat_hold": false,
           "n_trades": 24,
           "win_rate": 0.417
         },
         "macd_sig_above_zero": {
-          "strategy_return": -0.0931,
-          "buy_hold_return": 0.5279,
-          "excess_vs_hold": -0.621,
+          "strategy_return": -0.0908,
+          "buy_hold_return": 0.5318,
+          "excess_vs_hold": -0.6225,
           "beat_hold": false,
           "n_trades": 3,
           "win_rate": 0.333
         },
         "macd_rsi": {
-          "strategy_return": 1.1616,
-          "buy_hold_return": 0.5279,
-          "excess_vs_hold": 0.6336,
+          "strategy_return": 1.167,
+          "buy_hold_return": 0.5318,
+          "excess_vs_hold": 0.6353,
           "beat_hold": true,
           "n_trades": 1,
           "win_rate": 1.0
         },
         "macd_mfi": {
           "strategy_return": -0.0064,
-          "buy_hold_return": 0.5279,
-          "excess_vs_hold": -0.5343,
+          "buy_hold_return": 0.5318,
+          "excess_vs_hold": -0.5382,
           "beat_hold": false,
           "n_trades": 1,
           "win_rate": 0.0
         },
         "vpvma": {
           "strategy_return": 0.3797,
-          "buy_hold_return": 0.5279,
-          "excess_vs_hold": -0.1482,
+          "buy_hold_return": 0.5318,
+          "excess_vs_hold": -0.1521,
           "beat_hold": false,
           "n_trades": 27,
           "win_rate": 0.444
@@ -29123,15 +29123,15 @@
       "ticker": "TWDUSD=X",
       "group": "Macro FX rates, USD per unit (valuation.py converts 20-F/40-F filers' statements; added 11/4/26)",
       "proxy": null,
-      "bars": 2630,
+      "bars": 2631,
       "first_date": "2016-11-04",
-      "last_date": "2026-12-15",
+      "last_date": "2026-12-16",
       "close": 0.0302,
       "regime": {
         "regime": "neither",
-        "r2": 0.7873,
-        "r2_vs_null_pct": 80,
-        "vr": 0.7109,
+        "r2": 0.8131,
+        "r2_vs_null_pct": 85,
+        "vr": 0.6776,
         "cross_rate": 12.68,
         "slope": "down",
         "trend_ok": false,
@@ -29144,21 +29144,21 @@
         "macd_signal": -0.0001,
         "macd_hist": 0.0,
         "macd_hist_prev": 0.0,
-        "rsi": 40.2,
+        "rsi": 41.01,
         "mfi": 100.0,
         "vpvma": -0.0,
         "vpvma_signal": -0.0
       },
       "momentum": {
-        "mom_12_1": -0.042185,
-        "mom_6_1": -0.035722,
-        "ret_12m": -0.048512,
-        "ret_3m": -0.037329,
-        "ret_1m": -0.006605,
-        "dist_52w_high": -0.05997,
-        "dist_52w_low": 0.00284,
-        "vs_200dma": -0.032589,
-        "vs_50dma": -0.012435,
+        "mom_12_1": -0.04225,
+        "mom_6_1": -0.038707,
+        "ret_12m": -0.04541,
+        "ret_3m": -0.036916,
+        "ret_1m": -0.003299,
+        "dist_52w_high": -0.059316,
+        "dist_52w_low": 0.003538,
+        "vs_200dma": -0.03173,
+        "vs_50dma": -0.010975,
         "tsmom_12m": -1,
         "rank_universe": 0.248,
         "rank_group": 1.0,
@@ -29166,7 +29166,7 @@
       },
       "ma_200w": {
         "avg": 0.0317,
-        "vs": -0.045377,
+        "vs": -0.044717,
         "weeks": 529,
         "why": null,
         "cross_date": "2026-03-06",
@@ -29174,11 +29174,11 @@
       },
       "setup": {
         "stack": "aligned_down",
-        "ema200_slope_63d": -0.0133,
+        "ema200_slope_63d": -0.0135,
         "swing": "LH/LL",
-        "close_pos_20": 0.59,
-        "atr_pct": 0.54,
-        "atr_pct_rank_1y": 0.29,
+        "close_pos_20": 0.634,
+        "atr_pct": 0.52,
+        "atr_pct_rank_1y": 0.206,
         "vol_state": "normal",
         "ud_vol_50d": null,
         "vol_10v50": null,
@@ -29188,24 +29188,24 @@
       },
       "backtest": {
         "macd_crossover_sig": {
-          "strategy_return": 0.0554,
-          "buy_hold_return": -0.0494,
+          "strategy_return": 0.0561,
+          "buy_hold_return": -0.0487,
           "excess_vs_hold": 0.1048,
           "beat_hold": true,
           "n_trades": 115,
           "win_rate": 0.391
         },
         "macd_sig_above_zero": {
-          "strategy_return": 0.0001,
-          "buy_hold_return": -0.0494,
+          "strategy_return": 0.0008,
+          "buy_hold_return": -0.0487,
           "excess_vs_hold": 0.0495,
           "beat_hold": true,
           "n_trades": 10,
           "win_rate": 0.3
         },
         "macd_rsi": {
-          "strategy_return": -0.0475,
-          "buy_hold_return": -0.0494,
+          "strategy_return": -0.0468,
+          "buy_hold_return": -0.0487,
           "excess_vs_hold": 0.0019,
           "beat_hold": true,
           "n_trades": 1,
@@ -29213,16 +29213,16 @@
         },
         "macd_mfi": {
           "strategy_return": 0.0,
-          "buy_hold_return": -0.0494,
-          "excess_vs_hold": 0.0494,
+          "buy_hold_return": -0.0487,
+          "excess_vs_hold": 0.0487,
           "beat_hold": true,
           "n_trades": 0,
           "win_rate": null
         },
         "vpvma": {
           "strategy_return": -0.0634,
-          "buy_hold_return": -0.0494,
-          "excess_vs_hold": -0.014,
+          "buy_hold_return": -0.0487,
+          "excess_vs_hold": -0.0147,
           "beat_hold": false,
           "n_trades": 165,
           "win_rate": 0.467
@@ -29270,7 +29270,7 @@
         "vs_200dma": -0.031695,
         "vs_50dma": -0.08736,
         "tsmom_12m": 1,
-        "rank_universe": 0.937,
+        "rank_universe": 0.934,
         "rank_group": 0.824,
         "rs_126_vs_proxy": 0.290095
       },
@@ -29600,7 +29600,7 @@
         "vs_200dma": 0.005428,
         "vs_50dma": -0.033258,
         "tsmom_12m": 1,
-        "rank_universe": 0.55,
+        "rank_universe": 0.553,
         "rank_group": 0.625,
         "rs_126_vs_proxy": 0.108573
       },
@@ -29820,7 +29820,7 @@
         "vs_200dma": -0.053464,
         "vs_50dma": -0.042525,
         "tsmom_12m": 1,
-        "rank_universe": 0.528,
+        "rank_universe": 0.531,
         "rank_group": 0.45,
         "rs_126_vs_proxy": 0.006707
       },
@@ -29930,7 +29930,7 @@
         "vs_200dma": -0.42797,
         "vs_50dma": -0.268298,
         "tsmom_12m": 1,
-        "rank_universe": 0.928,
+        "rank_universe": 0.925,
         "rank_group": 0.794,
         "rs_126_vs_proxy": -0.405257
       },
@@ -30040,7 +30040,7 @@
         "vs_200dma": 0.000396,
         "vs_50dma": 0.011212,
         "tsmom_12m": 1,
-        "rank_universe": 0.563,
+        "rank_universe": 0.566,
         "rank_group": 0.63,
         "rs_126_vs_proxy": 0.06147
       },
@@ -30245,9 +30245,9 @@
         "macd_hist": -0.5272,
         "macd_hist_prev": -0.5927,
         "rsi": 42.36,
-        "mfi": 48.48,
-        "vpvma": -205.555192,
-        "vpvma_signal": -200.19868
+        "mfi": 48.49,
+        "vpvma": -205.556761,
+        "vpvma_signal": -200.198977
       },
       "momentum": {
         "mom_12_1": 0.253858,
@@ -30370,7 +30370,7 @@
         "vs_200dma": -0.116234,
         "vs_50dma": -0.04384,
         "tsmom_12m": -1,
-        "rank_universe": 0.11,
+        "rank_universe": 0.107,
         "rank_group": 0.333,
         "rs_126_vs_proxy": -0.10926
       },
@@ -30700,7 +30700,7 @@
         "vs_200dma": -0.227575,
         "vs_50dma": -0.0056,
         "tsmom_12m": 1,
-        "rank_universe": 0.931,
+        "rank_universe": 0.928,
         "rank_group": 0.143,
         "rs_126_vs_proxy": -0.283286
       },
@@ -31030,7 +31030,7 @@
         "vs_200dma": 0.001158,
         "vs_50dma": 0.013119,
         "tsmom_12m": 1,
-        "rank_universe": 0.569,
+        "rank_universe": 0.572,
         "rank_group": 0.688,
         "rs_126_vs_proxy": 0.16758
       },
@@ -31140,7 +31140,7 @@
         "vs_200dma": -0.186633,
         "vs_50dma": -0.122454,
         "tsmom_12m": 1,
-        "rank_universe": 0.566,
+        "rank_universe": 0.569,
         "rank_group": 0.609,
         "rs_126_vs_proxy": -0.244738
       },
@@ -31236,8 +31236,8 @@
         "macd_hist_prev": -0.2187,
         "rsi": 38.79,
         "mfi": 44.22,
-        "vpvma": -0.548735,
-        "vpvma_signal": -0.559646
+        "vpvma": -0.548749,
+        "vpvma_signal": -0.559649
       },
       "momentum": {
         "mom_12_1": -0.11933,
@@ -31470,7 +31470,7 @@
         "vs_200dma": 0.065429,
         "vs_50dma": 0.014505,
         "tsmom_12m": 1,
-        "rank_universe": 0.73,
+        "rank_universe": 0.726,
         "rank_group": 0.5,
         "rs_126_vs_proxy": 0.237927
       },
@@ -31580,7 +31580,7 @@
         "vs_200dma": -0.217173,
         "vs_50dma": -0.126927,
         "tsmom_12m": 1,
-        "rank_universe": 0.726,
+        "rank_universe": 0.723,
         "rank_group": 0.815,
         "rs_126_vs_proxy": -0.17849
       },
@@ -32116,8 +32116,8 @@
         "macd_hist_prev": -0.3315,
         "rsi": 29.37,
         "mfi": 33.5,
-        "vpvma": 0.538081,
-        "vpvma_signal": -0.212881
+        "vpvma": 0.538064,
+        "vpvma_signal": -0.212884
       },
       "momentum": {
         "mom_12_1": 0.084719,
@@ -32570,7 +32570,7 @@
         "vs_200dma": 0.003401,
         "vs_50dma": 0.012851,
         "tsmom_12m": 1,
-        "rank_universe": 0.585,
+        "rank_universe": 0.582,
         "rank_group": 0.648,
         "rs_126_vs_proxy": 0.060913
       },
@@ -33670,7 +33670,7 @@
         "vs_200dma": -0.075081,
         "vs_50dma": -0.036006,
         "tsmom_12m": 1,
-        "rank_universe": 0.484,
+        "rank_universe": 0.487,
         "rank_group": 0.556,
         "rs_126_vs_proxy": -0.09886
       },
@@ -33780,7 +33780,7 @@
         "vs_200dma": 0.4747,
         "vs_50dma": 0.109813,
         "tsmom_12m": 1,
-        "rank_universe": 0.129,
+        "rank_universe": 0.126,
         "rank_group": 0.167,
         "rs_126_vs_proxy": 0.909747
       },
@@ -33853,16 +33853,16 @@
       "ticker": "^FTSE",
       "group": "Macro / benchmarks",
       "proxy": null,
-      "bars": 2609,
+      "bars": 2610,
       "first_date": "2016-08-18",
-      "last_date": "2026-12-15",
-      "close": 10603.1602,
+      "last_date": "2026-12-16",
+      "close": 10540.8799,
       "regime": {
         "regime": "neither",
-        "r2": 0.0006,
+        "r2": 0.0011,
         "r2_vs_null_pct": 0,
-        "vr": 1.1501,
-        "cross_rate": 15.49,
+        "vr": 1.2112,
+        "cross_rate": 14.08,
         "slope": "down",
         "trend_ok": false,
         "oscillator_ok": false,
@@ -33870,33 +33870,33 @@
         "window": 90
       },
       "indicators": {
-        "macd": 28.5525,
-        "macd_signal": 41.37,
-        "macd_hist": -12.8175,
-        "macd_hist_prev": 5.4919,
-        "rsi": 41.46,
-        "mfi": 78.69,
-        "vpvma": 12850.178797,
-        "vpvma_signal": -28589.698787
+        "macd": 6.4034,
+        "macd_signal": 34.3767,
+        "macd_hist": -27.9733,
+        "macd_hist_prev": -12.8175,
+        "rsi": 38.85,
+        "mfi": 76.94,
+        "vpvma": -3821.679746,
+        "vpvma_signal": -27344.748543
       },
       "momentum": {
-        "mom_12_1": 0.123575,
-        "mom_6_1": 0.050013,
-        "ret_12m": 0.094825,
-        "ret_3m": -0.019687,
-        "ret_1m": -0.025588,
-        "dist_52w_high": -0.034162,
-        "dist_52w_low": 0.0848,
-        "vs_200dma": 0.002881,
-        "vs_50dma": -0.01116,
+        "mom_12_1": 0.093674,
+        "mom_6_1": 0.024143,
+        "ret_12m": 0.078428,
+        "ret_3m": -0.011091,
+        "ret_1m": -0.01394,
+        "dist_52w_high": -0.039835,
+        "dist_52w_low": 0.071467,
+        "vs_200dma": -0.002997,
+        "vs_50dma": -0.017119,
         "tsmom_12m": 1,
-        "rank_universe": 0.575,
-        "rank_group": 0.6,
+        "rank_universe": 0.484,
+        "rank_group": 0.52,
         "rs_126_vs_proxy": null
       },
       "ma_200w": {
-        "avg": 8828.4923,
-        "vs": 0.201016,
+        "avg": 8828.1809,
+        "vs": 0.194004,
         "weeks": 540,
         "why": null,
         "cross_date": "2022-10-21",
@@ -33904,55 +33904,55 @@
       },
       "setup": {
         "stack": "mixed",
-        "ema200_slope_63d": 0.0168,
+        "ema200_slope_63d": 0.0165,
         "swing": "mixed",
-        "close_pos_20": 0.379,
-        "atr_pct": 1.1,
-        "atr_pct_rank_1y": 0.655,
+        "close_pos_20": 0.38,
+        "atr_pct": 1.08,
+        "atr_pct_rank_1y": 0.591,
         "vol_state": "normal",
-        "ud_vol_50d": 1.0,
-        "vol_10v50": 0.83,
+        "ud_vol_50d": 1.04,
+        "vol_10v50": 0.75,
         "rvol": 0.0,
         "obv_63d": "confirms",
         "in_setup": false
       },
       "backtest": {
         "macd_crossover_sig": {
-          "strategy_return": 0.0908,
-          "buy_hold_return": 0.5436,
-          "excess_vs_hold": -0.4528,
+          "strategy_return": 0.0844,
+          "buy_hold_return": 0.5346,
+          "excess_vs_hold": -0.4502,
           "beat_hold": false,
           "n_trades": 108,
           "win_rate": 0.481
         },
         "macd_sig_above_zero": {
-          "strategy_return": 0.3944,
-          "buy_hold_return": 0.5436,
-          "excess_vs_hold": -0.1492,
+          "strategy_return": 0.3862,
+          "buy_hold_return": 0.5346,
+          "excess_vs_hold": -0.1484,
           "beat_hold": false,
           "n_trades": 11,
           "win_rate": 0.545
         },
         "macd_rsi": {
           "strategy_return": 0.0,
-          "buy_hold_return": 0.5436,
-          "excess_vs_hold": -0.5436,
+          "buy_hold_return": 0.5346,
+          "excess_vs_hold": -0.5346,
           "beat_hold": false,
           "n_trades": 0,
           "win_rate": null
         },
         "macd_mfi": {
           "strategy_return": 0.2609,
-          "buy_hold_return": 0.5436,
-          "excess_vs_hold": -0.2828,
+          "buy_hold_return": 0.5346,
+          "excess_vs_hold": -0.2737,
           "beat_hold": false,
           "n_trades": 1,
           "win_rate": 1.0
         },
         "vpvma": {
-          "strategy_return": 0.376,
-          "buy_hold_return": 0.5436,
-          "excess_vs_hold": -0.1677,
+          "strategy_return": 0.3679,
+          "buy_hold_return": 0.5346,
+          "excess_vs_hold": -0.1667,
           "beat_hold": false,
           "n_trades": 192,
           "win_rate": 0.599
@@ -34110,8 +34110,8 @@
         "vs_200dma": -0.057798,
         "vs_50dma": -0.070837,
         "tsmom_12m": 1,
-        "rank_universe": 0.519,
-        "rank_group": 0.52,
+        "rank_universe": 0.522,
+        "rank_group": 0.56,
         "rs_126_vs_proxy": null
       },
       "ma_200w": {
@@ -34183,50 +34183,50 @@
       "ticker": "^HSI",
       "group": "Macro / benchmarks",
       "proxy": null,
-      "bars": 2540,
+      "bars": 2541,
       "first_date": "2016-08-19",
-      "last_date": "2026-12-14",
-      "close": 22332.3691,
+      "last_date": "2026-12-16",
+      "close": 21956.8105,
       "regime": {
-        "regime": "neither",
-        "r2": 0.8476,
+        "regime": "trending",
+        "r2": 0.8506,
         "r2_vs_null_pct": 90,
-        "vr": 1.1834,
-        "cross_rate": 8.45,
+        "vr": 1.177,
+        "cross_rate": 7.04,
         "slope": "down",
-        "trend_ok": false,
+        "trend_ok": true,
         "oscillator_ok": false,
-        "false_positive_rate": null,
+        "false_positive_rate": 0.1,
         "window": 90
       },
       "indicators": {
-        "macd": -320.0269,
-        "macd_signal": -340.7875,
-        "macd_hist": 20.7606,
-        "macd_hist_prev": 16.1074,
-        "rsi": 40.04,
-        "mfi": 52.17,
-        "vpvma": -356056.144325,
-        "vpvma_signal": -201634.321127
+        "macd": -338.627,
+        "macd_signal": -340.3554,
+        "macd_hist": 1.7284,
+        "macd_hist_prev": 20.7606,
+        "rsi": 34.8,
+        "mfi": 56.78,
+        "vpvma": -328840.554382,
+        "vpvma_signal": -231483.480699
       },
       "momentum": {
-        "mom_12_1": -0.088615,
-        "mom_6_1": -0.048508,
-        "ret_12m": -0.13894,
-        "ret_3m": -0.103751,
-        "ret_1m": -0.055218,
-        "dist_52w_high": -0.201505,
-        "dist_52w_low": 0.016678,
-        "vs_200dma": -0.098185,
-        "vs_50dma": -0.042902,
+        "mom_12_1": -0.089371,
+        "mom_6_1": -0.030216,
+        "ret_12m": -0.158262,
+        "ret_3m": -0.10988,
+        "ret_1m": -0.075652,
+        "dist_52w_high": -0.214933,
+        "dist_52w_low": 0.0,
+        "vs_200dma": -0.112488,
+        "vs_50dma": -0.057314,
         "tsmom_12m": -1,
         "rank_universe": 0.192,
         "rank_group": 0.24,
         "rs_126_vs_proxy": null
       },
       "ma_200w": {
-        "avg": 21506.6416,
-        "vs": 0.038394,
+        "avg": 21504.7638,
+        "vs": 0.021021,
         "weeks": 540,
         "why": null,
         "cross_date": "2025-02-07",
@@ -34234,55 +34234,55 @@
       },
       "setup": {
         "stack": "aligned_down",
-        "ema200_slope_63d": -0.0326,
+        "ema200_slope_63d": -0.0333,
         "swing": "LH/LL",
-        "close_pos_20": 0.532,
-        "atr_pct": 1.62,
-        "atr_pct_rank_1y": 0.567,
+        "close_pos_20": 0.547,
+        "atr_pct": 1.73,
+        "atr_pct_rank_1y": 0.71,
         "vol_state": "normal",
-        "ud_vol_50d": 0.81,
-        "vol_10v50": 0.94,
-        "rvol": 0.9,
+        "ud_vol_50d": 0.8,
+        "vol_10v50": 0.84,
+        "rvol": 0.0,
         "obv_63d": "confirms",
         "in_setup": false
       },
       "backtest": {
         "macd_crossover_sig": {
-          "strategy_return": -0.2424,
-          "buy_hold_return": -0.0264,
-          "excess_vs_hold": -0.216,
+          "strategy_return": -0.2551,
+          "buy_hold_return": -0.0427,
+          "excess_vs_hold": -0.2124,
           "beat_hold": false,
           "n_trades": 100,
           "win_rate": 0.32
         },
         "macd_sig_above_zero": {
           "strategy_return": -0.3211,
-          "buy_hold_return": -0.0264,
-          "excess_vs_hold": -0.2947,
+          "buy_hold_return": -0.0427,
+          "excess_vs_hold": -0.2783,
           "beat_hold": false,
           "n_trades": 14,
           "win_rate": 0.357
         },
         "macd_rsi": {
           "strategy_return": 0.0,
-          "buy_hold_return": -0.0264,
-          "excess_vs_hold": 0.0264,
+          "buy_hold_return": -0.0427,
+          "excess_vs_hold": 0.0427,
           "beat_hold": true,
           "n_trades": 0,
           "win_rate": null
         },
         "macd_mfi": {
           "strategy_return": 0.1055,
-          "buy_hold_return": -0.0264,
-          "excess_vs_hold": 0.1319,
+          "buy_hold_return": -0.0427,
+          "excess_vs_hold": 0.1483,
           "beat_hold": true,
           "n_trades": 1,
           "win_rate": 1.0
         },
         "vpvma": {
           "strategy_return": 0.1456,
-          "buy_hold_return": -0.0264,
-          "excess_vs_hold": 0.172,
+          "buy_hold_return": -0.0427,
+          "excess_vs_hold": 0.1884,
           "beat_hold": true,
           "n_trades": 207,
           "win_rate": 0.517
@@ -34513,15 +34513,15 @@
       "ticker": "^KS11",
       "group": "Macro / benchmarks",
       "proxy": null,
-      "bars": 2529,
+      "bars": 2530,
       "first_date": "2016-08-16",
-      "last_date": "2026-12-14",
-      "close": 5131.2402,
+      "last_date": "2026-12-16",
+      "close": 5039.6899,
       "regime": {
         "regime": "neither",
-        "r2": 0.7126,
+        "r2": 0.7292,
         "r2_vs_null_pct": 75,
-        "vr": 0.9053,
+        "vr": 0.9242,
         "cross_rate": 14.08,
         "slope": "down",
         "trend_ok": false,
@@ -34530,33 +34530,33 @@
         "window": 90
       },
       "indicators": {
-        "macd": -64.4929,
-        "macd_signal": -102.7969,
-        "macd_hist": 38.304,
-        "macd_hist_prev": 49.4757,
-        "rsi": 46.34,
-        "mfi": 72.65,
-        "vpvma": -72598.016116,
-        "vpvma_signal": -41523.49479
+        "macd": -72.3113,
+        "macd_signal": -96.6998,
+        "macd_hist": 24.3885,
+        "macd_hist_prev": 38.304,
+        "rsi": 44.23,
+        "mfi": 71.74,
+        "vpvma": -54303.674045,
+        "vpvma_signal": -38553.732922
       },
       "momentum": {
-        "mom_12_1": 0.324311,
-        "mom_6_1": -0.318578,
-        "ret_12m": 0.284438,
-        "ret_3m": -0.270501,
-        "ret_1m": -0.030108,
-        "dist_52w_high": -0.437028,
-        "dist_52w_low": 0.284573,
-        "vs_200dma": -0.211769,
-        "vs_50dma": -0.067095,
+        "mom_12_1": 0.263657,
+        "mom_6_1": -0.37214,
+        "ret_12m": 0.248592,
+        "ret_3m": -0.270658,
+        "ret_1m": -0.011922,
+        "dist_52w_high": -0.447072,
+        "dist_52w_low": 0.261654,
+        "vs_200dma": -0.225352,
+        "vs_50dma": -0.077149,
         "tsmom_12m": 1,
-        "rank_universe": 0.802,
+        "rank_universe": 0.764,
         "rank_group": 0.8,
         "rs_126_vs_proxy": null
       },
       "ma_200w": {
-        "avg": 3658.3906,
-        "vs": 0.402595,
+        "avg": 3657.9329,
+        "vs": 0.377743,
         "weeks": 539,
         "why": null,
         "cross_date": "2025-05-30",
@@ -34564,55 +34564,55 @@
       },
       "setup": {
         "stack": "aligned_down",
-        "ema200_slope_63d": -0.0384,
+        "ema200_slope_63d": -0.0409,
         "swing": "mixed",
-        "close_pos_20": 0.478,
-        "atr_pct": 4.55,
-        "atr_pct_rank_1y": 0.623,
+        "close_pos_20": 0.514,
+        "atr_pct": 4.68,
+        "atr_pct_rank_1y": 0.655,
         "vol_state": "normal",
-        "ud_vol_50d": 0.77,
+        "ud_vol_50d": 0.71,
         "vol_10v50": 0.94,
-        "rvol": 0.74,
+        "rvol": 0.95,
         "obv_63d": "confirms",
         "in_setup": false
       },
       "backtest": {
         "macd_crossover_sig": {
-          "strategy_return": 1.0321,
-          "buy_hold_return": 1.5058,
-          "excess_vs_hold": -0.4736,
+          "strategy_return": 0.9959,
+          "buy_hold_return": 1.4611,
+          "excess_vs_hold": -0.4652,
           "beat_hold": false,
           "n_trades": 95,
           "win_rate": 0.442
         },
         "macd_sig_above_zero": {
           "strategy_return": 1.7718,
-          "buy_hold_return": 1.5058,
-          "excess_vs_hold": 0.266,
+          "buy_hold_return": 1.4611,
+          "excess_vs_hold": 0.3107,
           "beat_hold": true,
           "n_trades": 8,
           "win_rate": 0.5
         },
         "macd_rsi": {
           "strategy_return": 0.0,
-          "buy_hold_return": 1.5058,
-          "excess_vs_hold": -1.5058,
+          "buy_hold_return": 1.4611,
+          "excess_vs_hold": -1.4611,
           "beat_hold": false,
           "n_trades": 0,
           "win_rate": null
         },
         "macd_mfi": {
           "strategy_return": 0.0,
-          "buy_hold_return": 1.5058,
-          "excess_vs_hold": -1.5058,
+          "buy_hold_return": 1.4611,
+          "excess_vs_hold": -1.4611,
           "beat_hold": false,
           "n_trades": 0,
           "win_rate": null
         },
         "vpvma": {
           "strategy_return": 0.7868,
-          "buy_hold_return": 1.5058,
-          "excess_vs_hold": -0.719,
+          "buy_hold_return": 1.4611,
+          "excess_vs_hold": -0.6743,
           "beat_hold": false,
           "n_trades": 171,
           "win_rate": 0.579
@@ -34623,16 +34623,16 @@
       "ticker": "^N225",
       "group": "Macro / benchmarks",
       "proxy": null,
-      "bars": 2519,
+      "bars": 2520,
       "first_date": "2016-08-19",
-      "last_date": "2026-12-14",
-      "close": 58683.5586,
+      "last_date": "2026-12-16",
+      "close": 58033.1094,
       "regime": {
         "regime": "neither",
-        "r2": 0.5549,
+        "r2": 0.5807,
         "r2_vs_null_pct": 60,
-        "vr": 0.8802,
-        "cross_rate": 9.86,
+        "vr": 0.8803,
+        "cross_rate": 8.45,
         "slope": "down",
         "trend_ok": false,
         "oscillator_ok": false,
@@ -34640,33 +34640,33 @@
         "window": 90
       },
       "indicators": {
-        "macd": -708.2087,
-        "macd_signal": -800.0461,
-        "macd_hist": 91.8374,
-        "macd_hist_prev": 122.3216,
-        "rsi": 44.72,
-        "mfi": 57.68,
-        "vpvma": -3591749.051933,
-        "vpvma_signal": -2951032.035995
+        "macd": -757.9212,
+        "macd_signal": -791.6211,
+        "macd_hist": 33.7,
+        "macd_hist_prev": 91.8374,
+        "rsi": 42.63,
+        "mfi": 62.07,
+        "vpvma": -2925899.250707,
+        "vpvma_signal": -2842779.999213
       },
       "momentum": {
-        "mom_12_1": 0.210241,
-        "mom_6_1": -0.070277,
-        "ret_12m": 0.167741,
-        "ret_3m": -0.100901,
-        "ret_1m": -0.035117,
-        "dist_52w_high": -0.189077,
-        "dist_52w_low": 0.197587,
-        "vs_200dma": -0.06237,
-        "vs_50dma": -0.058666,
+        "mom_12_1": 0.240127,
+        "mom_6_1": -0.047319,
+        "ret_12m": 0.177064,
+        "ret_3m": -0.10914,
+        "ret_1m": -0.050853,
+        "dist_52w_high": -0.198065,
+        "dist_52w_low": 0.184313,
+        "vs_200dma": -0.072829,
+        "vs_50dma": -0.065826,
         "tsmom_12m": 1,
-        "rank_universe": 0.704,
-        "rank_group": 0.72,
+        "rank_universe": 0.736,
+        "rank_group": 0.76,
         "rs_126_vs_proxy": null
       },
       "ma_200w": {
-        "avg": 43462.931,
-        "vs": 0.350198,
+        "avg": 43459.6787,
+        "vs": 0.335332,
         "weeks": 539,
         "why": null,
         "cross_date": null,
@@ -34674,55 +34674,55 @@
       },
       "setup": {
         "stack": "mixed",
-        "ema200_slope_63d": 0.0211,
+        "ema200_slope_63d": 0.0197,
         "swing": "mixed",
-        "close_pos_20": 0.465,
-        "atr_pct": 2.66,
-        "atr_pct_rank_1y": 0.726,
+        "close_pos_20": 0.503,
+        "atr_pct": 2.73,
+        "atr_pct_rank_1y": 0.778,
         "vol_state": "normal",
-        "ud_vol_50d": 0.9,
-        "vol_10v50": 1.03,
-        "rvol": 0.89,
+        "ud_vol_50d": 0.86,
+        "vol_10v50": 0.95,
+        "rvol": 0.0,
         "obv_63d": "confirms",
         "in_setup": false
       },
       "backtest": {
         "macd_crossover_sig": {
-          "strategy_return": 0.9739,
-          "buy_hold_return": 2.5467,
-          "excess_vs_hold": -1.5728,
+          "strategy_return": 0.9521,
+          "buy_hold_return": 2.5074,
+          "excess_vs_hold": -1.5554,
           "beat_hold": false,
           "n_trades": 96,
           "win_rate": 0.458
         },
         "macd_sig_above_zero": {
           "strategy_return": 1.0669,
-          "buy_hold_return": 2.5467,
-          "excess_vs_hold": -1.4799,
+          "buy_hold_return": 2.5074,
+          "excess_vs_hold": -1.4406,
           "beat_hold": false,
           "n_trades": 13,
           "win_rate": 0.462
         },
         "macd_rsi": {
           "strategy_return": 0.0,
-          "buy_hold_return": 2.5467,
-          "excess_vs_hold": -2.5467,
+          "buy_hold_return": 2.5074,
+          "excess_vs_hold": -2.5074,
           "beat_hold": false,
           "n_trades": 0,
           "win_rate": null
         },
         "macd_mfi": {
           "strategy_return": 0.0,
-          "buy_hold_return": 2.5467,
-          "excess_vs_hold": -2.5467,
+          "buy_hold_return": 2.5074,
+          "excess_vs_hold": -2.5074,
           "beat_hold": false,
           "n_trades": 0,
           "win_rate": null
         },
         "vpvma": {
-          "strategy_return": 0.6449,
-          "buy_hold_return": 2.5467,
-          "excess_vs_hold": -1.9019,
+          "strategy_return": 0.6266,
+          "buy_hold_return": 2.5074,
+          "excess_vs_hold": -1.8808,
           "beat_hold": false,
           "n_trades": 177,
           "win_rate": 0.565
@@ -34880,8 +34880,8 @@
         "vs_200dma": 0.040758,
         "vs_50dma": -0.031911,
         "tsmom_12m": 1,
-        "rank_universe": 0.733,
-        "rank_group": 0.76,
+        "rank_universe": 0.73,
+        "rank_group": 0.72,
         "rs_126_vs_proxy": null
       },
       "ma_200w": {
@@ -34990,7 +34990,7 @@
         "vs_200dma": 0.020669,
         "vs_50dma": -0.023051,
         "tsmom_12m": 1,
-        "rank_universe": 0.588,
+        "rank_universe": 0.585,
         "rank_group": 0.64,
         "rs_126_vs_proxy": null
       },
@@ -35063,16 +35063,16 @@
       "ticker": "^VIX",
       "group": "Macro / benchmarks",
       "proxy": null,
-      "bars": 2604,
+      "bars": 2605,
       "first_date": "2016-08-15",
-      "last_date": "2026-12-15",
-      "close": 25.13,
+      "last_date": "2026-12-16",
+      "close": 24.2,
       "regime": {
         "regime": "neither",
-        "r2": 0.6301,
+        "r2": 0.6342,
         "r2_vs_null_pct": 65,
-        "vr": 0.5529,
-        "cross_rate": 19.72,
+        "vr": 0.5551,
+        "cross_rate": 21.13,
         "slope": "up",
         "trend_ok": false,
         "oscillator_ok": false,
@@ -35080,33 +35080,33 @@
         "window": 90
       },
       "indicators": {
-        "macd": 0.6028,
-        "macd_signal": 0.557,
-        "macd_hist": 0.0458,
-        "macd_hist_prev": -0.0682,
-        "rsi": 54.04,
+        "macd": 0.6201,
+        "macd_signal": 0.5696,
+        "macd_hist": 0.0504,
+        "macd_hist_prev": 0.0458,
+        "rsi": 52.38,
         "mfi": 100.0,
-        "vpvma": -2.499166,
-        "vpvma_signal": -2.464507
+        "vpvma": -5.606237,
+        "vpvma_signal": -3.04039
       },
       "momentum": {
-        "mom_12_1": 0.536553,
-        "mom_6_1": 0.32581,
-        "ret_12m": 0.685446,
-        "ret_3m": 0.627591,
-        "ret_1m": 0.096901,
-        "dist_52w_high": -0.299805,
-        "dist_52w_low": 0.865627,
-        "vs_200dma": 0.335608,
-        "vs_50dma": 0.195904,
+        "mom_12_1": 0.808239,
+        "mom_6_1": 0.306311,
+        "ret_12m": 0.71875,
+        "ret_3m": 0.634031,
+        "ret_1m": -0.049489,
+        "dist_52w_high": -0.325717,
+        "dist_52w_low": 0.796585,
+        "vs_200dma": 0.28643,
+        "vs_50dma": 0.141736,
         "tsmom_12m": 1,
-        "rank_universe": 0.899,
-        "rank_group": 0.92,
+        "rank_universe": 0.94,
+        "rank_group": 0.96,
         "rs_126_vs_proxy": null
       },
       "ma_200w": {
-        "avg": 17.4653,
-        "vs": 0.438853,
+        "avg": 17.4607,
+        "vs": 0.385974,
         "weeks": 540,
         "why": null,
         "cross_date": "2026-10-16",
@@ -35114,11 +35114,11 @@
       },
       "setup": {
         "stack": "aligned_up",
-        "ema200_slope_63d": 0.075,
+        "ema200_slope_63d": 0.0797,
         "swing": "HH/HL",
-        "close_pos_20": 0.388,
-        "atr_pct": 17.09,
-        "atr_pct_rank_1y": 0.909,
+        "close_pos_20": 0.378,
+        "atr_pct": 16.77,
+        "atr_pct_rank_1y": 0.889,
         "vol_state": "expanded",
         "ud_vol_50d": null,
         "vol_10v50": null,
@@ -35129,43 +35129,43 @@
       "backtest": {
         "macd_crossover_sig": {
           "strategy_return": -0.993,
-          "buy_hold_return": 1.1279,
-          "excess_vs_hold": -2.1209,
+          "buy_hold_return": 1.0491,
+          "excess_vs_hold": -2.0421,
           "beat_hold": false,
-          "n_trades": 124,
-          "win_rate": 0.282
+          "n_trades": 125,
+          "win_rate": 0.28
         },
         "macd_sig_above_zero": {
-          "strategy_return": -0.998,
-          "buy_hold_return": 1.1279,
-          "excess_vs_hold": -2.1259,
+          "strategy_return": -0.9981,
+          "buy_hold_return": 1.0491,
+          "excess_vs_hold": -2.0472,
           "beat_hold": false,
           "n_trades": 21,
           "win_rate": 0.095
         },
         "macd_rsi": {
           "strategy_return": 0.0,
-          "buy_hold_return": 1.1279,
-          "excess_vs_hold": -1.1279,
+          "buy_hold_return": 1.0491,
+          "excess_vs_hold": -1.0491,
           "beat_hold": false,
           "n_trades": 0,
           "win_rate": null
         },
         "macd_mfi": {
           "strategy_return": 0.0,
-          "buy_hold_return": 1.1279,
-          "excess_vs_hold": -1.1279,
+          "buy_hold_return": 1.0491,
+          "excess_vs_hold": -1.0491,
           "beat_hold": false,
           "n_trades": 0,
           "win_rate": null
         },
         "vpvma": {
-          "strategy_return": -0.9052,
-          "buy_hold_return": 1.1279,
-          "excess_vs_hold": -2.0331,
+          "strategy_return": -0.9087,
+          "buy_hold_return": 1.0491,
+          "excess_vs_hold": -1.9579,
           "beat_hold": false,
           "n_trades": 126,
-          "win_rate": 0.444
+          "win_rate": 0.437
         }
       }
     }
@@ -100533,18 +100533,18 @@
         "covered": 0.9945,
         "asof": "2026-07-31",
         "fx": {
-          "21": -0.016441,
-          "63": -0.035841,
-          "126": -0.032954,
-          "252": -0.037664
+          "21": -0.017107,
+          "63": -0.036531,
+          "126": -0.033723,
+          "252": -0.038437
         },
         "loc": {
-          "21": -0.066653,
-          "63": -0.074021,
-          "126": -0.085,
-          "252": 0.074783
+          "21": -0.06602,
+          "63": -0.073358,
+          "126": -0.084272,
+          "252": 0.075647
         },
-        "fx_last": "the AUD/BRL/CAD/CHF/CLP/CNY/COP/DKK/EUR/GBP/HKD/IDR/ILS/INR/JPY/KRW/MXN/MYR/NOK/NZD/PLN/SEK/SGD/THB/TRY/TWD/ZAR rate for 2026-12-15 is the previous session's (no rate taken after that session's close yet)"
+        "fx_last": "the CLP rate for 2026-12-15 is the previous session's (no rate taken after that session's close yet)"
       },
       "EFA": {
         "method": "basket",
@@ -100560,18 +100560,17 @@
         "covered": 1.0,
         "asof": "2026-07-31",
         "fx": {
-          "21": -0.024703,
-          "63": -0.051434,
-          "126": -0.055002,
-          "252": -0.059317
+          "21": -0.024454,
+          "63": -0.051193,
+          "126": -0.054767,
+          "252": -0.059112
         },
         "loc": {
-          "21": -0.052775,
-          "63": -0.033964,
-          "126": -0.023716,
-          "252": 0.096429
-        },
-        "fx_last": "the AUD/CHF/DKK/EUR/GBP/HKD/ILS/JPY/NOK/NZD/SEK/SGD rate for 2026-12-15 is the previous session's (no rate taken after that session's close yet)"
+          "21": -0.053016,
+          "63": -0.034209,
+          "126": -0.023959,
+          "252": 0.09619
+        }
       },
       "EEM": {
         "method": "basket",
@@ -100587,18 +100586,18 @@
         "covered": 0.9841,
         "asof": "2026-08-31",
         "fx": {
-          "21": -0.002232,
-          "63": -0.007617,
-          "126": 0.009168,
-          "252": 0.005989
+          "21": -0.005123,
+          "63": -0.010567,
+          "126": 0.005963,
+          "252": 0.002839
         },
         "loc": {
-          "21": -0.09491,
-          "63": -0.156462,
-          "126": -0.205781,
-          "252": 0.027994
+          "21": -0.092281,
+          "63": -0.153948,
+          "126": -0.20325,
+          "252": 0.031223
         },
-        "fx_last": "the BRL/CLP/CNY/COP/EUR/HKD/IDR/INR/KRW/MXN/MYR/PLN/THB/TRY/TWD/ZAR rate for 2026-12-15 is the previous session's (no rate taken after that session's close yet)"
+        "fx_last": "the CLP rate for 2026-12-15 is the previous session's (no rate taken after that session's close yet)"
       },
       "EMXC": {
         "method": "basket",
@@ -100614,18 +100613,18 @@
         "covered": 0.9798,
         "asof": "2026-08-31",
         "fx": {
-          "21": -0.002096,
-          "63": -0.009868,
-          "126": 0.009883,
-          "252": -0.003398
+          "21": -0.005568,
+          "63": -0.013416,
+          "126": 0.006014,
+          "252": -0.007191
         },
         "loc": {
-          "21": -0.102744,
-          "63": -0.168498,
-          "126": -0.219087,
-          "252": 0.150978
+          "21": -0.09961,
+          "63": -0.165508,
+          "126": -0.216084,
+          "252": 0.155374
         },
-        "fx_last": "the BRL/CLP/COP/EUR/GBP/IDR/INR/KRW/MXN/MYR/PLN/THB/TRY/TWD/ZAR rate for 2026-12-15 is the previous session's (no rate taken after that session's close yet)"
+        "fx_last": "the CLP rate for 2026-12-15 is the previous session's (no rate taken after that session's close yet)"
       },
       "EFG": {
         "method": "basket",
@@ -100641,18 +100640,17 @@
         "covered": 1.0,
         "asof": "2026-07-31",
         "fx": {
-          "21": -0.02498,
-          "63": -0.051945,
-          "126": -0.056291,
-          "252": -0.060524
+          "21": -0.02474,
+          "63": -0.051713,
+          "126": -0.056064,
+          "252": -0.060329
         },
         "loc": {
-          "21": -0.040957,
-          "63": -0.025073,
-          "126": -0.054613,
-          "252": 0.049304
-        },
-        "fx_last": "the AUD/CHF/DKK/EUR/GBP/HKD/ILS/JPY/NOK/NZD/SEK/SGD rate for 2026-12-15 is the previous session's (no rate taken after that session's close yet)"
+          "21": -0.041192,
+          "63": -0.025311,
+          "126": -0.05484,
+          "252": 0.049086
+        }
       },
       "EFV": {
         "method": "basket",
@@ -100668,18 +100666,17 @@
         "covered": 1.0,
         "asof": "2026-07-31",
         "fx": {
-          "21": -0.024501,
-          "63": -0.05107,
-          "126": -0.053887,
-          "252": -0.05828
+          "21": -0.024238,
+          "63": -0.050817,
+          "126": -0.05364,
+          "252": -0.058062
         },
         "loc": {
-          "21": -0.073279,
-          "63": -0.052496,
-          "126": -0.003392,
-          "252": 0.132722
-        },
-        "fx_last": "the AUD/CHF/DKK/EUR/GBP/HKD/ILS/JPY/NOK/NZD/SEK/SGD rate for 2026-12-15 is the previous session's (no rate taken after that session's close yet)"
+          "21": -0.073529,
+          "63": -0.052748,
+          "126": -0.003652,
+          "252": 0.13246
+        }
       },
       "SCZ": {
         "method": "basket",
@@ -100695,18 +100692,17 @@
         "covered": 1.0,
         "asof": "2026-07-31",
         "fx": {
-          "21": -0.024522,
-          "63": -0.050719,
-          "126": -0.048428,
-          "252": -0.049248
+          "21": -0.025147,
+          "63": -0.051315,
+          "126": -0.049013,
+          "252": -0.049904
         },
         "loc": {
-          "21": -0.041707,
-          "63": -0.041511,
-          "126": -0.036122,
-          "252": 0.082617
-        },
-        "fx_last": "the AUD/CHF/DKK/EUR/GBP/HKD/ILS/JPY/NOK/NZD/SEK/SGD rate for 2026-12-15 is the previous session's (no rate taken after that session's close yet)"
+          "21": -0.041093,
+          "63": -0.040909,
+          "126": -0.035529,
+          "252": 0.083364
+        }
       },
       "EEMS": {
         "method": "basket",
@@ -100722,18 +100718,18 @@
         "covered": 0.9787,
         "asof": "2026-08-31",
         "fx": {
-          "21": -0.000935,
-          "63": -0.007907,
-          "126": -0.001454,
-          "252": -0.01662
+          "21": -0.002744,
+          "63": -0.00975,
+          "126": -0.003481,
+          "252": -0.018618
         },
         "loc": {
-          "21": -0.179512,
-          "63": -0.234426,
-          "126": -0.264355,
-          "252": -0.125885
+          "21": -0.178024,
+          "63": -0.233001,
+          "126": -0.262859,
+          "252": -0.124106
         },
-        "fx_last": "the BRL/CAD/CLP/CNY/COP/EUR/HKD/IDR/INR/KRW/MXN/MYR/PLN/THB/TRY/TWD/ZAR rate for 2026-12-15 is the previous session's (no rate taken after that session's close yet)"
+        "fx_last": "the CLP rate for 2026-12-15 is the previous session's (no rate taken after that session's close yet)"
       },
       "VGK": {
         "method": "basket",
@@ -100749,18 +100745,17 @@
         "covered": 1.0,
         "asof": "2026-07-31",
         "fx": {
-          "21": -0.028348,
-          "63": -0.055656,
-          "126": -0.070882,
-          "252": -0.074733
+          "21": -0.027402,
+          "63": -0.054749,
+          "126": -0.069988,
+          "252": -0.073853
         },
         "loc": {
-          "21": -0.041737,
-          "63": -0.006999,
-          "126": 0.007337,
-          "252": 0.116681
-        },
-        "fx_last": "the CHF/DKK/EUR/GBP/NOK/PLN/SEK rate for 2026-12-15 is the previous session's (no rate taken after that session's close yet)"
+          "21": -0.042669,
+          "63": -0.007951,
+          "126": 0.006368,
+          "252": 0.115621
+        }
       },
       "EZU": {
         "method": "single",
@@ -100769,18 +100764,17 @@
         },
         "covered": 1.0,
         "fx": {
-          "21": -0.025435,
-          "63": -0.062992,
-          "126": -0.074382,
-          "252": -0.084494
+          "21": -0.023652,
+          "63": -0.061277,
+          "126": -0.072688,
+          "252": -0.082818
         },
         "loc": {
-          "21": -0.055788,
-          "63": -0.030478,
-          "126": -0.035249,
-          "252": 0.086367
-        },
-        "fx_last": "the EUR rate for 2026-12-15 is the previous session's (no rate taken after that session's close yet)"
+          "21": -0.057513,
+          "63": -0.032249,
+          "126": -0.037011,
+          "252": 0.084382
+        }
       },
       "EWJ": {
         "method": "single",
@@ -100789,18 +100783,17 @@
         },
         "covered": 1.0,
         "fx": {
-          "21": -0.012107,
-          "63": -0.035238,
-          "126": -0.008125,
-          "252": -0.036289
+          "21": -0.012321,
+          "63": -0.035447,
+          "126": -0.008339,
+          "252": -0.036498
         },
         "loc": {
-          "21": -0.05752,
-          "63": -0.087151,
-          "126": -0.084841,
-          "252": 0.10082
-        },
-        "fx_last": "the JPY rate for 2026-12-15 is the previous session's (no rate taken after that session's close yet)"
+          "21": -0.057316,
+          "63": -0.086953,
+          "126": -0.084642,
+          "252": 0.101058
+        }
       },
       "EPP": {
         "method": "basket",
@@ -100814,18 +100807,17 @@
         "covered": 1.0,
         "asof": "2026-08-31",
         "fx": {
-          "21": -0.031743,
-          "63": -0.059923,
-          "126": -0.057969,
-          "252": -0.021373
+          "21": -0.033663,
+          "63": -0.061766,
+          "126": -0.059819,
+          "252": -0.02333
         },
         "loc": {
-          "21": -0.074297,
-          "63": -0.043614,
-          "126": -0.031573,
-          "252": 0.030185
-        },
-        "fx_last": "the AUD/HKD/NZD/SGD rate for 2026-12-15 is the previous session's (no rate taken after that session's close yet)"
+          "21": -0.072458,
+          "63": -0.041735,
+          "126": -0.029667,
+          "252": 0.03225
+        }
       },
       "AAXJ": {
         "method": "basket",
@@ -100841,18 +100833,17 @@
         "covered": 0.9965,
         "asof": "2026-07-31",
         "fx": {
-          "21": 0.001746,
-          "63": 0.003072,
-          "126": 0.022207,
-          "252": 0.01502
+          "21": -0.001241,
+          "63": 1.6e-05,
+          "126": 0.018883,
+          "252": 0.011757
         },
         "loc": {
-          "21": -0.102941,
-          "63": -0.170663,
-          "126": -0.222565,
-          "252": 0.032405
-        },
-        "fx_last": "the CNY/HKD/IDR/INR/KRW/MYR/SGD/THB/TWD rate for 2026-12-15 is the previous session's (no rate taken after that session's close yet)"
+          "21": -0.100259,
+          "63": -0.168129,
+          "126": -0.220029,
+          "252": 0.035735
+        }
       },
       "ILF": {
         "method": "basket",
@@ -100866,18 +100857,18 @@
         "covered": 0.9596,
         "asof": "2026-09-30",
         "fx": {
-          "21": -0.031209,
-          "63": -0.105406,
-          "126": -0.11385,
-          "252": -0.06582
+          "21": -0.033191,
+          "63": -0.107236,
+          "126": -0.115632,
+          "252": -0.067683
         },
         "loc": {
-          "21": -0.085475,
-          "63": -0.086242,
-          "126": -0.057902,
-          "252": 0.011546
+          "21": -0.0836,
+          "63": -0.084369,
+          "126": -0.056004,
+          "252": 0.013567
         },
-        "fx_last": "the BRL/CLP/COP/MXN rate for 2026-12-15 is the previous session's (no rate taken after that session's close yet)"
+        "fx_last": "the CLP rate for 2026-12-15 is the previous session's (no rate taken after that session's close yet)"
       }
     },
     "country_ladder_fx": {
@@ -100889,18 +100880,17 @@
         "covered": 1.0,
         "asof": "2026-08-31",
         "fx": {
-          "21": -0.00351,
-          "63": 0.001718,
-          "126": 0.009366,
-          "252": 0.053701
+          "21": -0.004314,
+          "63": 0.00091,
+          "126": 0.008552,
+          "252": 0.052852
         },
         "loc": {
-          "21": -0.06794,
-          "63": -0.121372,
-          "126": -0.157347,
-          "252": -0.27632
-        },
-        "fx_last": "the CNY rate for 2026-12-15 is the previous session's (no rate taken after that session's close yet)"
+          "21": -0.067189,
+          "63": -0.120663,
+          "126": -0.156667,
+          "252": -0.275736
+        }
       },
       "INDA": {
         "method": "single",
@@ -100909,18 +100899,17 @@
         },
         "covered": 1.0,
         "fx": {
-          "21": 0.022742,
-          "63": 0.042989,
-          "126": 0.029496,
-          "252": -0.017283
+          "21": 0.024854,
+          "63": 0.045143,
+          "126": 0.031622,
+          "252": -0.015253
         },
         "loc": {
-          "21": 0.011971,
-          "63": 0.075752,
-          "126": 0.04684,
-          "252": 0.019694
-        },
-        "fx_last": "the INR rate for 2026-12-15 is the previous session's (no rate taken after that session's close yet)"
+          "21": 0.009885,
+          "63": 0.073534,
+          "126": 0.044682,
+          "252": 0.017592
+        }
       },
       "EWT": {
         "method": "single",
@@ -100929,18 +100918,17 @@
         },
         "covered": 1.0,
         "fx": {
-          "21": -0.0054,
-          "63": -0.036052,
-          "126": -0.04511,
-          "252": -0.052485
+          "21": -0.006842,
+          "63": -0.03745,
+          "126": -0.046494,
+          "252": -0.053859
         },
         "loc": {
-          "21": -0.263841,
-          "63": -0.317651,
-          "126": -0.280583,
-          "252": 0.227873
-        },
-        "fx_last": "the TWD rate for 2026-12-15 is the previous session's (no rate taken after that session's close yet)"
+          "21": -0.262772,
+          "63": -0.31666,
+          "126": -0.279539,
+          "252": 0.229656
+        }
       },
       "EWY": {
         "method": "single",
@@ -100949,18 +100937,17 @@
         },
         "covered": 1.0,
         "fx": {
-          "21": 0.006888,
-          "63": 0.040238,
-          "126": 0.142222,
-          "252": 0.112361
+          "21": -0.005052,
+          "63": 0.027903,
+          "126": 0.128677,
+          "252": 0.09917
         },
         "loc": {
-          "21": -0.165921,
-          "63": -0.343331,
-          "126": -0.490167,
-          "252": 0.189371
-        },
-        "fx_last": "the KRW rate for 2026-12-15 is the previous session's (no rate taken after that session's close yet)"
+          "21": -0.155912,
+          "63": -0.33545,
+          "126": -0.484049,
+          "252": 0.203643
+        }
       },
       "EWZ": {
         "method": "single",
@@ -100969,18 +100956,17 @@
         },
         "covered": 1.0,
         "fx": {
-          "21": -0.018179,
-          "63": -0.107235,
-          "126": -0.116317,
-          "252": -0.061208
+          "21": -0.019792,
+          "63": -0.108702,
+          "126": -0.117769,
+          "252": -0.062751
         },
         "loc": {
-          "21": -0.090227,
-          "63": -0.13989,
-          "126": -0.053524,
-          "252": -0.038634
-        },
-        "fx_last": "the BRL rate for 2026-12-15 is the previous session's (no rate taken after that session's close yet)"
+          "21": -0.08873,
+          "63": -0.138474,
+          "126": -0.051966,
+          "252": -0.037052
+        }
       },
       "EWW": {
         "method": "single",
@@ -100989,18 +100975,17 @@
         },
         "covered": 1.0,
         "fx": {
-          "21": -0.064192,
-          "63": -0.129056,
-          "126": -0.130463,
-          "252": -0.090367
+          "21": -0.067678,
+          "63": -0.1323,
+          "126": -0.133702,
+          "252": -0.093755
         },
         "loc": {
-          "21": -0.056233,
-          "63": 0.073042,
-          "126": 0.004624,
-          "252": 0.095595
-        },
-        "fx_last": "the MXN rate for 2026-12-15 is the previous session's (no rate taken after that session's close yet)"
+          "21": -0.052705,
+          "63": 0.077053,
+          "126": 0.00838,
+          "252": 0.09969
+        }
       },
       "EWG": {
         "method": "single",
@@ -101009,18 +100994,17 @@
         },
         "covered": 1.0,
         "fx": {
-          "21": -0.025435,
-          "63": -0.062992,
-          "126": -0.074382,
-          "252": -0.084494
+          "21": -0.023652,
+          "63": -0.061277,
+          "126": -0.072688,
+          "252": -0.082818
         },
         "loc": {
-          "21": -0.065748,
-          "63": -0.017538,
-          "126": 0.010267,
-          "252": 0.031786
-        },
-        "fx_last": "the EUR rate for 2026-12-15 is the previous session's (no rate taken after that session's close yet)"
+          "21": -0.067454,
+          "63": -0.019333,
+          "126": 0.008421,
+          "252": 0.029901
+        }
       },
       "EWU": {
         "method": "single",
@@ -101029,18 +101013,17 @@
         },
         "covered": 1.0,
         "fx": {
-          "21": -0.027758,
-          "63": -0.039722,
-          "126": -0.042767,
-          "252": -0.03872
+          "21": -0.02782,
+          "63": -0.039784,
+          "126": -0.042829,
+          "252": -0.038781
         },
         "loc": {
-          "21": -0.037919,
-          "63": -0.015465,
-          "126": 0.007842,
-          "252": 0.115074
-        },
-        "fx_last": "the GBP rate for 2026-12-15 is the previous session's (no rate taken after that session's close yet)"
+          "21": -0.037857,
+          "63": -0.015401,
+          "126": 0.007906,
+          "252": 0.115146
+        }
       },
       "EWC": {
         "method": "single",
@@ -101049,18 +101032,17 @@
         },
         "covered": 1.0,
         "fx": {
-          "21": -0.011158,
-          "63": -0.030453,
-          "126": -0.029899,
-          "252": -0.045804
+          "21": -0.010479,
+          "63": -0.029787,
+          "126": -0.029233,
+          "252": -0.045149
         },
         "loc": {
-          "21": -0.062825,
-          "63": -0.040182,
-          "126": -0.02856,
-          "252": 0.098089
-        },
-        "fx_last": "the CAD rate for 2026-12-15 is the previous session's (no rate taken after that session's close yet)"
+          "21": -0.063468,
+          "63": -0.040841,
+          "126": -0.029226,
+          "252": 0.097335
+        }
       },
       "EWA": {
         "method": "single",
@@ -101069,18 +101051,17 @@
         },
         "covered": 1.0,
         "fx": {
-          "21": -0.047434,
-          "63": -0.088958,
-          "126": -0.085942,
-          "252": -0.028619
+          "21": -0.050255,
+          "63": -0.091656,
+          "126": -0.088649,
+          "252": -0.031496
         },
         "loc": {
-          "21": -0.060453,
-          "63": 0.003059,
-          "126": -0.017154,
-          "252": 0.042358
-        },
-        "fx_last": "the AUD rate for 2026-12-15 is the previous session's (no rate taken after that session's close yet)"
+          "21": -0.057662,
+          "63": 0.006039,
+          "126": -0.014234,
+          "252": 0.045454
+        }
       }
     },
     "intl_fx_filter": {
@@ -101112,169 +101093,143 @@
       "last_session": {
         "date": "2026-12-15",
         "before_close": [
-          "AUDUSD=X",
-          "BRLUSD=X",
-          "CADUSD=X",
-          "CHFUSD=X",
-          "CLPUSD=X",
-          "CNYUSD=X",
-          "COPUSD=X",
-          "DKKUSD=X",
-          "EURUSD=X",
-          "GBPUSD=X",
-          "HKDUSD=X",
-          "IDRUSD=X",
-          "ILSUSD=X",
-          "INRUSD=X",
-          "JPYUSD=X",
-          "KRWUSD=X",
-          "MXNUSD=X",
-          "MYRUSD=X",
-          "NOKUSD=X",
-          "NZDUSD=X",
-          "PLNUSD=X",
-          "SEKUSD=X",
-          "SGDUSD=X",
-          "THBUSD=X",
-          "TRYUSD=X",
-          "TWDUSD=X",
-          "ZARUSD=X"
+          "CLPUSD=X"
         ],
         "basis": {
           "AUDUSD=X": {
-            "basis": "before_close",
-            "bar": "2026-12-15",
-            "fetched": "2026-12-15T16:02:49Z"
+            "basis": "next_bar_open",
+            "bar": "2026-12-16",
+            "fetched": "2026-12-16T09:49:06Z"
           },
           "BRLUSD=X": {
-            "basis": "before_close",
-            "bar": "2026-12-15",
-            "fetched": "2026-12-15T16:03:07Z"
+            "basis": "next_bar_open",
+            "bar": "2026-12-16",
+            "fetched": "2026-12-16T09:49:23Z"
           },
           "CADUSD=X": {
-            "basis": "before_close",
-            "bar": "2026-12-15",
-            "fetched": "2026-12-15T16:02:45Z"
+            "basis": "next_bar_open",
+            "bar": "2026-12-16",
+            "fetched": "2026-12-16T09:49:02Z"
           },
           "CHFUSD=X": {
-            "basis": "before_close",
-            "bar": "2026-12-15",
-            "fetched": "2026-12-15T16:02:50Z"
+            "basis": "next_bar_open",
+            "bar": "2026-12-16",
+            "fetched": "2026-12-16T09:49:07Z"
           },
           "CLPUSD=X": {
             "basis": "before_close",
             "bar": "2026-12-15",
-            "fetched": "2026-12-15T16:03:10Z"
+            "fetched": "2026-12-16T09:49:25Z"
           },
           "CNYUSD=X": {
-            "basis": "before_close",
-            "bar": "2026-12-15",
-            "fetched": "2026-12-15T16:03:00Z"
+            "basis": "next_bar_open",
+            "bar": "2026-12-16",
+            "fetched": "2026-12-16T09:49:16Z"
           },
           "COPUSD=X": {
-            "basis": "before_close",
-            "bar": "2026-12-15",
-            "fetched": "2026-12-15T16:03:11Z"
+            "basis": "next_bar_open",
+            "bar": "2026-12-16",
+            "fetched": "2026-12-16T09:49:26Z"
           },
           "DKKUSD=X": {
-            "basis": "before_close",
-            "bar": "2026-12-15",
-            "fetched": "2026-12-15T16:02:44Z"
+            "basis": "next_bar_open",
+            "bar": "2026-12-16",
+            "fetched": "2026-12-16T09:49:01Z"
           },
           "EURUSD=X": {
-            "basis": "before_close",
-            "bar": "2026-12-15",
-            "fetched": "2026-12-15T16:02:43Z"
+            "basis": "next_bar_open",
+            "bar": "2026-12-16",
+            "fetched": "2026-12-16T09:49:00Z"
           },
           "GBPUSD=X": {
-            "basis": "before_close",
-            "bar": "2026-12-15",
-            "fetched": "2026-12-15T16:02:48Z"
+            "basis": "next_bar_open",
+            "bar": "2026-12-16",
+            "fetched": "2026-12-16T09:49:05Z"
           },
           "HKDUSD=X": {
-            "basis": "before_close",
-            "bar": "2026-12-15",
-            "fetched": "2026-12-15T16:02:57Z"
+            "basis": "next_bar_open",
+            "bar": "2026-12-16",
+            "fetched": "2026-12-16T09:49:13Z"
           },
           "IDRUSD=X": {
-            "basis": "before_close",
-            "bar": "2026-12-15",
-            "fetched": "2026-12-15T16:03:03Z"
+            "basis": "next_bar_open",
+            "bar": "2026-12-16",
+            "fetched": "2026-12-16T09:49:19Z"
           },
           "ILSUSD=X": {
-            "basis": "before_close",
-            "bar": "2026-12-15",
-            "fetched": "2026-12-15T16:02:58Z"
+            "basis": "next_bar_open",
+            "bar": "2026-12-16",
+            "fetched": "2026-12-16T09:49:14Z"
           },
           "INRUSD=X": {
-            "basis": "before_close",
-            "bar": "2026-12-15",
-            "fetched": "2026-12-15T16:03:01Z"
+            "basis": "next_bar_open",
+            "bar": "2026-12-16",
+            "fetched": "2026-12-16T09:49:17Z"
           },
           "JPYUSD=X": {
-            "basis": "before_close",
-            "bar": "2026-12-15",
-            "fetched": "2026-12-15T16:02:47Z"
+            "basis": "next_bar_open",
+            "bar": "2026-12-16",
+            "fetched": "2026-12-16T09:49:04Z"
           },
           "KRWUSD=X": {
-            "basis": "before_close",
-            "bar": "2026-12-15",
-            "fetched": "2026-12-15T16:03:02Z"
+            "basis": "next_bar_open",
+            "bar": "2026-12-16",
+            "fetched": "2026-12-16T09:49:18Z"
           },
           "MXNUSD=X": {
-            "basis": "before_close",
-            "bar": "2026-12-15",
-            "fetched": "2026-12-15T16:03:09Z"
+            "basis": "next_bar_open",
+            "bar": "2026-12-16",
+            "fetched": "2026-12-16T09:49:24Z"
           },
           "MYRUSD=X": {
-            "basis": "before_close",
-            "bar": "2026-12-15",
-            "fetched": "2026-12-15T16:03:05Z"
+            "basis": "next_bar_open",
+            "bar": "2026-12-16",
+            "fetched": "2026-12-16T09:49:20Z"
           },
           "NOKUSD=X": {
-            "basis": "before_close",
-            "bar": "2026-12-15",
-            "fetched": "2026-12-15T16:02:53Z"
+            "basis": "next_bar_open",
+            "bar": "2026-12-16",
+            "fetched": "2026-12-16T09:49:10Z"
           },
           "NZDUSD=X": {
-            "basis": "before_close",
-            "bar": "2026-12-15",
-            "fetched": "2026-12-15T16:02:54Z"
+            "basis": "next_bar_open",
+            "bar": "2026-12-16",
+            "fetched": "2026-12-16T09:49:11Z"
           },
           "PLNUSD=X": {
-            "basis": "before_close",
-            "bar": "2026-12-15",
-            "fetched": "2026-12-15T16:03:18Z"
+            "basis": "next_bar_open",
+            "bar": "2026-12-16",
+            "fetched": "2026-12-16T09:49:32Z"
           },
           "SEKUSD=X": {
-            "basis": "before_close",
-            "bar": "2026-12-15",
-            "fetched": "2026-12-15T16:02:52Z"
+            "basis": "next_bar_open",
+            "bar": "2026-12-16",
+            "fetched": "2026-12-16T09:49:08Z"
           },
           "SGDUSD=X": {
-            "basis": "before_close",
-            "bar": "2026-12-15",
-            "fetched": "2026-12-15T16:02:56Z"
+            "basis": "next_bar_open",
+            "bar": "2026-12-16",
+            "fetched": "2026-12-16T09:49:12Z"
           },
           "THBUSD=X": {
-            "basis": "before_close",
-            "bar": "2026-12-15",
-            "fetched": "2026-12-15T16:03:06Z"
+            "basis": "next_bar_open",
+            "bar": "2026-12-16",
+            "fetched": "2026-12-16T09:49:22Z"
           },
           "TRYUSD=X": {
-            "basis": "before_close",
-            "bar": "2026-12-15",
-            "fetched": "2026-12-15T16:03:17Z"
+            "basis": "next_bar_open",
+            "bar": "2026-12-16",
+            "fetched": "2026-12-16T09:49:31Z"
           },
           "TWDUSD=X": {
-            "basis": "before_close",
-            "bar": "2026-12-15",
-            "fetched": "2026-12-15T16:02:41Z"
+            "basis": "next_bar_open",
+            "bar": "2026-12-16",
+            "fetched": "2026-12-16T09:48:59Z"
           },
           "ZARUSD=X": {
-            "basis": "before_close",
-            "bar": "2026-12-15",
-            "fetched": "2026-12-15T16:03:13Z"
+            "basis": "next_bar_open",
+            "bar": "2026-12-16",
+            "fetched": "2026-12-16T09:49:28Z"
           }
         }
       }
@@ -101284,14 +101239,14 @@
         "rank": 0.931818,
         "tier": "top",
         "streak": 296,
-        "sinceRet": 1.934067,
+        "sinceRet": 1.84538,
         "entryIdx": 2303
       },
       "005930.KS": {
         "rank": 0.936364,
         "tier": "top",
         "streak": 241,
-        "sinceRet": 0.468367,
+        "sinceRet": 0.436573,
         "entryIdx": 2358
       },
       "AAOI": {
@@ -101536,7 +101491,7 @@
         "rank": 0.086364,
         "tier": "bottom",
         "streak": 248,
-        "sinceRet": -0.490694,
+        "sinceRet": -0.497926,
         "entryIdx": 2351
       },
       "BUG": {
@@ -101550,7 +101505,7 @@
         "rank": 0.863636,
         "tier": "top",
         "streak": 23,
-        "sinceRet": -0.14569,
+        "sinceRet": -0.132018,
         "entryIdx": 2576
       },
       "C": {
@@ -101746,7 +101701,7 @@
         "rank": 0.045455,
         "tier": "bottom",
         "streak": 130,
-        "sinceRet": -0.174062,
+        "sinceRet": -0.175028,
         "entryIdx": 2469
       },
       "ETHA": {
@@ -102278,7 +102233,7 @@
         "rank": 0.104545,
         "tier": "bottom",
         "streak": 18,
-        "sinceRet": 0.20257,
+        "sinceRet": 0.178703,
         "entryIdx": 2581
       },
       "NLST": {
@@ -102628,7 +102583,7 @@
         "rank": 0.977273,
         "tier": "top",
         "streak": 55,
-        "sinceRet": 0.024282,
+        "sinceRet": 0.026875,
         "entryIdx": 2544
       },
       "TWDUSD=X": {
