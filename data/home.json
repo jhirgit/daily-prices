@@ -1,10 +1,10 @@
 {
- "generated_at": "2026-12-16T22:22:38Z",
+ "generated_at": "2026-12-17T11:37:06Z",
  "session": "2026-12-16",
- "market_state": "closed",
+ "market_state": "pre",
  "source": "Yahoo Finance via yfinance; index members from SPY/DIA (State Street) and QQQ (Invesco) daily files; 2-year yield from the US Treasury daily par yield curve; headlines from Finnhub market news",
  "note": "Index levels and member prices are Yahoo Finance quotes, delayed up to about 15 minutes (index feeds vary). chg_pct is the last price against the previous session's official close. session is the US session the figures belong to: before the 09:30 ET open, on weekends and on holidays it is the last completed session. Movers rank each index's members (from the tracking fund's daily file, dated in members_asof) by today's percent change; a member with no quote is counted in members but not in priced; under 90 percent priced, no top or bottom list is published; a move over 35 percent that a second quote does not confirm within 2 points is dropped. Yields change in percentage points (pp), everything else in percent; the 2-year is the Treasury's end-of-day par yield, dated in its asof. Futures, FX and bitcoin are the last trade (quote_time) against Yahoo's previous close or settle. basis says which day a figure describes: 'today' or 'previous session' (pre-market, weekends, holidays). movers asof is the session close, or while open the index's own last-quote time from the same pass. Headlines keep wire and financial-press sources and headlines naming a macro or market subject; headlines_dropped counts the rest. next_refresh is the next scheduled pass (nominal slot; it usually lands 5 to 20 minutes later).",
- "next_refresh": "2026-12-17T11:30:00Z",
+ "next_refresh": "2026-12-17T14:03:00Z",
  "indices": [
   {
    "key": "spx",
@@ -97,7 +97,7 @@
     6969.9
    ],
    "stale": false,
-   "basis": "today"
+   "basis": "previous session"
   },
   {
    "key": "ndx",
@@ -190,7 +190,7 @@
     26229.82
    ],
    "stale": false,
-   "basis": "today"
+   "basis": "previous session"
   },
   {
    "key": "dow",
@@ -283,7 +283,7 @@
     47899.12
    ],
    "stale": false,
-   "basis": "today"
+   "basis": "previous session"
   },
   {
    "key": "rut",
@@ -376,7 +376,7 @@
     2606.9
    ],
    "stale": false,
-   "basis": "today"
+   "basis": "previous session"
   },
   {
    "key": "comp",
@@ -469,7 +469,7 @@
     23429.28
    ],
    "stale": false,
-   "basis": "today"
+   "basis": "previous session"
   },
   {
    "key": "sox",
@@ -562,7 +562,7 @@
     9358.33
    ],
    "stale": false,
-   "basis": "today"
+   "basis": "previous session"
   },
   {
    "key": "vix",
@@ -573,7 +573,7 @@
    "chg_pct": -6.42,
    "day_low": 23.23,
    "day_high": 25.36,
-   "quote_time": "2026-12-16T21:15:01Z",
+   "quote_time": "2026-12-17T11:22:31Z",
    "spark": [
     24.44,
     24.28,
@@ -656,7 +656,7 @@
     23.83
    ],
    "stale": false,
-   "basis": "today"
+   "basis": "previous session"
   }
  ],
  "movers": {
@@ -731,7 +731,7 @@
      "last": 167.28
     }
    ],
-   "basis": "today"
+   "basis": "previous session"
   },
   "ndx": {
    "name": "Nasdaq 100",
@@ -804,7 +804,7 @@
      "last": 147.21
     }
    ],
-   "basis": "today"
+   "basis": "previous session"
   },
   "dow": {
    "name": "Dow Jones Industrials",
@@ -877,13 +877,13 @@
      "last": 253.5
     }
    ],
-   "basis": "today"
+   "basis": "previous session"
   }
  },
  "members_asof": {
-  "spx": "2026-12-14",
-  "ndx": "2026-12-14",
-  "dow": "2026-12-14"
+  "spx": "2026-12-16",
+  "ndx": "2026-12-15",
+  "dow": "2026-12-16"
  },
  "macro_strip": [
   {
@@ -926,11 +926,11 @@
    "key": "dxy",
    "name": "Dollar index",
    "sym": "DX-Y.NYB",
-   "last": 106.56,
-   "chg": 0.79,
+   "last": 106.28,
+   "chg": -0.32,
    "unit": "%",
-   "asof": "2026-12-16",
-   "quote_time": "2026-12-16T22:12:51Z",
+   "asof": "2026-12-17",
+   "quote_time": "2026-12-17T11:27:33Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -938,11 +938,11 @@
    "key": "wti",
    "name": "WTI crude",
    "sym": "CL=F",
-   "last": 78.72,
-   "chg": 3.47,
+   "last": 79.88,
+   "chg": 2.49,
    "unit": "%",
-   "asof": "2026-12-16",
-   "quote_time": "2026-12-16T21:59:56Z",
+   "asof": "2026-12-17",
+   "quote_time": "2026-12-17T11:27:32Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -950,11 +950,11 @@
    "key": "brent",
    "name": "Brent crude",
    "sym": "BZ=F",
-   "last": 84.89,
-   "chg": 3.8,
+   "last": 86.5,
+   "chg": 2.25,
    "unit": "%",
-   "asof": "2026-12-16",
-   "quote_time": "2026-12-16T21:59:59Z",
+   "asof": "2026-12-17",
+   "quote_time": "2026-12-17T11:27:24Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -962,11 +962,11 @@
    "key": "gold",
    "name": "Gold",
    "sym": "GC=F",
-   "last": 3676.5,
-   "chg": -1.65,
+   "last": 3692.9,
+   "chg": 1.49,
    "unit": "%",
-   "asof": "2026-12-16",
-   "quote_time": "2026-12-16T21:59:59Z",
+   "asof": "2026-12-17",
+   "quote_time": "2026-12-17T11:27:31Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -974,11 +974,11 @@
    "key": "copper",
    "name": "Copper",
    "sym": "HG=F",
-   "last": 5.337,
-   "chg": 0.4,
+   "last": 5.456,
+   "chg": 3.08,
    "unit": "%",
-   "asof": "2026-12-16",
-   "quote_time": "2026-12-16T21:59:37Z",
+   "asof": "2026-12-17",
+   "quote_time": "2026-12-17T11:27:15Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -986,11 +986,11 @@
    "key": "btc",
    "name": "Bitcoin",
    "sym": "BTC-USD",
-   "last": 43953.0,
-   "chg": -0.65,
+   "last": 45674.0,
+   "chg": 3.85,
    "unit": "%",
-   "asof": "2026-12-16",
-   "quote_time": "2026-12-16T22:22:51Z",
+   "asof": "2026-12-17",
+   "quote_time": "2026-12-17T11:37:29Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -998,11 +998,11 @@
    "key": "eurusd",
    "name": "EUR/USD",
    "sym": "EURUSD=X",
-   "last": 1.0677,
-   "chg": -0.84,
+   "last": 1.0703,
+   "chg": 0.26,
    "unit": "%",
-   "asof": "2026-12-16",
-   "quote_time": "2026-12-16T22:22:46Z",
+   "asof": "2026-12-17",
+   "quote_time": "2026-12-17T11:36:41Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -1010,29 +1010,78 @@
    "key": "usdjpy",
    "name": "USD/JPY",
    "sym": "JPY=X",
-   "last": 162.135,
-   "chg": 0.23,
+   "last": 161.914,
+   "chg": -0.14,
    "unit": "%",
-   "asof": "2026-12-16",
-   "quote_time": "2026-12-16T22:22:40Z",
+   "asof": "2026-12-17",
+   "quote_time": "2026-12-17T11:37:33Z",
    "intraday": true,
    "source": "Yahoo"
   }
  ],
  "headlines": [
   {
+   "t": "2026-12-17T11:00:01Z",
+   "headline": "New York City Council votes on delivery bill Amazon has fought for months",
+   "source": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/17/nyc-delivery-protection-act-amazon-delivery.html",
+   "summary": "Amazon has fiercely opposed the bill, threatening to levy a $5 surcharge and move operations out of the city, causing 5,000 employees to \"lose their jobs.\""
+  },
+  {
+   "t": "2026-12-17T10:30:01Z",
+   "headline": "Government involvement in picking CEOs meets overwhelming opposition, CNBC survey finds",
+   "source": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/17/trump-nvidia-ceo-government-intervention-cnbc-survey.html",
+   "summary": "Trump and Scott Bessent’s involvement in Nvidia, Jensen Huang’s reinstatement and the Intel deal could face fresh scrutiny from Democrats in the new Congress."
+  },
+  {
+   "t": "2026-12-17T09:43:17Z",
+   "headline": "Oil prices extend gains as Middle East tanker attacks fan supply concerns - Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNY3o5cV9hVjR0TVo2UVV0R0dmejV2aTREVzhIU1VyRmthVHFka0dDT2Zza0R6NGNsd3drWG40ZjgybnJFZnZyWDMzZ0l6bTRhYU0teEY4a1RCbkY1OUs2SWlzTEJIMkUzcmYyaVExd2Rkc2lRS09TcS1EMEs4MVY0VzFNMW03OXlmcEUwSTZQaGI4VHpNXzNTZ2tTdk9ocUdldVpOdlJzVVlBTklPX2N4TDd4VXJZV3Zk?oc=5",
+   "summary": "Oil prices extend gains as Middle East tanker attacks fan supply concerns  Reuters"
+  },
+  {
+   "t": "2026-12-17T07:23:06Z",
+   "headline": "Trump tells Reuters he is open to AI safeguards if China agrees; trade truce uncertain - Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPY194WGZXYklnU2dUekwzNWZhSHc2RlN5cFdHbXYxOTcwMFNJR0RDbnBSSkd0dXpmdnIyZWcza1A4MEFSRmxjdHFqNWItSFhMQ2phZFNKNXg3ZGhKZTlSeGRVN2tYT3REU3JtUUJMUFVzVDk0Zy16WU8yUHJ3ZElPQkM2Y01sQXp6RnhlWVVObzR3eWpGYkR3Y2NNLWQ?oc=5",
+   "summary": "Trump tells Reuters he is open to AI safeguards if China agrees; trade truce uncertain  Reuters"
+  },
+  {
+   "t": "2026-12-17T04:08:15Z",
+   "headline": "Israel approves the advancement of new settlement plans in occupied West Bank - Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOdmVKQWcxSE15aGFuLTFpTkpwRUtBMjdCeTBUY3A2YUdzRVdUNkpVNjVjaEtNRXcxdWtBUTRZcHlsekxlMHNmeVJBQUl0SlRXME1UVzZ0OGV1V1daOW0teGlYNEE2ZEEtaUNnX3ktOUVMS1BoOWl2bXFadmtEUWNsLTFzSkNreUZKRHRpMTc1UTdiYnlIWE1Kakg3VWhjSFdndG9sSC1hNzhWOFY1Uml5T3kxRW9SYWtVYmthWVpn?oc=5",
+   "summary": "Israel approves the advancement of new settlement plans in occupied West Bank  Reuters"
+  },
+  {
+   "t": "2026-12-17T04:07:17Z",
+   "headline": "Two oil tankers hit by drones near Iraq's Basra port, third targeted further offshore, sources say - Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNLTRKeWxZenBHZDVzMmVqeVBXYlVfcllqUkJOVnF4bDBRcFY3Vy1yQ1BPSjlXN1lSVmp6OGU4cTNtVGtaN0hnZGswczU3UEtnTmlDLWV2MzdoS1c2OUJFc3F0bTNCLVJzdGlNOFRiYURrWVRLbFhXRjdkOUJPLVpKSU9nZC01VjZ6VUtIeElHbmlBc01yWTVyNjFvcVZERV8yNGZ1V3h3MUJaRDdVQm5STmU1OVUwbmZxUjJpN0h0SQ?oc=5",
+   "summary": "Two oil tankers hit by drones near Iraq's Basra port, third targeted further offshore, sources say  Reuters"
+  },
+  {
+   "t": "2026-12-17T00:05:46Z",
+   "headline": "Bank of England set to raise rates even as slowdown signs gather - Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNMkRiTDNZWG5zX3BGVm9TTmh0MVRDVmdTZjR0LTQ5YVVVRjdaWF8wOE5EZjlBYnlBUW1EZURVenpZal9RTmk2YzlTMVpOWGZrRi12Sk5IOXZPOXhIYlBwdVVZX29lTTV6YmRKSkx4Vnc2WGVudlJEZndwd3MwNDY5UG9aRkVEeG5oZThndjVwOW9aQlNRcGdNeHhtUWdOei1ObUE?oc=5",
+   "summary": "Bank of England set to raise rates even as slowdown signs gather  Reuters"
+  },
+  {
+   "t": "2026-12-16T21:37:43Z",
+   "headline": "Militants kill 10 civilians, soldier in Pakistan after Barrick mine attack this month - Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNNzFNX2g0Njg0SXpnS1dQVno0ZU5uSmZfeHdLRDhCZ09KOE1QNlRWcXZaWVNONHptRG5GcUxHV29haWxyVnRFMHBvSGg5RUFUZkNldzFSUkdTdG5OTkhSbWhMODEtTlh2RjhKWUJlV2hwTVZqQmxQUVJ0OV9nOHNMY2xDa2ZEemxjb2U0NFpyVk9scjlnYzNueHNHa21KdVhwRE1BY18yai01bkNqSmlYVDdIbHlVZ1BOUWdJcGtPLXpWamdNR2t5elRR?oc=5",
+   "summary": "Militants kill 10 civilians, soldier in Pakistan after Barrick mine attack this month  Reuters"
+  },
+  {
    "t": "2026-12-16T21:29:28Z",
    "headline": "Dr. Oz missed ethics deadline, sold hospital bonds on day of federal funding announcement",
    "source": "CNBC",
    "url": "https://www.cnbc.com/2026/12/16/dr-mehmet-oz-trump-medicare-jpmorgan-stock-ethics-disclosure.html",
    "summary": "Oz has been a leading figure in the Trump administration's crackdown on fraud, waste and abuse in federal healthcare programs."
-  },
-  {
-   "t": "2026-12-16T20:17:22Z",
-   "headline": "Two oil tankers hit by drones near Iraq's Basra port, third targeted further offshore, sources say - Reuters",
-   "source": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNLTRKeWxZenBHZDVzMmVqeVBXYlVfcllqUkJOVnF4bDBRcFY3Vy1yQ1BPSjlXN1lSVmp6OGU4cTNtVGtaN0hnZGswczU3UEtnTmlDLWV2MzdoS1c2OUJFc3F0bTNCLVJzdGlNOFRiYURrWVRLbFhXRjdkOUJPLVpKSU9nZC01VjZ6VUtIeElHbmlBc01yWTVyNjFvcVZERV8yNGZ1V3h3MUJaRDdVQm5STmU1OVUwbmZxUjJpN0h0SQ?oc=5",
-   "summary": "Two oil tankers hit by drones near Iraq's Basra port, third targeted further offshore, sources say  Reuters"
   },
   {
    "t": "2026-12-16T20:15:54Z",
@@ -1084,13 +1133,6 @@
    "summary": "Canadian oil and gas M&A surges in 2026, boosted by high crude prices, policy shifts  Reuters"
   },
   {
-   "t": "2026-12-16T16:28:46Z",
-   "headline": "G20 leaders diverge from Trump, US and China discuss trade - Reuters",
-   "source": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQZGNEU0pmYTFPc3FTZWR4Z1JLbkE2dzVreHFucUY3SlRXSWw3UjdYbDZHUDVTa0hvbXNTcjBPRlFZTklsWTkzZ3pJS2Zhb21LQ0trQnpkVUdCUGNjOUFvNmNSd3BZelZnX2w5c3o4Zy1VZkllcEU5WmRRTS01dldhdGJveC1rWTNEUk1jN1NnV0Q5ajVOU2MxNThHZmZsT2RCeWw0aUZn?oc=5",
-   "summary": "G20 leaders diverge from Trump, US and China discuss trade  Reuters"
-  },
-  {
    "t": "2026-12-16T16:05:33Z",
    "headline": "No boom, no bust: GM, Ford lose U.S. share as Cox forecasts slow sales growth in 2027",
    "source": "CNBC",
@@ -1117,51 +1159,9 @@
    "source": "CNBC",
    "url": "https://www.cnbc.com/2026/12/16/samsung-texas-chip-fab-expansion.html",
    "summary": "Samsung ups Texas spend to $133 billion for three new U.S. chip plants as Texas fab race heats up."
-  },
-  {
-   "t": "2026-12-16T14:28:26Z",
-   "headline": "Apple announces $8.5 billion deal with Micron for memory",
-   "source": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/16/apple-micron-memory-deal.html",
-   "summary": "Micron will manufacture specialty memory for Apple's cellular modems at its facility in Virginia."
-  },
-  {
-   "t": "2026-12-16T12:56:12Z",
-   "headline": "China jails South Korean chip engineer for 8 years on espionage charges, daughter says - Reuters",
-   "source": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOVUxIbGZwQy15OTBjTlZlb091RnluYWRhSGFqeGFsd0lxX3VnUTVmLWNWMEI0THh4OG4yZ3V6dmUwT1NsV3lRRTNWR0xubWViYWViaW1UWXN0MTl0V3VXcU8wTS05NWtRbWtqVElxYzNENVVzUFd5YWZNaGozcjdlZ2RDMHVoNEdRaVlqOEhPLXNRN2tEazlTRWl5N1JRSjRsS01PTW12Ukswa1ZKYzhnVUdyb2J5SnpEUFRWLVBJaHdvcGFf?oc=5",
-   "summary": "China jails South Korean chip engineer for 8 years on espionage charges, daughter says  Reuters"
-  },
-  {
-   "t": "2026-12-16T12:25:35Z",
-   "headline": "Militants kill 10 civilians, soldier in Pakistan after Barrick mine attack this month - Reuters",
-   "source": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNNzFNX2g0Njg0SXpnS1dQVno0ZU5uSmZfeHdLRDhCZ09KOE1QNlRWcXZaWVNONHptRG5GcUxHV29haWxyVnRFMHBvSGg5RUFUZkNldzFSUkdTdG5OTkhSbWhMODEtTlh2RjhKWUJlV2hwTVZqQmxQUVJ0OV9nOHNMY2xDa2ZEemxjb2U0NFpyVk9scjlnYzNueHNHa21KdVhwRE1BY18yai01bkNqSmlYVDdIbHlVZ1BOUWdJcGtPLXpWamdNR2t5elRR?oc=5",
-   "summary": "Militants kill 10 civilians, soldier in Pakistan after Barrick mine attack this month  Reuters"
-  },
-  {
-   "t": "2026-12-16T12:00:01Z",
-   "headline": "The mortgage market is 'frozen,' says MBA economist",
-   "source": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/16/the-mortgage-market-is-frozen-says-mba-economist.html",
-   "summary": "Mortgage demand hasn't been moving for several weeks, even as interest rates come down very slightly. Borrowers and buyers alike are finding little incentive."
-  },
-  {
-   "t": "2026-12-16T11:03:30Z",
-   "headline": "Sterling slips as soft economic data dampens BoE rate hike bets - Reuters",
-   "source": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNeXZJRmI0ZC1YM3pjdG5wM0FWMFhDYnJuRk51amFBQUEzOXFsY3ladzRMTkQ0enNjblhNb0xjTUM1dnA2aHNzMlA1aE9hS3hRNVZHYVNUUkRRVl9JM2ZtT0ZIN0Z3MFFfTVNTMkxZeWJUdHJINmstMGROc0xnc0lzY3RKRU5YdlgxWk1RZkRhME42SG9VSjFtTjUtSjNJN09nZnM5SWUzaXVtNjF5dVg4?oc=5",
-   "summary": "Sterling slips as soft economic data dampens BoE rate hike bets  Reuters"
-  },
-  {
-   "t": "2026-12-16T11:00:02Z",
-   "headline": "Trump made a fortune in crypto. Now billions in family wealth are evaporating",
-   "source": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/16/trump-crypto-world-liberty-financial-losses.html",
-   "summary": "As President Donald Trump champions crypto, his family's World Liberty Financial faces growing pressure from lower token prices and reduced stablecoin reserves."
   }
  ],
- "headlines_dropped": 58,
+ "headlines_dropped": 47,
  "errors": {},
  "degraded": []
 }
