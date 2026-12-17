@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T22:24:56Z",
+  "generated_at": "2026-12-17T22:19:29Z",
   "source": "EDGAR submissions API; 8-K filings carrying Item 2.02 (Results of Operations) for watchlist tickers with an expected date in the window",
   "note": "Records THAT a filing exists (accession + URL), never its content. `overdue` means the expected date passed by more than 2 sessions with nothing on EDGAR: either the date is wrong or the print was missed. Public repo: tickers, accessions and filing dates only.",
   "window_days": 10,
@@ -7,8 +7,8 @@
   "counts": {
     "in_window": 2,
     "checked": 1,
-    "detected": 0,
-    "awaiting": 1,
+    "detected": 1,
+    "awaiting": 0,
     "overdue": 0,
     "errors": 0,
     "carried": 0,
@@ -22,7 +22,16 @@
   "names": {
     "MU": {
       "expected": "2026-12-17",
-      "status": "awaiting"
+      "status": "detected",
+      "form": "8-K",
+      "filed": "2026-12-17",
+      "period": "2026-12-17",
+      "accession": "0000723125-26-000042",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000042/mu-20261217.htm"
     }
   }
 }
