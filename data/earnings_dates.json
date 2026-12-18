@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-17T22:19:27Z",
+  "generated_at": "2026-12-18T22:21:31Z",
   "source": "yfinance Ticker._quote calendarEvents.earnings (soonest earningsDate, plus Yahoo's isEarningsDateEstimate hint) -- same request as Ticker.calendar",
   "note": "ADVISORY. Aggregator dates slip; a board date marked `confirmed` outranks this file. `dates[ticker].estimated` is Yahoo's own hint that IT projected the date (true) vs took it from its calendar vendor (false) -- false is NOT company confirmation, and estimated may be null when Yahoo omits the flag. Public repo: tickers and public reporting dates only, never coverage or position data.",
-  "count": 140,
-  "asked": 355,
+  "count": 141,
+  "asked": 356,
   "missing": [
     "AAXJ",
     "ACWX",
@@ -312,8 +312,8 @@
       "estimated": true
     },
     "ARQQ": {
-      "date": "2026-12-17",
-      "estimated": false
+      "date": "2027-05-20",
+      "estimated": true
     },
     "ASML": {
       "date": "2027-01-27",
@@ -411,6 +411,10 @@
       "date": "2027-03-23",
       "estimated": true
     },
+    "EBAY": {
+      "date": "2027-02-24",
+      "estimated": true
+    },
     "ELMT": {
       "date": "2027-03-08",
       "estimated": true
@@ -460,8 +464,8 @@
       "estimated": true
     },
     "GLW": {
-      "date": "2027-01-26",
-      "estimated": true
+      "date": "2027-01-27",
+      "estimated": false
     },
     "GME": {
       "date": "2027-03-23",
@@ -572,8 +576,8 @@
       "estimated": true
     },
     "MU": {
-      "date": "2026-12-17",
-      "estimated": false
+      "date": "2027-03-24",
+      "estimated": true
     },
     "NBIS": {
       "date": "2027-02-11",
