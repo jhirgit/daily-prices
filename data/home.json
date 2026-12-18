@@ -1,10 +1,10 @@
 {
- "generated_at": "2026-12-18T11:37:32Z",
+ "generated_at": "2026-12-18T14:18:15Z",
  "session": "2026-12-17",
  "market_state": "pre",
  "source": "Yahoo Finance via yfinance; index members from SPY/DIA (State Street) and QQQ (Invesco) daily files; 2-year yield from the US Treasury daily par yield curve; headlines from Finnhub market news",
  "note": "Index levels and member prices are Yahoo Finance quotes, delayed up to about 15 minutes (index feeds vary). chg_pct is the last price against the previous session's official close. session is the US session the figures belong to: before the 09:30 ET open, on weekends and on holidays it is the last completed session. Movers rank each index's members (from the tracking fund's daily file, dated in members_asof) by today's percent change; a member with no quote is counted in members but not in priced; under 90 percent priced, no top or bottom list is published; a move over 35 percent that a second quote does not confirm within 2 points is dropped. Yields change in percentage points (pp), everything else in percent; the 2-year is the Treasury's end-of-day par yield, dated in its asof. Futures, FX and bitcoin are the last trade (quote_time) against Yahoo's previous close or settle. basis says which day a figure describes: 'today' or 'previous session' (pre-market, weekends, holidays). movers asof is the session close, or while open the index's own last-quote time from the same pass. Headlines keep wire and financial-press sources and headlines naming a macro or market subject; headlines_dropped counts the rest. next_refresh is the next scheduled pass (nominal slot; it usually lands 5 to 20 minutes later).",
- "next_refresh": "2026-12-18T14:03:00Z",
+ "next_refresh": "2026-12-18T14:33:00Z",
  "indices": [
   {
    "key": "spx",
@@ -573,7 +573,7 @@
    "chg_pct": -14.26,
    "day_low": 20.05,
    "day_high": 22.76,
-   "quote_time": "2026-12-18T11:22:46Z",
+   "quote_time": "2026-12-18T14:03:46Z",
    "spark": [
     21.72,
     21.67,
@@ -902,11 +902,11 @@
    "key": "us10y",
    "name": "10-year Treasury yield",
    "sym": "^TNX",
-   "last": 4.971,
-   "chg": 0.076,
+   "last": 4.989,
+   "chg": 0.018,
    "unit": "pp",
-   "asof": "2026-12-17",
-   "quote_time": "2026-12-17T19:59:55Z",
+   "asof": "2026-12-18",
+   "quote_time": "2026-12-18T14:03:44Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -914,11 +914,11 @@
    "key": "us30y",
    "name": "30-year Treasury yield",
    "sym": "^TYX",
-   "last": 5.364,
-   "chg": 0.066,
+   "last": 5.381,
+   "chg": 0.017,
    "unit": "pp",
-   "asof": "2026-12-17",
-   "quote_time": "2026-12-17T19:59:55Z",
+   "asof": "2026-12-18",
+   "quote_time": "2026-12-18T14:03:44Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -926,11 +926,11 @@
    "key": "dxy",
    "name": "Dollar index",
    "sym": "DX-Y.NYB",
-   "last": 106.104,
-   "chg": 0.06,
+   "last": 106.279,
+   "chg": 0.22,
    "unit": "%",
    "asof": "2026-12-18",
-   "quote_time": "2026-12-18T11:27:57Z",
+   "quote_time": "2026-12-18T14:08:47Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -938,11 +938,11 @@
    "key": "wti",
    "name": "WTI crude",
    "sym": "CL=F",
-   "last": 80.11,
-   "chg": -0.99,
+   "last": 81.0,
+   "chg": 0.11,
    "unit": "%",
    "asof": "2026-12-18",
-   "quote_time": "2026-12-18T11:27:41Z",
+   "quote_time": "2026-12-18T14:08:49Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -950,11 +950,11 @@
    "key": "brent",
    "name": "Brent crude",
    "sym": "BZ=F",
-   "last": 87.07,
-   "chg": -0.73,
+   "last": 88.17,
+   "chg": 0.52,
    "unit": "%",
    "asof": "2026-12-18",
-   "quote_time": "2026-12-18T11:27:59Z",
+   "quote_time": "2026-12-18T14:08:46Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -962,11 +962,11 @@
    "key": "gold",
    "name": "Gold",
    "sym": "GC=F",
-   "last": 3669.2,
-   "chg": -1.75,
+   "last": 3654.1,
+   "chg": -2.16,
    "unit": "%",
    "asof": "2026-12-18",
-   "quote_time": "2026-12-18T11:27:54Z",
+   "quote_time": "2026-12-18T14:08:46Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -974,11 +974,11 @@
    "key": "copper",
    "name": "Copper",
    "sym": "HG=F",
-   "last": 5.449,
-   "chg": -0.58,
+   "last": 5.439,
+   "chg": -0.77,
    "unit": "%",
    "asof": "2026-12-18",
-   "quote_time": "2026-12-18T11:27:36Z",
+   "quote_time": "2026-12-18T14:08:47Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -986,11 +986,11 @@
    "key": "btc",
    "name": "Bitcoin",
    "sym": "BTC-USD",
-   "last": 44434.0,
-   "chg": -0.75,
+   "last": 44066.0,
+   "chg": -1.57,
    "unit": "%",
    "asof": "2026-12-18",
-   "quote_time": "2026-12-18T11:37:58Z",
+   "quote_time": "2026-12-18T14:17:31Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -998,11 +998,11 @@
    "key": "eurusd",
    "name": "EUR/USD",
    "sym": "EURUSD=X",
-   "last": 1.0717,
-   "chg": -0.13,
+   "last": 1.0692,
+   "chg": -0.36,
    "unit": "%",
    "asof": "2026-12-18",
-   "quote_time": "2026-12-18T11:37:41Z",
+   "quote_time": "2026-12-18T14:18:45Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -1010,16 +1010,44 @@
    "key": "usdjpy",
    "name": "USD/JPY",
    "sym": "JPY=X",
-   "last": 161.425,
-   "chg": -0.02,
+   "last": 161.667,
+   "chg": 0.13,
    "unit": "%",
    "asof": "2026-12-18",
-   "quote_time": "2026-12-18T11:37:58Z",
+   "quote_time": "2026-12-18T14:18:49Z",
    "intraday": true,
    "source": "Yahoo"
   }
  ],
  "headlines": [
+  {
+   "t": "2026-12-18T13:21:41Z",
+   "headline": "Nvidia is making AI cloud providers police their customers’ customer, documents show",
+   "source": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/18/nvidia-ai-cloud-compliance.html",
+   "summary": "Nvidia is now asking cloud providers to report known or suspected violations of export controls, according to documents seen by CNBC."
+  },
+  {
+   "t": "2026-12-18T12:10:24Z",
+   "headline": "Micron offers year-end reassurance on AI buildout. But skepticism remains",
+   "source": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/18/micron-closes-2026-on-reassuring-note-for-ai-buildout-skeptics-remain.html",
+   "summary": "Micron predicted that year-over-year revenue will almost triple in the current quarter and suggested that there's no slowdown in sight."
+  },
+  {
+   "t": "2026-12-18T12:00:01Z",
+   "headline": "Airlines bet on the rich like never before to fuel profits for years to come",
+   "source": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/18/airlines-premium-seats-coach-cabins.html",
+   "summary": "Airlines including United and Delta say premium travel is the key to steady profits in the future."
+  },
+  {
+   "t": "2026-12-18T10:46:17Z",
+   "headline": "Eight nations discuss shipping security in Berlin - Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPd0tkWDgwcWFjV29qMDIyclZCM0RhQWt4MEZuV2lRZGxrOUp5YmlwYndPVWswaV9lUGl3Njc2U3NCTUZENTVvdXdad1FkQzYtZ1BITWhuLUZHd01FOWx6VFZTQ1BxYjkxSVlQazA4VERORExLNE01T0t6M0NhSnVCcUtVQ0I4a1BVYW5KS2tZSFNRWElreGhKRnoyeU1tV21RTjlhWDRR?oc=5",
+   "summary": "Eight nations discuss shipping security in Berlin  Reuters"
+  },
   {
    "t": "2026-12-18T10:10:01Z",
    "headline": "Oil prices pull back after gains on Middle East tanker attacks - Reuters",
@@ -1042,6 +1070,13 @@
    "summary": "EXCLUSIVE: Chinese, Indian refiners seek to loosen terms in Gulf oil contracts  Reuters"
   },
   {
+   "t": "2026-12-18T08:02:10Z",
+   "headline": "Saudi economy reckons with impact of war as Houthis attack landmark towers - Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQYkpCbUJIUWYzaXJ0UGg3SzdfRG1uTWxXbFZEZjFMaGxLeW8zZUpZSl95VHpmMV9PbzdmNFpvSUlaOHlVS3RfTXktQURzMVVnQmw5R0xqTzZfM2N3dmp0b1ZlNTk0ZVQzYk9qejZodDM2dE10dWxHLTA2bHFKVjBkRmtsbUNOUFI5MWRzT3UtX1M3QnB5dkE5MDRZX1RTaHgwUGZLXzFCT2NQYWx0akVySjJWOGpfQUhWTWtDZlN1bw?oc=5",
+   "summary": "Saudi economy reckons with impact of war as Houthis attack landmark towers  Reuters"
+  },
+  {
    "t": "2026-12-17T21:38:33Z",
    "headline": "US in early talks to send oil to China for refining, energy secretary says - Reuters",
    "source": "Reuters",
@@ -1054,6 +1089,13 @@
    "source": "CNBC",
    "url": "https://www.cnbc.com/2026/12/17/micron-mu-q1-earnings-report-2027.html",
    "summary": "Micron is in the midst of a growth surge due to AI demand and price hikes for memory."
+  },
+  {
+   "t": "2026-12-17T20:01:35Z",
+   "headline": "Oil prices settle up 4% as Middle East tanker attacks fan supply concerns - Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNY3o5cV9hVjR0TVo2UVV0R0dmejV2aTREVzhIU1VyRmthVHFka0dDT2Zza0R6NGNsd3drWG40ZjgybnJFZnZyWDMzZ0l6bTRhYU0teEY4a1RCbkY1OUs2SWlzTEJIMkUzcmYyaVExd2Rkc2lRS09TcS1EMEs4MVY0VzFNMW03OXlmcEUwSTZQaGI4VHpNXzNTZ2tTdk9ocUdldVpOdlJzVVlBTklPX2N4TDd4VXJZV3Zk?oc=5",
+   "summary": "Oil prices settle up 4% as Middle East tanker attacks fan supply concerns  Reuters"
   },
   {
    "t": "2026-12-17T19:29:24Z",
@@ -1098,11 +1140,11 @@
    "summary": "At least five tankers have come under attack in the Persian Gulf and Strait of Hormuz over the past day, according to maritime security agencies."
   },
   {
-   "t": "2026-12-17T14:56:37Z",
-   "headline": "Saudi economy reckons with impact of war as Houthis attack landmark towers - Reuters",
+   "t": "2026-12-17T14:47:04Z",
+   "headline": "US import prices unexpectedly rise in November - Reuters",
    "source": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQYkpCbUJIUWYzaXJ0UGg3SzdfRG1uTWxXbFZEZjFMaGxLeW8zZUpZSl95VHpmMV9PbzdmNFpvSUlaOHlVS3RfTXktQURzMVVnQmw5R0xqTzZfM2N3dmp0b1ZlNTk0ZVQzYk9qejZodDM2dE10dWxHLTA2bHFKVjBkRmtsbUNOUFI5MWRzT3UtX1M3QnB5dkE5MDRZX1RTaHgwUGZLXzFCT2NQYWx0akVySjJWOGpfQUhWTWtDZlN1bw?oc=5",
-   "summary": "Saudi economy reckons with impact of war as Houthis attack landmark towers  Reuters"
+   "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxORjRyVXJUdURyVmtMTUhldWtucy1EN2hRQ1FZS1RvUGVhNXBNU1pGQ1ZfM250eElkcmMxRjBBNGtwUVBBZlJoRGVlUGxpM0VRUHRXZEhMRkdoZUxaWWlmaFhQcV8tV0pVOWtWSDJYeWc2ZzBtTlFzV0xEYU1IMTJiV2dkelBLV244ZllucGZCWHRnR1hF?oc=5",
+   "summary": "US import prices unexpectedly rise in November  Reuters"
   },
   {
    "t": "2026-12-17T14:39:28Z",
@@ -1117,51 +1159,9 @@
    "source": "Reuters",
    "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPd3czNlBTSEhEMFRTZGYyLVVnTm1rMGhPcmxhTjhOWl9YVzVGb1FES0N6cGhwSmNEUGRDVjhsRmlKX3ROS0FqYS1GRVItUVlnbENsSm0xdl9SWEtRRUVzX3BWNVBJSHkzYWluSWZUcW9ScDNFTFpGX2d5bk9kNFJkUWhWdENDdmZ5WDBPeGpmRDVhWURHNmQ4ZjBDSG9pZjVWSklVQmVrV2ZuR3pLSzRqakFwYWRTOUkyNDVoZ2o1WWxCVUlOWWE4eWRNOHp3Zw?oc=5",
    "summary": "West Bank paramedics risk their lives trying to save others as settler violence rises  Reuters"
-  },
-  {
-   "t": "2026-12-17T13:16:08Z",
-   "headline": "EU sanctions Russian businessman who helped fund Trump Jr's Bahamas wedding - Reuters",
-   "source": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOWloxM2VlUm9YWkg0NlJtemVVampsZ3ZibVFKU0psU0NfZ2NPQk1NZnZ2cWN5WGdScmRadGg2YjVSSGZJcHpTN0VvUmxBNWFvOWhRSGdleTdRdmdaQVZubC1hWDN2RFlWV010eXZ5NmFub0JXWUNQWm1sbUY0V2xjdTBWQndIZ3Y4ck1PZTJnMlZVNzRwOU9hY1Vpd3VpVG4zVHltUHFnbUN2dXRSQ3BQWmE5dHIwaXFNbGpORmdPX3Y?oc=5",
-   "summary": "EU sanctions Russian businessman who helped fund Trump Jr's Bahamas wedding  Reuters"
-  },
-  {
-   "t": "2026-12-17T12:48:44Z",
-   "headline": "Sterling falls as Bank of England unexpectedly holds rates steady - Reuters",
-   "source": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNX3RJcF84ZE5kX2Qxb0hXNmFSRzdDMUhtOFVySkdQeVNhQXRLTDFLX1JYVWE4SDdMN1dIZ0VPMDVZUGZoTmNmSE1qNVJNWDFfMnlBZ2VnMHhsemxKNnAyako2WDl5ZHQ1U1QtS193X3BublBVV2U4TjAzeFRMc2VHNW1Sc0Y2Y0Z1S3luTXNFVWZQd25sNXBJc0pIUG5JMEVCTENOVEdBeXdudldD?oc=5",
-   "summary": "Sterling falls as Bank of England unexpectedly holds rates steady  Reuters"
-  },
-  {
-   "t": "2026-12-17T12:08:37Z",
-   "headline": "South African rand steady near yearly low as markets assess producer inflation - Reuters",
-   "source": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOeHJ6U181a2xvbDkycklKQ0ZTaWlsZk1ZMEZ5ZzItZF9QTjlHeWZPWGpMTHVidnp3Y3ZaU2ZtYm5ibkpOeUVidTd0UjZSbzEtTWo1a3BZM0trV25lY3lFZWxGLW9hVllvamFlaW16MTRwRWh4Xy1UdEQ0WXJfN0VBcHE0eGhnMGFiX3NxUUtTb0ZaMlFzSmVJcmdxNk1KLWhoN285VGI4WQ?oc=5",
-   "summary": "South African rand steady near yearly low as markets assess producer inflation  Reuters"
-  },
-  {
-   "t": "2026-12-17T12:08:33Z",
-   "headline": "Bank of England set to raise rates even as slowdown signs gather - Reuters",
-   "source": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNMkRiTDNZWG5zX3BGVm9TTmh0MVRDVmdTZjR0LTQ5YVVVRjdaWF8wOE5EZjlBYnlBUW1EZURVenpZal9RTmk2YzlTMVpOWGZrRi12Sk5IOXZPOXhIYlBwdVVZX29lTTV6YmRKSkx4Vnc2WGVudlJEZndwd3MwNDY5UG9aRkVEeG5oZThndjVwOW9aQlNRcGdNeHhtUWdOei1ObUE?oc=5",
-   "summary": "Bank of England set to raise rates even as slowdown signs gather  Reuters"
-  },
-  {
-   "t": "2026-12-17T12:05:49Z",
-   "headline": "COMMENTARY: Has the oil industry cracked the Hormuz chokepoint? - Reuters",
-   "source": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOWnE1S2RpY2ljVjdpRXVldEtLRDVDYmhjNmRSY0ZUQW1adk44WXZHcnV0Wi1uOG9MSVFpQ1RtaTItLWIyV0NOZ3pRYVRtZnV5aS1ZRkNPVXBLcGxxU0YzeEc4YWl3OHgtN0VzRnQxM1lNeWgzMVV4UGlNYzVWUEtnUmFXdFBKZkQ5WVpCNkJpbU5GYjFMMjVPUHpuamhXeEpCb3lXaHNCUHNhSjVsQ1hMaQ?oc=5",
-   "summary": "COMMENTARY: Has the oil industry cracked the Hormuz chokepoint?  Reuters"
-  },
-  {
-   "t": "2026-12-17T12:00:01Z",
-   "headline": "Airport terminals are more beautiful than ever, but delays and congestion continue to plague air travel",
-   "source": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/17/airport-terminals-upgrades-delays.html",
-   "summary": "Airports are getting multibillion-dollar makeovers coast to coast, but delays, crowding and congestion continue to hamper air travel."
   }
  ],
- "headlines_dropped": 29,
+ "headlines_dropped": 26,
  "errors": {},
  "degraded": []
 }
