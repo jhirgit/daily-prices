@@ -1,10 +1,10 @@
 {
- "generated_at": "2026-12-22T11:37:28Z",
+ "generated_at": "2026-12-22T14:17:41Z",
  "session": "2026-12-21",
  "market_state": "pre",
  "source": "Yahoo Finance via yfinance; index members from SPY/DIA (State Street) and QQQ (Invesco) daily files; 2-year yield from the US Treasury daily par yield curve; headlines from Finnhub market news",
  "note": "Index levels and member prices are Yahoo Finance quotes, delayed up to about 15 minutes (index feeds vary). chg_pct is the last price against the previous session's official close. session is the US session the figures belong to: before the 09:30 ET open, on weekends and on holidays it is the last completed session. Movers rank each index's members (from the tracking fund's daily file, dated in members_asof) by today's percent change; a member with no quote is counted in members but not in priced; under 90 percent priced, no top or bottom list is published; a move over 35 percent that a second quote does not confirm within 2 points is dropped. Yields change in percentage points (pp), everything else in percent; the 2-year is the Treasury's end-of-day par yield, dated in its asof. Futures, FX and bitcoin are the last trade (quote_time) against Yahoo's previous close or settle. basis says which day a figure describes: 'today' or 'previous session' (pre-market, weekends, holidays). movers asof is the session close, or while open the index's own last-quote time from the same pass. Headlines keep wire and financial-press sources and headlines naming a macro or market subject; headlines_dropped counts the rest. next_refresh is the next scheduled pass (nominal slot; it usually lands 5 to 20 minutes later).",
- "next_refresh": "2026-12-22T14:03:00Z",
+ "next_refresh": "2026-12-22T14:33:00Z",
  "indices": [
   {
    "key": "spx",
@@ -573,7 +573,7 @@
    "chg_pct": -2.24,
    "day_low": 16.85,
    "day_high": 17.94,
-   "quote_time": "2026-12-22T11:23:01Z",
+   "quote_time": "2026-12-22T14:03:01Z",
    "spark": [
     17.2,
     17.48,
@@ -902,11 +902,11 @@
    "key": "us10y",
    "name": "10-year Treasury yield",
    "sym": "^TNX",
-   "last": 5.01,
-   "chg": 0.031,
+   "last": 5.026,
+   "chg": 0.016,
    "unit": "pp",
-   "asof": "2026-12-21",
-   "quote_time": "2026-12-21T19:59:52Z",
+   "asof": "2026-12-22",
+   "quote_time": "2026-12-22T14:03:14Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -914,11 +914,11 @@
    "key": "us30y",
    "name": "30-year Treasury yield",
    "sym": "^TYX",
-   "last": 5.399,
-   "chg": 0.027,
+   "last": 5.413,
+   "chg": 0.014,
    "unit": "pp",
-   "asof": "2026-12-21",
-   "quote_time": "2026-12-21T19:59:52Z",
+   "asof": "2026-12-22",
+   "quote_time": "2026-12-22T14:03:14Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -926,11 +926,11 @@
    "key": "dxy",
    "name": "Dollar index",
    "sym": "DX-Y.NYB",
-   "last": 106.171,
-   "chg": 0.01,
+   "last": 106.132,
+   "chg": -0.02,
    "unit": "%",
    "asof": "2026-12-22",
-   "quote_time": "2026-12-22T11:28:02Z",
+   "quote_time": "2026-12-22T14:08:14Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -938,11 +938,11 @@
    "key": "wti",
    "name": "WTI crude",
    "sym": "CL=F",
-   "last": 82.64,
-   "chg": 1.19,
+   "last": 84.53,
+   "chg": 3.5,
    "unit": "%",
    "asof": "2026-12-22",
-   "quote_time": "2026-12-22T11:27:55Z",
+   "quote_time": "2026-12-22T14:08:14Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -950,11 +950,11 @@
    "key": "brent",
    "name": "Brent crude",
    "sym": "BZ=F",
-   "last": 89.62,
-   "chg": 1.16,
+   "last": 91.42,
+   "chg": 3.19,
    "unit": "%",
    "asof": "2026-12-22",
-   "quote_time": "2026-12-22T11:27:34Z",
+   "quote_time": "2026-12-22T14:08:07Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -962,11 +962,11 @@
    "key": "gold",
    "name": "Gold",
    "sym": "GC=F",
-   "last": 3608.1,
-   "chg": -0.76,
+   "last": 3603.3,
+   "chg": -0.9,
    "unit": "%",
    "asof": "2026-12-22",
-   "quote_time": "2026-12-22T11:27:55Z",
+   "quote_time": "2026-12-22T14:08:11Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -974,11 +974,11 @@
    "key": "copper",
    "name": "Copper",
    "sym": "HG=F",
-   "last": 5.443,
-   "chg": -0.72,
+   "last": 5.431,
+   "chg": -0.94,
    "unit": "%",
    "asof": "2026-12-22",
-   "quote_time": "2026-12-22T11:27:50Z",
+   "quote_time": "2026-12-22T14:08:13Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -986,11 +986,11 @@
    "key": "btc",
    "name": "Bitcoin",
    "sym": "BTC-USD",
-   "last": 45481.0,
-   "chg": 1.11,
+   "last": 45312.0,
+   "chg": 0.73,
    "unit": "%",
    "asof": "2026-12-22",
-   "quote_time": "2026-12-22T11:37:57Z",
+   "quote_time": "2026-12-22T14:18:10Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -1002,7 +1002,7 @@
    "chg": -0.08,
    "unit": "%",
    "asof": "2026-12-22",
-   "quote_time": "2026-12-22T11:37:09Z",
+   "quote_time": "2026-12-22T14:18:07Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -1010,16 +1010,51 @@
    "key": "usdjpy",
    "name": "USD/JPY",
    "sym": "JPY=X",
-   "last": 161.622,
-   "chg": -0.02,
+   "last": 161.653,
+   "chg": -0.0,
    "unit": "%",
    "asof": "2026-12-22",
-   "quote_time": "2026-12-22T11:38:01Z",
+   "quote_time": "2026-12-22T14:18:15Z",
    "intraday": true,
    "source": "Yahoo"
   }
  ],
  "headlines": [
+  {
+   "t": "2026-12-22T13:12:44Z",
+   "headline": "What 20 years of CNBC polling reveal about how Americans see the economy and themselves",
+   "source": "CNBC",
+   "url": "https://www.cnbc.com/what-20-years-of-cnbc-polling-reveal/",
+   "summary": "Two decades, 78 surveys and more than 64,000 interviews. Here’s the story they tell about the country."
+  },
+  {
+   "t": "2026-12-22T12:41:13Z",
+   "headline": "Four investing themes emerging on Wall Street for 2027",
+   "source": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/22/wall-street-investing-themes-2027.html",
+   "summary": "Mike Santoli breaks down 'Own the AI adopters' and the other major investing themes that appear to be the consensus views on Wall Street."
+  },
+  {
+   "t": "2026-12-22T12:23:18Z",
+   "headline": "Oil prices rise as Middle East shipping risks dent supply optimism - Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQWmZZeFBxZ1VIQVVBSk1CLTk4eTVNWnBrRi1oX2JFLU5vYUVpbS12QmxFVHBSTklEcm9haFVjQ0tSa1JhaDNGMEFBUC1rdHdId0otTDJfVzJ1ZlNuNzRucEdCa1B0RHNkWXEzUjBSU0MyOEIyT0pPS2o5Z0ZiQ3F1QmVDSUhpQ0RyenlKV0MzcjIxUmVFYk9nX1BaOVNyREZhemFWNHhYaGF6ZGM?oc=5",
+   "summary": "Oil prices rise as Middle East shipping risks dent supply optimism  Reuters"
+  },
+  {
+   "t": "2026-12-22T11:38:45Z",
+   "headline": "Oil tanker hit in Iraqi port, officials say no major damage or reported injuries - Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNOXRLdG1vaUM0NEpjT29ZZ1dyV0RXZFJLdkdrU3h6ODNpTFJOZzVlc3d2cDd5c2NaLWY3Y05TOTNhWVJGT3Z5dHFGdlRyWlNhTUtsdmctYlhNcVNqMnJMLWFfaV93alp2VDFZdHJSVWF3YVREWjJwb3BZVkU1cHl4T0haZUJpQ0I0blAzU2dPdEFLcTloX2dlbmhwY2JDLXJIRWZDaW5aN3Yzc3pCaFRYVjg5TU5nSFBtV19CX2doc1VGTFhWaEJPVkVFZ2xmQQ?oc=5",
+   "summary": "Oil tanker hit in Iraqi port, officials say no major damage or reported injuries  Reuters"
+  },
+  {
+   "t": "2026-12-22T11:10:14Z",
+   "headline": "AI giants seek to shape US rules ahead of Democratic takeover of Congress - Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOUzhVZzJVSTZ5ZXZYelRkOFZ5bUJ1ZHhpdGkwM2txRXhKU0s0MmZyREFLMHpOTTc4X2hiQjJJZmhYdnd5RlB1Z3Z2dGhRTUgyZWRGdmhJbWU3RjBWR2lhNks5UzExYldvRV9hTlE4WGs3Zy1aN0NQTUhlbENobmc1RVU5V25HQkhxTE5aaG5lc091WDhja0EwYy1zakVvZ0RnQzUycUE3elVRS0w5aU9iUlh3UjNVcE1Q?oc=5",
+   "summary": "AI giants seek to shape US rules ahead of Democratic takeover of Congress  Reuters"
+  },
   {
    "t": "2026-12-22T10:18:56Z",
    "headline": "European shares rise and Wall Street looks weaker on US chip curbs - Reuters",
@@ -1035,18 +1070,18 @@
    "summary": "Rupee logs worst drop in nearly three weeks troubled by outflows, dollar  Reuters"
   },
   {
+   "t": "2026-12-22T09:57:19Z",
+   "headline": "EXCLUSIVE: Intel wins major China AI chip commitments as Nvidia falters - Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNOVJ5V09vNHYtNnhyMEFZU0NKUndLcFVJZ2hMUThlVTBoR2NUZV9EeFp2a2JYVjM2eDNQWmcyeGN3SU9wZHF4RjN3aFNpS2tWOUhvc1UyYjEtRTJ2V3J2eXh3bXEzdVpSLWx5QkZYSkxqNWxRNHJiZzc1MEptWVlHVFBPR1kzU0FOeFdramNuYVpRVU5QU291VGJERkVkSGdMSzVlZ3ByazE?oc=5",
+   "summary": "EXCLUSIVE: Intel wins major China AI chip commitments as Nvidia falters  Reuters"
+  },
+  {
    "t": "2026-12-22T09:54:40Z",
    "headline": "Euro finds small relief ahead of this week's US inflation print - Reuters",
    "source": "Reuters",
    "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQbXdoV0F4MER1Y2RROHMxRjRlY2R2VGhDTVlDMFQzMEdXclVDWDdiUEU0a2lHVTlDdFI4LUN6OUZjWTZUcFRjWnhQY3p5VGQ1dmwtVVk2LUJPa0RReW51UXdiQVlYdE5zYXRNY3d5T2lkbTVPWjFzUDBHaUpoVm40aE43aG1NR1NfaWFwWHQ3emw3Wm1JcmpqSEFsOGR2a0lp?oc=5",
    "summary": "Euro finds small relief ahead of this week's US inflation print  Reuters"
-  },
-  {
-   "t": "2026-12-22T09:54:33Z",
-   "headline": "Oil prices rise as shipping risks offsets rising supply in Middle East - Reuters",
-   "source": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQWmZZeFBxZ1VIQVVBSk1CLTk4eTVNWnBrRi1oX2JFLU5vYUVpbS12QmxFVHBSTklEcm9haFVjQ0tSa1JhaDNGMEFBUC1rdHdId0otTDJfVzJ1ZlNuNzRucEdCa1B0RHNkWXEzUjBSU0MyOEIyT0pPS2o5Z0ZiQ3F1QmVDSUhpQ0RyenlKV0MzcjIxUmVFYk9nX1BaOVNyREZhemFWNHhYaGF6ZGM?oc=5",
-   "summary": "Oil prices rise as shipping risks offsets rising supply in Middle East  Reuters"
   },
   {
    "t": "2026-12-22T09:13:51Z",
@@ -1068,13 +1103,6 @@
    "source": "Reuters",
    "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOUDBuZ3V1VFhpbERCSHFaSy1wZjU1b2V0QnFEVzVlUEJlSEtqS2p0Njk2S2JYTVNWMlNZRWFIT2R3U0RKd0JjVmwwMERfakhxdmFaMEFuUEJMMnpuNGZSLV9aWnRxc3dwWmJ6cGRySG0zTE1IcXRlYldIT2JBXzZsMEhYUFFueDNIVmRfM3ZaU05va1NSQm93QnBvVFd5UDYtVGluSWhiSHFfUXdU?oc=5",
    "summary": "Inflation, AI and debt will test central bankers' mettle in 2027  Reuters"
-  },
-  {
-   "t": "2026-12-22T07:09:59Z",
-   "headline": "EXCLUSIVE: Intel wins major China AI chip commitments as Nvidia falters - Reuters",
-   "source": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNOVJ5V09vNHYtNnhyMEFZU0NKUndLcFVJZ2hMUThlVTBoR2NUZV9EeFp2a2JYVjM2eDNQWmcyeGN3SU9wZHF4RjN3aFNpS2tWOUhvc1UyYjEtRTJ2V3J2eXh3bXEzdVpSLWx5QkZYSkxqNWxRNHJiZzc1MEptWVlHVFBPR1kzU0FOeFdramNuYVpRVU5QU291VGJERkVkSGdMSzVlZ3ByazE?oc=5",
-   "summary": "EXCLUSIVE: Intel wins major China AI chip commitments as Nvidia falters  Reuters"
   },
   {
    "t": "2026-12-22T05:34:49Z",
@@ -1131,37 +1159,9 @@
    "source": "Reuters",
    "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQM1MxVkZ4al9qOG81cTY3OWdGNU95SHB2TzZiaDVRN3BLbDdETXlUeUotSGFodlMwbjdud2VldHdZS29NTWgzUzFLdEt3ZHRsb3o5Tk85eE5UZHBUOWp3T0N4WlI2WmhQbnlraTE0bjUzaF90NHVNQ1pILXRFYnhwVFhjTV9xU3ZzUFF6N0RaZjFQSlhDb2k4d1B1V2Q4dndpWVpr?oc=5",
    "summary": "Crypto exchange Binance reports $3 billion profit in 2025  Reuters"
-  },
-  {
-   "t": "2026-12-21T23:16:37Z",
-   "headline": "Wall Street and oil gain as investors eye AI, inflation risks - Reuters",
-   "source": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOaEs4ajAyYThWM3d2VUlLWng0NlA2WGFYT1cwRzVGcUdhci1Xd2plbWNLYmE5X3NWRFdxTGE5aGw5Q1BudTFKLUY3UFZwaktuZkZCSU40cGwwSE5Rb3FBYzJMTF9KektwRTE2cFZ5NVNmMUl5ZTVwSmtFZUVTMzJVdTlwSQ?oc=5",
-   "summary": "Wall Street and oil gain as investors eye AI, inflation risks  Reuters"
-  },
-  {
-   "t": "2026-12-21T21:54:06Z",
-   "headline": "US Senator Warren urges DOJ scrutiny of Nvidia's $13 billion Hugging Face acquisition - Reuters",
-   "source": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQUGRBVUdVUWdDcm9yTEt1R0xNMVc3Y1B4TjJLcmlGLUpwSHEtWmxNOExqd1hZZGU4X3NGZ1ZZQlhiNzd2R2JRUzNDZTloZjZfRjRleXFJS2JzNnJWb2Q3ci05T1EwQk1SYVd4c0hCLXhMNmxsLWlyWWpvTm11UjY4dVRDUWhDY25pdTF5bmhfeUl6dXJKTHRQRHI1OXctOWpLWXpheUZadHZBVnR6a3I1aVhRal9hdmVjbHFwQ3J1VllDRWxMQWRYTko5cFNyUQ?oc=5",
-   "summary": "US Senator Warren urges DOJ scrutiny of Nvidia's $13 billion Hugging Face acquisition  Reuters"
-  },
-  {
-   "t": "2026-12-21T21:45:36Z",
-   "headline": "US House of Representatives approves chips export-control legislation - Reuters",
-   "source": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOT0NzREpFaEZwZHB1c0RDZ0s2aDRyS1RGVUpld3Z4UmRYZDVSM2RyT0o5WWlmV050NHF6SE9LRTBHM1RtRXVUWXRnUGtwbmFBdHRhT0tWekROMDJoOEtHSXVfYkxlSVJ2X2VtOFhpWms5YW10ZUFVSDZJcDBZOHJwLThHNGZhZDFKTGtMLXpFckpIRnRodkROcnJIZDlweXAzNnR6ZnJPajlIUUxR?oc=5",
-   "summary": "US House of Representatives approves chips export-control legislation  Reuters"
-  },
-  {
-   "t": "2026-12-21T21:13:10Z",
-   "headline": "Congress passes bill to ban prediction market event contracts on terrorism, death, war & military operations",
-   "source": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/21/congress-passes-first-prediction-market-bill.html",
-   "summary": "The bill passed the House by voice vote on Monday after requests from the American Gaming Association to vote against it."
   }
  ],
- "headlines_dropped": 61,
+ "headlines_dropped": 54,
  "errors": {},
  "degraded": []
 }
