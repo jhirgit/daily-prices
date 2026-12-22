@@ -1,21 +1,21 @@
 {
- "generated_at": "2026-12-22T20:17:29Z",
+ "generated_at": "2026-12-22T20:47:31Z",
  "session": "2026-12-22",
  "market_state": "open",
  "source": "Yahoo Finance via yfinance; index members from SPY/DIA (State Street) and QQQ (Invesco) daily files; 2-year yield from the US Treasury daily par yield curve; headlines from Finnhub market news",
  "note": "Index levels and member prices are Yahoo Finance quotes, delayed up to about 15 minutes (index feeds vary). chg_pct is the last price against the previous session's official close. session is the US session the figures belong to: before the 09:30 ET open, on weekends and on holidays it is the last completed session. Movers rank each index's members (from the tracking fund's daily file, dated in members_asof) by today's percent change; a member with no quote is counted in members but not in priced; under 90 percent priced, no top or bottom list is published; a move over 35 percent that a second quote does not confirm within 2 points is dropped. Yields change in percentage points (pp), everything else in percent; the 2-year is the Treasury's end-of-day par yield, dated in its asof. Futures, FX and bitcoin are the last trade (quote_time) against Yahoo's previous close or settle. basis says which day a figure describes: 'today' or 'previous session' (pre-market, weekends, holidays). movers asof is the session close, or while open the index's own last-quote time from the same pass. Headlines keep wire and financial-press sources and headlines naming a macro or market subject; headlines_dropped counts the rest. next_refresh is the next scheduled pass (nominal slot; it usually lands 5 to 20 minutes later).",
- "next_refresh": "2026-12-22T20:33:00Z",
+ "next_refresh": "2026-12-22T22:00:00Z",
  "indices": [
   {
    "key": "spx",
    "name": "S&P 500",
    "sym": "^GSPC",
-   "last": 7301.51,
+   "last": 7309.91,
    "prev_close": 7349.16,
-   "chg_pct": -0.65,
+   "chg_pct": -0.53,
    "day_low": 7277.36,
    "day_high": 7319.7,
-   "quote_time": "2026-12-22T20:17:55Z",
+   "quote_time": "2026-12-22T20:48:18Z",
    "spark": [
     7304.86,
     7307.15,
@@ -86,7 +86,13 @@
     7305.01,
     7302.38,
     7300.54,
-    7300.96
+    7301.54,
+    7304.22,
+    7308.14,
+    7310.54,
+    7310.98,
+    7312.12,
+    7310.56
    ],
    "stale": false,
    "basis": "today"
@@ -95,12 +101,12 @@
    "key": "ndx",
    "name": "Nasdaq 100",
    "sym": "^NDX",
-   "last": 27414.29,
+   "last": 27479.25,
    "prev_close": 27897.92,
-   "chg_pct": -1.73,
+   "chg_pct": -1.5,
    "day_low": 27290.38,
    "day_high": 27551.22,
-   "quote_time": "2026-12-22T20:17:57Z",
+   "quote_time": "2026-12-22T20:48:16Z",
    "spark": [
     27476.44,
     27473.51,
@@ -171,7 +177,13 @@
     27450.9,
     27438.63,
     27412.59,
-    27411.07
+    27413.19,
+    27435.75,
+    27458.16,
+    27471.3,
+    27474.3,
+    27490.23,
+    27476.46
    ],
    "stale": false,
    "basis": "today"
@@ -180,12 +192,12 @@
    "key": "dow",
    "name": "Dow Jones Industrials",
    "sym": "^DJI",
-   "last": 49729.12,
+   "last": 49762.46,
    "prev_close": 49799.83,
-   "chg_pct": -0.14,
+   "chg_pct": -0.08,
    "day_low": 49585.4,
    "day_high": 49907.04,
-   "quote_time": "2026-12-22T20:17:56Z",
+   "quote_time": "2026-12-22T20:48:18Z",
    "spark": [
     49789.38,
     49836.34,
@@ -256,7 +268,13 @@
     49725.53,
     49709.39,
     49718.04,
-    49726.49
+    49735.72,
+    49733.41,
+    49759.28,
+    49763.13,
+    49774.62,
+    49774.9,
+    49769.56
    ],
    "stale": false,
    "basis": "today"
@@ -265,12 +283,12 @@
    "key": "rut",
    "name": "Russell 2000",
    "sym": "^RUT",
-   "last": 2675.83,
+   "last": 2675.25,
    "prev_close": 2695.66,
-   "chg_pct": -0.74,
+   "chg_pct": -0.76,
    "day_low": 2668.72,
    "day_high": 2692.13,
-   "quote_time": "2026-12-22T20:02:55Z",
+   "quote_time": "2026-12-22T20:33:15Z",
    "spark": [
     2687.06,
     2686.39,
@@ -338,7 +356,13 @@
     2675.91,
     2676.18,
     2676.78,
-    2675.84
+    2675.62,
+    2675.01,
+    2674.34,
+    2673.75,
+    2673.88,
+    2675.42,
+    2675.23
    ],
    "stale": false,
    "basis": "today"
@@ -347,12 +371,12 @@
    "key": "comp",
    "name": "Nasdaq Composite",
    "sym": "^IXIC",
-   "last": 24665.47,
+   "last": 24711.34,
    "prev_close": 25017.28,
-   "chg_pct": -1.41,
+   "chg_pct": -1.22,
    "day_low": 24559.45,
    "day_high": 24793.6,
-   "quote_time": "2026-12-22T20:17:53Z",
+   "quote_time": "2026-12-22T20:48:17Z",
    "spark": [
     24716.33,
     24699.76,
@@ -423,7 +447,13 @@
     24691.37,
     24681.93,
     24664.6,
-    24663.57
+    24665.0,
+    24683.58,
+    24700.39,
+    24708.81,
+    24710.13,
+    24720.87,
+    24711.5
    ],
    "stale": false,
    "basis": "today"
@@ -432,12 +462,12 @@
    "key": "sox",
    "name": "PHLX Semiconductor",
    "sym": "^SOX",
-   "last": 9600.9,
+   "last": 9625.04,
    "prev_close": 10125.62,
-   "chg_pct": -5.18,
+   "chg_pct": -4.94,
    "day_low": 9494.75,
    "day_high": 9663.57,
-   "quote_time": "2026-12-22T20:17:55Z",
+   "quote_time": "2026-12-22T20:48:19Z",
    "spark": [
     9563.45,
     9615.0,
@@ -508,7 +538,13 @@
     9644.64,
     9628.71,
     9606.89,
-    9598.03
+    9598.52,
+    9606.84,
+    9620.92,
+    9631.47,
+    9622.57,
+    9630.7,
+    9621.76
    ],
    "stale": false,
    "basis": "today"
@@ -517,12 +553,12 @@
    "key": "vix",
    "name": "VIX",
    "sym": "^VIX",
-   "last": 17.59,
+   "last": 17.43,
    "prev_close": 17.0,
-   "chg_pct": 3.47,
+   "chg_pct": 2.53,
    "day_low": 17.08,
    "day_high": 18.22,
-   "quote_time": "2026-12-22T20:02:46Z",
+   "quote_time": "2026-12-22T20:33:16Z",
    "spark": [
     17.71,
     17.56,
@@ -590,7 +626,13 @@
     17.6,
     17.59,
     17.59,
-    17.57
+    17.57,
+    17.64,
+    17.64,
+    17.62,
+    17.56,
+    17.44,
+    17.41
    ],
    "stale": false,
    "basis": "today"
@@ -601,71 +643,71 @@
    "name": "S&P 500",
    "members": 503,
    "priced": 503,
-   "asof": "2026-12-22T20:17:55Z",
-   "adv": 292,
-   "dec": 211,
+   "asof": "2026-12-22T20:48:18Z",
+   "adv": 298,
+   "dec": 202,
    "top": [
     {
      "t": "EXE",
      "name": "Expand Energy",
-     "chg_pct": 4.87,
-     "last": 85.82
+     "chg_pct": 5.14,
+     "last": 86.04
     },
     {
      "t": "EQT",
      "name": "Eqt",
-     "chg_pct": 4.63,
-     "last": 48.49
-    },
-    {
-     "t": "GDDY",
-     "name": "Godaddy",
-     "chg_pct": 3.77,
-     "last": 105.09
+     "chg_pct": 4.89,
+     "last": 48.62
     },
     {
      "t": "GILD",
      "name": "Gilead Sciences",
-     "chg_pct": 3.74,
-     "last": 161.48
+     "chg_pct": 3.91,
+     "last": 161.74
     },
     {
-     "t": "OXY",
-     "name": "Occidental Petroleum",
-     "chg_pct": 2.94,
-     "last": 52.48
+     "t": "GDDY",
+     "name": "Godaddy",
+     "chg_pct": 3.21,
+     "last": 104.53
+    },
+    {
+     "t": "HCA",
+     "name": "Hca Healthcare",
+     "chg_pct": 3.18,
+     "last": 508.08
     }
    ],
    "bottom": [
     {
-     "t": "COHR",
-     "name": "Coherent",
-     "chg_pct": -13.67,
-     "last": 245.64
-    },
-    {
      "t": "CDNS",
      "name": "Cadence Design Systems",
-     "chg_pct": -13.09,
-     "last": 280.2
+     "chg_pct": -13.56,
+     "last": 278.68
+    },
+    {
+     "t": "COHR",
+     "name": "Coherent",
+     "chg_pct": -13.56,
+     "last": 245.96
     },
     {
      "t": "SNPS",
      "name": "Synopsys",
-     "chg_pct": -10.59,
-     "last": 422.51
-    },
-    {
-     "t": "LITE",
-     "name": "Lumentum Holdings",
-     "chg_pct": -8.95,
-     "last": 627.11
+     "chg_pct": -10.88,
+     "last": 421.15
     },
     {
      "t": "TER",
      "name": "Teradyne",
-     "chg_pct": -8.84,
-     "last": 222.71
+     "chg_pct": -8.77,
+     "last": 222.88
+    },
+    {
+     "t": "LITE",
+     "name": "Lumentum Holdings",
+     "chg_pct": -8.67,
+     "last": 629.03
     }
    ],
    "basis": "today"
@@ -674,71 +716,71 @@
    "name": "Nasdaq 100",
    "members": 101,
    "priced": 101,
-   "asof": "2026-12-22T20:17:57Z",
-   "adv": 44,
-   "dec": 57,
+   "asof": "2026-12-22T20:48:16Z",
+   "adv": 46,
+   "dec": 55,
    "top": [
     {
      "t": "GILD",
      "name": "Gilead Sciences",
-     "chg_pct": 3.74,
-     "last": 161.48
+     "chg_pct": 3.91,
+     "last": 161.74
     },
     {
-     "t": "ADSK",
-     "name": "Autodesk",
-     "chg_pct": 2.19,
-     "last": 220.69
+     "t": "MSTR",
+     "name": "Strategy",
+     "chg_pct": 3.38,
+     "last": 59.94
     },
     {
      "t": "CMCSA",
      "name": "Comcast",
-     "chg_pct": 2.13,
-     "last": 26.79
+     "chg_pct": 2.6,
+     "last": 26.91
     },
     {
      "t": "MNST",
      "name": "Monster Beverage",
-     "chg_pct": 2.05,
-     "last": 44.47
+     "chg_pct": 2.15,
+     "last": 44.51
     },
     {
-     "t": "ORLY",
-     "name": "O'Reilly Automotive",
-     "chg_pct": 1.73,
-     "last": 88.14
+     "t": "ADSK",
+     "name": "Autodesk",
+     "chg_pct": 1.98,
+     "last": 220.24
     }
    ],
    "bottom": [
     {
      "t": "CDNS",
      "name": "Cadence Design Systems",
-     "chg_pct": -13.09,
-     "last": 280.2
+     "chg_pct": -13.56,
+     "last": 278.68
     },
     {
      "t": "SNPS",
      "name": "Synopsys",
-     "chg_pct": -10.59,
-     "last": 422.51
-    },
-    {
-     "t": "LITE",
-     "name": "Lumentum Holdings",
-     "chg_pct": -8.95,
-     "last": 627.11
+     "chg_pct": -10.88,
+     "last": 421.15
     },
     {
      "t": "TER",
      "name": "Teradyne",
-     "chg_pct": -8.84,
-     "last": 222.71
+     "chg_pct": -8.77,
+     "last": 222.88
+    },
+    {
+     "t": "LITE",
+     "name": "Lumentum Holdings",
+     "chg_pct": -8.67,
+     "last": 629.03
     },
     {
      "t": "MRVL",
      "name": "Marvell Technology",
-     "chg_pct": -8.68,
-     "last": 159.71
+     "chg_pct": -8.4,
+     "last": 160.21
     }
    ],
    "basis": "today"
@@ -747,71 +789,71 @@
    "name": "Dow Jones Industrials",
    "members": 30,
    "priced": 30,
-   "asof": "2026-12-22T20:17:56Z",
+   "asof": "2026-12-22T20:48:18Z",
    "adv": 16,
    "dec": 14,
    "top": [
     {
      "t": "CVX",
      "name": "Chevron",
-     "chg_pct": 2.01,
-     "last": 208.4
+     "chg_pct": 2.15,
+     "last": 208.67
     },
     {
      "t": "V",
      "name": "Visa Inc Class A Shares",
-     "chg_pct": 1.16,
-     "last": 437.73
+     "chg_pct": 1.29,
+     "last": 438.29
     },
     {
      "t": "DIS",
      "name": "Walt Disney",
-     "chg_pct": 1.07,
-     "last": 132.13
-    },
-    {
-     "t": "MCD",
-     "name": "Mcdonald's",
-     "chg_pct": 0.92,
-     "last": 284.13
+     "chg_pct": 1.1,
+     "last": 132.17
     },
     {
      "t": "TRV",
      "name": "Travelers",
-     "chg_pct": 0.87,
-     "last": 382.39
+     "chg_pct": 1.04,
+     "last": 383.01
+    },
+    {
+     "t": "AMZN",
+     "name": "Amazon.com",
+     "chg_pct": 1.01,
+     "last": 272.34
     }
    ],
    "bottom": [
     {
      "t": "NVDA",
      "name": "Nvidia",
-     "chg_pct": -4.65,
-     "last": 134.87
+     "chg_pct": -4.55,
+     "last": 135.01
     },
     {
      "t": "CAT",
      "name": "Caterpillar",
-     "chg_pct": -1.55,
-     "last": 572.42
-    },
-    {
-     "t": "CSCO",
-     "name": "Cisco Systems",
-     "chg_pct": -1.44,
-     "last": 129.61
+     "chg_pct": -1.41,
+     "last": 573.24
     },
     {
      "t": "GS",
      "name": "Goldman Sachs Group",
-     "chg_pct": -1.24,
-     "last": 810.49
+     "chg_pct": -1.12,
+     "last": 811.52
+    },
+    {
+     "t": "CSCO",
+     "name": "Cisco Systems",
+     "chg_pct": -1.04,
+     "last": 130.13
     },
     {
      "t": "UNH",
      "name": "Unitedhealth Group",
-     "chg_pct": -0.93,
-     "last": 345.49
+     "chg_pct": -1.04,
+     "last": 345.11
     }
    ],
    "basis": "today"
@@ -867,7 +909,7 @@
    "chg": -0.03,
    "unit": "%",
    "asof": "2026-12-22",
-   "quote_time": "2026-12-22T20:07:57Z",
+   "quote_time": "2026-12-22T20:38:09Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -875,11 +917,11 @@
    "key": "wti",
    "name": "WTI crude",
    "sym": "CL=F",
-   "last": 84.41,
-   "chg": 3.35,
+   "last": 84.54,
+   "chg": 3.51,
    "unit": "%",
    "asof": "2026-12-22",
-   "quote_time": "2026-12-22T20:07:57Z",
+   "quote_time": "2026-12-22T20:38:16Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -887,11 +929,11 @@
    "key": "brent",
    "name": "Brent crude",
    "sym": "BZ=F",
-   "last": 91.3,
-   "chg": 3.06,
+   "last": 91.44,
+   "chg": 3.22,
    "unit": "%",
    "asof": "2026-12-22",
-   "quote_time": "2026-12-22T20:05:51Z",
+   "quote_time": "2026-12-22T20:38:17Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -899,11 +941,11 @@
    "key": "gold",
    "name": "Gold",
    "sym": "GC=F",
-   "last": 3607.8,
-   "chg": -0.77,
+   "last": 3612.9,
+   "chg": -0.63,
    "unit": "%",
    "asof": "2026-12-22",
-   "quote_time": "2026-12-22T20:07:53Z",
+   "quote_time": "2026-12-22T20:38:17Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -911,11 +953,11 @@
    "key": "copper",
    "name": "Copper",
    "sym": "HG=F",
-   "last": 5.4705,
-   "chg": -0.22,
+   "last": 5.474,
+   "chg": -0.16,
    "unit": "%",
    "asof": "2026-12-22",
-   "quote_time": "2026-12-22T20:07:42Z",
+   "quote_time": "2026-12-22T20:38:15Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -923,11 +965,11 @@
    "key": "btc",
    "name": "Bitcoin",
    "sym": "BTC-USD",
-   "last": 45388.0,
-   "chg": 0.9,
+   "last": 46550.0,
+   "chg": 3.48,
    "unit": "%",
    "asof": "2026-12-22",
-   "quote_time": "2026-12-22T20:17:54Z",
+   "quote_time": "2026-12-22T20:48:19Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -935,11 +977,11 @@
    "key": "eurusd",
    "name": "EUR/USD",
    "sym": "EURUSD=X",
-   "last": 1.0705,
-   "chg": -0.04,
+   "last": 1.0703,
+   "chg": -0.06,
    "unit": "%",
    "asof": "2026-12-22",
-   "quote_time": "2026-12-22T20:17:10Z",
+   "quote_time": "2026-12-22T20:48:10Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -947,158 +989,18 @@
    "key": "usdjpy",
    "name": "USD/JPY",
    "sym": "JPY=X",
-   "last": 161.667,
-   "chg": 0.01,
+   "last": 161.702,
+   "chg": 0.03,
    "unit": "%",
    "asof": "2026-12-22",
-   "quote_time": "2026-12-22T20:17:57Z",
+   "quote_time": "2026-12-22T20:48:15Z",
    "intraday": true,
    "source": "Yahoo"
   }
  ],
- "headlines": [
-  {
-   "t": "2026-12-22T18:03:08Z",
-   "headline": "US consumer confidence falls in December as midterm elections euphoria fizzles - Reuters",
-   "source": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPd2FDNmw4X3o1dkozdkt3ZWczZDA0QzVUQ1FEX2dVLVVuaDVrZzdHSmZfQThkRFBFaGY3dXA3RUZwcFVzVnN0OFlxaWFJWlFPRjdKeXNSYU1zTENwTWtpRHdwN1FkbE1FMHloYVkxVFdCY3JJRmlSLWp3UF8yUjZ3aGdqZkV0V191c3IzbmpkaE9pUTNJQzV3NXpEczVsQzNOSG9ieUJTZ3RGXzR1QWw3c1FEODg?oc=5",
-   "summary": "US consumer confidence falls in December as midterm elections euphoria fizzles  Reuters"
-  },
-  {
-   "t": "2026-12-22T17:36:23Z",
-   "headline": "Op-ed: The part of the U.S. chip export controls bill most likely to trigger Chinese retaliation",
-   "source": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/22/chip-export-controls-china.html",
-   "summary": "Congress passed a bill to tighten chip export controls. Limits on chipmaking tools could spur China to retaliate beyond tech in 2027."
-  },
-  {
-   "t": "2026-12-22T16:14:54Z",
-   "headline": "Attack in Sanaa kills 17, Houthis and Saudi-backed Yemeni government trade blame - Reuters",
-   "source": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOdVFmelZ2Z25RMUd3U2wtTFhfZTB6TFI5YlAzQnh4MDZiRk1XNjNqclkzNlhhY1Exb0JLMXB0azJvSndLMFRZc0ZabkkzQVY1V21lTTRCZXNyZlFNaEFGSXBLMElfYkZnWlo2Y1dMVEFsdVpFdThGUXNpdDhleFR2ZklfWmpPbjh6S2M4RHJ4Q0VDV1gwX1lRdTJ6LW1FaUJuQzZQWkhNMzlGRk82RW9lMm9CLUl4aElQNHVrMW9JLTNIZVFt?oc=5",
-   "summary": "Attack in Sanaa kills 17, Houthis and Saudi-backed Yemeni government trade blame  Reuters"
-  },
-  {
-   "t": "2026-12-22T15:21:45Z",
-   "headline": "Comcast co-CEO Brian Roberts to sell Versant stake to investor Len Blavatnik",
-   "source": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/22/comcast-brian-roberts-versant-stake-len-blavatnik.html",
-   "summary": "Len Blavatnik's AI Media Investments will own a 33.3% share of voting power in the media company."
-  },
-  {
-   "t": "2026-12-22T14:47:55Z",
-   "headline": "Italy backtracks on initiative to empower women on bank accounts - Reuters",
-   "source": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQa3duY1lYSXM5OUN1MjRSanN4d3BtWlJGbGZ3WGNpc2FoNG5wM0NvS3JPd0lqckp6b0ljMC1pbFB3QlVoWFVhdGZBbWdXSEUxLWxNb1JJYXBxVWYxcl9RT1I4YlRKcHRxMEh2STQtRFdLSkhPckhvREh4T0RnSzNQel9UbUJLdXNiQTdhRmQ5UkJuS2Z6RWUyNHhDa1p3aW85NThsWXZORGoxa0JL?oc=5",
-   "summary": "Italy backtracks on initiative to empower women on bank accounts  Reuters"
-  },
-  {
-   "t": "2026-12-22T14:43:54Z",
-   "headline": "Oil prices jump 3% on escalating Middle East attacks - Reuters",
-   "source": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQWmZZeFBxZ1VIQVVBSk1CLTk4eTVNWnBrRi1oX2JFLU5vYUVpbS12QmxFVHBSTklEcm9haFVjQ0tSa1JhaDNGMEFBUC1rdHdId0otTDJfVzJ1ZlNuNzRucEdCa1B0RHNkWXEzUjBSU0MyOEIyT0pPS2o5Z0ZiQ3F1QmVDSUhpQ0RyenlKV0MzcjIxUmVFYk9nX1BaOVNyREZhemFWNHhYaGF6ZGM?oc=5",
-   "summary": "Oil prices jump 3% on escalating Middle East attacks  Reuters"
-  },
-  {
-   "t": "2026-12-22T14:03:33Z",
-   "headline": "AI giants seek to shape US rules ahead of Democratic takeover of Congress - Reuters",
-   "source": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOUzhVZzJVSTZ5ZXZYelRkOFZ5bUJ1ZHhpdGkwM2txRXhKU0s0MmZyREFLMHpOTTc4X2hiQjJJZmhYdnd5RlB1Z3Z2dGhRTUgyZWRGdmhJbWU3RjBWR2lhNks5UzExYldvRV9hTlE4WGs3Zy1aN0NQTUhlbENobmc1RVU5V25HQkhxTE5aaG5lc091WDhja0EwYy1zakVvZ0RnQzUycUE3elVRS0w5aU9iUlh3UjNVcE1Q?oc=5",
-   "summary": "AI giants seek to shape US rules ahead of Democratic takeover of Congress  Reuters"
-  },
-  {
-   "t": "2026-12-22T13:16:23Z",
-   "headline": "Inflation, AI and debt will test central bankers' mettle in 2027 - Reuters",
-   "source": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOUDBuZ3V1VFhpbERCSHFaSy1wZjU1b2V0QnFEVzVlUEJlSEtqS2p0Njk2S2JYTVNWMlNZRWFIT2R3U0RKd0JjVmwwMERfakhxdmFaMEFuUEJMMnpuNGZSLV9aWnRxc3dwWmJ6cGRySG0zTE1IcXRlYldIT2JBXzZsMEhYUFFueDNIVmRfM3ZaU05va1NSQm93QnBvVFd5UDYtVGluSWhiSHFfUXdU?oc=5",
-   "summary": "Inflation, AI and debt will test central bankers' mettle in 2027  Reuters"
-  },
-  {
-   "t": "2026-12-22T13:12:44Z",
-   "headline": "What 20 years of CNBC polling reveal about how Americans see the economy and themselves",
-   "source": "CNBC",
-   "url": "https://www.cnbc.com/what-20-years-of-cnbc-polling-reveal/",
-   "summary": "Two decades, 78 surveys and more than 64,000 interviews. Here’s the story they tell about the country."
-  },
-  {
-   "t": "2026-12-22T12:41:13Z",
-   "headline": "Four investing themes emerging on Wall Street for 2027",
-   "source": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/22/wall-street-investing-themes-2027.html",
-   "summary": "Mike Santoli breaks down 'Own the AI adopters' and the other major investing themes that appear to be the consensus views on Wall Street."
-  },
-  {
-   "t": "2026-12-22T11:29:21Z",
-   "headline": "Sterling nudges higher as traders process latest UK data - Reuters",
-   "source": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQVElha0ZjdUFQcFhSUzd3ZEVWNnZERDVYYUxRcnppQ282QWF1WFlIaWlqV1gwV0FRUFRnMzNpaXNUNDk0Wm5zTDJhZTRSMmZyVmRudUtrR3B5NE12alkyVkU2czd1Zk0tSTBTTzZCa1ZjMmpwTjRKMXFUS0RCMVV0Y0lVa1dMcXNzWGkzeFFwY3p4ZkhSQ1ZXMUE1X3UzcXM?oc=5",
-   "summary": "Sterling nudges higher as traders process latest UK data  Reuters"
-  },
-  {
-   "t": "2026-12-22T10:18:56Z",
-   "headline": "European shares rise and Wall Street looks weaker on US chip curbs - Reuters",
-   "source": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPcVM3V3BVbUxUZ3VzVW1Pdm9lN2d1QTNScGdsVTFZajg0OHQ1R0lJWkJWTTNPZHptbGhkYXZnZzJXQjVmcVJsODNzRTVyUVpYNEZvUmotVk95VGI1dGxJUE52WWNwZ1NzbG1sM1hpQnNnMjl3amNMMnJ3VTQ2TXZrbXVjVQ?oc=5",
-   "summary": "European shares rise and Wall Street looks weaker on US chip curbs  Reuters"
-  },
-  {
-   "t": "2026-12-22T10:10:07Z",
-   "headline": "Rupee logs worst drop in nearly three weeks troubled by outflows, dollar - Reuters",
-   "source": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPYW1WM2hTX2t6QklCc2pxQVN6TzNIdGdzcTUtRk9rcWJvZkR5UDdFanRuYUFyM3pRSC0zUEFCV2QzODdBcWRZV011WmZ6XzRkMzczR2U0clBxOUZ1aE9SWWJoa0E0MHdGb1RJdzFBeFp0WURkUDRVWlNaMmc0V0kxb1IxMVBkT2E2dlY2NEZRT0JLaHBIdGhGQlVKX0tFVzlnY1pqSXdIcDFNUm1fRGJIbW8yWWQ?oc=5",
-   "summary": "Rupee logs worst drop in nearly three weeks troubled by outflows, dollar  Reuters"
-  },
-  {
-   "t": "2026-12-22T09:57:19Z",
-   "headline": "EXCLUSIVE: Intel wins major China AI chip commitments as Nvidia falters - Reuters",
-   "source": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNOVJ5V09vNHYtNnhyMEFZU0NKUndLcFVJZ2hMUThlVTBoR2NUZV9EeFp2a2JYVjM2eDNQWmcyeGN3SU9wZHF4RjN3aFNpS2tWOUhvc1UyYjEtRTJ2V3J2eXh3bXEzdVpSLWx5QkZYSkxqNWxRNHJiZzc1MEptWVlHVFBPR1kzU0FOeFdramNuYVpRVU5QU291VGJERkVkSGdMSzVlZ3ByazE?oc=5",
-   "summary": "EXCLUSIVE: Intel wins major China AI chip commitments as Nvidia falters  Reuters"
-  },
-  {
-   "t": "2026-12-22T09:54:40Z",
-   "headline": "Euro finds small relief ahead of this week's US inflation print - Reuters",
-   "source": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQbXdoV0F4MER1Y2RROHMxRjRlY2R2VGhDTVlDMFQzMEdXclVDWDdiUEU0a2lHVTlDdFI4LUN6OUZjWTZUcFRjWnhQY3p5VGQ1dmwtVVk2LUJPa0RReW51UXdiQVlYdE5zYXRNY3d5T2lkbTVPWjFzUDBHaUpoVm40aE43aG1NR1NfaWFwWHQ3emw3Wm1JcmpqSEFsOGR2a0lp?oc=5",
-   "summary": "Euro finds small relief ahead of this week's US inflation print  Reuters"
-  },
-  {
-   "t": "2026-12-22T09:13:51Z",
-   "headline": "UK economic growth revised down in Q3 as slowdown signs mount - Reuters",
-   "source": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPOEI0MmpLMElQVHRyejkxS0NpZ0liYURUSW92cUJtNXAxZ3lEV0Rid1c0WUVhSEVYSi1XSDhPa2ZqV0xBMUg0STRVRDBSUjNTSWx0ZlZRdmtCTy1xZEVUWUJ2VkR6ckF4N1loV0hDc2RxZmN4bnJZR0pTcTJzRnl4a3V1ekhyY3AzblJwd0RIZ3RhMUhMVzIyTlN2Wkppc2p0QUtFdg?oc=5",
-   "summary": "UK economic growth revised down in Q3 as slowdown signs mount  Reuters"
-  },
-  {
-   "t": "2026-12-22T09:08:17Z",
-   "headline": "Gold extends losses on rate-hike bets; key US inflation in focus - Reuters",
-   "source": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPaGZqSGY4T3pzcTlKdWZsbHE5S3hvY1ZHaWcxQzdBZUoyZVoyTC04aWVsUXk4cVNkeld1TklNWHdpenJpVTdfN0tmS3J2Unh0UEcwMXhBUTE1ZS04WnlBVTVkWkZSQndlSmc3eW4zOWFwZ3FVZy1mY2NYVkxXam9TRjRwTzJ1V01WZHR0Wk1mU1d1V3lWRXFDU2pGNFZjaXppMEZUX1dpUQ?oc=5",
-   "summary": "Gold extends losses on rate-hike bets; key US inflation in focus  Reuters"
-  },
-  {
-   "t": "2026-12-22T05:34:49Z",
-   "headline": "Morning Bid: Congress turns up the heat on the AI trade - Reuters",
-   "source": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBENTFYYkV5cm1zRDktZ2tZOTB0aFFCWThEcTlBQk10ZWdJYVdyaW1CUWFwRW1HU1JGMjdLUHE4M29USEdYeF9Hbk13T3NldE9nd09nVVFYVnJzWFhMNVZ5cWpNSmxxV3JTSzhaUEVIeUVwQXVGSmVjaFlmSDNPdTg?oc=5",
-   "summary": "Morning Bid: Congress turns up the heat on the AI trade  Reuters"
-  },
-  {
-   "t": "2026-12-22T05:29:24Z",
-   "headline": "China summons chipmakers over threat from new US export controls, FT reports - Reuters",
-   "source": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQY3U5ajc3YVhURFBoazU2dEpwblFWYjNnMWJpbFNRNzlhY0t4dGdUOVhRc244dVNYa1ZiUjR5NlBTaUtlOERtaFRwTjBWUnctUG51dFhCNHY1dERQWXlEMmRucnVVVlVwX3hPaFBydW1VUmd2VTRQa3JqT0tKUHN4UC1aNTBHckdlbm13aHdLUG5wY3I5YU54V1NGTThlYjlNNWZuUDdIcEpVZDZjdVdHRndTeVRHNWlYemc?oc=5",
-   "summary": "China summons chipmakers over threat from new US export controls, FT reports  Reuters"
-  },
-  {
-   "t": "2026-12-22T04:40:53Z",
-   "headline": "GIC-backed Bandhan Financial Services eyes 2027 IPO after shelving stake sale plans, sources say - Reuters",
-   "source": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNQlZvdldZcUVsMXNVTl9ycWNzNEJOc3BVRW9RV2RhaURqcXJBa2FwZUtoSldlTXk0em1rQUExZGxzWUtGaVQ2YTAzNk9hUHlISmREUXpHZGY1b2lsV0NqUzR5NVl3NXpZZ1hWNGxGZHg3V1BiR1JCcGd0cUQzQXBETUxZWEZyZ1hIa1ZXTXlLM0h5ZHpOLVNSaWZoaVdwSld2Z0VpeXdGenVDWWNucXFMVGZDTk5PUmk1M1B1X2dLcFZvdjA?oc=5",
-   "summary": "GIC-backed Bandhan Financial Services eyes 2027 IPO after shelving stake sale plans, sources say  Reuters"
-  }
- ],
- "headlines_dropped": 45,
+ "headlines": [],
+ "headlines_dropped": 0,
  "errors": {},
- "degraded": []
+ "degraded": [],
+ "headlines_note": "No economy or markets headlines in the last 24 hours passed the relevance rule (0 other items left out)."
 }
