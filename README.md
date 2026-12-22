@@ -191,8 +191,15 @@ nearly all of the `_alert-failure` noise and most of the rebase conflicts.
 
 `daily-prices.yml` keeps `0 22` because a missed close is the one slot the
 SPEC-56 loop reads at 22:35 — but its first step now exits 0 and skips the whole
-workflow when `data/latest.json` already carries the current session, so it only
-does work when the Worker did not. `weekly-insiders.yml` keeps its Saturday cron
+workflow when `data/latest.json` already carries the session of the most recent 22:00
+UTC slot (`fallback_guard.py`), however late GitHub delivers it, so it only does work
+when the Worker did not. No run stores a bar dated today before 16:15 ET
+(`fetch_prices.drop_unfinished`; crypto, FX and futures excepted), and the run fails
+without committing when SPY or more than 20% of the names could not be fetched; the
+Worker then dispatches the close again, twice at most. The last job writes
+`data/health.json` (`health.py`): what is stale, what failed, which stored Yahoo closes
+differ from Finnhub's previous close by more than 0.5%, and `stale_after`, the instant
+past which that file is itself overdue. `weekly-insiders.yml` keeps its Saturday cron
 because nothing else pushes that day, so a late delivery overwrites nothing.
 
 Run a slot by hand at any time:

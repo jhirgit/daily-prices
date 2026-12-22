@@ -15,8 +15,11 @@ Run:  python test_fetch_prices.py
 """
 
 import datetime as dt
+import json
+import os
 import sqlite3
 import sys
+import tempfile
 
 import fetch_prices as F
 
@@ -67,6 +70,9 @@ class Bars:
     @property
     def iloc(self):
         return [r for _, r in self.rows]
+
+    def head(self, n):
+        return Bars(self.rows[:n])
 
 
 def sessions(n, start=dt.date(2026, 6, 1)):
@@ -286,6 +292,171 @@ ups, st = R.plan(worse, yv)
 check("an unabsorbed split (many mismatched rows) skips the ticker whole",
       (st["skipped"], ups), (True, []))
 check("no Yahoo history: skipped, nothing planned", R.plan(st_rows, [])[1]["skipped"], True)
+
+print("\n# 7. a session that is not over is never stored as a settled close")
+UTC = dt.timezone.utc
+
+
+def at(y_, m_, d_, hh, mm):
+    return dt.datetime(y_, m_, d_, hh, mm, tzinfo=UTC)
+
+
+for label, now, want in (
+        ("12/15 15:56 UTC, 10:56 EST (the partial-bar run)", at(2026, 12, 15, 15, 56), "2026-12-14"),
+        ("21:14 UTC in winter is 16:14 ET", at(2026, 12, 15, 21, 14), "2026-12-14"),
+        ("21:15 UTC in winter is 16:15 ET", at(2026, 12, 15, 21, 15), "2026-12-15"),
+        ("20:14 UTC in summer is 16:14 ET", at(2026, 7, 15, 20, 14), "2026-07-14"),
+        ("20:15 UTC in summer is 16:15 ET", at(2026, 7, 15, 20, 15), "2026-07-15"),
+        ("20:30 UTC the Friday before daylight time starts", at(2026, 3, 6, 20, 30), "2026-03-05"),
+        ("20:30 UTC the Monday after", at(2026, 3, 9, 20, 30), "2026-03-09"),
+        ("20:30 UTC the Friday before daylight time ends", at(2026, 10, 30, 20, 30), "2026-10-30"),
+        ("20:30 UTC the Monday after", at(2026, 11, 2, 20, 30), "2026-11-01"),
+        ("03:00 UTC is still the evening before in New York", at(2026, 12, 16, 3, 0), "2026-12-15"),
+        ("a 13:00 early close, at 13:30 ET, waits for 16:15 too", at(2026, 12, 24, 18, 30), "2026-12-23"),
+        ("an early close at the scheduled run", at(2026, 12, 24, 22, 0), "2026-12-24"),
+        ("the scheduled run in winter", at(2026, 12, 15, 22, 0), "2026-12-15"),
+        ("the scheduled run in summer", at(2026, 7, 15, 22, 0), "2026-07-15")):
+    check(label, F.last_settled_date(now), want)
+
+
+def dates_of(bars):
+    return [ts.strftime("%Y-%m-%d") for ts, _ in bars.iterrows()]
+
+
+def flat(*days):
+    return Bars([(d, Row({"Open": 1.0, "High": 1.0, "Low": 1.0, "Close": 10.0, "Adj Close": 10.0,
+                          "Volume": 5, "Stock Splits": 0.0})) for d in days])
+
+
+w = flat("2026-12-14", "2026-12-15")
+mid = at(2026, 12, 15, 15, 56)
+check("today's bar is dropped mid-session", dates_of(F.drop_unfinished(w, "SPY", mid)), ["2026-12-14"])
+check("...and kept after 16:15 ET", dates_of(F.drop_unfinished(w, "SPY", at(2026, 12, 15, 22, 0))),
+      ["2026-12-14", "2026-12-15"])
+check("crypto, FX and futures keep today's bar",
+      [len(F.drop_unfinished(w, s, mid).rows) for s in ("BTC-USD", "EURUSD=X", "GC=F")], [2, 2, 2])
+check("a US holiday: the last US bar stays, a foreign bar of that day waits",
+      (dates_of(F.drop_unfinished(flat("2026-12-23", "2026-12-24"), "SPY", at(2026, 12, 25, 15, 0))),
+       dates_of(F.drop_unfinished(flat("2026-12-24", "2026-12-25"), "6981.T", at(2026, 12, 25, 15, 0)))),
+      (["2026-12-23", "2026-12-24"], ["2026-12-24"]))
+check("a Tokyo session that opened after 00:00 UTC is unfinished at 03:00 UTC",
+      dates_of(F.drop_unfinished(flat("2026-12-15", "2026-12-16"), "6981.T", at(2026, 12, 16, 3, 0))),
+      ["2026-12-15"])
+
+
+class FakeTicker:
+    window = w
+    fast_info = {"last_price": 11.0, "previous_close": 10.0, "currency": "USD"}
+
+    def __init__(self, symbol):
+        pass
+
+    def history(self, **kw):
+        return self.window
+
+
+real_ticker, F.yf.Ticker = F.yf.Ticker, FakeTicker
+c7 = fresh_db()
+n, _, close, spot, _ = F.process_ticker(c7, "T", now=mid)
+check("process_ticker stores only the finished bar, and the quote", (sorted(stored(c7)), n, spot),
+      (["2026-12-14"], 1, 11.0))
+FakeTicker.window = flat("2026-12-15")
+check("a first trading day still open: no bar, no failure", F.process_ticker(c7, "NEW", now=mid)[0], 0)
+import pandas as pd  # noqa: E402  (what yfinance really returns)
+FakeTicker.window = pd.DataFrame(
+    {"Open": [1.0, 1.0], "High": [1.0, 1.0], "Low": [1.0, 1.0], "Close": [10.0, 9.0], "Adj Close": [10.0, 9.0],
+     "Volume": [5, 5], "Stock Splits": [0.0, 0.0]},
+    index=pd.DatetimeIndex(["2026-12-14", "2026-12-15"], tz="America/New_York"))
+F.process_ticker(c7, "PD", now=mid)
+check("the same with a real DataFrame", sorted(stored(c7, "PD")), ["2026-12-14"])
+
+print("\n# 8. a split Yahoo adjusts for before it publishes the event")
+y8 = Yahoo(DAYS, splits={SPLIT: 2.0})
+i8 = DAYS.index(SPLIT)
+
+
+def window8(i, published):
+    bars = y8.view(DAYS[i - 6], DAYS[i], DAYS[i])
+    if not published:
+        for _, r in bars.rows:
+            r["Stock Splits"] = 0.0
+    return bars
+
+
+c8 = fresh_db()
+F.store_window(c8, "T", y8.view(DAYS[0], DAYS[i8 - 1], DAYS[i8 - 1]))
+before = stored(c8)
+_, rb1 = F.store_window(c8, "T", window8(i8, published=False))
+check("the first run cannot explain the move", rb1["status"], "close-mismatch")
+check("...and overwrites no stored date", {d: stored(c8)[d] for d in before} == before, True)
+check("...but stores the new one", SPLIT in stored(c8), True)
+broken8 = {"T": {"status": "close-mismatch", "date": rb1["d0"], "close_ratio": round(rb1["k_close"], 4)}}
+check("the jump is still there", F.gap_remains(c8, "T", broken8["T"]), True)
+late = fresh_db()
+c8.commit(); late.commit()                             # backup waits for ever on an open transaction
+c8.backup(late)
+_, rb2 = F.store_window(c8, "T", window8(i8 + 1, published=True))
+check("the next run, with the event, applies the split", (rb2["status"], rb2["k_split"]), ("rebased", 0.5))
+check_true("history == a fresh full fetch", worst_gap(c8, y8, DAYS[i8 + 1]) < 1e-9)
+check("...and the jump is gone", F.gap_remains(c8, "T", broken8["T"]), False)
+ctrl8 = fresh_db()                                       # positive control: the old overwrite
+F.store_window(ctrl8, "T", y8.view(DAYS[0], DAYS[i8 - 1], DAYS[i8 - 1]))
+F.upsert_daily(ctrl8, "T", window8(i8, published=False))
+F.store_window(ctrl8, "T", window8(i8 + 1, published=True))
+check_true("overwriting the window leaves the false 50% drop (the F5 bug)",
+           worst_gap(ctrl8, y8, DAYS[i8 + 1]) > 0.4)
+
+print("\n# 9. the list of tickers that could not be re-based (health.py reads it)")
+for j in range(i8 + 1, i8 + 9):                          # the event never shows up
+    _, rbj = F.store_window(late, "T", window8(j, published=False))
+check("after a week the window no longer sees the mismatch", rbj["status"], "same")
+tmp9 = tempfile.mkdtemp(prefix="unsure_")
+p9 = os.path.join(tmp9, "u.json")
+
+
+def unsure9():
+    return json.load(open(p9, encoding="utf-8"))["tickers"]
+
+
+F.write_unsure(late, p9, {"T": rb1, "GAP": {"status": "no-overlap", "rows": 0}}, {"T", "GAP"})
+check("both kinds are listed", {t: r["status"] for t, r in unsure9().items()},
+      {"GAP": "no-overlap", "T": "close-mismatch"})
+F.write_unsure(late, p9, {}, {"GAP"})
+check("a clean fetch clears its ticker; one not fetched stays", list(unsure9()), ["T"])
+F.write_unsure(late, p9, {}, {"T"})
+check("a mismatch stays listed while the stored history still jumps", list(unsure9()), ["T"])
+F.write_unsure(c8, p9, {}, {"T"})
+check("...and clears once the history is repaired", unsure9(), {})
+
+print("\n# 10. a failed attempt rolls back; a thin run is a failure")
+
+
+def boom(conn, ticker, tkr):
+    raise RuntimeError("quote failed")
+
+
+real_spot, F.record_spot, real_sleep, F.time.sleep = F.record_spot, boom, F.time.sleep, lambda s: None
+FakeTicker.window = window8(i8 + 1, published=True)
+c10 = fresh_db()
+F.store_window(c10, "T", y8.view(DAYS[0], DAYS[i8 - 1], DAYS[i8 - 1]))
+c10.commit()
+before = stored(c10)
+try:
+    F.process_with_retry(c10, "T", now=at(2027, 1, 4, 22, 0))
+    check("the error is raised", False, True)
+except RuntimeError:
+    pass
+c10.commit()
+check("three failed attempts leave the stored history as it was", stored(c10) == before, True)
+F.record_spot, F.time.sleep, F.yf.Ticker = real_spot, real_sleep, real_ticker
+names = ["SPY"] + ["N%d" % i for i in range(9)]
+check("all fetched", F.exit_code(names, 10, []), 0)
+check("one bad symbol does not break the job", F.exit_code(names, 9, ["N1"]), 0)
+check("exactly 80% passes", F.exit_code(names, 8, ["N1", "N2"]), 0)
+check("under 80% fails", F.exit_code(names, 7, ["N1", "N2", "N3"]), 2)
+check("SPY missing fails", F.exit_code(names, 9, ["SPY"]), 2)
+check("nothing fetched fails", F.exit_code(names, 0, names), 2)
+check("a hand-picked subset without SPY only needs one success", F.exit_code(["A", "B", "C"], 1, ["A", "B"]), 0)
 
 print()
 if FAILS:

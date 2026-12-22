@@ -16,6 +16,7 @@ import sys
 import tempfile
 
 import health as H
+import pricedb
 
 FAILS = []
 
@@ -27,7 +28,8 @@ def check(name, got, want):
         FAILS.append(name)
 
 
-S = "2026-09-25"
+S = "2026-09-25"                    # a Friday
+AT = dt.datetime(2026, 9, 25, 22, 40, tzinfo=dt.timezone.utc)
 
 
 def healthy():
@@ -55,11 +57,23 @@ def healthy():
                       "unavailable": []},
         "intraday.json": {"as_of": S + "T19:45:00Z", "quotes": [], "errors": []},
         "insiders_12m.json": {"generated_at": "2026-09-19T16:10:11Z", "tickers": {"NVDA": {"status": "ok"}}},
+        "flows.json": {"generated_at": S + "T22:20:00Z", "asof": S, "funds": {}},
+        "fundamentals.json": {"generated_at": "2026-09-24T22:50:00Z", "names": {"NVDA": {}}, "errors": {}},
+        "valuation.json": {"generated_at": "2026-09-24T22:51:00Z", "names": {"NVDA": {}}},
         "home.json": {"generated_at": S + "T22:05:00Z", "session": S, "indices": [], "errors": {}, "degraded": []},
     }
 
 
-def run(payloads, steps="", drop=(), raw=None):
+def make_db(path, closes):
+    conn = pricedb.connect(path)
+    pricedb.init_db(conn)
+    pricedb.upsert_daily(conn, [(t, d, c, c, c, c, c, 1, "test", "t") for t, d, c in closes])
+    conn.commit()
+    conn.close()
+    return path
+
+
+def run(payloads, steps="", drop=(), raw=None, now=AT, jobs="", quotes=None):
     d = tempfile.mkdtemp(prefix="health_")
     for name, j in payloads.items():
         if name in drop:
@@ -70,7 +84,8 @@ def run(payloads, steps="", drop=(), raw=None):
     with open(tk, "w", encoding="utf-8") as fh:
         fh.write("SPY\nNVDA\nMU\n")
     try:
-        return H.build(d, tk, steps_env=steps)
+        return H.build(d, tk, steps_env=steps, jobs_env=jobs, now=now,
+                       db=quotes and make_db(os.path.join(d, "prices.db"), quotes))
     finally:
         shutil.rmtree(d, ignore_errors=True)
 
@@ -152,7 +167,7 @@ NOW = dt.datetime(2026, 12, 7, 22, 30, tzinfo=dt.timezone.utc)
 
 
 def run_fx(funds, steps=""):
-    p = healthy()
+    p = json.loads(json.dumps(healthy()).replace("2026-09-2", "2026-12-0").replace("2026-12-05", "2026-12-07"))
     p["intl_fx_weights.json"] = {"generated_at": "2026-12-07", "funds": funds}
     d = tempfile.mkdtemp(prefix="health_fx_")
     for name, j in p.items():
@@ -232,6 +247,71 @@ check("...and is reported as a warning", [w for w in h["warnings"] if w.startswi
       ["step home failed (informational; its payload says what failed)"])
 check("...while any other failed step still degrades", run(healthy(), steps="flows=failure")["status"], "degraded")
 
+print("\n# F4: the calendar, not only SPY's own bar, says whether the pipeline ran")
+h = run(healthy())
+check("the due session and the next deadline", (h["due_session"], h["stale_after"]), (S, "2026-09-29T01:00:00Z"))
+h = run(healthy(), now=dt.datetime(2026, 9, 30, 12, 0, tzinfo=dt.timezone.utc))
+check("a full stop is degraded though every file agrees with every other", h["degraded"],
+      ["latest.json's session is 2026-09-25; the most recent 22:00 UTC run was due to publish 2026-09-29"])
+check("a weekend and a Monday morning are not a stop",
+      [run(healthy(), now=dt.datetime(2026, 9, d, 12, 0, tzinfo=dt.timezone.utc))["status"] for d in (26, 27, 28)],
+      ["ok", "ok", "ok"])
+p = healthy(); p["crowd.json"]["tickers"] = {"SPY": {"asof": "2026-09-24"}, "EURUSD=X": {"asof": "2026-09-26"}}
+check("an FX bar cannot hide an old crowd.json", run(p)["degraded"],
+      ["crowd.json speaks for 2026-09-24, behind the 2026-09-25 session"])
+p = healthy(); del p["closes.json"]["asof"]
+check("an undated payload is degraded", run(p)["degraded"], ["closes.json carries no session date"])
+p = healthy(); p["flows.json"]["asof"] = "2026-09-24"
+check("flows.json is judged", run(p)["degraded"], ["flows.json speaks for 2026-09-24, behind the 2026-09-25 session"])
+p = healthy(); p["valuation.json"]["generated_at"] = "2026-09-23T22:51:00Z"
+check("valuation.json may be one session old (it runs later), not two", run(p)["degraded"],
+      ["valuation.json was written 2026-09-23, before the 2026-09-24 session's run"])
+p = healthy(); p["fundamentals.json"].update(names={}, errors={"NVDA": "x", "MU": "y"})
+check("fundamentals.json emptied by an SEC outage", run(p)["degraded"],
+      ["fundamentals.json: 0 names, 2 errored (source down?)"])
+h = run(healthy(), jobs="fetch=success earnings-dates=success options=failure")
+check("a failed job is degraded, a successful one is not", h["degraded"], ["job options: failure"])
+
+print("\n# F5: tickers whose history could not be re-based")
+p = healthy()
+p["rebase_unsure.json"] = {"tickers": {"MU": {"status": "close-mismatch", "date": "2026-09-18", "close_ratio": 0.5},
+                                       "NVDA": {"status": "no-overlap"}}}
+h = run(p)
+check("an unexplained move is degraded", [x[:62] for x in h["degraded"]],
+      ["prices: MU's close on 2026-09-18 moved x0.5 with no split even"])
+check("a window that misses the history is a warning", [w[:20] for w in h["warnings"]], ["prices: NVDA's windo"])
+
+print("\n# F6: Yahoo's stored close against Finnhub's previous close")
+NAMES = ["SPY", "NVDA", "MU"] + ["N%02d" % i for i in range(27)]
+
+
+def quoted(names=NAMES, day=S):
+    p = healthy()
+    p["intraday.json"]["quotes"] = [{"ticker": t, "prev_close": 100.0, "quote_time": day + "T19:45:00Z"} for t in names]
+    return p
+
+
+def stored(**over):
+    return [(t, "2026-09-24", over.get(t, 100.0)) for t in NAMES]
+
+
+h = run(quoted(), quotes=stored())
+check("all agree: ok, and counted", (h["status"], h["warnings"], h["close_check"]["compared"], h["close_check"]["session"]),
+      ("ok", [], 30, "2026-09-24"))
+check("0.4% off is inside the tolerance", run(quoted(), quotes=stored(MU=100.4))["warnings"], [])
+h = run(quoted(), quotes=stored(MU=101.0))
+check("one name 1% off is a warning", (h["status"], h["warnings"]),
+      ("ok", ["closes: 1 of 30 stored Yahoo closes differ from Finnhub's previous close by more than 0.5%: MU +1.00%"]))
+check("SPY off is degraded", run(quoted(), quotes=stored(SPY=100.8))["status"], "degraded")
+check("many names off is degraded", run(quoted(), quotes=stored(MU=99.0, NVDA=99.0))["status"], "degraded")
+h = run(quoted(["SPY", "ABCDY"]), quotes=[("SPY", "2026-09-24", 100.0), ("ABCDY", "2026-09-24", 103.0)])
+check("an over-the-counter line is listed, never warned about",
+      (h["warnings"], [x["ticker"] for x in h["close_check"]["off_otc"]]), ([], ["ABCDY"]))
+h = run(quoted(["SPY"], day="2026-09-28"), quotes=[("SPY", S, 100.0), ("SPY", "2026-09-24", 90.0)])
+check("a Monday quote is compared with Friday's close", (h["close_check"]["session"], h["close_check"]["off"]), (S, []))
+h = run(quoted(["SPY", "NEW"]), quotes=[("SPY", "2026-09-24", 100.0)])
+check("no stored close is counted, not compared", (h["close_check"]["compared"], h["close_check"]["no_stored_close"]), (1, 1))
+
 print("\n# main(): writes the file; --strict exits 1 only when degraded")
 d = tempfile.mkdtemp(prefix="health_main_")
 for name, j in healthy().items():
@@ -241,11 +321,14 @@ tk = os.path.join(d, "t.txt")
 with open(tk, "w", encoding="utf-8") as fh:
     fh.write("SPY\nNVDA\nMU\n")
 out = os.path.join(d, "health.json")
-check("healthy --strict exits 0", H.main(["--data", d, "--tickers", tk, "--out", out, "--strict"]), 0)
+ARGS = ["--data", d, "--tickers", tk, "--out", out, "--db", os.path.join(d, "none.db")]
+check("healthy --strict exits 0", H.main(ARGS + ["--strict"], now=AT), 0)
 check("the file was written", json.load(open(out, encoding="utf-8"))["status"], "ok")
+check("no price database: the close check says it did not run", json.load(open(out, encoding="utf-8"))["warnings"],
+      ["the Yahoo / Finnhub close check did not run (PriceDBError)"])
 os.remove(os.path.join(d, "closes.json"))
-check("degraded --strict exits 1", H.main(["--data", d, "--tickers", tk, "--out", out, "--strict"]), 1)
-check("degraded without --strict still exits 0", H.main(["--data", d, "--tickers", tk, "--out", out]), 0)
+check("degraded --strict exits 1", H.main(ARGS + ["--strict"], now=AT), 1)
+check("degraded without --strict still exits 0", H.main(ARGS, now=AT), 0)
 shutil.rmtree(d, ignore_errors=True)
 
 print()

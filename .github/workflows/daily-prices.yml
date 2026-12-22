@@ -39,16 +39,37 @@ concurrency:
 jobs:
   fetch:
     runs-on: ubuntu-latest
+    # A normal run takes 16-27 minutes. Without a limit a hung runner held the
+    # concurrency group and the evening's close with it (2026-12-15).
+    timeout-minutes: 60
     outputs:
       run: ${{ steps.fallback-guard.outputs.run }}
+      # The continue-on-error steps' outcomes, for the health job at the end.
+      steps: >-
+        rotation_members=${{ steps.rotation-members.outcome }}
+        rotation_phase=${{ steps.rotation-phase.outcome }}
+        rotation_corr=${{ steps.rotation-corr.outcome }}
+        basket_fundamentals=${{ steps.basket-fundamentals.outcome }}
+        holders13f=${{ steps.holders13f.outcome }}
+        flows=${{ steps.flows.outcome }}
+        exhaustion=${{ steps.exhaustion.outcome }}
+        event_view=${{ steps.event-view.outcome }}
+        thesis_gauge=${{ steps.thesis-gauge.outcome }}
+        macro=${{ steps.macro.outcome }}
+        intl_fx=${{ steps.intl-fx.outcome }}
+        home=${{ steps.home.outcome }}
     steps:
+      # The branch tip, not the commit the event was created at: a fallback that waited
+      # behind a dispatched run in the concurrency group must see what that run published.
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
 
       # THE FALLBACK GATE. A `workflow_dispatch` (the Worker, or a human) always
       # runs. A `schedule` event runs only when data/latest.json does NOT already
       # carry the session this cron was meant to cover -- so the late GitHub
       # delivery stops being a second scheduler that re-does, and re-commits,
-      # work the Worker already did. Exits 0 either way: a skipped fallback is a
+      # work the Worker already did (fallback_guard.py). Exits 0 either way: a skipped fallback is a
       # success, not a failure. stdlib python3, no pip install needed yet.
       - name: Skip if the Worker already published this session
         id: fallback-guard
@@ -60,34 +81,7 @@ jobs:
             echo "run=true" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          python3 - <<'PY' >> "$GITHUB_OUTPUT"
-          import datetime, json, sys
-          now = datetime.datetime.now(datetime.timezone.utc)
-          # The cron fires at 22:00 UTC and has been delivered as late as 00:07,
-          # so a run landing after midnight is still covering the PREVIOUS day's
-          # session.
-          session = (now.date() if now.hour >= 12
-                     else now.date() - datetime.timedelta(days=1)).isoformat()
-          try:
-              d = json.load(open("data/latest.json", encoding="utf-8"))
-              gen = d.get("generated_at") or ""
-              age_h = (now - datetime.datetime.fromisoformat(
-                  gen.replace("Z", "+00:00"))).total_seconds() / 3600.0
-              # SPY's bar (latest.json `session`), not the newest bar of any
-              # ticker: crypto prints every day, so a run whose equities all
-              # failed would otherwise read as covered and the fallback skip.
-              newest = d.get("session") or next(
-                  (t.get("date") for t in (d.get("tickers") or [])
-                   if t.get("ticker") == "SPY"), None) or ""
-          except Exception as err:
-              print("run=true")
-              print(f"latest.json unusable ({err!r}) -- running", file=sys.stderr)
-              raise SystemExit(0)
-          covered = bool(newest) and newest >= session and age_h < 8
-          print("run=false" if covered else "run=true")
-          print(f"session={session} newest_bar={newest} generated_at={gen} "
-                f"age={age_h:.1f}h -> {'SKIP' if covered else 'RUN'}", file=sys.stderr)
-          PY
+          python3 fallback_guard.py >> "$GITHUB_OUTPUT" || echo "run=true" >> "$GITHUB_OUTPUT"
 
       - uses: actions/setup-python@v5
         if: steps.fallback-guard.outputs.run == 'true'
@@ -311,31 +305,6 @@ jobs:
           FINNHUB_API_KEY: ${{ secrets.FINNHUB_API_KEY }}
         run: python home.py
 
-      # Review M1: one public-safe line per payload (data/health.json) -- the
-      # session each EOD payload speaks for, row counts, error fields, and the
-      # outcomes of the continue-on-error steps above, which otherwise fail
-      # silently behind a fresh generated_at. Display-only: it never exits
-      # non-zero without --strict, and continue-on-error besides, so it can
-      # never cost the price commit. The commit below picks it up with data/.
-      - name: Pipeline health snapshot (display-only)
-        if: steps.fallback-guard.outputs.run == 'true'
-        continue-on-error: true
-        env:
-          STEP_OUTCOMES: >-
-            rotation_members=${{ steps.rotation-members.outcome }}
-            rotation_phase=${{ steps.rotation-phase.outcome }}
-            rotation_corr=${{ steps.rotation-corr.outcome }}
-            basket_fundamentals=${{ steps.basket-fundamentals.outcome }}
-            holders13f=${{ steps.holders13f.outcome }}
-            flows=${{ steps.flows.outcome }}
-            exhaustion=${{ steps.exhaustion.outcome }}
-            event_view=${{ steps.event-view.outcome }}
-            thesis_gauge=${{ steps.thesis-gauge.outcome }}
-            macro=${{ steps.macro.outcome }}
-            intl_fx=${{ steps.intl-fx.outcome }}
-            home=${{ steps.home.outcome }}
-        run: python health.py
-
       - name: Commit updated database and exports
         if: steps.fallback-guard.outputs.run == 'true'
         run: |
@@ -532,6 +501,51 @@ jobs:
         if: steps.flow.outcome == 'failure'
         run: |
           echo "options_flow reported a coverage, staleness or size failure — see data/options_flow.json"
+          exit 1
+
+  # Review M1: one public-safe line per payload (data/health.json). The LAST data job,
+  # because it judges what the three jobs above committed: as a step inside `fetch` it ran
+  # before the earnings and options jobs and called their payloads stale every night.
+  # It also runs when `fetch` died (its `run` output is then empty, not 'false'), so a lost
+  # close is written down. Display-only: continue-on-error keeps the run's conclusion about
+  # the data.
+  health:
+    needs: [fetch, earnings-dates, options]
+    if: ${{ always() && needs.fetch.outputs.run != 'false' }}
+    continue-on-error: true
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      # The branch tip: the default is the commit this run was created at, which has none
+      # of the files the jobs above just pushed.
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Pipeline health snapshot (stdlib only)
+        env:
+          STEP_OUTCOMES: ${{ needs.fetch.outputs.steps }}
+          JOB_OUTCOMES: >-
+            fetch=${{ needs.fetch.result }}
+            earnings-dates=${{ needs.earnings-dates.result }}
+            options=${{ needs.options.result }}
+        run: python health.py
+
+      - name: Commit the snapshot
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/health.json
+          if git diff --staged --quiet; then exit 0; fi
+          git commit -m "health: $(date -u +'%Y-%m-%d %H:%M UTC') [skip ci]"
+          for i in 1 2 3 4 5; do
+            git pull --rebase -X theirs && git push && exit 0
+            sleep $((RANDOM % 20 + 5))
+          done
           exit 1
 
   # A silent cron is the failure mode this repo actually has: nothing here
