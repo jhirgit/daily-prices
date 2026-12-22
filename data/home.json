@@ -1,10 +1,10 @@
 {
- "generated_at": "2026-12-21T22:26:19Z",
+ "generated_at": "2026-12-22T11:37:28Z",
  "session": "2026-12-21",
- "market_state": "closed",
+ "market_state": "pre",
  "source": "Yahoo Finance via yfinance; index members from SPY/DIA (State Street) and QQQ (Invesco) daily files; 2-year yield from the US Treasury daily par yield curve; headlines from Finnhub market news",
  "note": "Index levels and member prices are Yahoo Finance quotes, delayed up to about 15 minutes (index feeds vary). chg_pct is the last price against the previous session's official close. session is the US session the figures belong to: before the 09:30 ET open, on weekends and on holidays it is the last completed session. Movers rank each index's members (from the tracking fund's daily file, dated in members_asof) by today's percent change; a member with no quote is counted in members but not in priced; under 90 percent priced, no top or bottom list is published; a move over 35 percent that a second quote does not confirm within 2 points is dropped. Yields change in percentage points (pp), everything else in percent; the 2-year is the Treasury's end-of-day par yield, dated in its asof. Futures, FX and bitcoin are the last trade (quote_time) against Yahoo's previous close or settle. basis says which day a figure describes: 'today' or 'previous session' (pre-market, weekends, holidays). movers asof is the session close, or while open the index's own last-quote time from the same pass. Headlines keep wire and financial-press sources and headlines naming a macro or market subject; headlines_dropped counts the rest. next_refresh is the next scheduled pass (nominal slot; it usually lands 5 to 20 minutes later).",
- "next_refresh": "2026-12-22T11:30:00Z",
+ "next_refresh": "2026-12-22T14:03:00Z",
  "indices": [
   {
    "key": "spx",
@@ -97,7 +97,7 @@
     7348.54
    ],
    "stale": false,
-   "basis": "today"
+   "basis": "previous session"
   },
   {
    "key": "ndx",
@@ -190,7 +190,7 @@
     27895.6
    ],
    "stale": false,
-   "basis": "today"
+   "basis": "previous session"
   },
   {
    "key": "dow",
@@ -283,7 +283,7 @@
     49800.81
    ],
    "stale": false,
-   "basis": "today"
+   "basis": "previous session"
   },
   {
    "key": "rut",
@@ -376,7 +376,7 @@
     2696.18
    ],
    "stale": false,
-   "basis": "today"
+   "basis": "previous session"
   },
   {
    "key": "comp",
@@ -469,7 +469,7 @@
     25015.19
    ],
    "stale": false,
-   "basis": "today"
+   "basis": "previous session"
   },
   {
    "key": "sox",
@@ -562,7 +562,7 @@
     10128.0
    ],
    "stale": false,
-   "basis": "today"
+   "basis": "previous session"
   },
   {
    "key": "vix",
@@ -573,7 +573,7 @@
    "chg_pct": -2.24,
    "day_low": 16.85,
    "day_high": 17.94,
-   "quote_time": "2026-12-21T21:15:01Z",
+   "quote_time": "2026-12-22T11:23:01Z",
    "spark": [
     17.2,
     17.48,
@@ -656,7 +656,7 @@
     16.94
    ],
    "stale": false,
-   "basis": "today"
+   "basis": "previous session"
   }
  ],
  "movers": {
@@ -731,7 +731,7 @@
      "last": 91.88
     }
    ],
-   "basis": "today"
+   "basis": "previous session"
   },
   "ndx": {
    "name": "Nasdaq 100",
@@ -804,7 +804,7 @@
      "last": 191.13
     }
    ],
-   "basis": "today"
+   "basis": "previous session"
   },
   "dow": {
    "name": "Dow Jones Industrials",
@@ -877,12 +877,12 @@
      "last": 173.06
     }
    ],
-   "basis": "today"
+   "basis": "previous session"
   }
  },
  "members_asof": {
-  "spx": "2026-12-18",
-  "ndx": "2026-12-17",
+  "spx": "2026-12-21",
+  "ndx": "2026-12-18",
   "dow": "2026-12-18"
  },
  "macro_strip": [
@@ -926,11 +926,11 @@
    "key": "dxy",
    "name": "Dollar index",
    "sym": "DX-Y.NYB",
-   "last": 106.147,
-   "chg": -0.14,
+   "last": 106.171,
+   "chg": 0.01,
    "unit": "%",
-   "asof": "2026-12-21",
-   "quote_time": "2026-12-21T22:16:43Z",
+   "asof": "2026-12-22",
+   "quote_time": "2026-12-22T11:28:02Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -938,11 +938,11 @@
    "key": "wti",
    "name": "WTI crude",
    "sym": "CL=F",
-   "last": 81.81,
-   "chg": 1.39,
+   "last": 82.64,
+   "chg": 1.19,
    "unit": "%",
-   "asof": "2026-12-21",
-   "quote_time": "2026-12-21T21:59:58Z",
+   "asof": "2026-12-22",
+   "quote_time": "2026-12-22T11:27:55Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -950,11 +950,11 @@
    "key": "brent",
    "name": "Brent crude",
    "sym": "BZ=F",
-   "last": 88.73,
-   "chg": 1.06,
+   "last": 89.62,
+   "chg": 1.16,
    "unit": "%",
-   "asof": "2026-12-21",
-   "quote_time": "2026-12-21T21:59:22Z",
+   "asof": "2026-12-22",
+   "quote_time": "2026-12-22T11:27:34Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -962,11 +962,11 @@
    "key": "gold",
    "name": "Gold",
    "sym": "GC=F",
-   "last": 3634.6,
-   "chg": -1.18,
+   "last": 3608.1,
+   "chg": -0.76,
    "unit": "%",
-   "asof": "2026-12-21",
-   "quote_time": "2026-12-21T21:59:56Z",
+   "asof": "2026-12-22",
+   "quote_time": "2026-12-22T11:27:55Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -974,11 +974,11 @@
    "key": "copper",
    "name": "Copper",
    "sym": "HG=F",
-   "last": 5.498,
-   "chg": 0.88,
+   "last": 5.443,
+   "chg": -0.72,
    "unit": "%",
-   "asof": "2026-12-21",
-   "quote_time": "2026-12-21T21:59:58Z",
+   "asof": "2026-12-22",
+   "quote_time": "2026-12-22T11:27:50Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -986,11 +986,11 @@
    "key": "btc",
    "name": "Bitcoin",
    "sym": "BTC-USD",
-   "last": 44960.0,
-   "chg": -3.12,
+   "last": 45481.0,
+   "chg": 1.11,
    "unit": "%",
-   "asof": "2026-12-21",
-   "quote_time": "2026-12-21T22:26:41Z",
+   "asof": "2026-12-22",
+   "quote_time": "2026-12-22T11:37:57Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -998,11 +998,11 @@
    "key": "eurusd",
    "name": "EUR/USD",
    "sym": "EURUSD=X",
-   "last": 1.0705,
-   "chg": 0.32,
+   "last": 1.07,
+   "chg": -0.08,
    "unit": "%",
-   "asof": "2026-12-21",
-   "quote_time": "2026-12-21T22:26:08Z",
+   "asof": "2026-12-22",
+   "quote_time": "2026-12-22T11:37:09Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -1010,158 +1010,158 @@
    "key": "usdjpy",
    "name": "USD/JPY",
    "sym": "JPY=X",
-   "last": 161.578,
-   "chg": -0.12,
+   "last": 161.622,
+   "chg": -0.02,
    "unit": "%",
-   "asof": "2026-12-21",
-   "quote_time": "2026-12-21T22:26:45Z",
+   "asof": "2026-12-22",
+   "quote_time": "2026-12-22T11:38:01Z",
    "intraday": true,
    "source": "Yahoo"
   }
  ],
  "headlines": [
   {
+   "t": "2026-12-22T10:18:56Z",
+   "headline": "European shares rise and Wall Street looks weaker on US chip curbs - Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPcVM3V3BVbUxUZ3VzVW1Pdm9lN2d1QTNScGdsVTFZajg0OHQ1R0lJWkJWTTNPZHptbGhkYXZnZzJXQjVmcVJsODNzRTVyUVpYNEZvUmotVk95VGI1dGxJUE52WWNwZ1NzbG1sM1hpQnNnMjl3amNMMnJ3VTQ2TXZrbXVjVQ?oc=5",
+   "summary": "European shares rise and Wall Street looks weaker on US chip curbs  Reuters"
+  },
+  {
+   "t": "2026-12-22T10:10:07Z",
+   "headline": "Rupee logs worst drop in nearly three weeks troubled by outflows, dollar - Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPYW1WM2hTX2t6QklCc2pxQVN6TzNIdGdzcTUtRk9rcWJvZkR5UDdFanRuYUFyM3pRSC0zUEFCV2QzODdBcWRZV011WmZ6XzRkMzczR2U0clBxOUZ1aE9SWWJoa0E0MHdGb1RJdzFBeFp0WURkUDRVWlNaMmc0V0kxb1IxMVBkT2E2dlY2NEZRT0JLaHBIdGhGQlVKX0tFVzlnY1pqSXdIcDFNUm1fRGJIbW8yWWQ?oc=5",
+   "summary": "Rupee logs worst drop in nearly three weeks troubled by outflows, dollar  Reuters"
+  },
+  {
+   "t": "2026-12-22T09:54:40Z",
+   "headline": "Euro finds small relief ahead of this week's US inflation print - Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQbXdoV0F4MER1Y2RROHMxRjRlY2R2VGhDTVlDMFQzMEdXclVDWDdiUEU0a2lHVTlDdFI4LUN6OUZjWTZUcFRjWnhQY3p5VGQ1dmwtVVk2LUJPa0RReW51UXdiQVlYdE5zYXRNY3d5T2lkbTVPWjFzUDBHaUpoVm40aE43aG1NR1NfaWFwWHQ3emw3Wm1JcmpqSEFsOGR2a0lp?oc=5",
+   "summary": "Euro finds small relief ahead of this week's US inflation print  Reuters"
+  },
+  {
+   "t": "2026-12-22T09:54:33Z",
+   "headline": "Oil prices rise as shipping risks offsets rising supply in Middle East - Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQWmZZeFBxZ1VIQVVBSk1CLTk4eTVNWnBrRi1oX2JFLU5vYUVpbS12QmxFVHBSTklEcm9haFVjQ0tSa1JhaDNGMEFBUC1rdHdId0otTDJfVzJ1ZlNuNzRucEdCa1B0RHNkWXEzUjBSU0MyOEIyT0pPS2o5Z0ZiQ3F1QmVDSUhpQ0RyenlKV0MzcjIxUmVFYk9nX1BaOVNyREZhemFWNHhYaGF6ZGM?oc=5",
+   "summary": "Oil prices rise as shipping risks offsets rising supply in Middle East  Reuters"
+  },
+  {
+   "t": "2026-12-22T09:13:51Z",
+   "headline": "UK economic growth revised down in Q3 as slowdown signs mount - Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPOEI0MmpLMElQVHRyejkxS0NpZ0liYURUSW92cUJtNXAxZ3lEV0Rid1c0WUVhSEVYSi1XSDhPa2ZqV0xBMUg0STRVRDBSUjNTSWx0ZlZRdmtCTy1xZEVUWUJ2VkR6ckF4N1loV0hDc2RxZmN4bnJZR0pTcTJzRnl4a3V1ekhyY3AzblJwd0RIZ3RhMUhMVzIyTlN2Wkppc2p0QUtFdg?oc=5",
+   "summary": "UK economic growth revised down in Q3 as slowdown signs mount  Reuters"
+  },
+  {
+   "t": "2026-12-22T09:08:17Z",
+   "headline": "Gold extends losses on rate-hike bets; key US inflation in focus - Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPaGZqSGY4T3pzcTlKdWZsbHE5S3hvY1ZHaWcxQzdBZUoyZVoyTC04aWVsUXk4cVNkeld1TklNWHdpenJpVTdfN0tmS3J2Unh0UEcwMXhBUTE1ZS04WnlBVTVkWkZSQndlSmc3eW4zOWFwZ3FVZy1mY2NYVkxXam9TRjRwTzJ1V01WZHR0Wk1mU1d1V3lWRXFDU2pGNFZjaXppMEZUX1dpUQ?oc=5",
+   "summary": "Gold extends losses on rate-hike bets; key US inflation in focus  Reuters"
+  },
+  {
+   "t": "2026-12-22T07:39:50Z",
+   "headline": "Inflation, AI and debt will test central bankers' mettle in 2027 - Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOUDBuZ3V1VFhpbERCSHFaSy1wZjU1b2V0QnFEVzVlUEJlSEtqS2p0Njk2S2JYTVNWMlNZRWFIT2R3U0RKd0JjVmwwMERfakhxdmFaMEFuUEJMMnpuNGZSLV9aWnRxc3dwWmJ6cGRySG0zTE1IcXRlYldIT2JBXzZsMEhYUFFueDNIVmRfM3ZaU05va1NSQm93QnBvVFd5UDYtVGluSWhiSHFfUXdU?oc=5",
+   "summary": "Inflation, AI and debt will test central bankers' mettle in 2027  Reuters"
+  },
+  {
+   "t": "2026-12-22T07:09:59Z",
+   "headline": "EXCLUSIVE: Intel wins major China AI chip commitments as Nvidia falters - Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNOVJ5V09vNHYtNnhyMEFZU0NKUndLcFVJZ2hMUThlVTBoR2NUZV9EeFp2a2JYVjM2eDNQWmcyeGN3SU9wZHF4RjN3aFNpS2tWOUhvc1UyYjEtRTJ2V3J2eXh3bXEzdVpSLWx5QkZYSkxqNWxRNHJiZzc1MEptWVlHVFBPR1kzU0FOeFdramNuYVpRVU5QU291VGJERkVkSGdMSzVlZ3ByazE?oc=5",
+   "summary": "EXCLUSIVE: Intel wins major China AI chip commitments as Nvidia falters  Reuters"
+  },
+  {
+   "t": "2026-12-22T05:34:49Z",
+   "headline": "Morning Bid: Congress turns up the heat on the AI trade - Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBENTFYYkV5cm1zRDktZ2tZOTB0aFFCWThEcTlBQk10ZWdJYVdyaW1CUWFwRW1HU1JGMjdLUHE4M29USEdYeF9Hbk13T3NldE9nd09nVVFYVnJzWFhMNVZ5cWpNSmxxV3JTSzhaUEVIeUVwQXVGSmVjaFlmSDNPdTg?oc=5",
+   "summary": "Morning Bid: Congress turns up the heat on the AI trade  Reuters"
+  },
+  {
+   "t": "2026-12-22T05:29:24Z",
+   "headline": "China summons chipmakers over threat from new US export controls, FT reports - Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQY3U5ajc3YVhURFBoazU2dEpwblFWYjNnMWJpbFNRNzlhY0t4dGdUOVhRc244dVNYa1ZiUjR5NlBTaUtlOERtaFRwTjBWUnctUG51dFhCNHY1dERQWXlEMmRucnVVVlVwX3hPaFBydW1VUmd2VTRQa3JqT0tKUHN4UC1aNTBHckdlbm13aHdLUG5wY3I5YU54V1NGTThlYjlNNWZuUDdIcEpVZDZjdVdHRndTeVRHNWlYemc?oc=5",
+   "summary": "China summons chipmakers over threat from new US export controls, FT reports  Reuters"
+  },
+  {
+   "t": "2026-12-22T04:40:53Z",
+   "headline": "GIC-backed Bandhan Financial Services eyes 2027 IPO after shelving stake sale plans, sources say - Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNQlZvdldZcUVsMXNVTl9ycWNzNEJOc3BVRW9RV2RhaURqcXJBa2FwZUtoSldlTXk0em1rQUExZGxzWUtGaVQ2YTAzNk9hUHlISmREUXpHZGY1b2lsV0NqUzR5NVl3NXpZZ1hWNGxGZHg3V1BiR1JCcGd0cUQzQXBETUxZWEZyZ1hIa1ZXTXlLM0h5ZHpOLVNSaWZoaVdwSld2Z0VpeXdGenVDWWNucXFMVGZDTk5PUmk1M1B1X2dLcFZvdjA?oc=5",
+   "summary": "GIC-backed Bandhan Financial Services eyes 2027 IPO after shelving stake sale plans, sources say  Reuters"
+  },
+  {
+   "t": "2026-12-22T04:38:18Z",
+   "headline": "Australia's central bank says policy needs to stay restrictive for a time - Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQczBJTWlrMlA4eUFTWHpaVmtQanN0SE9NMV8zMzRaX2owNEtZa2xBOXBZNDRocHZBaHpfUTNiVHhqYkhKWW0yT1VSd3JkMHFIR29EVDUtM1pKV3c5N0NuNzVFZkJBLUYtNks4OWZzSGhkMlFsZklNU0JfZWlVZENKTnlKYmlENm5FR3BIRlFrbDNTc0NjX2Vrblc5MFhzckZhakdHLWlYZUQtZ1o2dF9xOFMzUTBVZERqc3c?oc=5",
+   "summary": "Australia's central bank says policy needs to stay restrictive for a time  Reuters"
+  },
+  {
+   "t": "2026-12-22T04:21:34Z",
+   "headline": "Trump announces 100% tariff on US anthracite coal imports on national security grounds - Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNUkZHTGU4U0hVa1k2X0ozbXB5OWF4ZDZ2bzFCVjRfTmtPaV9ZZXU1c2NhOFViWElVMjhIRGMwdkgzeFRGYUdfZHA2REVnbGpOQnIzZXdYNHFMcjlMdlVJa0txTFp0RU93Sno1SjFsLWwtWUZjWlRTaFFqc3ZwTERJRzNfLVZNRFNNNWU3bGhmN0VUZVY2WWdubEF1UVE?oc=5",
+   "summary": "Trump announces 100% tariff on US anthracite coal imports on national security grounds  Reuters"
+  },
+  {
+   "t": "2026-12-22T04:10:14Z",
+   "headline": "Families' patience wears thin as India coal mine rescue enters 10th day - Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQVzNFVjdRZzU3UWtxcnljN3k1d3FBMXk3YnItMkl0U0VaaHVNY0JJWGhRd1liZkxIMmtKcnI5cGJEUEtmSGFrSGlIZjVBbWhxSjdWdEZxWEZJZ2djeFRDZVNDTktLNnRNSVJvd2xJUGVVampEa1hTb2xGRXdPRkhPUzBCVHE3OXpPck5wdTNJVFBUWk83ODJCLVpob2RVd0k4UnZpc1hsVmNQcmRzY1RIZFRlTUI3Zw?oc=5",
+   "summary": "Families' patience wears thin as India coal mine rescue enters 10th day  Reuters"
+  },
+  {
+   "t": "2026-12-22T01:51:09Z",
+   "headline": "Amazon-backed Indian insurer Acko seeks $135 million in IPO issue - Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOQ2p6NlRMTElxS3JHRHE2TXc4dU1pMmFvWjhPalBfT2cwU0xUWm5peTBhbmwyUGx6U2NIcGQ1Q2dNbXN5R18tU3NDMVc0M1dkZEpmcEdaS1dyQUtnWFFzWmtCRm05MDh0WUI0UWo5UXpTa3FXX2c4bUxyMHZGQmJBX2hXdkJNX2ZMVlR0VGJFam5UMnhoT3paOXc5SDhwdnY5YTBCc2l4NXh0X1lRYlE?oc=5",
+   "summary": "Amazon-backed Indian insurer Acko seeks $135 million in IPO issue  Reuters"
+  },
+  {
+   "t": "2026-12-22T00:40:58Z",
+   "headline": "Crypto exchange Binance reports $3 billion profit in 2025 - Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQM1MxVkZ4al9qOG81cTY3OWdGNU95SHB2TzZiaDVRN3BLbDdETXlUeUotSGFodlMwbjdud2VldHdZS29NTWgzUzFLdEt3ZHRsb3o5Tk85eE5UZHBUOWp3T0N4WlI2WmhQbnlraTE0bjUzaF90NHVNQ1pILXRFYnhwVFhjTV9xU3ZzUFF6N0RaZjFQSlhDb2k4d1B1V2Q4dndpWVpr?oc=5",
+   "summary": "Crypto exchange Binance reports $3 billion profit in 2025  Reuters"
+  },
+  {
+   "t": "2026-12-21T23:16:37Z",
+   "headline": "Wall Street and oil gain as investors eye AI, inflation risks - Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOaEs4ajAyYThWM3d2VUlLWng0NlA2WGFYT1cwRzVGcUdhci1Xd2plbWNLYmE5X3NWRFdxTGE5aGw5Q1BudTFKLUY3UFZwaktuZkZCSU40cGwwSE5Rb3FBYzJMTF9KektwRTE2cFZ5NVNmMUl5ZTVwSmtFZUVTMzJVdTlwSQ?oc=5",
+   "summary": "Wall Street and oil gain as investors eye AI, inflation risks  Reuters"
+  },
+  {
+   "t": "2026-12-21T21:54:06Z",
+   "headline": "US Senator Warren urges DOJ scrutiny of Nvidia's $13 billion Hugging Face acquisition - Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQUGRBVUdVUWdDcm9yTEt1R0xNMVc3Y1B4TjJLcmlGLUpwSHEtWmxNOExqd1hZZGU4X3NGZ1ZZQlhiNzd2R2JRUzNDZTloZjZfRjRleXFJS2JzNnJWb2Q3ci05T1EwQk1SYVd4c0hCLXhMNmxsLWlyWWpvTm11UjY4dVRDUWhDY25pdTF5bmhfeUl6dXJKTHRQRHI1OXctOWpLWXpheUZadHZBVnR6a3I1aVhRal9hdmVjbHFwQ3J1VllDRWxMQWRYTko5cFNyUQ?oc=5",
+   "summary": "US Senator Warren urges DOJ scrutiny of Nvidia's $13 billion Hugging Face acquisition  Reuters"
+  },
+  {
+   "t": "2026-12-21T21:45:36Z",
+   "headline": "US House of Representatives approves chips export-control legislation - Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOT0NzREpFaEZwZHB1c0RDZ0s2aDRyS1RGVUpld3Z4UmRYZDVSM2RyT0o5WWlmV050NHF6SE9LRTBHM1RtRXVUWXRnUGtwbmFBdHRhT0tWekROMDJoOEtHSXVfYkxlSVJ2X2VtOFhpWms5YW10ZUFVSDZJcDBZOHJwLThHNGZhZDFKTGtMLXpFckpIRnRodkROcnJIZDlweXAzNnR6ZnJPajlIUUxR?oc=5",
+   "summary": "US House of Representatives approves chips export-control legislation  Reuters"
+  },
+  {
    "t": "2026-12-21T21:13:10Z",
    "headline": "Congress passes bill to ban prediction market event contracts on terrorism, death, war & military operations",
    "source": "CNBC",
    "url": "https://www.cnbc.com/2026/12/21/congress-passes-first-prediction-market-bill.html",
    "summary": "The bill passed the House by voice vote on Monday after requests from the American Gaming Association to vote against it."
-  },
-  {
-   "t": "2026-12-21T20:26:06Z",
-   "headline": "Oil settles higher as Middle East attacks outweigh concerns about oversupply - Reuters",
-   "source": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQUHNlU3BuNXQ1OGE0LWNwOXEzVkR2Q210WF90RHFPaFkyOXFfM0pDZl9UMm1xeEFtczF2UWFmVHNkYUI0dDBPNURKOExSSG1BUXlXb0ZNc052WEtHV2dPYm9GWkNmclFKSURvSnBCWUVrX0lIZ0o0MXhvWFB6ZTRRX1k3WWM0SERsYXkzSi04WloydnNCc0hFRTdDdXkxdTBZZ2RCMEthdW1aX21hZFQwbC13?oc=5",
-   "summary": "Oil settles higher as Middle East attacks outweigh concerns about oversupply  Reuters"
-  },
-  {
-   "t": "2026-12-21T20:19:03Z",
-   "headline": "US lender Capital One to buy Cars.com in $993 million auto-finance push - Reuters",
-   "source": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNc1VxZ0xxd0RsTkN4NERYQTBHUVhwRHRMRUFzcmhHSkRYQ3FHa2dyRVRCWDg0dVczbmxuSGhwTHJMN2tEcXlmMEFvLXZDRWt2LXJZNmhCLXBhZnY4SFlpSGI1UDJid3hkQmp3dC1jX3dOanMyNEl4TGlWc0hYZEtfdXZMelFGczh4cDIzcUpodWJodWVoMkFZaUNmWVppS21kcUotTDdNQkJKMklhd1gxaUwydngtNXA0RHhz?oc=5",
-   "summary": "US lender Capital One to buy Cars.com in $993 million auto-finance push  Reuters"
-  },
-  {
-   "t": "2026-12-21T18:51:56Z",
-   "headline": "Wall Street higher as investors eye AI, inflation risks - Reuters",
-   "source": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOaEs4ajAyYThWM3d2VUlLWng0NlA2WGFYT1cwRzVGcUdhci1Xd2plbWNLYmE5X3NWRFdxTGE5aGw5Q1BudTFKLUY3UFZwaktuZkZCSU40cGwwSE5Rb3FBYzJMTF9KektwRTE2cFZ5NVNmMUl5ZTVwSmtFZUVTMzJVdTlwSQ?oc=5",
-   "summary": "Wall Street higher as investors eye AI, inflation risks  Reuters"
-  },
-  {
-   "t": "2026-12-21T17:37:47Z",
-   "headline": "US defense spending bill stalls in Senate, leaving it for Democratic-controlled Congress - Reuters",
-   "source": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQUjZyX0xhaDlVaGpVVXJySktPcElnR3p4T09BMXluVEY0cUZsYm1QNkgzMDJlemFDUzFTMTdFVG5XenBGLXN5d1RHSVYyUG1WUDhJcV8tNXVrR1NwSU92dE5MMlFWNnZhNVkwUkRBMUdYSUltTV9uTFl2VnJuLVlaQlV2RjJWeXpEZ2ZfMjQ5RUtIME1KYWdITXZ6cV8tM0VWT0RGSFNB?oc=5",
-   "summary": "US defense spending bill stalls in Senate, leaving it for Democratic-controlled Congress  Reuters"
-  },
-  {
-   "t": "2026-12-21T17:32:29Z",
-   "headline": "FTSE 100 climbs on defence, energy share gains - Reuters",
-   "source": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQUU53aDVtaGxlQzliQnhtVTM0TzZCQ2JNTUFFS2IyZkFpMTBtWTJxNlAzcFRWZzZRU1dhZEJiYXpndFBKczNQUzZWblduX09EQ08wVURkdWxzZ0g3NnhIZlVCd1d1U1Foek5jMG9tRGlNMHpiNUZZdEllS1I3bGtvLWJsU1p0QWZiQ2JMaVNYTjVTZVZnN1JhdGRaejg?oc=5",
-   "summary": "FTSE 100 climbs on defence, energy share gains  Reuters"
-  },
-  {
-   "t": "2026-12-21T17:03:53Z",
-   "headline": "Investors sue Australian data centre developer NextDC over 42% share price crash - Reuters",
-   "source": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxON3JlaHVJczRJQldqczN2VkhHRXU5MXBnUEExTlNLdEF1dlpzaWtwS1hQdF9qNFIxTlZaZkJySXBfem9tUzhCOXdVRDJFeThzOG1TQnlmVXRxdU9hTU1YRkctQjltWkZ2anZiTFRqNGlKN2psMkxfOFVVeloxZkFoT2ZJM1ZYWHhHYjlmVnczdHJJZ0JaVS1SNXM1UFBmbXAyR3NEd2VXYTlxVlpsWkV3dHkxMEFFcGowNHVBM2w5dGh5dEh2c3MwUmIwTGo?oc=5",
-   "summary": "Investors sue Australian data centre developer NextDC over 42% share price crash  Reuters"
-  },
-  {
-   "t": "2026-12-21T17:02:49Z",
-   "headline": "Another record wave of borrowing could shake global markets in 2027 - Reuters",
-   "source": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPTGZuNURSOF9IbFVuU3Y0bmZEZ3U2eXRrazJsdDBLNWJXRTZRWWFQdHZYVU1UWEVXSHAza08wUEVudTBYMkVTVW5mU2N3MmM0cVBlNFp4Q1ItSnlGNTlwVWxERFJaaURsMDYyTkxieF9HSEpHTFl2UGJWd0xwNHZNWXV5MURZV1hvVnpzOWZLWXBxcmptUHpCZDhYcWxfdHh5Rk01alp2RjFZd3hZTnFSekhYekM?oc=5",
-   "summary": "Another record wave of borrowing could shake global markets in 2027  Reuters"
-  },
-  {
-   "t": "2026-12-21T14:43:00Z",
-   "headline": "Capital One to buy Cars.com for about $993 million",
-   "source": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/21/capital-one-cars-dot-com-acquisition.html",
-   "summary": "The acquisition will expand Capital One Auto's portfolio beyond Auto Navigator and Dealer Navigator."
-  },
-  {
-   "t": "2026-12-21T14:39:26Z",
-   "headline": "Wall St opens higher as megacaps boost year-end rally hopes - Reuters",
-   "source": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNWXk2dnJNUWtkYWdybzhjRHZERDdvY2tFYWphQTVaUU5henFWSGJWakF5ZklnZUtWS0k3dWxnNTk3aWNILUlKOFlqcmd6eHp6WUljWVJLaDlnZHV6VTJzSWUtSUd5ckJSYTNYYmJzQ21ZVGhQSnMxaDlIVzVWajc2Ukp6T0MxajVWaEc0MGpLMTU4T0RQdnVZUExDS0J2ZFFWcGU2bVRuX01TWjhINmc?oc=5",
-   "summary": "Wall St opens higher as megacaps boost year-end rally hopes  Reuters"
-  },
-  {
-   "t": "2026-12-21T13:51:23Z",
-   "headline": "OpenAI, Anthropic float selling access to unreleased models in multi-million dollar deals, Axios reports - Reuters",
-   "source": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNZGRuWjhYc1ZJdDJTMHF0czV4YU5yQ0RYNTI5bUpWR2swVzhWakZrTFduZWtPMnJDdE4yLW11MVJmRUpKZEJhdTdDM2t2b25TcVlNWEZjZi0xV3NSQWpnTW1CRWlUaThtSDM2eDQ3OVo0VUpINy1rTUJLZGRtckpkOTJERHR6blVRZmw1NjlFZUhZNUgweWdCWjI4c1dKS095Um1FUVZuVmg3ZE9YTVNYSWplXzJtUUJSaG5SYml3?oc=5",
-   "summary": "OpenAI, Anthropic float selling access to unreleased models in multi-million dollar deals, Axios reports  Reuters"
-  },
-  {
-   "t": "2026-12-21T13:31:53Z",
-   "headline": "COMMENTARY: OPEC was down in 2026, but the world shouldn’t want it out - Reuters",
-   "source": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQU09mbktsZE56c25wUHBBQ0FwSmE3d1NYeGNrNlBWUnlwN0F0emlOQ3Q3cEVZd2U1aERzSG5XNU9rVEpZOUZ4UjNZcUV6dE1zdERRQUhRSzYzZHFLWkhVWUdvc2dHN29OMFhKX0w0NWNSVEJDbWNWdmF2eUF5eEtUeHpaX0hOVkF6ZWdwbkpfV0hObm53YTNjYlVVTzVlSkRsbk05QjdEWGVxaHo5OWlOWGlEX001X0FrV1hBeXN3?oc=5",
-   "summary": "COMMENTARY: OPEC was down in 2026, but the world shouldn’t want it out  Reuters"
-  },
-  {
-   "t": "2026-12-21T13:25:09Z",
-   "headline": "Gulf stocks mixed as attacks, US rate hike concerns weigh - Reuters",
-   "source": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQd3JFNHRNQV9FbWVLUFRFRTRqaXlXbU1PY0FWR1UwODlvWVhNamdYOUpFUXZZeFZmTzZzdEItbnNtQ0tTRjRsSGZnLWFic0VSQnhzZjN3aEtPenU3N1k3bk5GanRENlllX3FrZ0RHcF95dVRJekIxTTdOLXVzN3duVW1ZQU5BTDhUZjlEeHRGM1lmOVhFNUZxV2ZYdU5rcnAtd2hQMjgtY3F5cWdzd0E?oc=5",
-   "summary": "Gulf stocks mixed as attacks, US rate hike concerns weigh  Reuters"
-  },
-  {
-   "t": "2026-12-21T13:00:01Z",
-   "headline": "How wealthy investors use stock-market volatility to save on taxes",
-   "source": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/21/how-wealthy-investors-use-stock-market-volatility-to-save-on-taxes.html",
-   "summary": "Volatility in the stock market may have a silver lining for wealthy investors: more opportunities to harvest losses and lower their tax bills."
-  },
-  {
-   "t": "2026-12-21T11:24:40Z",
-   "headline": "US Senate passes export-control legislation amid Nvidia concerns - Reuters",
-   "source": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxONG93STZKakpfLXJJbVdVZTJUYnRCbXQ2WnUzQTFnSjVITnhqLVNFYWRyejBxQnVTNnl2cDJMRl9DT0x1SEE2djRVVFVRZldMa2VXQlRrS0VSY3hFN0Z4cW53YXdNa0Faazl2dWFCUHFkWE9FS2NaYXkzc1QtR2JMZnlZZ2lkaWhTS09uOHA4R1BjQ1RscFZyRzlVZlF2aWlSQTdaaHVQUlgta0lhOWpFYlFVMFBxVnoz?oc=5",
-   "summary": "US Senate passes export-control legislation amid Nvidia concerns  Reuters"
-  },
-  {
-   "t": "2026-12-21T11:18:41Z",
-   "headline": "UK retail sales slide in December following bumper month, CBI says - Reuters",
-   "source": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNTFpwM2RXalRGeXJNdXd3UC1lVHFJY0R6VEhKdEZCMTlCYnF2RVlLd0RXM0ltdmM4ZC0zQ1dUejN1LVI1d0pKemN5U1BOY0lJZjZpY1NWeU1kMmdPckJJVHNnUlYxLWNKRHRjcnh5NWF5czVHUDJzN3N6cTJHSnRHMWZETF9PN0E3OEVyNW9Zd2VyQ3dUdXNzMGp3YkVSczJXSTJNd00xTDd1em9FN0JSNTAtYw?oc=5",
-   "summary": "UK retail sales slide in December following bumper month, CBI says  Reuters"
-  },
-  {
-   "t": "2026-12-21T10:55:35Z",
-   "headline": "Microsoft CEO warns AI could impose a 'permanent tax' on businesses defending against cyberattacks",
-   "source": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/21/microsoft-nadella-ai-cyberattack-defense-costs.html",
-   "summary": "Microsoft CEO Satya Nadella warns AI could make cyberattacks faster and more frequent, giving firms less time to respond and raising the cost of staying secure."
-  },
-  {
-   "t": "2026-12-21T10:03:31Z",
-   "headline": "Rupee ends subdued trading session a tad lower as traders gauge oil, flows - Reuters",
-   "source": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPQTBWcmVxTjVyTHNYRVhhdFppTm9GZ2lPc0N1UTJiTXF2TTc3UUxUMUEyRTN4S1k5THdDeUFleEM5OWlnUnJEQllIZy1aaHFoRWU4MjNmMzQwVy0xZkpSR2YybE9LX1JOZUNzM1ZsQVhaTzBlMjZ0N2kyQjBLaWRlZEdkWFltREJmVGhfN3RCTzBsdFRyVkN6OWhkREgyaUUtalNNaGM0NFUtMXphcVpv?oc=5",
-   "summary": "Rupee ends subdued trading session a tad lower as traders gauge oil, flows  Reuters"
-  },
-  {
-   "t": "2026-12-21T09:56:56Z",
-   "headline": "As Europe's energy costs soar, the 'Siberia of Greece' feels the pinch - Reuters",
-   "source": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQa2N5ZkdybUE5R3QyN0tQM3Y1YmZwYnNqTG54LWhxUGVLUjZVWURSbVhuMVZiQzJLSXUzLVpvaWpCOUdQX3BiQkVFWUJCOXU4SXNxYzA3TkZQRzNwZ0JLUDBhOExXQjR5X19pTDVkSjYtR2gweW9KUUcwS3VxWmY4RnhTZHI3ZGlZV05FeWk1Nk5ZSjFIUWE1UGg4YTV2SFRnb3ZWNFl3MVc2SlV0RUE?oc=5",
-   "summary": "As Europe's energy costs soar, the 'Siberia of Greece' feels the pinch  Reuters"
-  },
-  {
-   "t": "2026-12-21T07:25:08Z",
-   "headline": "COMMENTARY: The five most important market charts of 2026 - Reuters",
-   "source": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOcXdLR1c1d3l5NDZHZVVuMWJvQnlHMlZwcWdfdmNqeUdUS0ExVlJ1LTBTaUR1aTRFVC1pamN6ZmpPRUNiS1NSRGd6dDlibFFVdlotbWtiRDlhbzhQcVZtbVN1NUtyZWh2QWNTSTlzb3VaRUpmNUtINWY2VzIxOXZfdFVEZlhLdE5yZFFoeFBRNmJBNzYxUG5GXzFmOWdDWDdRT01Hc2RIaHNyOW5GbnI5SDZMVm0?oc=5",
-   "summary": "COMMENTARY: The five most important market charts of 2026  Reuters"
   }
  ],
- "headlines_dropped": 32,
+ "headlines_dropped": 61,
  "errors": {},
  "degraded": []
 }
