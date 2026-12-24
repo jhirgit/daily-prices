@@ -1,10 +1,10 @@
 {
- "generated_at": "2026-12-24T18:47:16Z",
+ "generated_at": "2026-12-24T19:17:05Z",
  "session": "2026-12-24",
  "market_state": "closed",
  "source": "Yahoo Finance via yfinance; index members from SPY/DIA (State Street) and QQQ (Invesco) daily files; 2-year yield from the US Treasury daily par yield curve; headlines from Finnhub market news",
  "note": "Index levels and member prices are Yahoo Finance quotes, delayed up to about 15 minutes (index feeds vary). chg_pct is the last price against the previous session's official close. session is the US session the figures belong to: before the 09:30 ET open, on weekends and on holidays it is the last completed session. Movers rank each index's members (from the tracking fund's daily file, dated in members_asof) by today's percent change; a member with no quote is counted in members but not in priced; under 90 percent priced, no top or bottom list is published; a move over 35 percent that a second quote does not confirm within 2 points is dropped. Yields change in percentage points (pp), everything else in percent; the 2-year is the Treasury's end-of-day par yield, dated in its asof. Futures, FX and bitcoin are the last trade (quote_time) against Yahoo's previous close or settle. basis says which day a figure describes: 'today' or 'previous session' (pre-market, weekends, holidays). movers asof is the session close, or while open the index's own last-quote time from the same pass. Headlines keep wire and financial-press sources and headlines naming a macro or market subject; headlines_dropped counts the rest. next_refresh is the next scheduled pass (nominal slot; it usually lands 5 to 20 minutes later).",
- "next_refresh": "2026-12-24T19:03:00Z",
+ "next_refresh": "2026-12-24T19:33:00Z",
  "indices": [
   {
    "key": "spx",
@@ -72,7 +72,7 @@
    "chg_pct": 0.5,
    "day_low": 27938.34,
    "day_high": 28118.45,
-   "quote_time": "2026-12-24T18:47:53Z",
+   "quote_time": "2026-12-24T19:16:00Z",
    "spark": [
     27995.9,
     28016.12,
@@ -129,7 +129,7 @@
    "chg_pct": 0.86,
    "day_low": 50223.47,
    "day_high": 50554.51,
-   "quote_time": "2026-12-24T18:20:00Z",
+   "quote_time": "2026-12-24T18:50:51Z",
    "spark": [
     50264.79,
     50388.33,
@@ -243,7 +243,7 @@
    "chg_pct": 0.63,
    "day_low": 25108.72,
    "day_high": 25258.41,
-   "quote_time": "2026-12-24T18:47:50Z",
+   "quote_time": "2026-12-24T19:16:00Z",
    "spark": [
     25157.86,
     25162.08,
@@ -300,7 +300,7 @@
    "chg_pct": -0.9,
    "day_low": 9678.94,
    "day_high": 9875.96,
-   "quote_time": "2026-12-24T18:47:50Z",
+   "quote_time": "2026-12-24T19:15:59Z",
    "spark": [
     9800.12,
     9826.6,
@@ -413,8 +413,8 @@
    "members": 503,
    "priced": 503,
    "asof": "2026-12-24T18:00:00Z",
-   "adv": 445,
-   "dec": 57,
+   "adv": 443,
+   "dec": 59,
    "top": [
     {
      "t": "GNRC",
@@ -619,10 +619,10 @@
      "last": 819.19
     },
     {
-     "t": "PG",
-     "name": "Procter & Gamble",
-     "chg_pct": 0.49,
-     "last": 175.98
+     "t": "KO",
+     "name": "Coca Cola",
+     "chg_pct": 0.51,
+     "last": 94.07
     }
    ],
    "basis": "today"
@@ -650,11 +650,11 @@
    "key": "us10y",
    "name": "10-year Treasury yield",
    "sym": "^TNX",
-   "last": 5.028,
-   "chg": 0.0,
+   "last": 5.03,
+   "chg": 0.002,
    "unit": "pp",
    "asof": "2026-12-24",
-   "quote_time": "2026-12-24T18:32:44Z",
+   "quote_time": "2026-12-24T19:02:44Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -662,11 +662,11 @@
    "key": "us30y",
    "name": "30-year Treasury yield",
    "sym": "^TYX",
-   "last": 5.432,
-   "chg": 0.006,
+   "last": 5.434,
+   "chg": 0.008,
    "unit": "pp",
    "asof": "2026-12-24",
-   "quote_time": "2026-12-24T18:32:44Z",
+   "quote_time": "2026-12-24T19:02:44Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -678,7 +678,7 @@
    "chg": -0.28,
    "unit": "%",
    "asof": "2026-12-24",
-   "quote_time": "2026-12-24T18:37:53Z",
+   "quote_time": "2026-12-24T19:07:51Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -690,7 +690,7 @@
    "chg": -0.44,
    "unit": "%",
    "asof": "2026-12-24",
-   "quote_time": "2026-12-24T18:37:46Z",
+   "quote_time": "2026-12-24T18:44:59Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -698,11 +698,11 @@
    "key": "brent",
    "name": "Brent crude",
    "sym": "BZ=F",
-   "last": 87.96,
-   "chg": -0.55,
+   "last": 88.22,
+   "chg": -0.26,
    "unit": "%",
    "asof": "2026-12-24",
-   "quote_time": "2026-12-24T18:36:28Z",
+   "quote_time": "2026-12-24T18:43:37Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -714,7 +714,7 @@
    "chg": 0.78,
    "unit": "%",
    "asof": "2026-12-24",
-   "quote_time": "2026-12-24T18:37:47Z",
+   "quote_time": "2026-12-24T18:44:57Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -726,7 +726,7 @@
    "chg": 0.77,
    "unit": "%",
    "asof": "2026-12-24",
-   "quote_time": "2026-12-24T18:37:53Z",
+   "quote_time": "2026-12-24T18:44:55Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -734,11 +734,11 @@
    "key": "btc",
    "name": "Bitcoin",
    "sym": "BTC-USD",
-   "last": 48544.0,
-   "chg": 3.28,
+   "last": 48421.0,
+   "chg": 3.02,
    "unit": "%",
    "asof": "2026-12-24",
-   "quote_time": "2026-12-24T18:47:49Z",
+   "quote_time": "2026-12-24T19:17:50Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -746,11 +746,11 @@
    "key": "eurusd",
    "name": "EUR/USD",
    "sym": "EURUSD=X",
-   "last": 1.071,
-   "chg": 0.28,
+   "last": 1.0712,
+   "chg": 0.3,
    "unit": "%",
    "asof": "2026-12-24",
-   "quote_time": "2026-12-24T18:47:11Z",
+   "quote_time": "2026-12-24T19:17:12Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -758,11 +758,11 @@
    "key": "usdjpy",
    "name": "USD/JPY",
    "sym": "JPY=X",
-   "last": 161.872,
-   "chg": 0.06,
+   "last": 161.89,
+   "chg": 0.08,
    "unit": "%",
    "asof": "2026-12-24",
-   "quote_time": "2026-12-24T18:47:53Z",
+   "quote_time": "2026-12-24T19:17:44Z",
    "intraday": true,
    "source": "Yahoo"
   }
@@ -811,25 +811,11 @@
    "summary": "Oil prices settle 3% lower after Trump rules out immediate military action against Iran  Reuters"
   },
   {
-   "t": "2026-12-23T19:50:20Z",
-   "headline": "US-Iran war triggers profound shift in energy markets, IEA chief tells FT - Reuters",
-   "source": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQLUxfckhMUmFiMDFVNmNaN05OWXdiWmlCSGdLQW0zT19kQjJwckNuNFo3YjFocTMwc3JwTFRpaEgwZm9heU9QUm41b0pzY3VUNUVlUTlISU5MTXN4YkNheDVfQTFIWjk4QlVRMHpGWWRsSVQyYk1HS3ZpMEY2VGxOQ1d3eURScW50YS1pMWNBekFob05qUVVFZDlnaWk2ZHJGVGdqN0d1QjlLcjFsREdPSHdNLUhfbXVVeGdEQTFB?oc=5",
-   "summary": "US-Iran war triggers profound shift in energy markets, IEA chief tells FT  Reuters"
-  },
-  {
    "t": "2026-12-23T19:43:36Z",
    "headline": "Dollar gains as inflation, growth data back Fed hike bets - Reuters",
    "source": "Reuters",
    "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPWlZzZGxpOENaekJiaExsSTJXMDJHclFyYy10UHR5WDRpMTgtb2pobGcwTmFRSGU0aThZOV9EVlJlS3FNa0ZXd1prSnlRZDk2VzY4SWlXRVlydXI5Yi01WTNGN0JZS2ZLYjBzcEpkT3RLeGZrY291eEdObXVOT3llVllqZlpMeHc3WU5QZkhVQW1VdTFlOGg0d2xJVWtKbVQ1YzVQXzJsZjdUZkE?oc=5",
    "summary": "Dollar gains as inflation, growth data back Fed hike bets  Reuters"
-  },
-  {
-   "t": "2026-12-23T18:49:10Z",
-   "headline": "Three oil tankers attacked off Iraq's Basra port - Reuters",
-   "source": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQb0x0bDNGN3hSY0Z4YlY4TmYxNUc5MUwxbXFDbTNscFF2RURyai1TQjg1WXhYdDdGQnJvenJZcmh6Z3hHUUViMG9Zdm9aTF9zQzNObWRRZjZTYjV2WWZlcllXbnFDX1BGc2ZoMVk3Qk1DLXZqLUVERG4wZGlvOVJHY2hGS0lSd1F0bzh4SHYxV3E3UWtPaE5UclJVdUVPQQ?oc=5",
-   "summary": "Three oil tankers attacked off Iraq's Basra port  Reuters"
   }
  ],
  "headlines_dropped": 15,
