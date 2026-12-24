@@ -1,10 +1,10 @@
 {
- "generated_at": "2026-12-24T20:17:39Z",
+ "generated_at": "2026-12-24T20:47:40Z",
  "session": "2026-12-24",
  "market_state": "closed",
  "source": "Yahoo Finance via yfinance; index members from SPY/DIA (State Street) and QQQ (Invesco) daily files; 2-year yield from the US Treasury daily par yield curve; headlines from Finnhub market news",
  "note": "Index levels and member prices are Yahoo Finance quotes, delayed up to about 15 minutes (index feeds vary). chg_pct is the last price against the previous session's official close. session is the US session the figures belong to: before the 09:30 ET open, on weekends and on holidays it is the last completed session. Movers rank each index's members (from the tracking fund's daily file, dated in members_asof) by today's percent change; a member with no quote is counted in members but not in priced; under 90 percent priced, no top or bottom list is published; a move over 35 percent that a second quote does not confirm within 2 points is dropped. Yields change in percentage points (pp), everything else in percent; the 2-year is the Treasury's end-of-day par yield, dated in its asof. Futures, FX and bitcoin are the last trade (quote_time) against Yahoo's previous close or settle. basis says which day a figure describes: 'today' or 'previous session' (pre-market, weekends, holidays). movers asof is the session close, or while open the index's own last-quote time from the same pass. Headlines keep wire and financial-press sources and headlines naming a macro or market subject; headlines_dropped counts the rest. next_refresh is the next scheduled pass (nominal slot; it usually lands 5 to 20 minutes later).",
- "next_refresh": "2026-12-24T20:33:00Z",
+ "next_refresh": "2026-12-24T22:00:00Z",
  "indices": [
   {
    "key": "spx",
@@ -678,7 +678,7 @@
    "chg": -0.28,
    "unit": "%",
    "asof": "2026-12-24",
-   "quote_time": "2026-12-24T20:07:56Z",
+   "quote_time": "2026-12-24T20:38:12Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -734,11 +734,11 @@
    "key": "btc",
    "name": "Bitcoin",
    "sym": "BTC-USD",
-   "last": 48174.0,
-   "chg": 2.5,
+   "last": 48347.0,
+   "chg": 2.86,
    "unit": "%",
    "asof": "2026-12-24",
-   "quote_time": "2026-12-24T20:17:55Z",
+   "quote_time": "2026-12-24T20:48:12Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -746,11 +746,11 @@
    "key": "eurusd",
    "name": "EUR/USD",
    "sym": "EURUSD=X",
-   "last": 1.0708,
-   "chg": 0.26,
+   "last": 1.0705,
+   "chg": 0.23,
    "unit": "%",
    "asof": "2026-12-24",
-   "quote_time": "2026-12-24T20:17:08Z",
+   "quote_time": "2026-12-24T20:48:08Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -758,22 +758,29 @@
    "key": "usdjpy",
    "name": "USD/JPY",
    "sym": "JPY=X",
-   "last": 161.919,
-   "chg": 0.09,
+   "last": 161.93,
+   "chg": 0.1,
    "unit": "%",
    "asof": "2026-12-24",
-   "quote_time": "2026-12-24T20:17:59Z",
+   "quote_time": "2026-12-24T20:48:01Z",
    "intraday": true,
    "source": "Yahoo"
   }
  ],
  "headlines": [
   {
-   "t": "2026-12-24T16:37:45Z",
-   "headline": "Oil slips as Trump eases Iran fears, but set for big annual gain - Reuters",
+   "t": "2026-12-24T20:01:53Z",
+   "headline": "Oil steady as Iran fears ease; crude set for 40% annual gain - Reuters",
    "source": "Reuters",
    "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNRGNNWTJFb0VDQUZrQTJmYjJoQ0RGMUJSbU5ZQzliQXowcnpnMlRlWVk5dXhNaVEzaUluWkw2OExTSFdsVm91Tm0zZmx5dy1Valpxb1JzLWNQWVVQNk42M3JQTW41cjdveUg1ajJNb3hTRmxqc1YxRG1sU2ZJYnFxQnJEdTVJdU53UlhDbnNmZ1hNbTJDRXY1ZnM3U3daOWkyYUFoUTNOazhycDhhX2V5ZmRna1oySTUtc09XMVlDWDE1cF9oNlVKbnBpaw?oc=5",
-   "summary": "Oil slips as Trump eases Iran fears, but set for big annual gain  Reuters"
+   "summary": "Oil steady as Iran fears ease; crude set for 40% annual gain  Reuters"
+  },
+  {
+   "t": "2026-12-24T19:27:56Z",
+   "headline": "US Energy Department proposes rule to restrict foreign equipment on power grid - Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQYm94OWx4aUkyMmxzbHpWRk84WHd2ZkRaR2FTVWhtaUZqLTYwM0xBNlFYODV5VktUQUdIeGhJT184Q2hjMHNYQWNwUVJMbDdzUmtpUl9JU3NIZVdEc0c0QW5fY3pJUU42dmZYNjJaRGl5ZkxXcWdzRUk2cG9iNTFKOU84Y1ZvMTVWLWluSG9fd3NWengyZ2c3QzRNTi15dG1QVVJ0MnlBclFKLVl0bjROemwzcU5Ic3VOVmd5bjlBUThoZUU?oc=5",
+   "summary": "US Energy Department proposes rule to restrict foreign equipment on power grid  Reuters"
   },
   {
    "t": "2026-12-24T15:31:26Z",
@@ -790,28 +797,14 @@
    "summary": "South African rand inches up in thin holiday trade  Reuters"
   },
   {
-   "t": "2026-12-23T21:43:43Z",
-   "headline": "US Energy Department proposes rule to restrict foreign equipment on power grid - Reuters",
-   "source": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQYm94OWx4aUkyMmxzbHpWRk84WHd2ZkRaR2FTVWhtaUZqLTYwM0xBNlFYODV5VktUQUdIeGhJT184Q2hjMHNYQWNwUVJMbDdzUmtpUl9JU3NIZVdEc0c0QW5fY3pJUU42dmZYNjJaRGl5ZkxXcWdzRUk2cG9iNTFKOU84Y1ZvMTVWLWluSG9fd3NWengyZ2c3QzRNTi15dG1QVVJ0MnlBclFKLVl0bjROemwzcU5Ic3VOVmd5bjlBUThoZUU?oc=5",
-   "summary": "US Energy Department proposes rule to restrict foreign equipment on power grid  Reuters"
-  },
-  {
    "t": "2026-12-23T21:43:38Z",
    "headline": "Wall Street gains, oil dips after US inflation report - Reuters",
    "source": "Reuters",
    "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPZkVpNUNmLWpGYWNOQzdMQ29vOHptMjRhZ011bTZkc0pjbVVCaENwTTV2X1cybC1xSFc3SDRXMS1SZGVCc2s0V0xzLVBzd0Q3TzFHcnEzcElWdzBLclVRY1dCd1VVSy1RQkVPTUZRc1c2N045OHdFV1pIWE5pRjZlNVlMbw?oc=5",
    "summary": "Wall Street gains, oil dips after US inflation report  Reuters"
-  },
-  {
-   "t": "2026-12-23T20:20:57Z",
-   "headline": "Oil prices settle 3% lower after Trump rules out immediate military action against Iran - Reuters",
-   "source": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOSm03RGZUdlRybC1fcC0tMmJPMzc4eTBkN1o5NFFWMlpXUHZKdncxQXdCcDRXWldyM2NkNmJjMFVPcmVCU0hhV1B5N09FNTFlOFpZZWtDcVFVTElDRGx4WGVaajZwcFFhYld3VG92TEVWblFfM2xNMUw1VURsVVQyYTNBc2p1ZmViMHlFY0ZCbXMzajZuNl9fU0lPWlFwQzNJaVdFMzkwc2xxbEN3d0JYRGE5dw?oc=5",
-   "summary": "Oil prices settle 3% lower after Trump rules out immediate military action against Iran  Reuters"
   }
  ],
- "headlines_dropped": 14,
+ "headlines_dropped": 13,
  "errors": {},
  "degraded": []
 }
