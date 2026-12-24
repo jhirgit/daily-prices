@@ -1,10 +1,10 @@
 {
- "generated_at": "2026-12-24T20:47:40Z",
+ "generated_at": "2026-12-24T22:23:41Z",
  "session": "2026-12-24",
  "market_state": "closed",
  "source": "Yahoo Finance via yfinance; index members from SPY/DIA (State Street) and QQQ (Invesco) daily files; 2-year yield from the US Treasury daily par yield curve; headlines from Finnhub market news",
  "note": "Index levels and member prices are Yahoo Finance quotes, delayed up to about 15 minutes (index feeds vary). chg_pct is the last price against the previous session's official close. session is the US session the figures belong to: before the 09:30 ET open, on weekends and on holidays it is the last completed session. Movers rank each index's members (from the tracking fund's daily file, dated in members_asof) by today's percent change; a member with no quote is counted in members but not in priced; under 90 percent priced, no top or bottom list is published; a move over 35 percent that a second quote does not confirm within 2 points is dropped. Yields change in percentage points (pp), everything else in percent; the 2-year is the Treasury's end-of-day par yield, dated in its asof. Futures, FX and bitcoin are the last trade (quote_time) against Yahoo's previous close or settle. basis says which day a figure describes: 'today' or 'previous session' (pre-market, weekends, holidays). movers asof is the session close, or while open the index's own last-quote time from the same pass. Headlines keep wire and financial-press sources and headlines naming a macro or market subject; headlines_dropped counts the rest. next_refresh is the next scheduled pass (nominal slot; it usually lands 5 to 20 minutes later).",
- "next_refresh": "2026-12-24T22:00:00Z",
+ "next_refresh": "2026-12-25T11:30:00Z",
  "indices": [
   {
    "key": "spx",
@@ -678,7 +678,7 @@
    "chg": -0.28,
    "unit": "%",
    "asof": "2026-12-24",
-   "quote_time": "2026-12-24T20:38:12Z",
+   "quote_time": "2026-12-24T22:00:02Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -734,11 +734,11 @@
    "key": "btc",
    "name": "Bitcoin",
    "sym": "BTC-USD",
-   "last": 48347.0,
-   "chg": 2.86,
+   "last": 49295.0,
+   "chg": 4.88,
    "unit": "%",
    "asof": "2026-12-24",
-   "quote_time": "2026-12-24T20:48:12Z",
+   "quote_time": "2026-12-24T22:24:00Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -746,11 +746,11 @@
    "key": "eurusd",
    "name": "EUR/USD",
    "sym": "EURUSD=X",
-   "last": 1.0705,
-   "chg": 0.23,
+   "last": 1.07,
+   "chg": 0.19,
    "unit": "%",
    "asof": "2026-12-24",
-   "quote_time": "2026-12-24T20:48:08Z",
+   "quote_time": "2026-12-24T22:23:10Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -758,16 +758,23 @@
    "key": "usdjpy",
    "name": "USD/JPY",
    "sym": "JPY=X",
-   "last": 161.93,
-   "chg": 0.1,
+   "last": 161.954,
+   "chg": 0.12,
    "unit": "%",
    "asof": "2026-12-24",
-   "quote_time": "2026-12-24T20:48:01Z",
+   "quote_time": "2026-12-24T21:59:56Z",
    "intraday": true,
    "source": "Yahoo"
   }
  ],
  "headlines": [
+  {
+   "t": "2026-12-24T21:23:37Z",
+   "headline": "UAE ‘Spy Sheikh’ gives up 49% stake in Trump family’s proposed crypto bank, source says",
+   "source": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/24/uae-spy-sheikh-trump-world-liberty-crypto-bank.html",
+   "summary": "The divestment comes as Democrats prepare to investigate the UAE’s investment in Trump’s World Liberty Financial and subsequent U.S. policy decisions."
+  },
   {
    "t": "2026-12-24T20:01:53Z",
    "headline": "Oil steady as Iran fears ease; crude set for 40% annual gain - Reuters",
@@ -781,6 +788,13 @@
    "source": "Reuters",
    "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQYm94OWx4aUkyMmxzbHpWRk84WHd2ZkRaR2FTVWhtaUZqLTYwM0xBNlFYODV5VktUQUdIeGhJT184Q2hjMHNYQWNwUVJMbDdzUmtpUl9JU3NIZVdEc0c0QW5fY3pJUU42dmZYNjJaRGl5ZkxXcWdzRUk2cG9iNTFKOU84Y1ZvMTVWLWluSG9fd3NWengyZ2c3QzRNTi15dG1QVVJ0MnlBclFKLVl0bjROemwzcU5Ic3VOVmd5bjlBUThoZUU?oc=5",
    "summary": "US Energy Department proposes rule to restrict foreign equipment on power grid  Reuters"
+  },
+  {
+   "t": "2026-12-24T19:27:35Z",
+   "headline": "US Senators press EPA to reallocate biofuel volumes lost to refinery waivers - Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNR0l4YmxFWlE1QUxSMWp1UUtYaGpoVWlrb0M5RTFLUi12M05vbVRmV3FQU0lQTG5WVWMwTG5IaUNNck5SMmVHNWVWYXI3dkZTM2MySm81VnFReFpuTXJyRVBLV2FCWUN4TkR1ZE90U1duUXdUWFVoeXlrM3h0TTgzbVNsRHJkbDhGWFR3emxnMVI3WDNxa1N0dGVLV21EbHFMc0xoal9CSE1lZS05Z05tSC1TZU1nek9NenpiZmozYkM?oc=5",
+   "summary": "US Senators press EPA to reallocate biofuel volumes lost to refinery waivers  Reuters"
   },
   {
    "t": "2026-12-24T15:31:26Z",
@@ -797,14 +811,14 @@
    "summary": "South African rand inches up in thin holiday trade  Reuters"
   },
   {
-   "t": "2026-12-23T21:43:38Z",
-   "headline": "Wall Street gains, oil dips after US inflation report - Reuters",
+   "t": "2026-12-24T03:35:03Z",
+   "headline": "Japan moving to new phase in digital finance, BOJ executive says - Reuters",
    "source": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPZkVpNUNmLWpGYWNOQzdMQ29vOHptMjRhZ011bTZkc0pjbVVCaENwTTV2X1cybC1xSFc3SDRXMS1SZGVCc2s0V0xzLVBzd0Q3TzFHcnEzcElWdzBLclVRY1dCd1VVSy1RQkVPTUZRc1c2N045OHdFV1pIWE5pRjZlNVlMbw?oc=5",
-   "summary": "Wall Street gains, oil dips after US inflation report  Reuters"
+   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOYXZHMlNiQXZISTlpMlhJMW5raUtROFM1cFM3LVFweHBoN3hhT3NXdGgtSU1KSjdJWXRnS1Itd3d2QXREQnR5Tk4wM005a2xEQktEUjhKUkFoRG9lbmIyUG5sLUJaV2hiX05Va19ENkNmY0h4RFpNWnNaYVZGVUFQREI5OGVmZkMtSG5Za3FSbDFkVlVSUGVnaDNkNnVlVEFmZ2JfOEhxRQ?oc=5",
+   "summary": "Japan moving to new phase in digital finance, BOJ executive says  Reuters"
   }
  ],
- "headlines_dropped": 13,
+ "headlines_dropped": 12,
  "errors": {},
  "degraded": []
 }

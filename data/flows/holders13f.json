@@ -1,8 +1,8 @@
 {
 "version":1,
-"generated_at":"2026-12-21T22:23:08Z",
-"built":"2026-12-21",
-"checked":"2026-12-21",
+"generated_at":"2026-12-24T22:19:40Z",
+"built":"2026-12-24",
+"checked":"2026-12-24",
 "quarter":"2026-09-30",
 "prior_quarter":"2026-06-30",
 "deadline":"2026-11-16",
@@ -3875,29 +3875,29 @@ null,
 ]
 },
 "ICLN":{
-"absent":"only 40% of ICLN's weight could be matched to companies in the 13F data set: most of the rest is in companies with no US CUSIP (listed abroad) or not in the data set; a line on under half the fund would misdescribe it",
-"matched_w":0.395,
-"book":"SEC N-PORT book as of 2026-07-31",
+"absent":"only 38% of ICLN's weight could be matched to companies in the 13F data set: most of the rest is in companies with no US CUSIP (listed abroad) or not in the data set; a line on under half the fund would misdescribe it",
+"matched_w":0.377,
+"book":"SEC N-PORT book as of 2026-10-31",
 "unmatched":[
 [
+"Iberdrola, S.A.",
+0.0708
+],
+[
 "China Yangtze Power Co., Ltd.",
-0.0788
+0.0587
+],
+[
+"AXIA Energia S.A.",
+0.0417
 ],
 [
 "VESTAS WIND SYSTEMS A/S",
-0.0365
-],
-[
-"EQUATORIAL S.A.",
-0.0332
-],
-[
-"EDP, S.A.",
-0.0272
+0.0334
 ],
 [
 "Chubu Electric Power Company, Incorporated",
-0.0253
+0.0287
 ]
 ]
 },
@@ -6642,23 +6642,23 @@ null,
 },
 "KBE":{
 "book":"KBE's listed companies (every line), matched to CUSIPs through other funds' N-PORT books",
-"book_period":"2026-12-18",
+"book_period":"2026-12-23",
 "matched_w":0.953,
 "unmatched":[
 [
 "ESNT",
-0.0097
+0.01
 ],
 [
-"FBP",
-0.0094
+"TXCP",
+0.0093
 ],
 [
 "OFG",
 0.0093
 ],
 [
-"TXCP",
+"FBP",
 0.0093
 ],
 [
@@ -7552,15 +7552,15 @@ null,
 },
 "KRE":{
 "book":"KRE's listed companies (every line), matched to CUSIPs through other funds' N-PORT books",
-"book_period":"2026-12-18",
+"book_period":"2026-12-23",
 "matched_w":0.957,
 "unmatched":[
 [
-"FBP",
-0.0109
+"TXCP",
+0.0108
 ],
 [
-"TXCP",
+"FBP",
 0.0108
 ],
 [
@@ -13095,39 +13095,39 @@ null,
 ]
 },
 "VNQ":{
-"book":"SEC N-PORT book as of 2026-07-31",
-"book_period":"2026-07-31",
-"matched_w":0.855,
+"book":"SEC N-PORT book as of 2026-10-31",
+"book_period":"2026-10-31",
+"matched_w":0.854,
 "unmatched":[
 [
 "Vanguard Real Estate II Index Fund",
-0.1455
+0.1462
 ],
 [
 "New York REIT Liquidating LLC",
 0.0
 ]
 ],
-"n_companies":139,
-"n_companies_in_change":138,
+"n_companies":138,
+"n_companies_in_change":137,
 "new_identifiers":[
 "Service Properties Trust"
 ],
 "splits":[],
-"value_end_usd":1457278941831,
-"prior_usd":1434728935831,
-"chg_usd":18573742091,
-"chg_pct":0.01295,
+"value_end_usd":1457278361040,
+"prior_usd":1411541516078,
+"chg_usd":41760581053,
+"chg_pct":0.02959,
 "n_owners":4435,
 "classes":{
 "index":{
 "value_end_usd":618483724784,
-"prior_usd":609783571830,
-"chg_usd":8458760246,
+"prior_usd":597664170605,
+"chg_usd":20578161471,
 "n_owners":16,
-"n_increased":10,
+"n_increased":13,
 "n_decreased":2,
-"n_unchanged":3,
+"n_unchanged":0,
 "n_opened":1,
 "n_closed":0,
 "n_first_report":0,
@@ -13141,50 +13141,50 @@ null,
 "top":[
 [
 "BlackRock, Inc.",
-2299143625,
-0.0128,
+5671105580,
+0.0322,
 181705357451,
 "increased"
 ],
 [
 "STATE STREET CORP",
-1691976535,
-0.0197,
+3403671899,
+0.0405,
 87535391821,
 "increased"
 ],
 [
-"GEODE CAPITAL MANAGEMENT, LLC",
-1281388863,
-0.0306,
-43153316661,
-"increased"
-],
-[
 "VANGUARD CAPITAL MANAGEMENT LLC",
-1208068135,
-0.0135,
+2925188934,
+0.0333,
 90913008879,
 "increased"
 ],
 [
-"CHARLES SCHWAB INVESTMENT MANAGEMENT INC",
-752751752,
-0.0333,
-23355807553,
+"VANGUARD PORTFOLIO MANAGEMENT LLC",
+2746810468,
+0.0234,
+120095546494,
+"increased"
+],
+[
+"GEODE CAPITAL MANAGEMENT, LLC",
+2088502545,
+0.0509,
+43153316661,
 "increased"
 ]
 ],
-"chg_pct":0.01387
+"chg_pct":0.03443
 },
 "hedge":{
 "value_end_usd":53895250464,
-"prior_usd":52559994975,
-"chg_usd":958582325,
+"prior_usd":51918068912,
+"chg_usd":1600508388,
 "n_owners":245,
-"n_increased":91,
-"n_decreased":101,
-"n_unchanged":29,
+"n_increased":95,
+"n_decreased":98,
+"n_unchanged":28,
 "n_opened":24,
 "n_closed":24,
 "n_first_report":0,
@@ -13198,23 +13198,16 @@ null,
 "top":[
 [
 "AQR CAPITAL MANAGEMENT LLC",
-1581446832,
-0.2027,
+1623260924,
+0.2092,
 9388155094,
 "increased"
 ],
 [
 "MILLENNIUM MANAGEMENT LLC",
--893756786,
--0.1923,
+-821247485,
+-0.1795,
 3755177057,
-"decreased"
-],
-[
-"Holocene Advisors, LP",
--420807171,
--0.3925,
-651447381,
 "decreased"
 ],
 [
@@ -13225,23 +13218,30 @@ null,
 "decreased"
 ],
 [
-"Squarepoint Ops LLC",
--336107203,
--0.3628,
-590667536,
+"Qube Research & Technologies Ltd",
+341203029,
+0.1567,
+2518420305,
+"increased"
+],
+[
+"Holocene Advisors, LP",
+-335525387,
+-0.34,
+651447381,
 "decreased"
 ]
 ],
-"chg_pct":0.01824
+"chg_pct":0.03083
 },
 "official":{
 "value_end_usd":16149448581,
-"prior_usd":15730009868,
-"chg_usd":417409340,
+"prior_usd":15547788367,
+"chg_usd":599630841,
 "n_owners":9,
 "n_increased":6,
-"n_decreased":3,
-"n_unchanged":0,
+"n_decreased":2,
+"n_unchanged":1,
 "n_opened":0,
 "n_closed":0,
 "n_first_report":0,
@@ -13254,32 +13254,32 @@ null,
 "confidential_usd":0,
 "top":[
 [
-"Public Sector Pension Investment Board",
-313855454,
-0.4081,
-1082835776,
-"increased"
-],
-[
 "CANADA PENSION PLAN INVESTMENT BOARD",
-297558342,
-0.0418,
+338277336,
+0.0478,
 7421408064,
 "increased"
 ],
 [
+"Public Sector Pension Investment Board",
+321346803,
+0.422,
+1082835776,
+"increased"
+],
+[
 "Korea Investment CORP",
--163713232,
--0.194,
+-159732881,
+-0.1902,
 680109107,
 "decreased"
 ],
 [
-"Swiss National Bank",
--84241656,
--0.0219,
-3765556149,
-"decreased"
+"National Pension Service",
+62888775,
+0.0272,
+2374431680,
+"increased"
 ],
 [
 "Arbejdsmarkedets Tillaegspension",
@@ -13289,22 +13289,22 @@ null,
 "increased"
 ]
 ],
-"chg_pct":0.02654
+"chg_pct":0.03857
 },
 "other":{
-"value_end_usd":768750518002,
-"prior_usd":756655359158,
-"chg_usd":8738990180,
+"value_end_usd":768749937211,
+"prior_usd":746411488194,
+"chg_usd":18982280353,
 "n_owners":4165,
-"n_increased":1653,
-"n_decreased":1668,
-"n_unchanged":649,
-"n_opened":136,
-"n_closed":194,
+"n_increased":1752,
+"n_decreased":1577,
+"n_unchanged":636,
+"n_opened":141,
+"n_closed":192,
 "n_first_report":42,
 "first_report_usd":2349713210,
 "n_no_report":85,
-"no_report_usd":10734446977,
+"no_report_usd":10654180768,
 "options_put_usd":3091891396,
 "options_call_usd":4168810486,
 "n_confidential":22,
@@ -13312,8 +13312,8 @@ null,
 "top":[
 [
 "AMERICAN CENTURY COMPANIES INC",
-3745632902,
-1.0284,
+3758615414,
+1.0357,
 7387751627,
 "increased"
 ],
@@ -13332,48 +13332,48 @@ null,
 "increased"
 ],
 [
-"GOLDMAN SACHS GROUP INC",
--1869775007,
--0.121,
-13620894023,
-"decreased"
+"FMR LLC",
+1882231744,
+0.056,
+35483961377,
+"increased"
 ],
 [
-"FMR LLC",
-1649609706,
-0.0488,
-35483961377,
+"Invesco Ltd.",
+1724057156,
+0.0908,
+20716423084,
 "increased"
 ]
 ],
-"chg_pct":0.01155
+"chg_pct":0.02543
 }
 },
 "official_present":[
 [
 "CANADA PENSION PLAN INVESTMENT BOARD",
 7421408064,
-297558342
+338277336
 ],
 [
 "Swiss National Bank",
 3765556149,
--84241656
+-10142027
 ],
 [
 "National Pension Service",
 2374431680,
-16714693
+62888775
 ],
 [
 "Public Sector Pension Investment Board",
 1082835776,
-313855454
+321346803
 ],
 [
 "Korea Investment CORP",
 680109107,
--163713232
+-159732881
 ],
 [
 "Arbejdsmarkedets Tillaegspension",
@@ -13383,12 +13383,12 @@ null,
 [
 "FJARDE AP-FONDEN /FOURTH SWEDISH NATIONAL PENSION FUND",
 326457134,
--34358266
+-26440437
 ],
 [
 "Saudi Central Bank",
 129692123,
-32947284
+34786549
 ]
 ]
 },
@@ -17293,12 +17293,12 @@ null,
 },
 "XLU":{
 "absent":"only 38% of XLU's weight could be matched to companies in the 13F data set: XLU has no N-PORT book here, and its listed companies could not be tied to CUSIPs through other funds' books; a line on under half the fund would misdescribe it",
-"matched_w":0.384,
+"matched_w":0.383,
 "book":"XLU's listed companies (every line), matched to CUSIPs through other funds' N-PORT books",
 "unmatched":[
 [
 "SO",
-0.08
+0.0801
 ],
 [
 "DUK",
@@ -17306,15 +17306,15 @@ null,
 ],
 [
 "D",
-0.0431
+0.0432
 ],
 [
 "ETR",
-0.0369
+0.0371
 ],
 [
 "VST",
-0.0334
+0.0348
 ]
 ]
 },
@@ -19664,10 +19664,10 @@ null,
 }
 },
 "errors":{},
-"books_sig":"1407f1e461f27edf",
+"books_sig":"68d6a74842ab6738",
 "adv_files":[
 "ia120126.zip",
 "ia120126-exempt.zip"
 ],
-"seconds":49
+"seconds":50
 }
