@@ -1,10 +1,10 @@
 {
- "generated_at": "2026-12-24T22:23:41Z",
+ "generated_at": "2026-12-25T11:37:00Z",
  "session": "2026-12-24",
  "market_state": "closed",
  "source": "Yahoo Finance via yfinance; index members from SPY/DIA (State Street) and QQQ (Invesco) daily files; 2-year yield from the US Treasury daily par yield curve; headlines from Finnhub market news",
  "note": "Index levels and member prices are Yahoo Finance quotes, delayed up to about 15 minutes (index feeds vary). chg_pct is the last price against the previous session's official close. session is the US session the figures belong to: before the 09:30 ET open, on weekends and on holidays it is the last completed session. Movers rank each index's members (from the tracking fund's daily file, dated in members_asof) by today's percent change; a member with no quote is counted in members but not in priced; under 90 percent priced, no top or bottom list is published; a move over 35 percent that a second quote does not confirm within 2 points is dropped. Yields change in percentage points (pp), everything else in percent; the 2-year is the Treasury's end-of-day par yield, dated in its asof. Futures, FX and bitcoin are the last trade (quote_time) against Yahoo's previous close or settle. basis says which day a figure describes: 'today' or 'previous session' (pre-market, weekends, holidays). movers asof is the session close, or while open the index's own last-quote time from the same pass. Headlines keep wire and financial-press sources and headlines naming a macro or market subject; headlines_dropped counts the rest. next_refresh is the next scheduled pass (nominal slot; it usually lands 5 to 20 minutes later).",
- "next_refresh": "2026-12-25T11:30:00Z",
+ "next_refresh": "2026-12-25T14:03:00Z",
  "indices": [
   {
    "key": "spx",
@@ -61,7 +61,7 @@
     7432.9
    ],
    "stale": false,
-   "basis": "today"
+   "basis": "previous session"
   },
   {
    "key": "ndx",
@@ -118,7 +118,7 @@
     28011.6
    ],
    "stale": false,
-   "basis": "today"
+   "basis": "previous session"
   },
   {
    "key": "dow",
@@ -175,7 +175,7 @@
     50536.18
    ],
    "stale": false,
-   "basis": "today"
+   "basis": "previous session"
   },
   {
    "key": "rut",
@@ -185,7 +185,7 @@
    "prev_close": 2688.78,
    "chg_pct": 0.47,
    "day_low": 2693.39,
-   "day_high": 2709.37,
+   "day_high": 2709.38,
    "quote_time": "2026-12-24T18:22:02Z",
    "spark": [
     2694.6,
@@ -232,7 +232,7 @@
     2701.5
    ],
    "stale": false,
-   "basis": "today"
+   "basis": "previous session"
   },
   {
    "key": "comp",
@@ -289,7 +289,7 @@
     25190.58
    ],
    "stale": false,
-   "basis": "today"
+   "basis": "previous session"
   },
   {
    "key": "sox",
@@ -346,7 +346,7 @@
     9746.36
    ],
    "stale": false,
-   "basis": "today"
+   "basis": "previous session"
   },
   {
    "key": "vix",
@@ -404,7 +404,7 @@
     14.8
    ],
    "stale": false,
-   "basis": "today"
+   "basis": "previous session"
   }
  ],
  "movers": {
@@ -479,7 +479,7 @@
      "last": 107.11
     }
    ],
-   "basis": "today"
+   "basis": "previous session"
   },
   "ndx": {
    "name": "Nasdaq 100",
@@ -552,7 +552,7 @@
      "last": 56.44
     }
    ],
-   "basis": "today"
+   "basis": "previous session"
   },
   "dow": {
    "name": "Dow Jones Industrials",
@@ -625,12 +625,12 @@
      "last": 94.07
     }
    ],
-   "basis": "today"
+   "basis": "previous session"
   }
  },
  "members_asof": {
   "spx": "2026-12-23",
-  "ndx": "2026-12-22",
+  "ndx": "2026-12-23",
   "dow": "2026-12-23"
  },
  "macro_strip": [
@@ -675,10 +675,10 @@
    "name": "Dollar index",
    "sym": "DX-Y.NYB",
    "last": 106.064,
-   "chg": -0.28,
+   "chg": 0.0,
    "unit": "%",
    "asof": "2026-12-24",
-   "quote_time": "2026-12-24T22:00:02Z",
+   "quote_time": "2026-12-24T23:04:34Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -687,7 +687,7 @@
    "name": "WTI crude",
    "sym": "CL=F",
    "last": 80.93,
-   "chg": -0.44,
+   "chg": 0.0,
    "unit": "%",
    "asof": "2026-12-24",
    "quote_time": "2026-12-24T18:44:59Z",
@@ -699,7 +699,7 @@
    "name": "Brent crude",
    "sym": "BZ=F",
    "last": 88.22,
-   "chg": -0.26,
+   "chg": 0.0,
    "unit": "%",
    "asof": "2026-12-24",
    "quote_time": "2026-12-24T18:43:37Z",
@@ -711,7 +711,7 @@
    "name": "Gold",
    "sym": "GC=F",
    "last": 3646.7,
-   "chg": 0.78,
+   "chg": 0.0,
    "unit": "%",
    "asof": "2026-12-24",
    "quote_time": "2026-12-24T18:44:57Z",
@@ -723,7 +723,7 @@
    "name": "Copper",
    "sym": "HG=F",
    "last": 5.5135,
-   "chg": 0.77,
+   "chg": 0.0,
    "unit": "%",
    "asof": "2026-12-24",
    "quote_time": "2026-12-24T18:44:55Z",
@@ -734,11 +734,11 @@
    "key": "btc",
    "name": "Bitcoin",
    "sym": "BTC-USD",
-   "last": 49295.0,
-   "chg": 4.88,
+   "last": 50232.0,
+   "chg": 2.11,
    "unit": "%",
-   "asof": "2026-12-24",
-   "quote_time": "2026-12-24T22:24:00Z",
+   "asof": "2026-12-25",
+   "quote_time": "2026-12-25T11:37:23Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -746,11 +746,11 @@
    "key": "eurusd",
    "name": "EUR/USD",
    "sym": "EURUSD=X",
-   "last": 1.07,
-   "chg": 0.19,
+   "last": 1.0716,
+   "chg": 0.15,
    "unit": "%",
-   "asof": "2026-12-24",
-   "quote_time": "2026-12-24T22:23:10Z",
+   "asof": "2026-12-25",
+   "quote_time": "2026-12-25T07:49:10Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -758,16 +758,30 @@
    "key": "usdjpy",
    "name": "USD/JPY",
    "sym": "JPY=X",
-   "last": 161.954,
-   "chg": 0.12,
+   "last": 161.8,
+   "chg": -0.1,
    "unit": "%",
-   "asof": "2026-12-24",
-   "quote_time": "2026-12-24T21:59:56Z",
+   "asof": "2026-12-25",
+   "quote_time": "2026-12-25T08:19:42Z",
    "intraday": true,
    "source": "Yahoo"
   }
  ],
  "headlines": [
+  {
+   "t": "2026-12-25T08:39:43Z",
+   "headline": "Ukraine and Russia trade blame over violations as Christmas truce begins - Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOZjJqdDRvMENMTUtWTThNOGJCT1ZlMDd3dGpkUnV3SDJ6aVJvaW9nQ0NFaEJvVTcyYkJ2OFlBem1ITXMtSkdkdElIZllvTGR4cmJfX3FReERjZGo0V0tTeExyT2x2YjZQVFcwYXhRS3NrS2F3TVVqZzNiakJsYWIxeU54Tm10d21BTEtxT3k0Nkt0MzNVcXRSTEw5MTlRZw?oc=5",
+   "summary": "Ukraine and Russia trade blame over violations as Christmas truce begins  Reuters"
+  },
+  {
+   "t": "2026-12-25T07:12:07Z",
+   "headline": "Japan's Eneos conducts unplanned shutdown of Negishi crude distillation unit - Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPSjhwZkR6WHd3cGh5V0hiSFNCQW9xZEdLRUhXV0dwUklvMzhsTW1mSkxpZER0YVRYM1RDbk0tRzB2Q3FQSGFxMk42Y0VkRmFzT1N2MHZYYVliM2owNTRZaXV4NHdXa1JFY20wTWM3OXc0MThFUGVURm1WMnRiMXhoUlFCd2JEeXNUTHZSclZGS1NSMTVydGhKMjhIM1JUcENLS2lXaFdHV2VkNUZQMWVmR3FNV05feUZzN3BMTHp2ZGplVXFYS3c?oc=5",
+   "summary": "Japan's Eneos conducts unplanned shutdown of Negishi crude distillation unit  Reuters"
+  },
   {
    "t": "2026-12-24T21:23:37Z",
    "headline": "UAE ‘Spy Sheikh’ gives up 49% stake in Trump family’s proposed crypto bank, source says",
@@ -783,13 +797,6 @@
    "summary": "Oil steady as Iran fears ease; crude set for 40% annual gain  Reuters"
   },
   {
-   "t": "2026-12-24T19:27:56Z",
-   "headline": "US Energy Department proposes rule to restrict foreign equipment on power grid - Reuters",
-   "source": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQYm94OWx4aUkyMmxzbHpWRk84WHd2ZkRaR2FTVWhtaUZqLTYwM0xBNlFYODV5VktUQUdIeGhJT184Q2hjMHNYQWNwUVJMbDdzUmtpUl9JU3NIZVdEc0c0QW5fY3pJUU42dmZYNjJaRGl5ZkxXcWdzRUk2cG9iNTFKOU84Y1ZvMTVWLWluSG9fd3NWengyZ2c3QzRNTi15dG1QVVJ0MnlBclFKLVl0bjROemwzcU5Ic3VOVmd5bjlBUThoZUU?oc=5",
-   "summary": "US Energy Department proposes rule to restrict foreign equipment on power grid  Reuters"
-  },
-  {
    "t": "2026-12-24T19:27:35Z",
    "headline": "US Senators press EPA to reallocate biofuel volumes lost to refinery waivers - Reuters",
    "source": "Reuters",
@@ -797,28 +804,42 @@
    "summary": "US Senators press EPA to reallocate biofuel volumes lost to refinery waivers  Reuters"
   },
   {
+   "t": "2026-12-24T18:56:25Z",
+   "headline": "Dollar heads for best year since 2022 on Fed rate outlook, yuan gains - Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNSTV0bERUNHV5QVIxUUswY01oa2dLVGxHSlVUUHR5VXgzRGZLRTJhbERqM0tCSVJrWjVTY2ZnWXRJZW10UUlyVW1DY1M3M0ZwcmpfNWFZUGlvNU0yMVpTeDV1YmVtQWFCODYyd3pEN2dTdHFVVE13UzZHZi10QTlTaU9rYw?oc=5",
+   "summary": "Dollar heads for best year since 2022 on Fed rate outlook, yuan gains  Reuters"
+  },
+  {
+   "t": "2026-12-24T18:42:25Z",
+   "headline": "Trump signs memo seeking ways to prevent offshoring of white-collar jobs - Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOQmtPOWFFVmp6dGUwa2pkQUxwTk9iWkFKR1pkVjdlSXhZN056UG5IbmtJQ0pFZWQxdnI1SGU3TjNjU3Zfd094THBmLTVBVXQzZUF0LVp6aTBwQ1BWUnExNjhGT3BLRjNjUmluVWxNZUJsbzZEYWJwY3c3SFBlazk2cmtzbTdmU21Ocl9BZlFvLThrRU9JNEFraUJLOHIyel9NR1psRUI1V0hpZEFGd0tNZQ?oc=5",
+   "summary": "Trump signs memo seeking ways to prevent offshoring of white-collar jobs  Reuters"
+  },
+  {
+   "t": "2026-12-24T17:06:33Z",
+   "headline": "India presents bill to hike FDI limit in state-run banks to 49% - Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQQk9BaGdlRC1Ed0VrRlJYRDY3ZUJOM2VxMHB6aHpCNUc5em0yXzVpdzd3X0RRdXFjWVpnRzR6cklTRU4zSzFQNnFDNVpWRFFMWjRSYnd2RWttZGxzcUtteDRISk9CbE80cVY2Y1h2S2VjYzdMOWdUNUpZc0dtUzlKbWFPV3lvVTVEY1l0STZ6bEl2MVJ6YkRMcHQyRldkTkJON0Vz?oc=5",
+   "summary": "India presents bill to hike FDI limit in state-run banks to 49%  Reuters"
+  },
+  {
+   "t": "2026-12-24T16:27:56Z",
+   "headline": "Canada's budget deficit over first seven months of 2026/27 at C$10.97 billion - Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPNFFyMF9Vbkw4U1Y5dmdWQ0VuMzdTMmZ6Y01TR21ha0ZvMzd0Vi1hSHJMdk9rcjJJVWF4N3EzSXNqZTJqb2ROTWpQRllESjRsZ2hZQngyZjdraFp0NEVuc24tdGtYdTllaGI2U19jdlhWREZKcFpra3pCbEJoRElFSEdaczg1WV93VUxUMW4ybUtTOTNsdzZwSGM0VnFzTVpmRFhhTXhPZXFWcDhrb3FEVTlKZkxiU05yQ1E?oc=5",
+   "summary": "Canada's budget deficit over first seven months of 2026/27 at C$10.97 billion  Reuters"
+  },
+  {
    "t": "2026-12-24T15:31:26Z",
    "headline": "Stocks get Christmas boost from US-China trade truce, dollar firm - Reuters",
    "source": "Reuters",
    "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5xUTFCaXFpbEhvRjl1TjE1MGR3c2tRVm5IeFlIaVctanoxbk1rYlBsVXYtcnUyWnBwbGJrUXlVb1hmMnU5MUZ2UWlJRXl3d0lDYWFTQXNaeDVqY2d2RTlyWDAwV0Y0aDlrYUJPWHZfeWRsbGptRzJzUy1pWQ?oc=5",
    "summary": "Stocks get Christmas boost from US-China trade truce, dollar firm  Reuters"
-  },
-  {
-   "t": "2026-12-24T07:16:33Z",
-   "headline": "South African rand inches up in thin holiday trade - Reuters",
-   "source": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNcUlJSmJXX0I0X1NJQVotQUdiT0Z3SlBjUXozd2dic2RpQlpWZlJBTG83SlZ5QjAzU0dqLTFseEZNOEVTajV4RTE5a3lFc2t3QnJ0SVowMzVydnBJbGVLbXhmYlh1SFRCUmdZblJlSWN3d1pOQnN0MWUxb0VXWHdKWmdaOExRXzUxbm1LZ3Z4ZHo2Sll3RTBOdGlxa3U?oc=5",
-   "summary": "South African rand inches up in thin holiday trade  Reuters"
-  },
-  {
-   "t": "2026-12-24T03:35:03Z",
-   "headline": "Japan moving to new phase in digital finance, BOJ executive says - Reuters",
-   "source": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOYXZHMlNiQXZISTlpMlhJMW5raUtROFM1cFM3LVFweHBoN3hhT3NXdGgtSU1KSjdJWXRnS1Itd3d2QXREQnR5Tk4wM005a2xEQktEUjhKUkFoRG9lbmIyUG5sLUJaV2hiX05Va19ENkNmY0h4RFpNWnNaYVZGVUFQREI5OGVmZkMtSG5Za3FSbDFkVlVSUGVnaDNkNnVlVEFmZ2JfOEhxRQ?oc=5",
-   "summary": "Japan moving to new phase in digital finance, BOJ executive says  Reuters"
   }
  ],
- "headlines_dropped": 12,
+ "headlines_dropped": 11,
  "errors": {},
  "degraded": []
 }
