@@ -1,10 +1,10 @@
 {
- "generated_at": "2026-12-25T22:21:35Z",
+ "generated_at": "2026-12-28T11:37:13Z",
  "session": "2026-12-24",
- "market_state": "closed",
+ "market_state": "pre",
  "source": "Yahoo Finance via yfinance; index members from SPY/DIA (State Street) and QQQ (Invesco) daily files; 2-year yield from the US Treasury daily par yield curve; headlines from Finnhub market news",
  "note": "Index levels and member prices are Yahoo Finance quotes, delayed up to about 15 minutes (index feeds vary). chg_pct is the last price against the previous session's official close. session is the US session the figures belong to: before the 09:30 ET open, on weekends and on holidays it is the last completed session. Movers rank each index's members (from the tracking fund's daily file, dated in members_asof) by today's percent change; a member with no quote is counted in members but not in priced; under 90 percent priced, no top or bottom list is published; a move over 35 percent that a second quote does not confirm within 2 points is dropped. Yields change in percentage points (pp), everything else in percent; the 2-year is the Treasury's end-of-day par yield, dated in its asof. Futures, FX and bitcoin are the last trade (quote_time) against Yahoo's previous close or settle. basis says which day a figure describes: 'today' or 'previous session' (pre-market, weekends, holidays). movers asof is the session close, or while open the index's own last-quote time from the same pass. Headlines keep wire and financial-press sources and headlines naming a macro or market subject; headlines_dropped counts the rest. next_refresh is the next scheduled pass (nominal slot; it usually lands 5 to 20 minutes later).",
- "next_refresh": "2026-12-28T11:30:00Z",
+ "next_refresh": "2026-12-28T14:03:00Z",
  "indices": [
   {
    "key": "spx",
@@ -357,7 +357,7 @@
    "chg_pct": -5.48,
    "day_low": 14.69,
    "day_high": 15.69,
-   "quote_time": "2026-12-24T18:15:00Z",
+   "quote_time": "2026-12-28T11:22:31Z",
    "spark": [
     15.38,
     15.27,
@@ -629,9 +629,9 @@
   }
  },
  "members_asof": {
-  "spx": "2026-12-23",
-  "ndx": "2026-12-23",
-  "dow": "2026-12-23"
+  "spx": "2026-12-24",
+  "ndx": "2026-12-24",
+  "dow": "2026-12-24"
  },
  "macro_strip": [
   {
@@ -674,11 +674,11 @@
    "key": "dxy",
    "name": "Dollar index",
    "sym": "DX-Y.NYB",
-   "last": 106.064,
-   "chg": 0.0,
+   "last": 106.398,
+   "chg": 0.31,
    "unit": "%",
-   "asof": "2026-12-24",
-   "quote_time": "2026-12-24T23:04:34Z",
+   "asof": "2026-12-28",
+   "quote_time": "2026-12-28T11:27:40Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -686,11 +686,11 @@
    "key": "wti",
    "name": "WTI crude",
    "sym": "CL=F",
-   "last": 80.93,
-   "chg": 0.0,
+   "last": 81.26,
+   "chg": 0.41,
    "unit": "%",
-   "asof": "2026-12-24",
-   "quote_time": "2026-12-24T18:44:59Z",
+   "asof": "2026-12-28",
+   "quote_time": "2026-12-28T11:27:37Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -698,11 +698,11 @@
    "key": "brent",
    "name": "Brent crude",
    "sym": "BZ=F",
-   "last": 88.22,
-   "chg": 0.0,
+   "last": 88.7,
+   "chg": 0.54,
    "unit": "%",
-   "asof": "2026-12-24",
-   "quote_time": "2026-12-24T18:43:37Z",
+   "asof": "2026-12-28",
+   "quote_time": "2026-12-28T11:27:31Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -710,11 +710,11 @@
    "key": "gold",
    "name": "Gold",
    "sym": "GC=F",
-   "last": 3646.7,
-   "chg": 0.0,
+   "last": 3611.9,
+   "chg": -0.95,
    "unit": "%",
-   "asof": "2026-12-24",
-   "quote_time": "2026-12-24T18:44:57Z",
+   "asof": "2026-12-28",
+   "quote_time": "2026-12-28T11:27:24Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -722,11 +722,11 @@
    "key": "copper",
    "name": "Copper",
    "sym": "HG=F",
-   "last": 5.5135,
-   "chg": 0.0,
+   "last": 5.482,
+   "chg": -0.57,
    "unit": "%",
-   "asof": "2026-12-24",
-   "quote_time": "2026-12-24T18:44:55Z",
+   "asof": "2026-12-28",
+   "quote_time": "2026-12-28T11:27:24Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -734,11 +734,11 @@
    "key": "btc",
    "name": "Bitcoin",
    "sym": "BTC-USD",
-   "last": 50052.0,
-   "chg": 1.75,
+   "last": 48287.0,
+   "chg": -1.94,
    "unit": "%",
-   "asof": "2026-12-25",
-   "quote_time": "2026-12-25T22:21:57Z",
+   "asof": "2026-12-28",
+   "quote_time": "2026-12-28T11:37:39Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -746,11 +746,11 @@
    "key": "eurusd",
    "name": "EUR/USD",
    "sym": "EURUSD=X",
-   "last": 1.0704,
-   "chg": 0.04,
+   "last": 1.0678,
+   "chg": -0.24,
    "unit": "%",
-   "asof": "2026-12-25",
-   "quote_time": "2026-12-25T22:21:10Z",
+   "asof": "2026-12-28",
+   "quote_time": "2026-12-28T11:36:42Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -758,53 +758,137 @@
    "key": "usdjpy",
    "name": "USD/JPY",
    "sym": "JPY=X",
-   "last": 161.8,
-   "chg": -0.1,
+   "last": 162.707,
+   "chg": 0.56,
    "unit": "%",
-   "asof": "2026-12-25",
-   "quote_time": "2026-12-25T08:19:42Z",
+   "asof": "2026-12-28",
+   "quote_time": "2026-12-28T11:37:41Z",
    "intraday": true,
    "source": "Yahoo"
   }
  ],
  "headlines": [
   {
-   "t": "2026-12-25T16:24:03Z",
-   "headline": "At least five workers killed in coal mine explosion in India's Meghalaya, local media reported - Reuters",
+   "t": "2026-12-28T11:21:04Z",
+   "headline": "Oil futures stabilise after spike from US strike on Cuba - Reuters",
    "source": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPMnE2Ny1qQW9vdkFkNFBmZWJpcDVzMjFJYi1lRjFfTm1tM0ZqU3d3WkdFRFNpR284bVp1UnlkdUpNeHNObUctTFh3UWN0WW1Kc0Qyd0hfSGFZRXhlMXExVnhaSkFjdW1xMVVQVnZ2ZWNRWXVjLUhuSGpRRjdGQkk1RVlyMnVNZUtFZG9vN2pKVkN1MWdkTF92dWU1c2xTOEIwTFJJZHdfZGpCbHVHRXdVT0p0RlhUTmJCWTMyUE1jaw?oc=5",
-   "summary": "At least five workers killed in coal mine explosion in India's Meghalaya, local media reported  Reuters"
+   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNWmFwNFh2THdWeVR2em1ZZjhqbklYa3E0bmpEZDI1TWtVV05YVmdZbDdkai1NdU1aRENSQ19CLVN3cDh2Qy1WVFlJUGhvZDljSmlSWlpac0hjNmNqZEtwcjhhVWRieVRIVERVaGN5WlRka0Q0bHNuWEpYVExfcGh0dTJnVno5MHdHZWYxd3FfZnBLaXJ6Sjc5Y1RGdFhwNlZVaFJENERlV2gyYW1pMTJTRHVaTExDeVBzeUVVVEtR?oc=5",
+   "summary": "Oil futures stabilise after spike from US strike on Cuba  Reuters"
   },
   {
-   "t": "2026-12-25T13:41:43Z",
-   "headline": "Russian government says new equipment at oil plants will boost fuel supply - Reuters",
-   "source": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNNjFCcnJKaE1qcHoyOWdIRFczUDJQb09mNjdidTJ5d1lkaUt0YXp5RnlUdDl5eDNWcXdaUTdLWkhDYWdxczFLbmY4YW1DOHgwbjVQQlNiT2RmcE50c2xNdjhuNDJkeTBQSnF6SEFxRDBlSXA3eURBekprQmk4bVhBWk5HODZiM0x5a0hLNVBtSjUtMV9DZ0V2bVhtR1ZqWGVjVkZ6R1NKYVFhMEFTMGR1Y2EzdG5TbkFQVXlHUWVGc2E?oc=5",
-   "summary": "Russian government says new equipment at oil plants will boost fuel supply  Reuters"
+   "t": "2026-12-28T11:00:01Z",
+   "headline": "Op-ed: The hidden economic cost of the U.S. measles resurgence",
+   "source": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/28/the-hidden-economic-cost-of-the-us-measles-resurgence-op-ed.html",
+   "summary": "The spread of measles in the U.S. threatens business and the economy in addition to public health, Jay Timmons and Jerome Adams write."
   },
   {
-   "t": "2026-12-25T11:06:20Z",
-   "headline": "China's central bank vows to maintain financial market stability - Reuters",
+   "t": "2026-12-28T10:39:05Z",
+   "headline": "Iran says no talks with US unless sanctions lifted, naval blockade ended - Reuters",
    "source": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPclh6eXhEMjI4eUl0NWZWUktpUVN0akdhNjhiTnA0RVhPYXZlWURZUHlSSkI4NGdvMDhYbngxb1pMSVdqMl9MWFl1NmppdHQycnJzMFp3dkNrZHhoZXFYTE5WbDdrNlVsTkhhUzdsSUdrZkFGUUZZZ1cyUzRILXFRSXdaeWlOMzFmbkJnWVBRa2tGaFpPa1pRVlgzMmtMdmRlUVdOVA?oc=5",
-   "summary": "China's central bank vows to maintain financial market stability  Reuters"
+   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQV2NoR0FWcDU3VlM0RDZZTllLRmNYWHJpTnhzWTdOMXF0VlVhWS1IU2JXYXlFUm1kNU0zSnd5aTZ6VlFfTk9WUHBBZkdIeU05OE9GNFdncnY0ME1XTFVaVlRsWlFrYnlQYnZsbkVjMGZmdXFnUnhnWnlybmcwZmFKNjBJUmlXQWRoWE5uSVQ2WTIwOWpZV0h5T0tBTnd4QnBPUFQ5LVhKUmdRN1FXRmUzLTNobUJrc3FmcUROY1VDVkpjODQ?oc=5",
+   "summary": "Iran says no talks with US unless sanctions lifted, naval blockade ended  Reuters"
   },
   {
-   "t": "2026-12-25T08:40:47Z",
-   "headline": "Kyrgyzstan curbs economic activity and power use to tackle fuel 'crisis' - Reuters",
+   "t": "2026-12-28T10:17:40Z",
+   "headline": "Slovak PM Fico, Putin discuss Ukraine and energy supplies at informal Kremlin talks - Reuters",
    "source": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPaUVMUVZ1WTZTbEt2c2k4QlFiRFhfNG9yVENPdkJ5V09JNk9xNmNBM1ktN254a0ZrdV9iWDJ2TUtHQjFPS3ZWRDNyRmNDLW9iTHpXUVYzNks0cm5NNjlZTDZNY2VUMzRRemYyWmw3cmNsN2c0UEc5a2tLSGpuYjRyVVRiWWNLNmZJS3J3YXZHN3dHVXRRWkNVYVlzNU5zVV9YaWtic1JzWWZXQWNXSEpDXzVUVm4zUQ?oc=5",
-   "summary": "Kyrgyzstan curbs economic activity and power use to tackle fuel 'crisis'  Reuters"
+   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOdHl5djVkeGpkSG44ZjA5aE5pTDNEczBYd3ZORk1LZm1wZlppZy1OS090VUh1YmtPMmhNaXpvSEwyV0RzOU5VUXR0b2J3bldzejEzeENmUXc4ajJzclpYV200d01ocXdFYTdsa3BSWHFQQVJJa3ozTXFaLTFjWXlxTGpuM1J5a0pQOUJab2tXS2lxY1gzdGVlSGk2Rk9rRnJfcG5qNnNtVmFfdU9nalNYdmhfVnFrQXRK?oc=5",
+   "summary": "Slovak PM Fico, Putin discuss Ukraine and energy supplies at informal Kremlin talks  Reuters"
   },
   {
-   "t": "2026-12-25T07:12:07Z",
-   "headline": "Japan's Eneos conducts unplanned shutdown of Negishi crude distillation unit - Reuters",
+   "t": "2026-12-28T10:10:57Z",
+   "headline": "EXCLUSIVE: Chinese banks to raise cybersecurity spending in 2027 as AI hacking fears mount, sources say - Reuters",
    "source": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPSjhwZkR6WHd3cGh5V0hiSFNCQW9xZEdLRUhXV0dwUklvMzhsTW1mSkxpZER0YVRYM1RDbk0tRzB2Q3FQSGFxMk42Y0VkRmFzT1N2MHZYYVliM2owNTRZaXV4NHdXa1JFY20wTWM3OXc0MThFUGVURm1WMnRiMXhoUlFCd2JEeXNUTHZSclZGS1NSMTVydGhKMjhIM1JUcENLS2lXaFdHV2VkNUZQMWVmR3FNV05feUZzN3BMTHp2ZGplVXFYS3c?oc=5",
-   "summary": "Japan's Eneos conducts unplanned shutdown of Negishi crude distillation unit  Reuters"
+   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOdzlfaDFKRnBhSERhTWtoc3RQNXRoQThsWDU0R1ZTbnBPWnE4MjNTQy1pNFU0cEVDZUNVdUQwNkM4RzFtandfVVRJUlpUNUxJV3JXc0FhZW1DM2VfZ3U3aVlKNzdkYkdjZVJWa201cXBzQ29ocDU1Mmdwd3o5a1kwV0tPbFdtbldFNDlvVWpKdU9ESFNFY1BlbkYxdVNkd0RWZVJCeHR6OXpNWkpyakEtY0xDYXotUXpCaTI4eQ?oc=5",
+   "summary": "EXCLUSIVE: Chinese banks to raise cybersecurity spending in 2027 as AI hacking fears mount, sources say  Reuters"
+  },
+  {
+   "t": "2026-12-28T10:06:34Z",
+   "headline": "Upbeat dollar drags rupee to one-month low, forward premiums slide - Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNemh3akRGSkUwdmFWZVhkQ3BCTGFJUEtpWDk2NFI3MDVETzFTV3dNU3lxdEhzWTBkLVQ2dGtxZEdmYTRwalBqeUJIQ0V3Zl85XzRQZFp3T0h3TmhQT2t2QndNOHU1Z2V1R3dxQmdmc2FVQ25XMS1BdE9KT0R4UXpQLXp1WGYyc3V2clVTb2VIRVNXNGo5bmUtcjNlc2J3cXM?oc=5",
+   "summary": "Upbeat dollar drags rupee to one-month low, forward premiums slide  Reuters"
+  },
+  {
+   "t": "2026-12-28T10:01:06Z",
+   "headline": "Stocks falter on chip worries; US attack on Cuba lifts dollar - Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE82MzlvOHBXY25VaWdIY3lHWWdYUmpBRm84aXpVLVBCTEtidHdwdFBqZFNSU19WbGhyNG5yT3ZhVVVnUWpXR3dqWmc5cXJBQXNoOFdZTkkwS0VuX09iVFo0SnMzTGd0eW9SX1RiX3laXzVvX3Zya1NIc3M1MA?oc=5",
+   "summary": "Stocks falter on chip worries; US attack on Cuba lifts dollar  Reuters"
+  },
+  {
+   "t": "2026-12-28T08:36:47Z",
+   "headline": "Trump will not sign China AI chip bill but will let it become law - Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNMlI1em1EMVhDMS1PYVhCSktsS0hUQUNaSHdIeUw5dTQyUTlHOF8tRlc3ZG1JRnFHNnBGallLSERvYnJNT1VHeWJNajBsUFhSaExGeXBYdGx0UnlIZE5fQVRRX0d1anBkbkVGdTZSbjhCejdIM2NUUjBlV3dhaDlPbGFydFRqUDd6cC1oWTl5RUQwSDd6eHNRZm9uVzNLM2VYOC1nTjlOV1lUaUpLMmh2RlJBa0tQUnZ2WXVEag?oc=5",
+   "summary": "Trump will not sign China AI chip bill but will let it become law  Reuters"
+  },
+  {
+   "t": "2026-12-28T06:54:39Z",
+   "headline": "South African rand starts year's final week softer as dollar firms, gold slips - Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPZVpCUXVIczlxVWgySm02XzNtclduNllWcVU4bnMyR09vNVVOdEp4N1d6VnhsbnZaX0dZTGs0aHdBU1FZTFktU3BVN1AwOTdCV3F0M2Q2c20ybkVWVDVOdk5KQmFpeWxBczktNVpsRXVsMjdoZWtHZjZnc2s0WE5Kbml6UlM3VV9jeEw1eklHWDlPQzBVSEt0ODJRODZydDUweDY5S1dBbTZnVVpNWVh3VVcwNGk0YTY3NDcwdzFKMA?oc=5",
+   "summary": "South African rand starts year's final week softer as dollar firms, gold slips  Reuters"
+  },
+  {
+   "t": "2026-12-28T04:23:51Z",
+   "headline": "India's Yes Bank rises as Japan's SMFG aims to increase stake - Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxObEJPNUJWRmxsLTNlSVhJMDhET0lSVUstYlhlNGZJWVMweHpVY0E2RkJOUUZrWUMtRGxScGlsZ2JCcW9CZGliaUdESTZFOG9XZ0t5TVNYUzJEWnZSU21LenRfaktjbXJuekNfN3VsWG9PVGFTM2ppbUhoTGJKNHZfYUx3VG93S3JUeUxkdlYzSGxnOFdEN3VUMzBZRVkzZUl3RWR3?oc=5",
+   "summary": "India's Yes Bank rises as Japan's SMFG aims to increase stake  Reuters"
+  },
+  {
+   "t": "2026-12-28T01:24:04Z",
+   "headline": "Israel central bank chief to step down nearly two years early - Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOTThmc2ZfRFFUeHhhR01pbnRjRTVDOGxyUkp0bmROUEJZWlBWaVczbTZhb3hUZ0txVnRIa2lQZHNfWVE5T2laNXFsNnhiU2x3WXNrdU1wbEZPcHZjLU1OS05Nem1MVHU1ZGNDRU5tdmdjZks0X2tGSGlOZkhCRG1VaDJhZWlJdHVhdVJEZ3JxX1ZNMVp5OWdpeVQ4cTBSMGt4MDlCT0Vuaw?oc=5",
+   "summary": "Israel central bank chief to step down nearly two years early  Reuters"
+  },
+  {
+   "t": "2026-12-28T00:57:51Z",
+   "headline": "Japan's SMFG plans to buy India's Yes Bank, sources say - Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQRFQ5a3lJVTdjMW1jZkJsSFZ3LVhweGtiWHJBbTctUTV6TkxEVUtaRlFRdzlQeHdYWUxEOERvRlpYNHl2RGRJeXYxd1dURmw5cU1uRGZ3WE5jSkFBdVZPbDhCaVlZMFJSSUF3MkYzSnAzRGdOOGFSR3QyOFlRZHZQN29yZGhrWTlBNHE1VnI3bXB0QWU3THhhaDIwTWhvUQ?oc=5",
+   "summary": "Japan's SMFG plans to buy India's Yes Bank, sources say  Reuters"
+  },
+  {
+   "t": "2026-12-28T00:47:43Z",
+   "headline": "China completes US trade barrier probes, holds back findings - Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOaUpJOFBJNFV2UWtiM3dodmg4RFBiYmE1YTFMNGs1NEp2WjNUZEpILTU0QU94ZnloWjVWXzVybXVFclo1cTgzVzE3cno2Q0NjWFVLSU1aZlowYVpCRU9fcVVyQnBtal9vMUNIdmw3bDBXRzBnM3FjMTd4MlB0TTI2aDZOWWZvQm0tMlA1ekluUlRwWU1WOC1XRTdVbUFYRmY1RWs1N0NrSzlta1U?oc=5",
+   "summary": "China completes US trade barrier probes, holds back findings  Reuters"
+  },
+  {
+   "t": "2026-12-27T22:13:28Z",
+   "headline": "Houthis, Yemeni government forces exchange blame over deadly Taiz market strike - Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxObGxjcDlMYnJsLTZya2ZhSjlfMTdiT3hpdUZudmdmR1JYclFDVmhual9sQklSN3lFQ2lLRW0ybm5QU3BTZ1ZMMUZoV2VCSWltWDBmNTBmcG9EUWtrNzRYQ0VLYTR1dDA5ZDJCekZWTVI4Tl9pQThHcTItZXlOUHVDRFlaRFl6Uld1WlJza24yNzA5Q0ZzLVoyalpBMnlpWUs1ckQ0QjhxdzlTanRB?oc=5",
+   "summary": "Houthis, Yemeni government forces exchange blame over deadly Taiz market strike  Reuters"
+  },
+  {
+   "t": "2026-12-27T13:42:06Z",
+   "headline": "Iran's nuclear activities are 'stronger than before,' atomic energy chief says",
+   "source": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/27/irans-nuclear-activities-stronger-than-before-atomic-energy-chief.html",
+   "summary": "The head of the Atomic Energy Organization of Iran said his country has no plans on allowing in international inspectors."
+  },
+  {
+   "t": "2026-12-27T13:11:22Z",
+   "headline": "Most Gulf markets fall as tanker attacks, Saudi-Houthi hostilities and Iran risks weigh - Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNOThPeGxocHB4a3l6czRudTgxNW9UN1NpTXJBWW9HREQ2MkxuTUwyRTJ0cURoRTdEY044Z2ktQWRteEwxd1poUGQ2M05FUW9yTWJEM3pKR0dYWHBvaEV2QkJmdVM2Z0pLbGtVaGI4MUtOVlhqOUZ2d2kxX21rMlJnNXhQOFF3SHZDTnl6Q0RwNDFLaWtjOWRYLXVVMWV6cG5XQWdsN1Znd3BDM2lSMVE3cmNzWFpDNWZYRE1qYnhVQnM3a0ozUEV1NExIYmhHZw?oc=5",
+   "summary": "Most Gulf markets fall as tanker attacks, Saudi-Houthi hostilities and Iran risks weigh  Reuters"
+  },
+  {
+   "t": "2026-12-27T11:50:09Z",
+   "headline": "Iran prioritises military spending as war squeezes finances - Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPTkxWY0NoRERBWTNEMUtzVVRWZjZJTXVQMUJaZDdyR1psYWZLdGJobUV4T1o0NURUelk1Q3Q0dkYwTFo3SXZYMWU4UFV3NDE5SXptLVRrWFA2TkNWZHBXZnhyT2FIZVh3QXR1Rk1hWUtnU29DTFlKNjM4Vml4SUVGcVRIUGp5cGpBV3dydGdvWlpSdW9NM0pXUjdxWXZ1cGZjRHhtdTZRV19CQUtZWGQ4?oc=5",
+   "summary": "Iran prioritises military spending as war squeezes finances  Reuters"
   }
  ],
- "headlines_dropped": 18,
+ "headlines_dropped": 25,
  "errors": {},
  "degraded": []
 }
