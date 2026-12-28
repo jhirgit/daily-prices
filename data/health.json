@@ -1,11 +1,15 @@
 {
- "generated_at": "2026-12-25T22:27:41Z",
+ "generated_at": "2026-12-28T23:01:22Z",
  "session": "2026-12-24",
- "due_session": "2026-12-24",
- "stale_after": "2026-12-29T01:00:00Z",
+ "due_session": "2026-12-28",
+ "stale_after": "2026-12-30T01:00:00Z",
  "status": "degraded",
  "degraded": [
-  "macro.json: core series bis_reer_us: error"
+  "latest.json's session is 2026-12-24; the most recent 22:00 UTC run was due to publish 2026-12-28",
+  "macro.json: core series bis_reer_us: error",
+  "job earnings-dates: skipped",
+  "job fetch: cancelled",
+  "job options: skipped"
  ],
  "warnings": [],
  "steps": {
@@ -23,9 +27,9 @@
   "home": "success"
  },
  "jobs": {
-  "fetch": "success",
-  "earnings-dates": "success",
-  "options": "success"
+  "fetch": "cancelled",
+  "earnings-dates": "skipped",
+  "options": "skipped"
  },
  "close_check": {
   "tolerance_pct": 0.5,
@@ -54,7 +58,7 @@
     "yahoo_vs_finnhub_pct": -0.88
    }
   ],
-  "session": "2026-12-23"
+  "session": "2026-12-24"
  },
  "note": "Public-safe pipeline health (review M1): counts, dates, percentages and ticker symbols only. `asof` is the session a payload speaks for; EOD payloads should equal `session`. Degraded = something shipped fresh-stamped but short or stale, or the run did not happen. Past `stale_after` this file itself is old: treat it as degraded.",
  "payloads": {
@@ -182,21 +186,21 @@
   "fundamentals.json": {
    "present": true,
    "bytes": 2051596,
-   "generated_at": "2026-12-24T22:51:02Z",
+   "generated_at": "2026-12-28T22:51:10Z",
    "rows": 133,
-   "asof": "2026-12-24"
+   "asof": "2026-12-28"
   },
   "valuation.json": {
    "present": true,
-   "bytes": 476932,
-   "generated_at": "2026-12-24T22:51:43Z",
+   "bytes": 476936,
+   "generated_at": "2026-12-28T22:51:49Z",
    "rows": 127,
-   "asof": "2026-12-24"
+   "asof": "2026-12-28"
   },
   "overnight.json": {
    "present": true,
-   "bytes": 7240,
-   "generated_at": "2026-12-25T11:31:27Z",
+   "bytes": 7265,
+   "generated_at": "2026-12-28T11:31:34Z",
    "rows": 27,
    "errors": {
     "no_quote": []
@@ -204,9 +208,9 @@
   },
   "news.json": {
    "present": true,
-   "bytes": 611235,
-   "generated_at": "2026-12-25T11:31:27Z",
-   "rows": 204,
+   "bytes": 270148,
+   "generated_at": "2026-12-28T11:31:34Z",
+   "rows": 142,
    "errors": {
     "unavailable": 55,
     "of": 356
@@ -214,14 +218,14 @@
   },
   "intraday.json": {
    "present": true,
-   "bytes": 77768,
-   "generated_at": "2026-12-25T20:46:27.324195Z",
+   "bytes": 77636,
+   "generated_at": "2026-12-28T20:46:30.082150Z",
    "rows": 301
   },
   "insiders_12m.json": {
    "present": true,
-   "bytes": 38652,
-   "generated_at": "2026-12-19T17:25:16Z",
+   "bytes": 38717,
+   "generated_at": "2026-12-26T17:54:13Z",
    "rows": 306,
    "errors": {
     "fetch_error": []
@@ -229,10 +233,10 @@
   },
   "home.json": {
    "present": true,
-   "bytes": 16991,
-   "generated_at": "2026-12-25T22:21:35Z",
+   "bytes": 27778,
+   "generated_at": "2026-12-28T20:47:30Z",
    "rows": null,
-   "asof": "2026-12-24",
+   "asof": "2026-12-28",
    "errors": {
     "degraded": [],
     "sections": []
