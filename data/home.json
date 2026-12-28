@@ -1,10 +1,10 @@
 {
- "generated_at": "2026-12-28T11:37:13Z",
+ "generated_at": "2026-12-28T14:17:24Z",
  "session": "2026-12-24",
  "market_state": "pre",
  "source": "Yahoo Finance via yfinance; index members from SPY/DIA (State Street) and QQQ (Invesco) daily files; 2-year yield from the US Treasury daily par yield curve; headlines from Finnhub market news",
  "note": "Index levels and member prices are Yahoo Finance quotes, delayed up to about 15 minutes (index feeds vary). chg_pct is the last price against the previous session's official close. session is the US session the figures belong to: before the 09:30 ET open, on weekends and on holidays it is the last completed session. Movers rank each index's members (from the tracking fund's daily file, dated in members_asof) by today's percent change; a member with no quote is counted in members but not in priced; under 90 percent priced, no top or bottom list is published; a move over 35 percent that a second quote does not confirm within 2 points is dropped. Yields change in percentage points (pp), everything else in percent; the 2-year is the Treasury's end-of-day par yield, dated in its asof. Futures, FX and bitcoin are the last trade (quote_time) against Yahoo's previous close or settle. basis says which day a figure describes: 'today' or 'previous session' (pre-market, weekends, holidays). movers asof is the session close, or while open the index's own last-quote time from the same pass. Headlines keep wire and financial-press sources and headlines naming a macro or market subject; headlines_dropped counts the rest. next_refresh is the next scheduled pass (nominal slot; it usually lands 5 to 20 minutes later).",
- "next_refresh": "2026-12-28T14:03:00Z",
+ "next_refresh": "2026-12-28T14:33:00Z",
  "indices": [
   {
    "key": "spx",
@@ -357,7 +357,7 @@
    "chg_pct": -5.48,
    "day_low": 14.69,
    "day_high": 15.69,
-   "quote_time": "2026-12-28T11:22:31Z",
+   "quote_time": "2026-12-28T14:03:01Z",
    "spark": [
     15.38,
     15.27,
@@ -650,11 +650,11 @@
    "key": "us10y",
    "name": "10-year Treasury yield",
    "sym": "^TNX",
-   "last": 5.028,
-   "chg": 0.0,
+   "last": 5.019,
+   "chg": -0.009,
    "unit": "pp",
-   "asof": "2026-12-24",
-   "quote_time": "2026-12-24T19:59:54Z",
+   "asof": "2026-12-28",
+   "quote_time": "2026-12-28T14:03:03Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -663,10 +663,10 @@
    "name": "30-year Treasury yield",
    "sym": "^TYX",
    "last": 5.432,
-   "chg": 0.006,
+   "chg": 0.0,
    "unit": "pp",
-   "asof": "2026-12-24",
-   "quote_time": "2026-12-24T19:59:54Z",
+   "asof": "2026-12-28",
+   "quote_time": "2026-12-28T14:03:03Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -674,11 +674,11 @@
    "key": "dxy",
    "name": "Dollar index",
    "sym": "DX-Y.NYB",
-   "last": 106.398,
+   "last": 106.389,
    "chg": 0.31,
    "unit": "%",
    "asof": "2026-12-28",
-   "quote_time": "2026-12-28T11:27:40Z",
+   "quote_time": "2026-12-28T14:08:04Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -686,11 +686,11 @@
    "key": "wti",
    "name": "WTI crude",
    "sym": "CL=F",
-   "last": 81.26,
-   "chg": 0.41,
+   "last": 81.01,
+   "chg": 0.1,
    "unit": "%",
    "asof": "2026-12-28",
-   "quote_time": "2026-12-28T11:27:37Z",
+   "quote_time": "2026-12-28T14:08:02Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -698,11 +698,11 @@
    "key": "brent",
    "name": "Brent crude",
    "sym": "BZ=F",
-   "last": 88.7,
-   "chg": 0.54,
+   "last": 88.68,
+   "chg": 0.52,
    "unit": "%",
    "asof": "2026-12-28",
-   "quote_time": "2026-12-28T11:27:31Z",
+   "quote_time": "2026-12-28T14:07:41Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -710,11 +710,11 @@
    "key": "gold",
    "name": "Gold",
    "sym": "GC=F",
-   "last": 3611.9,
-   "chg": -0.95,
+   "last": 3606.6,
+   "chg": -1.1,
    "unit": "%",
    "asof": "2026-12-28",
-   "quote_time": "2026-12-28T11:27:24Z",
+   "quote_time": "2026-12-28T14:08:04Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -722,11 +722,11 @@
    "key": "copper",
    "name": "Copper",
    "sym": "HG=F",
-   "last": 5.482,
-   "chg": -0.57,
+   "last": 5.4605,
+   "chg": -0.96,
    "unit": "%",
    "asof": "2026-12-28",
-   "quote_time": "2026-12-28T11:27:24Z",
+   "quote_time": "2026-12-28T14:07:37Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -734,11 +734,11 @@
    "key": "btc",
    "name": "Bitcoin",
    "sym": "BTC-USD",
-   "last": 48287.0,
-   "chg": -1.94,
+   "last": 48453.0,
+   "chg": -1.6,
    "unit": "%",
    "asof": "2026-12-28",
-   "quote_time": "2026-12-28T11:37:39Z",
+   "quote_time": "2026-12-28T14:18:03Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -746,11 +746,11 @@
    "key": "eurusd",
    "name": "EUR/USD",
    "sym": "EURUSD=X",
-   "last": 1.0678,
-   "chg": -0.24,
+   "last": 1.0677,
+   "chg": -0.25,
    "unit": "%",
    "asof": "2026-12-28",
-   "quote_time": "2026-12-28T11:36:42Z",
+   "quote_time": "2026-12-28T14:17:41Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -758,16 +758,37 @@
    "key": "usdjpy",
    "name": "USD/JPY",
    "sym": "JPY=X",
-   "last": 162.707,
-   "chg": 0.56,
+   "last": 162.621,
+   "chg": 0.51,
    "unit": "%",
    "asof": "2026-12-28",
-   "quote_time": "2026-12-28T11:37:41Z",
+   "quote_time": "2026-12-28T14:18:05Z",
    "intraday": true,
    "source": "Yahoo"
   }
  ],
  "headlines": [
+  {
+   "t": "2026-12-28T13:06:53Z",
+   "headline": "Stocks dip on chip worries; US attack on Cuba boosts dollar - Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE82MzlvOHBXY25VaWdIY3lHWWdYUmpBRm84aXpVLVBCTEtidHdwdFBqZFNSU19WbGhyNG5yT3ZhVVVnUWpXR3dqWmc5cXJBQXNoOFdZTkkwS0VuX09iVFo0SnMzTGd0eW9SX1RiX3laXzVvX3Zya1NIc3M1MA?oc=5",
+   "summary": "Stocks dip on chip worries; US attack on Cuba boosts dollar  Reuters"
+  },
+  {
+   "t": "2026-12-28T13:00:41Z",
+   "headline": "Trump could hike tariffs on Canadian vehicles and auto parts to 50% on Jan. 1",
+   "source": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/28/trump-canada-auto-tariffs-jan-1.html",
+   "summary": "President Donald Trump announced the Jan. 1 deadline in a Truth Social post in August amid a lack of progress in trade talks between the countries."
+  },
+  {
+   "t": "2026-12-28T11:22:35Z",
+   "headline": "Iran says no talks with US unless sanctions lifted, naval blockade ended - Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQV2NoR0FWcDU3VlM0RDZZTllLRmNYWHJpTnhzWTdOMXF0VlVhWS1IU2JXYXlFUm1kNU0zSnd5aTZ6VlFfTk9WUHBBZkdIeU05OE9GNFdncnY0ME1XTFVaVlRsWlFrYnlQYnZsbkVjMGZmdXFnUnhnWnlybmcwZmFKNjBJUmlXQWRoWE5uSVQ2WTIwOWpZV0h5T0tBTnd4QnBPUFQ5LVhKUmdRN1FXRmUzLTNobUJrc3FmcUROY1VDVkpjODQ?oc=5",
+   "summary": "Iran says no talks with US unless sanctions lifted, naval blockade ended  Reuters"
+  },
   {
    "t": "2026-12-28T11:21:04Z",
    "headline": "Oil futures stabilise after spike from US strike on Cuba - Reuters",
@@ -781,13 +802,6 @@
    "source": "CNBC",
    "url": "https://www.cnbc.com/2026/12/28/the-hidden-economic-cost-of-the-us-measles-resurgence-op-ed.html",
    "summary": "The spread of measles in the U.S. threatens business and the economy in addition to public health, Jay Timmons and Jerome Adams write."
-  },
-  {
-   "t": "2026-12-28T10:39:05Z",
-   "headline": "Iran says no talks with US unless sanctions lifted, naval blockade ended - Reuters",
-   "source": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQV2NoR0FWcDU3VlM0RDZZTllLRmNYWHJpTnhzWTdOMXF0VlVhWS1IU2JXYXlFUm1kNU0zSnd5aTZ6VlFfTk9WUHBBZkdIeU05OE9GNFdncnY0ME1XTFVaVlRsWlFrYnlQYnZsbkVjMGZmdXFnUnhnWnlybmcwZmFKNjBJUmlXQWRoWE5uSVQ2WTIwOWpZV0h5T0tBTnd4QnBPUFQ5LVhKUmdRN1FXRmUzLTNobUJrc3FmcUROY1VDVkpjODQ?oc=5",
-   "summary": "Iran says no talks with US unless sanctions lifted, naval blockade ended  Reuters"
   },
   {
    "t": "2026-12-28T10:17:40Z",
@@ -811,11 +825,25 @@
    "summary": "Upbeat dollar drags rupee to one-month low, forward premiums slide  Reuters"
   },
   {
-   "t": "2026-12-28T10:01:06Z",
-   "headline": "Stocks falter on chip worries; US attack on Cuba lifts dollar - Reuters",
+   "t": "2026-12-28T10:01:29Z",
+   "headline": "US stock bull market under pressure as 2027 kicks off - Reuters",
    "source": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE82MzlvOHBXY25VaWdIY3lHWWdYUmpBRm84aXpVLVBCTEtidHdwdFBqZFNSU19WbGhyNG5yT3ZhVVVnUWpXR3dqWmc5cXJBQXNoOFdZTkkwS0VuX09iVFo0SnMzTGd0eW9SX1RiX3laXzVvX3Zya1NIc3M1MA?oc=5",
-   "summary": "Stocks falter on chip worries; US attack on Cuba lifts dollar  Reuters"
+   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOSzROOUlubE9NVTNCRWVGUms0MldxNU9qNVl6amc2QTJkMUYyVHVYdkd6MlROUW0xOXZYS0RXLVo4NWdYOHZmcF9SdFhUWS0tdm9BN21jNkRtV1pmMF9WZHBaS2hyX2JRaW5xOTZWdXRZd0RYemMwS2ZScGxQZjFLUVNnUnBCSzh2WnBzaUdkN21OWXpPLWFBVDhZXzFVYXJTMzhWNE1R?oc=5",
+   "summary": "US stock bull market under pressure as 2027 kicks off  Reuters"
+  },
+  {
+   "t": "2026-12-28T09:13:43Z",
+   "headline": "Russia to redirect LNG supplies away from Europe as EU ban looms - Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNMHhjX1BBOTBPVzJqWnhLQjBmMUQ4M3pYUmFDbUVKZU5hZjQ4Q2J4RURhRlZ3S2lDSXFtM1FIbHFwSTNYZzRSd21ESW5pWUxoWmtReFRBY1B2R2N0alBXbGpfWlZBNUtiM0dCNXdOa0trWTVDaU5uTlllVVBqd3o4am5mbHg4RTJncjBnZUZ0d1FIX1ZSZnQxRXBWRTEtXzE1ZURRUFByV0g?oc=5",
+   "summary": "Russia to redirect LNG supplies away from Europe as EU ban looms  Reuters"
+  },
+  {
+   "t": "2026-12-28T08:54:43Z",
+   "headline": "Russian oil exports beyond China, India remain limited in 2026 despite new market plans, LSEG data shows - Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQX3FzalNOV3ZzOTZwZ1VzQ0JsVDYtU2xzeTljcWVDM2Nhd1pNcTRZbGFodHRBeXhRMzRlUHJVSmlaU2ZFQlRnRTM2enpVdnhldDE5SEw3MXF2TVNZSVdkN2Z1THBadlI3VENuTjNEd3laUjJOMTJXS1BJTkJlbGx2QmVlQnZnVzRHeC1aOGNtZ0NrQTNDRXJTcVdOREQwS3BNLXhyX19SM2xLRlBKTExVNm5QeWVIUkxCTVZLZ3FDRnFfbER2WlRuRg?oc=5",
+   "summary": "Russian oil exports beyond China, India remain limited in 2026 despite new market plans, LSEG data shows  Reuters"
   },
   {
    "t": "2026-12-28T08:36:47Z",
@@ -853,6 +881,13 @@
    "summary": "Japan's SMFG plans to buy India's Yes Bank, sources say  Reuters"
   },
   {
+   "t": "2026-12-28T00:50:25Z",
+   "headline": "Switzerland's Rieter to cut 100 jobs at Heinsberg plant in Germany - Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPZ2ZMQlptQUtacjh2VEFMWll1LUViWGJPWWc4eDRmS3owLWNISWxKXzZOUGRHTWRNSjByeHpPeDVXYWZVcTc3VzBoUHZwZ2FxbHdlVjhqem1YX052eGdEVEpXdGV2cG5FYVdxTEk4N2d4Y1AtZGRneXdCRlhvTE1BZ2hTZXFycVlaQVRlMlVvUXhLZTN0cHBGWmFCOEp0VElOX0FTZkRLcTl3SWVfMThMd09WX05oUQ?oc=5",
+   "summary": "Switzerland's Rieter to cut 100 jobs at Heinsberg plant in Germany  Reuters"
+  },
+  {
    "t": "2026-12-28T00:47:43Z",
    "headline": "China completes US trade barrier probes, holds back findings - Reuters",
    "source": "Reuters",
@@ -865,30 +900,9 @@
    "source": "Reuters",
    "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxObGxjcDlMYnJsLTZya2ZhSjlfMTdiT3hpdUZudmdmR1JYclFDVmhual9sQklSN3lFQ2lLRW0ybm5QU3BTZ1ZMMUZoV2VCSWltWDBmNTBmcG9EUWtrNzRYQ0VLYTR1dDA5ZDJCekZWTVI4Tl9pQThHcTItZXlOUHVDRFlaRFl6Uld1WlJza24yNzA5Q0ZzLVoyalpBMnlpWUs1ckQ0QjhxdzlTanRB?oc=5",
    "summary": "Houthis, Yemeni government forces exchange blame over deadly Taiz market strike  Reuters"
-  },
-  {
-   "t": "2026-12-27T13:42:06Z",
-   "headline": "Iran's nuclear activities are 'stronger than before,' atomic energy chief says",
-   "source": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/27/irans-nuclear-activities-stronger-than-before-atomic-energy-chief.html",
-   "summary": "The head of the Atomic Energy Organization of Iran said his country has no plans on allowing in international inspectors."
-  },
-  {
-   "t": "2026-12-27T13:11:22Z",
-   "headline": "Most Gulf markets fall as tanker attacks, Saudi-Houthi hostilities and Iran risks weigh - Reuters",
-   "source": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNOThPeGxocHB4a3l6czRudTgxNW9UN1NpTXJBWW9HREQ2MkxuTUwyRTJ0cURoRTdEY044Z2ktQWRteEwxd1poUGQ2M05FUW9yTWJEM3pKR0dYWHBvaEV2QkJmdVM2Z0pLbGtVaGI4MUtOVlhqOUZ2d2kxX21rMlJnNXhQOFF3SHZDTnl6Q0RwNDFLaWtjOWRYLXVVMWV6cG5XQWdsN1Znd3BDM2lSMVE3cmNzWFpDNWZYRE1qYnhVQnM3a0ozUEV1NExIYmhHZw?oc=5",
-   "summary": "Most Gulf markets fall as tanker attacks, Saudi-Houthi hostilities and Iran risks weigh  Reuters"
-  },
-  {
-   "t": "2026-12-27T11:50:09Z",
-   "headline": "Iran prioritises military spending as war squeezes finances - Reuters",
-   "source": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPTkxWY0NoRERBWTNEMUtzVVRWZjZJTXVQMUJaZDdyR1psYWZLdGJobUV4T1o0NURUelk1Q3Q0dkYwTFo3SXZYMWU4UFV3NDE5SXptLVRrWFA2TkNWZHBXZnhyT2FIZVh3QXR1Rk1hWUtnU29DTFlKNjM4Vml4SUVGcVRIUGp5cGpBV3dydGdvWlpSdW9NM0pXUjdxWXZ1cGZjRHhtdTZRV19CQUtZWGQ4?oc=5",
-   "summary": "Iran prioritises military spending as war squeezes finances  Reuters"
   }
  ],
- "headlines_dropped": 25,
+ "headlines_dropped": 29,
  "errors": {},
  "degraded": []
 }
