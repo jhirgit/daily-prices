@@ -952,7 +952,7 @@ def build(now=None, members_prev=None, member_fetchers=None, daily_fn=None, intr
 def next_refresh(now):
     """The next nominal slot of a workflow that runs home.py, all dispatched by the
     cron-dispatch Worker on weekdays (Mon-Fri, holidays included): overnight.yml
-    11:30 UTC, intraday-prices.yml :03 and :33 from 09:03 to 15:33 ET,
+    11:30 UTC, intraday-prices.yml :03, :23 and :43 from 09:03 to 15:43 ET,
     daily-prices.yml 22:00 UTC."""
     for i in range(8):
         d = (now + dt.timedelta(days=i)).date()
@@ -961,7 +961,7 @@ def next_refresh(now):
         slots = [dt.datetime.combine(d, dt.time(11, 30), tzinfo=dt.timezone.utc),
                  dt.datetime.combine(d, dt.time(22, 0), tzinfo=dt.timezone.utc)]
         for h in range(9, 16):
-            for m in (3, 33):
+            for m in (3, 23, 43):
                 slots.append(et_to_utc(dt.datetime.combine(d, dt.time(h, m))))
         later = sorted(s for s in slots if s > now)
         if later:

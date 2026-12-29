@@ -176,7 +176,7 @@ scheduled runs entirely for 12h+ on 2026-08-27 while the workflows still read
 
 | Job | Slot (UTC) | Dispatched by | GitHub cron |
 |---|---|---|---|
-| Intraday Prices | :03 and :33, 13:00–19:59, Mon–Fri | Worker | **none** (deleted 2026-09-13) |
+| Intraday Prices | :03, :23 and :43 in market hours (Eastern), Mon–Fri | Worker | **none** (deleted 2026-09-13) |
 | Overnight Snapshot | 11:30, Mon–Fri | Worker | **none** (deleted 2026-09-13) |
 | Daily Prices | 22:00, Mon–Fri | Worker | gated fallback |
 | Valuation Multiples | 22:50, Mon–Fri | Worker | **none** |
@@ -288,8 +288,8 @@ python intraday.py --tickers-file tickers.txt        # whole watchlist, JSON
 ## On-demand intraday service (GitHub Actions + Finnhub)
 
 For real-time quotes without hosting anything: the **Intraday Prices** workflow
-(`.github/workflows/intraday-prices.yml`) is dispatched every 30 minutes during
-US market hours — at :03 and :33, 13:00–19:59 UTC weekdays, by the cron-dispatch
+(`.github/workflows/intraday-prices.yml`) is dispatched every 20 minutes during
+US market hours — at :03, :23 and :43, 09:03–15:43 Eastern on weekdays, by the cron-dispatch
 Worker (fetching the Finnhub-compatible watchlist symbols) — and is also
 a `workflow_dispatch` that anyone with repo access (including a Claude/Cowork
 session) can trigger with a comma-separated ticker list — leave the input empty

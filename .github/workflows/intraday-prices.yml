@@ -12,7 +12,7 @@ on:
 #
 # The scheduler is the cron-dispatch Cloudflare Worker (jr-dash/cron-dispatch),
 # which sweeps every 10 minutes and dispatches this workflow's 13:00-19:59 UTC
-# weekday slots at :03 and :33. GitHub's own cron sat here as "free redundancy".
+# weekday slots at :03, :23 and :43. GitHub's own cron sat here as "free redundancy".
 # It was not free:
 #
 #   - It delivered 23 of 189 slots since 8/28 (12%), a median 17-27 min late,
@@ -83,7 +83,7 @@ jobs:
           fi
 
   # The landing tab's quick hits (home.py -> data/home.json, 2026-12-08), on
-  # every intraday slot (09:03-15:33 ET; the 09:03 slot is the pre-market read).
+  # every intraday slot (09:03-15:43 ET; the 09:03 slot is the pre-market read).
   # A SIBLING job rather than a step of `fetch`: that job is stdlib-only and must
   # keep publishing intraday.json even if Yahoo or this job breaks. `needs: fetch`
   # serialises the two pushes (no race inside one run) and `always()` runs this

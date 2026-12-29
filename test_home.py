@@ -376,7 +376,7 @@ with tempfile.TemporaryDirectory() as td:
           .get("members", ""), True)
 check("next_refresh: open 11:00 EST -> 11:03 EST slot", H.iso(H.next_refresh(utc("2026-12-08T16:00:00"))),
       "2026-12-08T16:03:00Z")
-check("next_refresh: after the last slot -> 22:00 UTC", H.iso(H.next_refresh(utc("2026-12-08T20:40:00"))),
+check("next_refresh: after the last slot -> 22:00 UTC", H.iso(H.next_refresh(utc("2026-12-08T20:50:00"))),
       "2026-12-08T22:00:00Z")
 check("next_refresh: Friday night -> Monday 11:30 UTC", H.iso(H.next_refresh(utc("2026-12-11T23:00:00"))),
       "2026-12-14T11:30:00Z")

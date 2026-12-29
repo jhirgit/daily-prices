@@ -27,7 +27,7 @@ history, trends, or "how did X do this week/month".
 Use for "where is X trading right now".
 
 **Watchlist names, during US market hours: just read the URL.** The intraday
-fetch runs every 30 minutes over the watchlist — at :03 and :33, 13:00–19:59 UTC
+fetch runs every 20 minutes over the watchlist — at :03, :23 and :43, 09:03–15:43 Eastern
 on weekdays — so
 `https://raw.githubusercontent.com/jhirgit/daily-prices/main/data/intraday.json`
 is at most ~35 minutes stale. Check `as_of` to see how fresh it is.
