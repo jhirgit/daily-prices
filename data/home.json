@@ -1,10 +1,10 @@
 {
- "generated_at": "2026-12-30T11:37:09Z",
+ "generated_at": "2026-12-30T14:17:28Z",
  "session": "2026-12-29",
  "market_state": "pre",
  "source": "Yahoo Finance via yfinance; index members from SPY/DIA (State Street) and QQQ (Invesco) daily files; 2-year yield from the US Treasury daily par yield curve; headlines from Finnhub market news",
  "note": "Index levels and member prices are Yahoo Finance quotes, delayed up to about 15 minutes (index feeds vary). chg_pct is the last price against the previous session's official close. session is the US session the figures belong to: before the 09:30 ET open, on weekends and on holidays it is the last completed session. Movers rank each index's members (from the tracking fund's daily file, dated in members_asof) by today's percent change; a member with no quote is counted in members but not in priced; under 90 percent priced, no top or bottom list is published; a move over 35 percent that a second quote does not confirm within 2 points is dropped. Yields change in percentage points (pp), everything else in percent; the 2-year is the Treasury's end-of-day par yield, dated in its asof. Futures, FX and bitcoin are the last trade (quote_time) against Yahoo's previous close or settle. basis says which day a figure describes: 'today' or 'previous session' (pre-market, weekends, holidays). movers asof is the session close, or while open the index's own last-quote time from the same pass. Headlines keep wire and financial-press sources and headlines naming a macro or market subject; headlines_dropped counts the rest. next_refresh is the next scheduled pass (nominal slot; it usually lands 5 to 20 minutes later).",
- "next_refresh": "2026-12-30T14:03:00Z",
+ "next_refresh": "2026-12-30T14:23:00Z",
  "indices": [
   {
    "key": "spx",
@@ -573,7 +573,7 @@
    "chg_pct": 0.78,
    "day_low": 15.41,
    "day_high": 16.06,
-   "quote_time": "2026-12-30T11:22:31Z",
+   "quote_time": "2026-12-30T14:03:01Z",
    "spark": [
     15.57,
     15.44,
@@ -902,11 +902,11 @@
    "key": "us10y",
    "name": "10-year Treasury yield",
    "sym": "^TNX",
-   "last": 5.064,
-   "chg": 0.028,
+   "last": 5.074,
+   "chg": 0.01,
    "unit": "pp",
-   "asof": "2026-12-29",
-   "quote_time": "2026-12-29T19:59:53Z",
+   "asof": "2026-12-30",
+   "quote_time": "2026-12-30T14:02:55Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -914,11 +914,11 @@
    "key": "us30y",
    "name": "30-year Treasury yield",
    "sym": "^TYX",
-   "last": 5.46,
-   "chg": 0.022,
+   "last": 5.475,
+   "chg": 0.015,
    "unit": "pp",
-   "asof": "2026-12-29",
-   "quote_time": "2026-12-29T19:59:53Z",
+   "asof": "2026-12-30",
+   "quote_time": "2026-12-30T14:02:55Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -926,11 +926,11 @@
    "key": "dxy",
    "name": "Dollar index",
    "sym": "DX-Y.NYB",
-   "last": 106.9,
-   "chg": 0.09,
+   "last": 106.869,
+   "chg": 0.06,
    "unit": "%",
    "asof": "2026-12-30",
-   "quote_time": "2026-12-30T11:27:38Z",
+   "quote_time": "2026-12-30T14:08:04Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -938,11 +938,11 @@
    "key": "wti",
    "name": "WTI crude",
    "sym": "CL=F",
-   "last": 76.92,
-   "chg": -2.55,
+   "last": 77.11,
+   "chg": -2.31,
    "unit": "%",
    "asof": "2026-12-30",
-   "quote_time": "2026-12-30T11:27:39Z",
+   "quote_time": "2026-12-30T14:08:01Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -950,11 +950,11 @@
    "key": "brent",
    "name": "Brent crude",
    "sym": "BZ=F",
-   "last": 85.18,
-   "chg": -2.29,
+   "last": 85.33,
+   "chg": -2.12,
    "unit": "%",
    "asof": "2026-12-30",
-   "quote_time": "2026-12-30T11:27:04Z",
+   "quote_time": "2026-12-30T14:07:47Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -962,11 +962,11 @@
    "key": "gold",
    "name": "Gold",
    "sym": "GC=F",
-   "last": 3551.8,
-   "chg": -0.35,
+   "last": 3555.3,
+   "chg": -0.25,
    "unit": "%",
    "asof": "2026-12-30",
-   "quote_time": "2026-12-30T11:27:26Z",
+   "quote_time": "2026-12-30T14:04:54Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -974,11 +974,11 @@
    "key": "copper",
    "name": "Copper",
    "sym": "HG=F",
-   "last": 5.5035,
-   "chg": 1.25,
+   "last": 5.554,
+   "chg": 2.18,
    "unit": "%",
    "asof": "2026-12-30",
-   "quote_time": "2026-12-30T11:27:26Z",
+   "quote_time": "2026-12-30T14:08:02Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -986,11 +986,11 @@
    "key": "btc",
    "name": "Bitcoin",
    "sym": "BTC-USD",
-   "last": 48850.0,
-   "chg": 1.7,
+   "last": 48997.0,
+   "chg": 2.0,
    "unit": "%",
    "asof": "2026-12-30",
-   "quote_time": "2026-12-30T11:37:36Z",
+   "quote_time": "2026-12-30T14:18:03Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -998,11 +998,11 @@
    "key": "eurusd",
    "name": "EUR/USD",
    "sym": "EURUSD=X",
-   "last": 1.0609,
-   "chg": -0.2,
+   "last": 1.0612,
+   "chg": -0.17,
    "unit": "%",
    "asof": "2026-12-30",
-   "quote_time": "2026-12-30T11:36:42Z",
+   "quote_time": "2026-12-30T14:17:45Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -1010,16 +1010,51 @@
    "key": "usdjpy",
    "name": "USD/JPY",
    "sym": "JPY=X",
-   "last": 162.458,
-   "chg": -0.14,
+   "last": 162.438,
+   "chg": -0.15,
    "unit": "%",
    "asof": "2026-12-30",
-   "quote_time": "2026-12-30T11:37:40Z",
+   "quote_time": "2026-12-30T14:18:05Z",
    "intraday": true,
    "source": "Yahoo"
   }
  ],
  "headlines": [
+  {
+   "t": "2026-12-30T13:31:53Z",
+   "headline": "Oracle borrowing up to $16 billion to buy OpenAI's Jalapeño chips, the Information reports - Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPYWE4UTVHdE9tWDYyRm8xOG5QTk9oOXFIYnZzXzY0a3VEbVRZUkZqWFFENmthTzRuWVdEUUQ0cEgzcTVaSzgtTVZnQmZjUmstd2JUajNoaHgweFhoNzZ3RWlLc2FCQXBINzhVV3I2d3lDdHlCRWxCampvNElTWi03dG05OUJ6ZVo4aHVPS1IxQlVZcmR1aldmZHVqaFpfcGRpakVnN2tVSjRzeGIxdjJGYXNrczhKWGZXN3RmUXFEM2o?oc=5",
+   "summary": "Oracle borrowing up to $16 billion to buy OpenAI's Jalapeño chips, the Information reports  Reuters"
+  },
+  {
+   "t": "2026-12-30T11:29:05Z",
+   "headline": "Gold steadies as firm dollar limits upside - Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNMkRPS2diRjlvVkpKdlBydDFvbkxaSDEta00xOFJqa2tMVHM0TC1vMFJHX3FsLTJ6RlF5RzZrLVNxNFlERGlRZVY5VWtraWFwSXlzS0RiRjVyenVXU1R0UmhTY1p6WGtTczdrTS1Ga0txQUNsUzNUZXBXUTdSWFhPYnNHM3BOZWRLM216RjJnVUJDbDZfSnZtRER5bllxanhodWllcg?oc=5",
+   "summary": "Gold steadies as firm dollar limits upside  Reuters"
+  },
+  {
+   "t": "2026-12-30T10:28:09Z",
+   "headline": "World stocks, dollar steady ahead of Fed minutes - Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOX2ZFRTRnSWEybC1qbFg4bnlIa25fTmFJQTNLa2dobUlSRjBZay1JOTNJYVpCM2dMNE1QME9QLUxtNnNITzhoV2JScVZOV0RuMURhTk5UUVZoZjJ2NWJ3Z3d4TWJ5QjRFQkZzcHdUMWtwQzdhaTFzUm1Xby1ENVJUcG52OA?oc=5",
+   "summary": "World stocks, dollar steady ahead of Fed minutes  Reuters"
+  },
+  {
+   "t": "2026-12-30T10:26:54Z",
+   "headline": "Dollar climbs, hovers near 22-month high ahead of Fed minutes; yen firms - Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOQnNxSmpVUXJyMmh2MHZlanRpM2VMSWVySlM2WTVwSnhzSjMyUGRtcUU5UUlaUE1vSThkbkQ1QnZaM0psallsWUowc3l4RnR5bGJyckpEMHBxVXM4Z2xtX3NJdS00ZXVvemZCOVZZVm1iRGVHdldyU0hTWnZFZF9SVjhCcnA3aEZkU0FpWmdrWDNrZm1BSVc0MU5HcDc5czJpUUE?oc=5",
+   "summary": "Dollar climbs, hovers near 22-month high ahead of Fed minutes; yen firms  Reuters"
+  },
+  {
+   "t": "2026-12-30T10:20:57Z",
+   "headline": "Financials drag Indian shares down as cybersecurity concerns outweigh easing oil - Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQTzRaQWRCUWY1UUNHTU5HeUt1VV9MMldId1V5RFFKa2dhdlRQeFFxVUFFQmE4S2Fzb2JJMnEwQ1dadXBiaXdXbU9GRi02RUE1UmJqV3JUSWo5QnFNeGxxdjZXWFFRblM1bW9LOUNMMEZIVlZZN1hQWU9CWEpoV256clotaVd0R1pwREdyc1lpbjg4RGV3Z3VnaEJB?oc=5",
+   "summary": "Financials drag Indian shares down as cybersecurity concerns outweigh easing oil  Reuters"
+  },
   {
    "t": "2026-12-30T09:45:30Z",
    "headline": "Saudi Arabia lifts Jazan alert; UKMTO says tanker hit at refinery - Reuters",
@@ -1035,18 +1070,11 @@
    "summary": "Singapore banks pledge compensation for losses from cyberattacks  Reuters"
   },
   {
-   "t": "2026-12-30T04:23:18Z",
-   "headline": "Indian shares gain as oil prices ease - Reuters",
+   "t": "2026-12-30T07:39:00Z",
+   "headline": "India's Jio Financial Services reports cyber incident at payments bank unit - Reuters",
    "source": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQTzRaQWRCUWY1UUNHTU5HeUt1VV9MMldId1V5RFFKa2dhdlRQeFFxVUFFQmE4S2Fzb2JJMnEwQ1dadXBiaXdXbU9GRi02RUE1UmJqV3JUSWo5QnFNeGxxdjZXWFFRblM1bW9LOUNMMEZIVlZZN1hQWU9CWEpoV256clotaVd0R1pwREdyc1lpbjg4RGV3Z3VnaEJB?oc=5",
-   "summary": "Indian shares gain as oil prices ease  Reuters"
-  },
-  {
-   "t": "2026-12-30T03:48:26Z",
-   "headline": "Oracle borrowing up to $16 billion to buy OpenAI's Jalapeño chips, the Information reports - Reuters",
-   "source": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPYWE4UTVHdE9tWDYyRm8xOG5QTk9oOXFIYnZzXzY0a3VEbVRZUkZqWFFENmthTzRuWVdEUUQ0cEgzcTVaSzgtTVZnQmZjUmstd2JUajNoaHgweFhoNzZ3RWlLc2FCQXBINzhVV3I2d3lDdHlCRWxCampvNElTWi03dG05OUJ6ZVo4aHVPS1IxQlVZcmR1aldmZHVqaFpfcGRpakVnN2tVSjRzeGIxdjJGYXNrczhKWGZXN3RmUXFEM2o?oc=5",
-   "summary": "Oracle borrowing up to $16 billion to buy OpenAI's Jalapeño chips, the Information reports  Reuters"
+   "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPV3JXdkJHcmhXTlRzM0RBMGxtNzlEYU00czA5SkhQa3Q4bmZHRzFfTVlCaGl6WjMzbmNXSWtnUnFrLXp0TWhxR3owQl9lTDh3YnQ0cm9jR1M2TnB1MGFudE81VkNtQmwxbTc1MlE2Nk5aa2JGSFl1S2NkY2UwM0VaLXFMTDdQYjZxYmtIWWtvZ1Q3Q1ZORXJDeVRmUEVrMzlvWXNuTmJ6eG5BQmJEaThfeUJVQ2V0QVFod3lKQkh5azVnQQ?oc=5",
+   "summary": "India's Jio Financial Services reports cyber incident at payments bank unit  Reuters"
   },
   {
    "t": "2026-12-30T01:41:15Z",
@@ -1110,44 +1138,9 @@
    "source": "Reuters",
    "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQR0ExczVET2JWd1prdVQ5NExNYWphSXFPTm1ZYU1wZEprdzZIZE1Yel9wQ2hZNVFXWHZmS1BsNWQ2aG1nNnV6ekxhdnl1eXNYbjh2Q21PcVZESW9reTMxa05wejFlNjVqeXZ6MFF5QTE4eHdaRlBWS21Mc0pwa215YnNwT3pYdE5ORmNscDhwNk5HZw?oc=5",
    "summary": "Nigeria proposes $50 billion budget for 2027  Reuters"
-  },
-  {
-   "t": "2026-12-29T14:12:06Z",
-   "headline": "Corporate insiders used trusts to avoid gift tax and pass at least $178 billion to heirs, study finds",
-   "source": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/29/executives-passed-178-billion-to-heirs-tax-free-using-trusts-new-study.html",
-   "summary": "Grantor-retained annuity trusts let investors pass stock gains to heirs with little or no gift tax."
-  },
-  {
-   "t": "2026-12-29T13:51:12Z",
-   "headline": "Most Gulf bourses rise despite U.S.-Iran tensions, shipping attacks - Reuters",
-   "source": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOT01qeG9iNlFyc3ItRlUxYnltVzU5OWExekNjS2Y1aEhQaTBVTE5pVk5rQ04wa0R2Q3NPVm8tMnhqTWp0aVprWE5EZnpUVWNJeHdubTRfTFI5NnZuZlBhMXVmekRQbWhxNWFzZzNicHB1MGxmb2VENll0M3BFQzhzUldrQ3JicGtwcEhoa1VrQ0h2UFhTVkE3Q2VaM3ZROFczcTZwSw?oc=5",
-   "summary": "Most Gulf bourses rise despite U.S.-Iran tensions, shipping attacks  Reuters"
-  },
-  {
-   "t": "2026-12-29T12:33:54Z",
-   "headline": "Dollar pauses after rally as investors take Cuba strike in stride - Reuters",
-   "source": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOLUpxcXQyY1N1MjQ4TURQYm1IUndMR1pUUF8yWHBMNmVvcU9ueXAxV1VnOElfYmtlRW5maUdabndsZUZ4ZGNWMUNtazZ3TS1hbWRzUGtSaW5sc0ZvbnBwMGVvSUJSME1ZNmpaTFZlM2RQMUNfUFhvcHZGX2lyNGZza3FJNlMzZUw4YW5sWFFSUHVKeGVEVTZXbzFZejVkSm1sbjBFYkZlMV9oNHlrZU0xNDBFZjVyQ3Uy?oc=5",
-   "summary": "Dollar pauses after rally as investors take Cuba strike in stride  Reuters"
-  },
-  {
-   "t": "2026-12-29T12:30:29Z",
-   "headline": "Italian parliament gives final approval to government's 2027 budget - Reuters",
-   "source": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQTXZaUjZ5YUJqU1dhNTl3WGxwQTRSMkw4ekxqbEhPM0h1NVJsSW9CMGhBRnNhVHZfTFlHb05odE9rMzQ2VEZBbWVTcE1FVjBqcEVFNVJGRl95ZXVTNVNPbUU2ODNJWmc0OUhFOWE0RzBPa3pTZ3g5LUwtSnVFRVlMRXViTGthZUNEY3pTV05sV1ZtYUJYMV8wTGRRNWlxcW5VWkhreE9YWHlmSXBNa3RjRkYwYzc?oc=5",
-   "summary": "Italian parliament gives final approval to government's 2027 budget  Reuters"
-  },
-  {
-   "t": "2026-12-29T12:09:45Z",
-   "headline": "Three Dutch banks limit service due to cybersecurity threats - Reuters",
-   "source": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPRFBmM05xS1BpVklPdDktcTNTc1NhQWQyVktGZDNVOG8zVWcwazlSVGVUQ1h6QXM0dmhqYzk5MG81T1BJbGt2bXNNWmlfRG45NXdRVWNFUzAtTmJsdnV4UjBrRnBtTGRuSUEydVA5UUlCUDNVZWdqMnpfVWh5YzNaTzh3OUZwTkljZnZoOGJfYllxVXNoRW02aG9HTEJITmlOempUT2o2Z0JmbzB3VFo0?oc=5",
-   "summary": "Three Dutch banks limit service due to cybersecurity threats  Reuters"
   }
  ],
- "headlines_dropped": 53,
+ "headlines_dropped": 49,
  "errors": {},
  "degraded": []
 }
