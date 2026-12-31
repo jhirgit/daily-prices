@@ -1,10 +1,10 @@
 {
- "generated_at": "2026-12-30T22:24:45Z",
+ "generated_at": "2026-12-31T11:37:46Z",
  "session": "2026-12-30",
- "market_state": "closed",
+ "market_state": "pre",
  "source": "Yahoo Finance via yfinance; index members from SPY/DIA (State Street) and QQQ (Invesco) daily files; 2-year yield from the US Treasury daily par yield curve; headlines from Finnhub market news",
  "note": "Index levels and member prices are Yahoo Finance quotes, delayed up to about 15 minutes (index feeds vary). chg_pct is the last price against the previous session's official close. session is the US session the figures belong to: before the 09:30 ET open, on weekends and on holidays it is the last completed session. Movers rank each index's members (from the tracking fund's daily file, dated in members_asof) by today's percent change; a member with no quote is counted in members but not in priced; under 90 percent priced, no top or bottom list is published; a move over 35 percent that a second quote does not confirm within 2 points is dropped. Yields change in percentage points (pp), everything else in percent; the 2-year is the Treasury's end-of-day par yield, dated in its asof. Futures, FX and bitcoin are the last trade (quote_time) against Yahoo's previous close or settle. basis says which day a figure describes: 'today' or 'previous session' (pre-market, weekends, holidays). movers asof is the session close, or while open the index's own last-quote time from the same pass. Headlines keep wire and financial-press sources and headlines naming a macro or market subject; headlines_dropped counts the rest. next_refresh is the next scheduled pass (nominal slot; it usually lands 5 to 20 minutes later).",
- "next_refresh": "2026-12-31T11:30:00Z",
+ "next_refresh": "2026-12-31T14:03:00Z",
  "indices": [
   {
    "key": "spx",
@@ -97,7 +97,7 @@
     7331.52
    ],
    "stale": false,
-   "basis": "today"
+   "basis": "previous session"
   },
   {
    "key": "ndx",
@@ -190,7 +190,7 @@
     27551.95
    ],
    "stale": false,
-   "basis": "today"
+   "basis": "previous session"
   },
   {
    "key": "dow",
@@ -283,13 +283,13 @@
     49962.95
    ],
    "stale": false,
-   "basis": "today"
+   "basis": "previous session"
   },
   {
    "key": "rut",
    "name": "Russell 2000",
    "sym": "^RUT",
-   "last": 2645.17,
+   "last": 2645.18,
    "prev_close": 2686.33,
    "chg_pct": -1.53,
    "day_low": 2634.96,
@@ -376,7 +376,7 @@
     2645.5
    ],
    "stale": false,
-   "basis": "today"
+   "basis": "previous session"
   },
   {
    "key": "comp",
@@ -469,7 +469,7 @@
     24727.47
    ],
    "stale": false,
-   "basis": "today"
+   "basis": "previous session"
   },
   {
    "key": "sox",
@@ -562,7 +562,7 @@
     9491.1
    ],
    "stale": false,
-   "basis": "today"
+   "basis": "previous session"
   },
   {
    "key": "vix",
@@ -573,7 +573,7 @@
    "chg_pct": 8.17,
    "day_low": 15.34,
    "day_high": 17.51,
-   "quote_time": "2026-12-30T21:15:01Z",
+   "quote_time": "2026-12-31T11:23:16Z",
    "spark": [
     15.71,
     15.61,
@@ -656,7 +656,7 @@
     16.86
    ],
    "stale": false,
-   "basis": "today"
+   "basis": "previous session"
   }
  ],
  "movers": {
@@ -731,7 +731,7 @@
      "last": 23.96
     }
    ],
-   "basis": "today"
+   "basis": "previous session"
   },
   "ndx": {
    "name": "Nasdaq 100",
@@ -804,7 +804,7 @@
      "last": 136.67
     }
    ],
-   "basis": "today"
+   "basis": "previous session"
   },
   "dow": {
    "name": "Dow Jones Industrials",
@@ -877,13 +877,13 @@
      "last": 324.49
     }
    ],
-   "basis": "today"
+   "basis": "previous session"
   }
  },
  "members_asof": {
-  "spx": "2026-12-29",
-  "ndx": "2026-12-28",
-  "dow": "2026-12-29"
+  "spx": "2026-12-30",
+  "ndx": "2026-12-29",
+  "dow": "2026-12-30"
  },
  "macro_strip": [
   {
@@ -926,11 +926,11 @@
    "key": "dxy",
    "name": "Dollar index",
    "sym": "DX-Y.NYB",
-   "last": 106.948,
-   "chg": 0.13,
+   "last": 107.017,
+   "chg": 0.02,
    "unit": "%",
-   "asof": "2026-12-30",
-   "quote_time": "2026-12-30T22:15:16Z",
+   "asof": "2026-12-31",
+   "quote_time": "2026-12-31T11:28:26Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -938,11 +938,11 @@
    "key": "wti",
    "name": "WTI crude",
    "sym": "CL=F",
-   "last": 77.43,
-   "chg": -1.9,
+   "last": 81.06,
+   "chg": 2.7,
    "unit": "%",
-   "asof": "2026-12-30",
-   "quote_time": "2026-12-30T21:59:58Z",
+   "asof": "2026-12-31",
+   "quote_time": "2026-12-31T11:04:57Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -950,11 +950,11 @@
    "key": "brent",
    "name": "Brent crude",
    "sym": "BZ=F",
-   "last": 85.44,
-   "chg": -2.0,
+   "last": 89.42,
+   "chg": 2.57,
    "unit": "%",
-   "asof": "2026-12-30",
-   "quote_time": "2026-12-30T21:59:58Z",
+   "asof": "2026-12-31",
+   "quote_time": "2026-12-31T11:04:29Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -962,11 +962,11 @@
    "key": "gold",
    "name": "Gold",
    "sym": "GC=F",
-   "last": 3537.0,
-   "chg": -0.76,
+   "last": 3563.6,
+   "chg": -0.02,
    "unit": "%",
-   "asof": "2026-12-30",
-   "quote_time": "2026-12-30T21:59:59Z",
+   "asof": "2026-12-31",
+   "quote_time": "2026-12-31T11:04:57Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -974,11 +974,11 @@
    "key": "copper",
    "name": "Copper",
    "sym": "HG=F",
-   "last": 5.51,
-   "chg": 1.37,
+   "last": 6.0045,
+   "chg": 10.47,
    "unit": "%",
-   "asof": "2026-12-30",
-   "quote_time": "2026-12-30T21:59:49Z",
+   "asof": "2026-12-31",
+   "quote_time": "2026-12-31T11:04:58Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -986,11 +986,11 @@
    "key": "btc",
    "name": "Bitcoin",
    "sym": "BTC-USD",
-   "last": 49673.0,
-   "chg": 3.41,
+   "last": 51040.0,
+   "chg": 2.2,
    "unit": "%",
-   "asof": "2026-12-30",
-   "quote_time": "2026-12-30T22:25:16Z",
+   "asof": "2026-12-31",
+   "quote_time": "2026-12-31T11:38:24Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -998,11 +998,11 @@
    "key": "eurusd",
    "name": "EUR/USD",
    "sym": "EURUSD=X",
-   "last": 1.0602,
-   "chg": -0.26,
+   "last": 1.06,
+   "chg": -0.03,
    "unit": "%",
-   "asof": "2026-12-30",
-   "quote_time": "2026-12-30T22:24:45Z",
+   "asof": "2026-12-31",
+   "quote_time": "2026-12-31T11:37:46Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -1010,22 +1010,134 @@
    "key": "usdjpy",
    "name": "USD/JPY",
    "sym": "JPY=X",
-   "last": 162.308,
-   "chg": -0.23,
+   "last": 162.49,
+   "chg": 0.07,
    "unit": "%",
-   "asof": "2026-12-30",
-   "quote_time": "2026-12-30T22:25:16Z",
+   "asof": "2026-12-31",
+   "quote_time": "2026-12-31T11:38:27Z",
    "intraday": true,
    "source": "Yahoo"
   }
  ],
  "headlines": [
   {
-   "t": "2026-12-30T19:43:16Z",
-   "headline": "World shares stay down after Fed minutes, oil drops as US inventories rise - Reuters",
+   "t": "2026-12-31T11:08:16Z",
+   "headline": "Fed tightening sets gold for worst year since 2013 - Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNaEI0Tk9iTHJVeGZyYlF6UUVmMkMyTWV0cWxDM1BGOHNiajQ2ZDVCbkdCenBya3dJME54Wkx1T2VkQzQzSk43UEJGbEY5XzFaLXlNWEwxNHloOC0tNDFrTDRrY1pZMkF0T1FEb19tSk13S201TTh1T1VlcmdUYzloYnNqUGxwMGZvOWtzVmdzLVFmUy1SWlBuT3FWOWJxLUFhaEJDcFpFSHJFTzNsVnc?oc=5",
+   "summary": "Fed tightening sets gold for worst year since 2013  Reuters"
+  },
+  {
+   "t": "2026-12-31T10:53:16Z",
+   "headline": "Oil prices up 6% after report that US is weighing new Iran strikes - Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNMkF0elRIakw4V0NmeFFla2VLbmR5REJwSEl5RTVkem9jTDZvRUxRMUJaczZwNlE5TWhFUUFoNXpKam1hczNZQTlpS1JLWmg2NGgyU1JIcXUwRjJMeWNxTUN0bU5ld09UcERENTFmanNiRGM2TVljcTZCZ0cwUER3Y3h1SWFyOXRlYmlZclRxQUlSZC1jZks1NEJDQmU3dGdTNXBFb29ORUdaVmpjZGQxNDFKSQ?oc=5",
+   "summary": "Oil prices up 6% after report that US is weighing new Iran strikes  Reuters"
+  },
+  {
+   "t": "2026-12-31T09:46:50Z",
+   "headline": "Markets in 2026: Bombs, bonds and bots - Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE54Z0pIOVdzYjJmaVJvVWxDUmdvSjRBbDhkR0MzQ0Z0dnJnNlE5MW9NajhHYUNPOTJXaTl0YjhyU3NnbmNjd3JxRmkxTXJGRURVWXRYRUFrdEc2Y2pHa0x6aWFxdkJVem5XUHFkYkhLVV9CcjVNNVBmdEtEWQ?oc=5",
+   "summary": "Markets in 2026: Bombs, bonds and bots  Reuters"
+  },
+  {
+   "t": "2026-12-31T09:27:48Z",
+   "headline": "LVMH, Hermès heir Nicolas Puech reach settlement on lost Hermès shares - Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNWWgzd2RoZmZUOTBwa203N3J0R0lWSmdiZnF0bGFsYmNWcVRIR2JUQ2pkYVBZUzV0NU9xMU9DaGZBT1NLTXpITXJBM2dJNkh6Y1V3bUdQTkx0TmMwRkp3SlBNSUQ0Zmw4eVpteFhkeGlncy1KTnNQaGRuNF9udks5WkJJNWtla29ZMWc1cmd0c3luZVVTTG11ZU03XzZCZkZzTGlvQTdIcXY0bXVGTWY0LUFUZkUyY1RBRFl6YVFEQXRiVnhjTGc?oc=5",
+   "summary": "LVMH, Hermès heir Nicolas Puech reach settlement on lost Hermès shares  Reuters"
+  },
+  {
+   "t": "2026-12-31T08:23:09Z",
+   "headline": "Wars, hacks and the AI race top investors' 2027 geopolitical risk watchlist - Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQMUtqc3J1d0VHZlZDOFFQdnI1WVVqODNwa2tNR3l3ZkU2Uk01LV9GXzdLX3MyV19xRGliN1N0emZSMHpkUUNRN2g5NmZaX2xGdGNfcXdoTEFHbG9WTDV2U0IyUTl1NXN4bmdScU8tbUJqYTA3QzcyVVVyamotSHhETUhVdTFlU09GOU5Na3lnZG5qWnBCVGNveEttYnB3TnB3dTJlcmpDdzZQc1JTZWJhd1JBMA?oc=5",
+   "summary": "Wars, hacks and the AI race top investors' 2027 geopolitical risk watchlist  Reuters"
+  },
+  {
+   "t": "2026-12-31T08:13:11Z",
+   "headline": "Reaction to US imposing import tariffs on refined copper - Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQYXZ1OV8tQXdCVlppMldZTXpOc2UwQWFWMnI3TlcwWEhTOE9pRXpTWWNMa1hhWlJSaUJNT2Jtd0VFY1VLbXE1QUpvaTlQWG1pc0RLQXNYeGRUX1pQa193RlI5VEZaUThDeDV0QlhxUElKUzRMYVo4a2xRQnZ0d3lVOUdFSUtBZkZ4ak5EUUFKMnk5V3NFdUZhOWwtRGpURURSMUJv?oc=5",
+   "summary": "Reaction to US imposing import tariffs on refined copper  Reuters"
+  },
+  {
+   "t": "2026-12-31T07:22:21Z",
+   "headline": "Iran says seven tankers caught fire after hitting naval mines in Hormuz - Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPUHg4eGctbkJjNGFsZFBPc045dlpLNzJBbjdrR3FNRkRPRnNFei1nalJxdE1CTlREazNULXFoX045Tm5zZ29WY0lIYnlmSVN6dGNhMTZiYlkwVVU4Yzdab29ZbG1yZC0xclp2WWg4ck9PUGV3WHdYX2hUaDRQMVpPYk5EdG96Qjg0Zl9zQ1d0eHBGZHp3TDZPbV9adHFyYzhjR29CYl9oU1RncWQySUxSdGJRVTRNRWNsa0R2REFXSQ?oc=5",
+   "summary": "Iran says seven tankers caught fire after hitting naval mines in Hormuz  Reuters"
+  },
+  {
+   "t": "2026-12-31T06:30:22Z",
+   "headline": "Indian rupee set for worst month since March as dollar, oil harden - Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQTWNsTFhoeVpwdmp0NGNITjRzM2thOE9aUWtsTDdYREJsaW1yQm13NzlNX2JqTmVHMHkxVnB5RFdVV2cwQWUxNzVMTUFpMXlKa3JuSUVkWUVVUVo3cWFEcXhXaThpcWhUM04wdS1sZU5pVWVldk85MnNsLUdGUEMtb2xWMXlsNkZyQ01QUTlxc2ExRnl5UWRxUFZhdWRRR0FUaGZMN2RmZw?oc=5",
+   "summary": "Indian rupee set for worst month since March as dollar, oil harden  Reuters"
+  },
+  {
+   "t": "2026-12-31T04:51:21Z",
+   "headline": "Cambodia detains North Korean on $1.2 billion cryptocurrency fraud charges - Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNeUcxMm1BNy13RDBOaWJrMlhQQ0F2RXc2MlJHTjBrRU9ud25OTkc1SzJJdFNKTFZmdHh3bTBfdkpSVURReGNZZmlsWjlUbkpka2FzNEk2NXhPX3JoVzhVTFRGV3VmTXd3WGk3cnBuei12RndCZF92THNzVUQ4R3pqbVJURjRsVUZ5N3RNU3VITklpaUVnWWRDbFhPWDZiZHFpZ2oxSHIzV2ZtTHc5YWdySmdIcFU0c3EzMTBXV2twdm96dw?oc=5",
+   "summary": "Cambodia detains North Korean on $1.2 billion cryptocurrency fraud charges  Reuters"
+  },
+  {
+   "t": "2026-12-31T04:46:04Z",
+   "headline": "Oil top gainer among commodities in 2026, precious metals take a beating - Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPaDNYbTN4T2VVNXAwOGlXdFZGVDY3Vnd3NlRjTGIydzN2QWN4Mkh5Yjc3OTVMT2QzOFN5SHc4OU1nUXdCLWNHSEY1WWY3Zm9teC1hSktqeURkekcyNENuUkxCVFhoMEVIZk5POVRGNHFwQjNqQ3RNdnQzbE5KM203TVltVHFjWTRMWEZmMzNFRWRwRTdzZmhxZHVEanNRODc4V1JPZXNNQmFkdDRrMjRCUVpUQ1piQ2duZUE?oc=5",
+   "summary": "Oil top gainer among commodities in 2026, precious metals take a beating  Reuters"
+  },
+  {
+   "t": "2026-12-31T02:16:50Z",
+   "headline": "China state investment firms pledge to help stabilise stock market - Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPT29JRmhxUlMtOEx5bUlMMkxyTmhRTjNhRVlPc2VHUnZibEV6cHg3REh2OENIN0JSMWtUZDl3dEk1YWpCODJaV05HZnNVNlVSS3ZqOTZVSjJUaTJKYUp1d2xCMGNqMW5UaVBmVTRzUE9JRzVrTHNldWc2VTFwNmpQRTFZQmRMbVdpeEJKZ1dhSklDa2M5cGFuT2hGLW54cW5EWjBOZFdoRmZLZG1MQlJxUDZsZEM?oc=5",
+   "summary": "China state investment firms pledge to help stabilise stock market  Reuters"
+  },
+  {
+   "t": "2026-12-31T00:05:19Z",
+   "headline": "Houthis say they attacked four Saudi sites after tanker struck at Aramco refinery - Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQOVF1VjB6Skp6NGtCUVhWZ0NkQ3NqZmxVYkNpYUVXb1dGNGUxM1MwcnllcXc1cHRFSkpIbkcyWGtpMkRjc2x2NDh0bEE3NVFYQ1BhYmZ1cVl1LU00cjFjQ1hqS1FRbUxZZTc5NTdvQTlxalRYOEpBdlVLZHdMXzVTUmtCQ2hoaXQtMVlQVGo4Y1lpdEpMR08yeWNfYkNZVnBsa1pWTXpkVHNhWHFzYVQwYmhWZ2JoTFBNcFUyZjln?oc=5",
+   "summary": "Houthis say they attacked four Saudi sites after tanker struck at Aramco refinery  Reuters"
+  },
+  {
+   "t": "2026-12-30T22:04:56Z",
+   "headline": "World shares stay down after hawkish Fed minutes, oil drops - Reuters",
    "source": "Reuters",
    "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOX2ZFRTRnSWEybC1qbFg4bnlIa25fTmFJQTNLa2dobUlSRjBZay1JOTNJYVpCM2dMNE1QME9QLUxtNnNITzhoV2JScVZOV0RuMURhTk5UUVZoZjJ2NWJ3Z3d4TWJ5QjRFQkZzcHdUMWtwQzdhaTFzUm1Xby1ENVJUcG52OA?oc=5",
-   "summary": "World shares stay down after Fed minutes, oil drops as US inventories rise  Reuters"
+   "summary": "World shares stay down after hawkish Fed minutes, oil drops  Reuters"
+  },
+  {
+   "t": "2026-12-30T20:44:49Z",
+   "headline": "NRG Energy to build $3.2 billion Texas plant under 15-year AI hyperscaler deal - Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNcHdaOHpmUElXU2Uzc1lOeEdHWEVmRnZpYk16YjhnbEdMcmZzd1kwT05VMTZPbkZyS1NpVjhYbEVqUkxMOEZvV2FXcDlvTGxReF9SUEdKa0pUUHZyUXZoM2hDcXNGU0djNWhzdXFSNk8xZ2RMbG9DbzQxam9tTE80T3hTaDRrRDNycHJTYjJoUGd2di1ybHhwVVQ3VENBWWRIZUhsLVlvOEFnUmdVTHc?oc=5",
+   "summary": "NRG Energy to build $3.2 billion Texas plant under 15-year AI hyperscaler deal  Reuters"
+  },
+  {
+   "t": "2026-12-30T20:03:46Z",
+   "headline": "Gold wallows at five-week low on Fed's hawkish tilt, dollar strength - Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNMkRPS2diRjlvVkpKdlBydDFvbkxaSDEta00xOFJqa2tMVHM0TC1vMFJHX3FsLTJ6RlF5RzZrLVNxNFlERGlRZVY5VWtraWFwSXlzS0RiRjVyenVXU1R0UmhTY1p6WGtTczdrTS1Ga0txQUNsUzNUZXBXUTdSWFhPYnNHM3BOZWRLM216RjJnVUJDbDZfSnZtRER5bllxanhodWllcg?oc=5",
+   "summary": "Gold wallows at five-week low on Fed's hawkish tilt, dollar strength  Reuters"
+  },
+  {
+   "t": "2026-12-30T20:02:24Z",
+   "headline": "Dollar holds gains after Fed meeting minutes - Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOQnNxSmpVUXJyMmh2MHZlanRpM2VMSWVySlM2WTVwSnhzSjMyUGRtcUU5UUlaUE1vSThkbkQ1QnZaM0psallsWUowc3l4RnR5bGJyckpEMHBxVXM4Z2xtX3NJdS00ZXVvemZCOVZZVm1iRGVHdldyU0hTWnZFZF9SVjhCcnA3aEZkU0FpWmdrWDNrZm1BSVc0MU5HcDc5czJpUUE?oc=5",
+   "summary": "Dollar holds gains after Fed meeting minutes  Reuters"
+  },
+  {
+   "t": "2026-12-30T19:49:48Z",
+   "headline": "Oil down 3% as US inventories rise, prices still up sharply for year - Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPYWVYdEthQ2VLSmltTnZKdWpyTDRqUVlqTkt0V0tGU25EZ2tWdHI2NHJCQUs4Z2JuQUg0Q3IzTjdSdmJMRURESTZ5c1VyMjFzMFMxSnctZGtLa3hhczdnV0VrWERJdi0xSnFJZ0liRzVZcHpUb2N4cEw2NDhPdTA5dUtJVVZPNTBEVUViRndaSXd6akZxTEp4M3FGWXA2aEFjb0tnUVNhM0d3NnhDU2lZTGpyYTM5eWVDVWNN?oc=5",
+   "summary": "Oil down 3% as US inventories rise, prices still up sharply for year  Reuters"
   },
   {
    "t": "2026-12-30T19:13:20Z",
@@ -1035,13 +1147,6 @@
    "summary": "The Federal Reserve on Wednesday released minutes from its Dec. 8-9 meeting."
   },
   {
-   "t": "2026-12-30T18:55:46Z",
-   "headline": "Markets in 2026: Bombs, bonds and bots - Reuters",
-   "source": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE54Z0pIOVdzYjJmaVJvVWxDUmdvSjRBbDhkR0MzQ0Z0dnJnNlE5MW9NajhHYUNPOTJXaTl0YjhyU3NnbmNjd3JxRmkxTXJGRURVWXRYRUFrdEc2Y2pHa0x6aWFxdkJVem5XUHFkYkhLVV9CcjVNNVBmdEtEWQ?oc=5",
-   "summary": "Markets in 2026: Bombs, bonds and bots  Reuters"
-  },
-  {
    "t": "2026-12-30T18:01:43Z",
    "headline": "Malta's biggest bank partially resumes services after suspected cyber attack - Reuters",
    "source": "Reuters",
@@ -1049,119 +1154,14 @@
    "summary": "Malta's biggest bank partially resumes services after suspected cyber attack  Reuters"
   },
   {
-   "t": "2026-12-30T15:28:04Z",
-   "headline": "Gold nears one-month low as dollar firms ahead of Fed minutes - Reuters",
+   "t": "2026-12-30T17:46:28Z",
+   "headline": "Japan's SMBC set to invest up to $5.7 billion in India's Yes Bank in record cross-border deal - Reuters",
    "source": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNMkRPS2diRjlvVkpKdlBydDFvbkxaSDEta00xOFJqa2tMVHM0TC1vMFJHX3FsLTJ6RlF5RzZrLVNxNFlERGlRZVY5VWtraWFwSXlzS0RiRjVyenVXU1R0UmhTY1p6WGtTczdrTS1Ga0txQUNsUzNUZXBXUTdSWFhPYnNHM3BOZWRLM216RjJnVUJDbDZfSnZtRER5bllxanhodWllcg?oc=5",
-   "summary": "Gold nears one-month low as dollar firms ahead of Fed minutes  Reuters"
-  },
-  {
-   "t": "2026-12-30T15:02:46Z",
-   "headline": "Right-wing violence after Netanyahu-backed rallies echoes dark Israel episodes - Reuters",
-   "source": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPZG92aWVoWXFDZmtMdncxcUxmaWI5NjZaRDVCeUVQS0dtYWozcDRCb2ZsRmhySWdsUzNENWo1ZHA2Z2ZtX3FhX1hLTGFLbTk1Vk5lY1NKSEc0cWFBQl9feU04RlE3Uk9fZ2ZRQ3ZRZ284OXRPWEZra1V2QkF5Qksyc1FobkJyeEhmbnh5bGgyWHhfc1FnZEVySXdtMk9idkFfRE80THV2c0lqMHRCXzFhSHBXLTNIcFM2N2hTc0ktQnp1NGc2OUpEemxYT0o?oc=5",
-   "summary": "Right-wing violence after Netanyahu-backed rallies echoes dark Israel episodes  Reuters"
-  },
-  {
-   "t": "2026-12-30T14:42:56Z",
-   "headline": "Restaurant bankruptcies hit record high in 2026",
-   "source": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/30/restaurant-bankruptcies-2026.html",
-   "summary": "Restaurant bankruptcies hit a high in 2026, with at least 790 filings, according to BankruptcyData."
-  },
-  {
-   "t": "2026-12-30T13:31:53Z",
-   "headline": "Oracle borrowing up to $16 billion to buy OpenAI's Jalapeño chips, the Information reports - Reuters",
-   "source": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPYWE4UTVHdE9tWDYyRm8xOG5QTk9oOXFIYnZzXzY0a3VEbVRZUkZqWFFENmthTzRuWVdEUUQ0cEgzcTVaSzgtTVZnQmZjUmstd2JUajNoaHgweFhoNzZ3RWlLc2FCQXBINzhVV3I2d3lDdHlCRWxCampvNElTWi03dG05OUJ6ZVo4aHVPS1IxQlVZcmR1aldmZHVqaFpfcGRpakVnN2tVSjRzeGIxdjJGYXNrczhKWGZXN3RmUXFEM2o?oc=5",
-   "summary": "Oracle borrowing up to $16 billion to buy OpenAI's Jalapeño chips, the Information reports  Reuters"
-  },
-  {
-   "t": "2026-12-30T11:51:24Z",
-   "headline": "China's diesel exports to surge in January, gasoline to dip, sources say - Reuters",
-   "source": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQdE03QU5oa00wNzZtWFpGTkFrZnVjWXB0dV9Ca2s4TS1UMFB5Z0RSbGNLZHE1Z1pxX0owNC01ZkVNeTlNZ1BPRUNtOXVWSmFDejByVko1TzdpTzFfME55QXFHX0FEbmZDN1JUdFNCc0h2SHVTOE1SZFh5SEhMSEtJMGRDR0RXcWtHZFdCcHFoUmttbUxtRUxOOUcwY2pyWmVvVGZKWjJ5VkpLMkhEZmtYUm1n?oc=5",
-   "summary": "China's diesel exports to surge in January, gasoline to dip, sources say  Reuters"
-  },
-  {
-   "t": "2026-12-30T10:33:23Z",
-   "headline": "EXCLUSIVE: India asks banks to simulate cyberattacks as AI-powered threats mount, sources say - Reuters",
-   "source": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNRHJfTTlVbzFzRXJhN1dWVm1UVGd3enN4MVpFWlE0SUVjTmZCQTFfMDhfWlktUW9wT3R5MjNFTVRldVc5LXVfQnV5NVlZTjljRTE3b1Q1QXo3QkhBTXlNeWZCSkZGSEg4WTY2SWNrX3gwTFVkQ3I1aHBobWxsNmdpXzhFa2ZkcksydmkycHJ1RENWbkhkRldnS0JySHotT3JNcTFIbExPT09pVnktSktGZ0NSWG84Vmd3ZmJBa3FtNC0?oc=5",
-   "summary": "EXCLUSIVE: India asks banks to simulate cyberattacks as AI-powered threats mount, sources say  Reuters"
-  },
-  {
-   "t": "2026-12-30T10:26:54Z",
-   "headline": "Dollar climbs, hovers near 22-month high ahead of Fed minutes; yen firms - Reuters",
-   "source": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOQnNxSmpVUXJyMmh2MHZlanRpM2VMSWVySlM2WTVwSnhzSjMyUGRtcUU5UUlaUE1vSThkbkQ1QnZaM0psallsWUowc3l4RnR5bGJyckpEMHBxVXM4Z2xtX3NJdS00ZXVvemZCOVZZVm1iRGVHdldyU0hTWnZFZF9SVjhCcnA3aEZkU0FpWmdrWDNrZm1BSVc0MU5HcDc5czJpUUE?oc=5",
-   "summary": "Dollar climbs, hovers near 22-month high ahead of Fed minutes; yen firms  Reuters"
-  },
-  {
-   "t": "2026-12-30T10:20:57Z",
-   "headline": "Financials drag Indian shares down as cybersecurity concerns outweigh easing oil - Reuters",
-   "source": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQTzRaQWRCUWY1UUNHTU5HeUt1VV9MMldId1V5RFFKa2dhdlRQeFFxVUFFQmE4S2Fzb2JJMnEwQ1dadXBiaXdXbU9GRi02RUE1UmJqV3JUSWo5QnFNeGxxdjZXWFFRblM1bW9LOUNMMEZIVlZZN1hQWU9CWEpoV256clotaVd0R1pwREdyc1lpbjg4RGV3Z3VnaEJB?oc=5",
-   "summary": "Financials drag Indian shares down as cybersecurity concerns outweigh easing oil  Reuters"
-  },
-  {
-   "t": "2026-12-30T10:00:01Z",
-   "headline": "Delayed IMF programme could undermine Ugandan shilling stability, central bank says - Reuters",
-   "source": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPYUNfbVphUDg4OEdJaW04QlF0UnBQWjEwdTVpazRfT3A5TnJRcDZUcjFWX3FWTXY5dUVrM3VfQmNDNkpZa3RuQXREM2VoOUU4dUZtNUp5SnRUUld2a1RjOUNiT1RYMmtsTXhvdDhWY1BoNlNuRzFQN1Mxc29CQl9qeTJNczRkMkZfLWl4cTB4c3Iwb2ZxTGpHOUVSV3kwQk9BV3ZBTk9DbnhfRzZmQm9YRTdQNDdOcE5YcHFCRlRDWlZabDA2?oc=5",
-   "summary": "Delayed IMF programme could undermine Ugandan shilling stability, central bank says  Reuters"
-  },
-  {
-   "t": "2026-12-30T09:45:30Z",
-   "headline": "Saudi Arabia lifts Jazan alert; UKMTO says tanker hit at refinery - Reuters",
-   "source": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQOVF1VjB6Skp6NGtCUVhWZ0NkQ3NqZmxVYkNpYUVXb1dGNGUxM1MwcnllcXc1cHRFSkpIbkcyWGtpMkRjc2x2NDh0bEE3NVFYQ1BhYmZ1cVl1LU00cjFjQ1hqS1FRbUxZZTc5NTdvQTlxalRYOEpBdlVLZHdMXzVTUmtCQ2hoaXQtMVlQVGo4Y1lpdEpMR08yeWNfYkNZVnBsa1pWTXpkVHNhWHFzYVQwYmhWZ2JoTFBNcFUyZjln?oc=5",
-   "summary": "Saudi Arabia lifts Jazan alert; UKMTO says tanker hit at refinery  Reuters"
-  },
-  {
-   "t": "2026-12-30T08:17:20Z",
-   "headline": "Singapore banks pledge compensation for losses from cyberattacks - Reuters",
-   "source": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNYklwaWxHUVphY3k2MWZqMFRQekRVQ2dUSmlKUG40Z3UzT0xERGc5bW44R1hJZ05LQ0dIdEdqSUNUNnBlYkFpaEx6aGhHNDlPVl9ZNW1FZmNCOHF5THM4bnFpcTQ3ejJHejNlTWdRMXhNbWNqUkY5c2lNZ25IczQyX2hXMzRTejRNSExEWEU0bzRSN0NyNzNmbUNPRG41aUp2U1ZWU3dpdXpTNU5XdU5HWQ?oc=5",
-   "summary": "Singapore banks pledge compensation for losses from cyberattacks  Reuters"
-  },
-  {
-   "t": "2026-12-30T07:39:00Z",
-   "headline": "India's Jio Financial Services reports cyber incident at payments bank unit - Reuters",
-   "source": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPV3JXdkJHcmhXTlRzM0RBMGxtNzlEYU00czA5SkhQa3Q4bmZHRzFfTVlCaGl6WjMzbmNXSWtnUnFrLXp0TWhxR3owQl9lTDh3YnQ0cm9jR1M2TnB1MGFudE81VkNtQmwxbTc1MlE2Nk5aa2JGSFl1S2NkY2UwM0VaLXFMTDdQYjZxYmtIWWtvZ1Q3Q1ZORXJDeVRmUEVrMzlvWXNuTmJ6eG5BQmJEaThfeUJVQ2V0QVFod3lKQkh5azVnQQ?oc=5",
-   "summary": "India's Jio Financial Services reports cyber incident at payments bank unit  Reuters"
-  },
-  {
-   "t": "2026-12-30T05:23:35Z",
-   "headline": "India's Vedanta group targets $50 billion revenue, $20 billion profit over next two years - Reuters",
-   "source": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQSE45VDl5UTc2UXNGQnNTcWRuLXhNbXJqSDZTZHNzWnMwRUhmU1ByWWltMXpxMEsxRVdLb0E2QTR0alRUQTM2R1FmUFJwdm1lenZiaTVHRzV2ekRWOFZZd25TczhET1VrRkRwMGV0MVZzN1A2VG9DNksxRDBORFFTNzRDQmRPUmdTdlZhMVFxdkNkRTE0Q1hIejJaU3V3UWJwMXFBcDJqazlXQlpqRXdxVnpGWkU2MldrSWg0azdadWx5ODdLUHc?oc=5",
-   "summary": "India's Vedanta group targets $50 billion revenue, $20 billion profit over next two years  Reuters"
-  },
-  {
-   "t": "2026-12-30T04:48:32Z",
-   "headline": "China blames Taiwan for betraying its own interests over US chip bill - Reuters",
-   "source": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNR200ZXh0TmVaWmZxbW9nbE5FcXN1bEJyUUhIS2tETW5rY05jYk1WZkNjNjV1aXNyRGhZUmY3Vl9XbHc2T3N2T0Y3TTNENXUtMUNKU1BiZmt3X1hXUzVsbWVfbUN5d2dmeEdqemtib1RlSjF0Y0o0dE92emZVYUp4MEdCQjY5aWk4UGttUi1lTkl3eldrblN4V2VPcldOZE1rMHFNaXJWXzltcklXUzNSekM2TQ?oc=5",
-   "summary": "China blames Taiwan for betraying its own interests over US chip bill  Reuters"
-  },
-  {
-   "t": "2026-12-30T01:41:15Z",
-   "headline": "Nvidia's grip on AI market loosens as Huang's troubles persist - Reuters",
-   "source": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPbUxBTk42UXJ6aEpXQVY2VEZwU1JreHNsaGZRUkt3MG8tSUNBTEZVOGZJOGFWSnllZTItYkhyLXdKZXpjSHVTdHUzQ2RNUVNOaGFKVUJKMHhna21WUU9QM0k3TVhCbDV1UU14SHR6RHZ6RVdJakpWSFBEZUxCMVg5X3dFU2syajRSZlE3QVFtZ2UyQm1fa3VzUFkwTXM?oc=5",
-   "summary": "Nvidia's grip on AI market loosens as Huang's troubles persist  Reuters"
-  },
-  {
-   "t": "2026-12-30T01:07:41Z",
-   "headline": "COMMENTARY: China could rescue oil again in 2027. OPEC+ may not want it to - Reuters",
-   "source": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPbXczcnVJN3B5cjZwa1ZxaXlubUQya25tcFB2cmplV1RIRjFzUUt4ZXZBUXhGVXJpZDdHc0haT2wyQTNYT1Z2Z1Bqc24xZjAxV0kxTkJydXRka04xNC12dUVadmZDYk1acWlyMlptNzBOR1BoRVROUG9zd1hPQmJfaFJvSlFLLURESERaNGduT0huWDRSRnMzeWEtNTBxNVNsVHR5N1Zwdm5ucmIydjZFczZZWlVBT2c3cHRSbkhkeVI?oc=5",
-   "summary": "COMMENTARY: China could rescue oil again in 2027. OPEC+ may not want it to  Reuters"
+   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQZ1hsZVlWUlJFWUtRZEhVZEYydmxhMDFZQ1JOd0VodUViZDRvOWlYbHpxT05RUlpQTG5qbldTUjJIMGRxZGppZHNkanREU2RPMFdJZmF6a2Rod1N6MlhqdXQtUjd5ODhkbVd2MGhFOXB6RWQ1WnRZcTlTa2IwNU1lSERHTHZtWXRMYmRrUG5Zb3JRQVNjVHZSSnhvNzQ3Ry1ZcjRLM1JlZG1CRzdxM3c?oc=5",
+   "summary": "Japan's SMBC set to invest up to $5.7 billion in India's Yes Bank in record cross-border deal  Reuters"
   }
  ],
- "headlines_dropped": 49,
+ "headlines_dropped": 55,
  "errors": {},
  "degraded": []
 }
