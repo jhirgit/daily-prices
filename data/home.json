@@ -1,10 +1,10 @@
 {
- "generated_at": "2026-12-31T11:37:46Z",
+ "generated_at": "2026-12-31T14:17:42Z",
  "session": "2026-12-30",
  "market_state": "pre",
  "source": "Yahoo Finance via yfinance; index members from SPY/DIA (State Street) and QQQ (Invesco) daily files; 2-year yield from the US Treasury daily par yield curve; headlines from Finnhub market news",
  "note": "Index levels and member prices are Yahoo Finance quotes, delayed up to about 15 minutes (index feeds vary). chg_pct is the last price against the previous session's official close. session is the US session the figures belong to: before the 09:30 ET open, on weekends and on holidays it is the last completed session. Movers rank each index's members (from the tracking fund's daily file, dated in members_asof) by today's percent change; a member with no quote is counted in members but not in priced; under 90 percent priced, no top or bottom list is published; a move over 35 percent that a second quote does not confirm within 2 points is dropped. Yields change in percentage points (pp), everything else in percent; the 2-year is the Treasury's end-of-day par yield, dated in its asof. Futures, FX and bitcoin are the last trade (quote_time) against Yahoo's previous close or settle. basis says which day a figure describes: 'today' or 'previous session' (pre-market, weekends, holidays). movers asof is the session close, or while open the index's own last-quote time from the same pass. Headlines keep wire and financial-press sources and headlines naming a macro or market subject; headlines_dropped counts the rest. next_refresh is the next scheduled pass (nominal slot; it usually lands 5 to 20 minutes later).",
- "next_refresh": "2026-12-31T14:03:00Z",
+ "next_refresh": "2026-12-31T14:23:00Z",
  "indices": [
   {
    "key": "spx",
@@ -573,7 +573,7 @@
    "chg_pct": 8.17,
    "day_low": 15.34,
    "day_high": 17.51,
-   "quote_time": "2026-12-31T11:23:16Z",
+   "quote_time": "2026-12-31T14:03:01Z",
    "spark": [
     15.71,
     15.61,
@@ -902,11 +902,11 @@
    "key": "us10y",
    "name": "10-year Treasury yield",
    "sym": "^TNX",
-   "last": 5.056,
-   "chg": -0.008,
+   "last": 5.146,
+   "chg": 0.09,
    "unit": "pp",
-   "asof": "2026-12-30",
-   "quote_time": "2026-12-30T19:59:54Z",
+   "asof": "2026-12-31",
+   "quote_time": "2026-12-31T14:03:04Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -914,11 +914,11 @@
    "key": "us30y",
    "name": "30-year Treasury yield",
    "sym": "^TYX",
-   "last": 5.471,
-   "chg": 0.011,
+   "last": 5.545,
+   "chg": 0.074,
    "unit": "pp",
-   "asof": "2026-12-30",
-   "quote_time": "2026-12-30T19:59:54Z",
+   "asof": "2026-12-31",
+   "quote_time": "2026-12-31T14:03:04Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -926,11 +926,11 @@
    "key": "dxy",
    "name": "Dollar index",
    "sym": "DX-Y.NYB",
-   "last": 107.017,
-   "chg": 0.02,
+   "last": 107.114,
+   "chg": 0.11,
    "unit": "%",
    "asof": "2026-12-31",
-   "quote_time": "2026-12-31T11:28:26Z",
+   "quote_time": "2026-12-31T14:08:09Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -938,11 +938,11 @@
    "key": "wti",
    "name": "WTI crude",
    "sym": "CL=F",
-   "last": 81.06,
-   "chg": 2.7,
+   "last": 80.39,
+   "chg": 5.28,
    "unit": "%",
    "asof": "2026-12-31",
-   "quote_time": "2026-12-31T11:04:57Z",
+   "quote_time": "2026-12-31T14:04:58Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -950,11 +950,11 @@
    "key": "brent",
    "name": "Brent crude",
    "sym": "BZ=F",
-   "last": 89.42,
-   "chg": 2.57,
+   "last": 88.99,
+   "chg": 5.54,
    "unit": "%",
    "asof": "2026-12-31",
-   "quote_time": "2026-12-31T11:04:29Z",
+   "quote_time": "2026-12-31T14:04:55Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -962,11 +962,11 @@
    "key": "gold",
    "name": "Gold",
    "sym": "GC=F",
-   "last": 3563.6,
-   "chg": -0.02,
+   "last": 3583.6,
+   "chg": 1.41,
    "unit": "%",
    "asof": "2026-12-31",
-   "quote_time": "2026-12-31T11:04:57Z",
+   "quote_time": "2026-12-31T14:04:57Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -975,10 +975,10 @@
    "name": "Copper",
    "sym": "HG=F",
    "last": 6.0045,
-   "chg": 10.47,
+   "chg": 9.58,
    "unit": "%",
    "asof": "2026-12-31",
-   "quote_time": "2026-12-31T11:04:58Z",
+   "quote_time": "2026-12-31T14:04:58Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -986,11 +986,11 @@
    "key": "btc",
    "name": "Bitcoin",
    "sym": "BTC-USD",
-   "last": 51040.0,
-   "chg": 2.2,
+   "last": 50905.0,
+   "chg": 1.93,
    "unit": "%",
    "asof": "2026-12-31",
-   "quote_time": "2026-12-31T11:38:24Z",
+   "quote_time": "2026-12-31T14:18:08Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -998,11 +998,11 @@
    "key": "eurusd",
    "name": "EUR/USD",
    "sym": "EURUSD=X",
-   "last": 1.06,
-   "chg": -0.03,
+   "last": 1.0582,
+   "chg": -0.2,
    "unit": "%",
    "asof": "2026-12-31",
-   "quote_time": "2026-12-31T11:37:46Z",
+   "quote_time": "2026-12-31T14:17:44Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -1010,29 +1010,43 @@
    "key": "usdjpy",
    "name": "USD/JPY",
    "sym": "JPY=X",
-   "last": 162.49,
-   "chg": 0.07,
+   "last": 162.722,
+   "chg": 0.21,
    "unit": "%",
    "asof": "2026-12-31",
-   "quote_time": "2026-12-31T11:38:27Z",
+   "quote_time": "2026-12-31T14:18:10Z",
    "intraday": true,
    "source": "Yahoo"
   }
  ],
  "headlines": [
   {
-   "t": "2026-12-31T11:08:16Z",
+   "t": "2026-12-31T12:43:16Z",
    "headline": "Fed tightening sets gold for worst year since 2013 - Reuters",
    "source": "Reuters",
    "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNaEI0Tk9iTHJVeGZyYlF6UUVmMkMyTWV0cWxDM1BGOHNiajQ2ZDVCbkdCenBya3dJME54Wkx1T2VkQzQzSk43UEJGbEY5XzFaLXlNWEwxNHloOC0tNDFrTDRrY1pZMkF0T1FEb19tSk13S201TTh1T1VlcmdUYzloYnNqUGxwMGZvOWtzVmdzLVFmUy1SWlBuT3FWOWJxLUFhaEJDcFpFSHJFTzNsVnc?oc=5",
    "summary": "Fed tightening sets gold for worst year since 2013  Reuters"
   },
   {
-   "t": "2026-12-31T10:53:16Z",
+   "t": "2026-12-31T12:16:31Z",
+   "headline": "Oil and copper jump as Trump imposes new tariffs and speculation grows over Iran - Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPNWlWNlRCQmtCM2ZVcUh1UXFremZKQUFPVk5DUHBBOTVWVnp6QkR3TEpsdmFmc1JNR3N1UEZWV0hPcnRYQlhKVTYyTUI1ZXNFVEVETXdrZnhXcEpONWJtUVJrSnlnZ3FsaVB1eVR4YVJrUmNPSEhVU3BValJTOVB4ZlQ4bw?oc=5",
+   "summary": "Oil and copper jump as Trump imposes new tariffs and speculation grows over Iran  Reuters"
+  },
+  {
+   "t": "2026-12-31T11:37:34Z",
    "headline": "Oil prices up 6% after report that US is weighing new Iran strikes - Reuters",
    "source": "Reuters",
    "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNMkF0elRIakw4V0NmeFFla2VLbmR5REJwSEl5RTVkem9jTDZvRUxRMUJaczZwNlE5TWhFUUFoNXpKam1hczNZQTlpS1JLWmg2NGgyU1JIcXUwRjJMeWNxTUN0bU5ld09UcERENTFmanNiRGM2TVljcTZCZ0cwUER3Y3h1SWFyOXRlYmlZclRxQUlSZC1jZks1NEJDQmU3dGdTNXBFb29ORUdaVmpjZGQxNDFKSQ?oc=5",
    "summary": "Oil prices up 6% after report that US is weighing new Iran strikes  Reuters"
+  },
+  {
+   "t": "2026-12-31T10:34:08Z",
+   "headline": "Copper miners rise as Trump announces tariffs on refined copper imports - Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQWXpIMlZpQVJEd0Z3Rm10UmxQY3Awd2JFejFxdHR3cTlrazg3VzdGMjFFRzhVcDU5M2xWOWVjbHdFekhRb2dQSDFUNllibXBBWWNCX3cyaTJKakYyWlJIMWFaTzVRdURSLUhoNDg5amh2Q29XZHdiRGljY0hFQWhCM2hpWGlWSVE2alljVkhsZUF4UjZEVFJZdHFmRlhsbG1YUXhYRDVMMUtYNjVOR1ZUQVd6MA?oc=5",
+   "summary": "Copper miners rise as Trump announces tariffs on refined copper imports  Reuters"
   },
   {
    "t": "2026-12-31T09:46:50Z",
@@ -1145,23 +1159,9 @@
    "source": "CNBC",
    "url": "https://www.cnbc.com/2026/12/30/fed-officials-see-more-rate-hikes-ahead-with-some-open-to-bigger-moves-minutes-show.html",
    "summary": "The Federal Reserve on Wednesday released minutes from its Dec. 8-9 meeting."
-  },
-  {
-   "t": "2026-12-30T18:01:43Z",
-   "headline": "Malta's biggest bank partially resumes services after suspected cyber attack - Reuters",
-   "source": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOZmc5LS1HejRWeUxTbkF5VXdtMnNUVHJCOFRKbXJseFM3N01JQmVzN2kxTGFKd0lHQUh6U19GcTBsc2F4YmFRWFVMUE9rZHhaUDRNc0lHaHNlUXZMcm11Tmplb1ZhMGxkVE9odDM5NUR4bEFpMERhQ1hHdXM2M0tQaWplc01Xa1hOQ0cwMFVyX1M5TGcyeERMSUdDOWRkNWE1YnNVY1dwS1dLZEZCTURiU2tqNk5ZVGRxRGFldV9kZHdyZ3M?oc=5",
-   "summary": "Malta's biggest bank partially resumes services after suspected cyber attack  Reuters"
-  },
-  {
-   "t": "2026-12-30T17:46:28Z",
-   "headline": "Japan's SMBC set to invest up to $5.7 billion in India's Yes Bank in record cross-border deal - Reuters",
-   "source": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQZ1hsZVlWUlJFWUtRZEhVZEYydmxhMDFZQ1JOd0VodUViZDRvOWlYbHpxT05RUlpQTG5qbldTUjJIMGRxZGppZHNkanREU2RPMFdJZmF6a2Rod1N6MlhqdXQtUjd5ODhkbVd2MGhFOXB6RWQ1WnRZcTlTa2IwNU1lSERHTHZtWXRMYmRrUG5Zb3JRQVNjVHZSSnhvNzQ3Ry1ZcjRLM1JlZG1CRzdxM3c?oc=5",
-   "summary": "Japan's SMBC set to invest up to $5.7 billion in India's Yes Bank in record cross-border deal  Reuters"
   }
  ],
- "headlines_dropped": 55,
+ "headlines_dropped": 46,
  "errors": {},
  "degraded": []
 }
