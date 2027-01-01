@@ -1,10 +1,10 @@
 {
- "generated_at": "2027-01-01T16:57:27Z",
+ "generated_at": "2027-01-01T17:17:25Z",
  "session": "2026-12-31",
  "market_state": "closed",
  "source": "Yahoo Finance via yfinance; index members from SPY/DIA (State Street) and QQQ (Invesco) daily files; 2-year yield from the US Treasury daily par yield curve; headlines from Finnhub market news",
  "note": "Index levels and member prices are Yahoo Finance quotes, delayed up to about 15 minutes (index feeds vary). chg_pct is the last price against the previous session's official close. session is the US session the figures belong to: before the 09:30 ET open, on weekends and on holidays it is the last completed session. Movers rank each index's members (from the tracking fund's daily file, dated in members_asof) by today's percent change; a member with no quote is counted in members but not in priced; under 90 percent priced, no top or bottom list is published; a move over 35 percent that a second quote does not confirm within 2 points is dropped. Yields change in percentage points (pp), everything else in percent; the 2-year is the Treasury's end-of-day par yield, dated in its asof. Futures, FX and bitcoin are the last trade (quote_time) against Yahoo's previous close or settle. basis says which day a figure describes: 'today' or 'previous session' (pre-market, weekends, holidays). movers asof is the session close, or while open the index's own last-quote time from the same pass. Headlines keep wire and financial-press sources and headlines naming a macro or market subject; headlines_dropped counts the rest. next_refresh is the next scheduled pass (nominal slot; it usually lands 5 to 20 minutes later).",
- "next_refresh": "2027-01-01T17:03:00Z",
+ "next_refresh": "2027-01-01T17:23:00Z",
  "indices": [
   {
    "key": "spx",
@@ -984,11 +984,11 @@
    "key": "btc",
    "name": "Bitcoin",
    "sym": "BTC-USD",
-   "last": 49033.0,
-   "chg": -0.59,
+   "last": 49255.0,
+   "chg": -0.14,
    "unit": "%",
    "asof": "2027-01-01",
-   "quote_time": "2027-01-01T16:57:47Z",
+   "quote_time": "2027-01-01T17:18:06Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -1012,7 +1012,7 @@
    "chg": -0.12,
    "unit": "%",
    "asof": "2027-01-01",
-   "quote_time": "2027-01-01T16:54:31Z",
+   "quote_time": "2027-01-01T17:15:31Z",
    "intraday": true,
    "source": "Yahoo"
   }
@@ -1089,7 +1089,7 @@
    "summary": "Oil and copper jump as Trump imposes tariffs, US stocks pull back  Reuters"
   }
  ],
- "headlines_dropped": 17,
+ "headlines_dropped": 18,
  "errors": {
   "macro.us2y": "HTTPError: HTTP Error 404: Not Found"
  },
