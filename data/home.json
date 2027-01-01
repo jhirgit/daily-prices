@@ -1,10 +1,10 @@
 {
- "generated_at": "2027-01-01T19:57:50Z",
+ "generated_at": "2027-01-01T20:16:53Z",
  "session": "2026-12-31",
  "market_state": "closed",
  "source": "Yahoo Finance via yfinance; index members from SPY/DIA (State Street) and QQQ (Invesco) daily files; 2-year yield from the US Treasury daily par yield curve; headlines from Finnhub market news",
  "note": "Index levels and member prices are Yahoo Finance quotes, delayed up to about 15 minutes (index feeds vary). chg_pct is the last price against the previous session's official close. session is the US session the figures belong to: before the 09:30 ET open, on weekends and on holidays it is the last completed session. Movers rank each index's members (from the tracking fund's daily file, dated in members_asof) by today's percent change; a member with no quote is counted in members but not in priced; under 90 percent priced, no top or bottom list is published; a move over 35 percent that a second quote does not confirm within 2 points is dropped. Yields change in percentage points (pp), everything else in percent; the 2-year is the Treasury's end-of-day par yield, dated in its asof. Futures, FX and bitcoin are the last trade (quote_time) against Yahoo's previous close or settle. basis says which day a figure describes: 'today' or 'previous session' (pre-market, weekends, holidays). movers asof is the session close, or while open the index's own last-quote time from the same pass. Headlines keep wire and financial-press sources and headlines naming a macro or market subject; headlines_dropped counts the rest. next_refresh is the next scheduled pass (nominal slot; it usually lands 5 to 20 minutes later).",
- "next_refresh": "2027-01-01T20:03:00Z",
+ "next_refresh": "2027-01-01T20:23:00Z",
  "indices": [
   {
    "key": "spx",
@@ -984,11 +984,11 @@
    "key": "btc",
    "name": "Bitcoin",
    "sym": "BTC-USD",
-   "last": 49036.0,
-   "chg": -0.58,
+   "last": 48986.0,
+   "chg": -0.68,
    "unit": "%",
    "asof": "2027-01-01",
-   "quote_time": "2027-01-01T19:58:29Z",
+   "quote_time": "2027-01-01T20:17:49Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -1012,18 +1012,65 @@
    "chg": -0.12,
    "unit": "%",
    "asof": "2027-01-01",
-   "quote_time": "2027-01-01T19:58:13Z",
+   "quote_time": "2027-01-01T20:14:01Z",
    "intraday": true,
    "source": "Yahoo"
   }
  ],
- "headlines": [],
- "headlines_dropped": 0,
+ "headlines": [
+  {
+   "t": "2027-01-01T16:08:07Z",
+   "headline": "Saudi Arabia approves $67 billion borrowing plan for 2027 as economy comes under pressure - Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOcXBDME03ZHpTeHM0SmJ1OEFHWlQ2UlF3VDBTUG5xb2J4dU5fMHNsdkhRZlhrTTRETTZ1TGdydjFCckNtMnJtV2FwRV9nZ3NsUVB4TzF3NERVNXItMldlOXU1dFJLMWJJU3U0NWZ3Z1dvLUstejZxQmV2SC1HdWhyNUlkcjF3LUJmTWRkUXBGejNBbzg5WWh0S2t5dDhnbG5rTmx1MExhWFZVWmdtNEUySEg4aUJPMWxiVzZxWW1yTTlvQjVN?oc=5",
+   "summary": "Saudi Arabia approves $67 billion borrowing plan for 2027 as economy comes under pressure  Reuters"
+  },
+  {
+   "t": "2027-01-01T12:07:20Z",
+   "headline": "India cuts windfall tax on diesel exports to zero - Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPblMwYXI3d1FkRHV0NmhGMnZnMldoVGdxZTYtOHZ6bmF3MkNQM2V2Y2V0ak1FdHNhTTR0akxrdTdQb01mbXllT3BvWmkycXdrUEZXRmZEbWMwOEx1d2YwUnh4N2dQb2VUZ0JkSDV0Umd1YjduRHpnRGlJeW9DRVNqMDRpaXpSY0l3bnA0Y2JfX1Q3b3ExR3c?oc=5",
+   "summary": "India cuts windfall tax on diesel exports to zero  Reuters"
+  },
+  {
+   "t": "2027-01-01T10:28:34Z",
+   "headline": "Indian shares end the week little changed; oil, Fed dent risk appetite - Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQRERGX1U2UE5qZkpJWW0yQVRLTU93STBCcm9tcy0xQy1uMGhEa0JwT01yUVpfTWk4UlBISHNFWm1SakNiTTVjWTAybkNwcTVISHlVVGNRU1NCQVJORzhUU2dNXzB0SnRUNzFOa1hrcDhoOGY5V0RlMjdoMUx1ZjMxX3pEUndaZFIzczVidFh2Q3JlTmdsYy1CVEZZeFh0WWtwTmtWcnkxeWVUUQ?oc=5",
+   "summary": "Indian shares end the week little changed; oil, Fed dent risk appetite  Reuters"
+  },
+  {
+   "t": "2027-01-01T10:05:23Z",
+   "headline": "Rupee starts 2027 on the defensive, slips on oil and dollar worries - Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPVFlLbzBYa2V1a25GSjNMR21EeXdaVHRkMkFnQnRfYTdWd1Z4YmZlWGlFWUtLemF4QXNrTFg2dmh5U08wNHljejd4eUw4aGhHRjBlQTRTZW94SlFqRGR4WUFqT0FKRmI1Z3FRRm0tcENQVUg2VF9HQ3c1a1JGX1ZCMlNGa1ltQlI2aDh3QTFiZ3kwV3BuZUdrSUg3dlJiLTFnZHFjNVlzdVZ2VUdzaE13akQ3ek8?oc=5",
+   "summary": "Rupee starts 2027 on the defensive, slips on oil and dollar worries  Reuters"
+  },
+  {
+   "t": "2027-01-01T01:05:51Z",
+   "headline": "South Korea exports post best year in more than half a century on AI boom - Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOSVlPWTNKT055VEF0NklOUC1XU2k1NWw5SXBpaExmazZMM3FfazJOWUZHYVpaVzNpOFlmLWpGc2VvMVJnNDhLY29fa29EWF9IYVhIbE1hWWVGeW00RVJYQVBsMjdtZ2pZdF9vRzh5UVNhWWNRVXRMSHVHczR1Rk50cG5ZazZ1VlloamEtMDRicnR2RVpOQXVkem1tSWd5QlNYQWNicmZUYzRldzhIWnlxWEdpUTRNaXozekE0TA?oc=5",
+   "summary": "South Korea exports post best year in more than half a century on AI boom  Reuters"
+  },
+  {
+   "t": "2027-01-01T00:46:57Z",
+   "headline": "US stocks stumble to end 2026, down for fourth straight day - Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPRmtUc0VsQ25MdGJUTkFKSGVWWTVZUS1lVkFDWjVFMF95ekFhSV90cGJKZUtrcmZsSDlzLVF5V2h3ZHF1STRCeEU0WS1teU9WR0I2cTd1RUNnS2NkUUdWS09BazdMTjdxUnRhWWZiTVhNTnlIcjE0azBrdW1xNDRINDE4TzVwbUkzUjNWTGZXci1OdU1ERHBJdTNiUDE4ZVlMcEJNMUtqYXJEZ3A5UXYzRi1fd2tLdTg?oc=5",
+   "summary": "US stocks stumble to end 2026, down for fourth straight day  Reuters"
+  },
+  {
+   "t": "2026-12-31T20:21:17Z",
+   "headline": "Oil top gainer among commodities in 2026, precious metals take a beating - Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPaDNYbTN4T2VVNXAwOGlXdFZGVDY3Vnd3NlRjTGIydzN2QWN4Mkh5Yjc3OTVMT2QzOFN5SHc4OU1nUXdCLWNHSEY1WWY3Zm9teC1hSktqeURkekcyNENuUkxCVFhoMEVIZk5POVRGNHFwQjNqQ3RNdnQzbE5KM203TVltVHFjWTRMWEZmMzNFRWRwRTdzZmhxZHVEanNRODc4V1JPZXNNQmFkdDRrMjRCUVpUQ1piQ2duZUE?oc=5",
+   "summary": "Oil top gainer among commodities in 2026, precious metals take a beating  Reuters"
+  }
+ ],
+ "headlines_dropped": 17,
  "errors": {
-  "macro.us2y": "HTTPError: HTTP Error 404: Not Found",
-  "headlines": "TimeoutError: The read operation timed out"
+  "macro.us2y": "HTTPError: HTTP Error 404: Not Found"
  },
- "degraded": [
-  "headlines"
- ]
+ "degraded": []
 }
