@@ -1,10 +1,10 @@
 {
- "generated_at": "2027-01-01T14:56:53Z",
+ "generated_at": "2027-01-01T15:17:13Z",
  "session": "2026-12-31",
  "market_state": "closed",
  "source": "Yahoo Finance via yfinance; index members from SPY/DIA (State Street) and QQQ (Invesco) daily files; 2-year yield from the US Treasury daily par yield curve; headlines from Finnhub market news",
  "note": "Index levels and member prices are Yahoo Finance quotes, delayed up to about 15 minutes (index feeds vary). chg_pct is the last price against the previous session's official close. session is the US session the figures belong to: before the 09:30 ET open, on weekends and on holidays it is the last completed session. Movers rank each index's members (from the tracking fund's daily file, dated in members_asof) by today's percent change; a member with no quote is counted in members but not in priced; under 90 percent priced, no top or bottom list is published; a move over 35 percent that a second quote does not confirm within 2 points is dropped. Yields change in percentage points (pp), everything else in percent; the 2-year is the Treasury's end-of-day par yield, dated in its asof. Futures, FX and bitcoin are the last trade (quote_time) against Yahoo's previous close or settle. basis says which day a figure describes: 'today' or 'previous session' (pre-market, weekends, holidays). movers asof is the session close, or while open the index's own last-quote time from the same pass. Headlines keep wire and financial-press sources and headlines naming a macro or market subject; headlines_dropped counts the rest. next_refresh is the next scheduled pass (nominal slot; it usually lands 5 to 20 minutes later).",
- "next_refresh": "2027-01-01T15:03:00Z",
+ "next_refresh": "2027-01-01T15:23:00Z",
  "indices": [
   {
    "key": "spx",
@@ -984,11 +984,11 @@
    "key": "btc",
    "name": "Bitcoin",
    "sym": "BTC-USD",
-   "last": 48874.0,
-   "chg": -0.91,
+   "last": 49003.0,
+   "chg": -0.65,
    "unit": "%",
    "asof": "2027-01-01",
-   "quote_time": "2027-01-01T14:57:42Z",
+   "quote_time": "2027-01-01T15:17:53Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -1012,7 +1012,7 @@
    "chg": -0.12,
    "unit": "%",
    "asof": "2027-01-01",
-   "quote_time": "2027-01-01T14:53:43Z",
+   "quote_time": "2027-01-01T15:14:43Z",
    "intraday": true,
    "source": "Yahoo"
   }
@@ -1054,13 +1054,6 @@
    "summary": "Oil top gainer among commodities in 2026, precious metals take a beating  Reuters"
   },
   {
-   "t": "2026-12-31T20:03:15Z",
-   "headline": "Oil surges 7% as Trump weighs resuming Iran strikes - Reuters",
-   "source": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNMkF0elRIakw4V0NmeFFla2VLbmR5REJwSEl5RTVkem9jTDZvRUxRMUJaczZwNlE5TWhFUUFoNXpKam1hczNZQTlpS1JLWmg2NGgyU1JIcXUwRjJMeWNxTUN0bU5ld09UcERENTFmanNiRGM2TVljcTZCZ0cwUER3Y3h1SWFyOXRlYmlZclRxQUlSZC1jZks1NEJDQmU3dGdTNXBFb29ORUdaVmpjZGQxNDFKSQ?oc=5",
-   "summary": "Oil surges 7% as Trump weighs resuming Iran strikes  Reuters"
-  },
-  {
    "t": "2026-12-31T19:52:41Z",
    "headline": "Dollar posts best year in a decade - Reuters",
    "source": "Reuters",
@@ -1096,7 +1089,7 @@
    "summary": "Experts forecast trends in the housing market for 2027, including how the artificial intelligence boom could reshape all aspects of residential real estate."
   }
  ],
- "headlines_dropped": 19,
+ "headlines_dropped": 18,
  "errors": {
   "macro.us2y": "HTTPError: HTTP Error 404: Not Found"
  },
