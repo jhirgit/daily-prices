@@ -1,10 +1,10 @@
 {
- "generated_at": "2027-01-01T17:36:53Z",
+ "generated_at": "2027-01-01T17:57:01Z",
  "session": "2026-12-31",
  "market_state": "closed",
  "source": "Yahoo Finance via yfinance; index members from SPY/DIA (State Street) and QQQ (Invesco) daily files; 2-year yield from the US Treasury daily par yield curve; headlines from Finnhub market news",
  "note": "Index levels and member prices are Yahoo Finance quotes, delayed up to about 15 minutes (index feeds vary). chg_pct is the last price against the previous session's official close. session is the US session the figures belong to: before the 09:30 ET open, on weekends and on holidays it is the last completed session. Movers rank each index's members (from the tracking fund's daily file, dated in members_asof) by today's percent change; a member with no quote is counted in members but not in priced; under 90 percent priced, no top or bottom list is published; a move over 35 percent that a second quote does not confirm within 2 points is dropped. Yields change in percentage points (pp), everything else in percent; the 2-year is the Treasury's end-of-day par yield, dated in its asof. Futures, FX and bitcoin are the last trade (quote_time) against Yahoo's previous close or settle. basis says which day a figure describes: 'today' or 'previous session' (pre-market, weekends, holidays). movers asof is the session close, or while open the index's own last-quote time from the same pass. Headlines keep wire and financial-press sources and headlines naming a macro or market subject; headlines_dropped counts the rest. next_refresh is the next scheduled pass (nominal slot; it usually lands 5 to 20 minutes later).",
- "next_refresh": "2027-01-01T17:43:00Z",
+ "next_refresh": "2027-01-01T18:03:00Z",
  "indices": [
   {
    "key": "spx",
@@ -984,11 +984,11 @@
    "key": "btc",
    "name": "Bitcoin",
    "sym": "BTC-USD",
-   "last": 49211.0,
-   "chg": -0.23,
+   "last": 49115.0,
+   "chg": -0.42,
    "unit": "%",
    "asof": "2027-01-01",
-   "quote_time": "2027-01-01T17:37:36Z",
+   "quote_time": "2027-01-01T17:57:40Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -1012,7 +1012,7 @@
    "chg": -0.12,
    "unit": "%",
    "asof": "2027-01-01",
-   "quote_time": "2027-01-01T17:36:31Z",
+   "quote_time": "2027-01-01T17:57:31Z",
    "intraday": true,
    "source": "Yahoo"
   }
@@ -1073,23 +1073,9 @@
    "source": "Reuters",
    "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPTFRvOTJDZmJIemJfN0M3OHNkaWNsZmExUklvWUxuRGN2RmNnNmpTVzVjQUVORE54UnNkN0tsZHRoejhkYjdGWnJjT2ZvRFlJZDJ3Z1Y1S1lNS3F1OElTX3Qzc0pmcmttMmF5NHhkand4MHFlR1UxOWwwcXdtbzRqV0ljMVctYlRES2Q2ZEttMnVpdmVWTXBqd2JwalFtN2RuY1JnbXd4cUhZWGpYVFE?oc=5",
    "summary": "Traders expect three Fed rate hikes by June as inflation risks rise  Reuters"
-  },
-  {
-   "t": "2026-12-31T17:40:49Z",
-   "headline": "Wars, hacks and the AI race top investors' 2027 geopolitical risk watchlist - Reuters",
-   "source": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQMUtqc3J1d0VHZlZDOFFQdnI1WVVqODNwa2tNR3l3ZkU2Uk01LV9GXzdLX3MyV19xRGliN1N0emZSMHpkUUNRN2g5NmZaX2xGdGNfcXdoTEFHbG9WTDV2U0IyUTl1NXN4bmdScU8tbUJqYTA3QzcyVVVyamotSHhETUhVdTFlU09GOU5Na3lnZG5qWnBCVGNveEttYnB3TnB3dTJlcmpDdzZQc1JTZWJhd1JBMA?oc=5",
-   "summary": "Wars, hacks and the AI race top investors' 2027 geopolitical risk watchlist  Reuters"
-  },
-  {
-   "t": "2026-12-31T17:38:19Z",
-   "headline": "Oil and copper jump as Trump imposes tariffs, US stocks pull back - Reuters",
-   "source": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPNWlWNlRCQmtCM2ZVcUh1UXFremZKQUFPVk5DUHBBOTVWVnp6QkR3TEpsdmFmc1JNR3N1UEZWV0hPcnRYQlhKVTYyTUI1ZXNFVEVETXdrZnhXcEpONWJtUVJrSnlnZ3FsaVB1eVR4YVJrUmNPSEhVU3BValJTOVB4ZlQ4bw?oc=5",
-   "summary": "Oil and copper jump as Trump imposes tariffs, US stocks pull back  Reuters"
   }
  ],
- "headlines_dropped": 19,
+ "headlines_dropped": 18,
  "errors": {
   "macro.us2y": "HTTPError: HTTP Error 404: Not Found"
  },
