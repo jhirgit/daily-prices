@@ -1,10 +1,10 @@
 {
- "generated_at": "2027-01-01T17:57:01Z",
+ "generated_at": "2027-01-01T18:17:37Z",
  "session": "2026-12-31",
  "market_state": "closed",
  "source": "Yahoo Finance via yfinance; index members from SPY/DIA (State Street) and QQQ (Invesco) daily files; 2-year yield from the US Treasury daily par yield curve; headlines from Finnhub market news",
  "note": "Index levels and member prices are Yahoo Finance quotes, delayed up to about 15 minutes (index feeds vary). chg_pct is the last price against the previous session's official close. session is the US session the figures belong to: before the 09:30 ET open, on weekends and on holidays it is the last completed session. Movers rank each index's members (from the tracking fund's daily file, dated in members_asof) by today's percent change; a member with no quote is counted in members but not in priced; under 90 percent priced, no top or bottom list is published; a move over 35 percent that a second quote does not confirm within 2 points is dropped. Yields change in percentage points (pp), everything else in percent; the 2-year is the Treasury's end-of-day par yield, dated in its asof. Futures, FX and bitcoin are the last trade (quote_time) against Yahoo's previous close or settle. basis says which day a figure describes: 'today' or 'previous session' (pre-market, weekends, holidays). movers asof is the session close, or while open the index's own last-quote time from the same pass. Headlines keep wire and financial-press sources and headlines naming a macro or market subject; headlines_dropped counts the rest. next_refresh is the next scheduled pass (nominal slot; it usually lands 5 to 20 minutes later).",
- "next_refresh": "2027-01-01T18:03:00Z",
+ "next_refresh": "2027-01-01T18:23:00Z",
  "indices": [
   {
    "key": "spx",
@@ -984,11 +984,11 @@
    "key": "btc",
    "name": "Bitcoin",
    "sym": "BTC-USD",
-   "last": 49115.0,
-   "chg": -0.42,
+   "last": 48998.0,
+   "chg": -0.66,
    "unit": "%",
    "asof": "2027-01-01",
-   "quote_time": "2027-01-01T17:57:40Z",
+   "quote_time": "2027-01-01T18:18:00Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -1012,12 +1012,19 @@
    "chg": -0.12,
    "unit": "%",
    "asof": "2027-01-01",
-   "quote_time": "2027-01-01T17:57:31Z",
+   "quote_time": "2027-01-01T18:13:13Z",
    "intraday": true,
    "source": "Yahoo"
   }
  ],
  "headlines": [
+  {
+   "t": "2027-01-01T16:08:07Z",
+   "headline": "Saudi Arabia approves $67 billion borrowing plan for 2027 as economy comes under pressure - Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOcXBDME03ZHpTeHM0SmJ1OEFHWlQ2UlF3VDBTUG5xb2J4dU5fMHNsdkhRZlhrTTRETTZ1TGdydjFCckNtMnJtV2FwRV9nZ3NsUVB4TzF3NERVNXItMldlOXU1dFJLMWJJU3U0NWZ3Z1dvLUstejZxQmV2SC1HdWhyNUlkcjF3LUJmTWRkUXBGejNBbzg5WWh0S2t5dDhnbG5rTmx1MExhWFZVWmdtNEUySEg4aUJPMWxiVzZxWW1yTTlvQjVN?oc=5",
+   "summary": "Saudi Arabia approves $67 billion borrowing plan for 2027 as economy comes under pressure  Reuters"
+  },
   {
    "t": "2027-01-01T12:07:20Z",
    "headline": "India cuts windfall tax on diesel exports to zero - Reuters",
@@ -1075,7 +1082,7 @@
    "summary": "Traders expect three Fed rate hikes by June as inflation risks rise  Reuters"
   }
  ],
- "headlines_dropped": 18,
+ "headlines_dropped": 19,
  "errors": {
   "macro.us2y": "HTTPError: HTTP Error 404: Not Found"
  },
