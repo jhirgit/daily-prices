@@ -1,10 +1,10 @@
 {
- "generated_at": "2027-01-01T11:37:11Z",
+ "generated_at": "2027-01-01T14:17:22Z",
  "session": "2026-12-31",
  "market_state": "closed",
  "source": "Yahoo Finance via yfinance; index members from SPY/DIA (State Street) and QQQ (Invesco) daily files; 2-year yield from the US Treasury daily par yield curve; headlines from Finnhub market news",
  "note": "Index levels and member prices are Yahoo Finance quotes, delayed up to about 15 minutes (index feeds vary). chg_pct is the last price against the previous session's official close. session is the US session the figures belong to: before the 09:30 ET open, on weekends and on holidays it is the last completed session. Movers rank each index's members (from the tracking fund's daily file, dated in members_asof) by today's percent change; a member with no quote is counted in members but not in priced; under 90 percent priced, no top or bottom list is published; a move over 35 percent that a second quote does not confirm within 2 points is dropped. Yields change in percentage points (pp), everything else in percent; the 2-year is the Treasury's end-of-day par yield, dated in its asof. Futures, FX and bitcoin are the last trade (quote_time) against Yahoo's previous close or settle. basis says which day a figure describes: 'today' or 'previous session' (pre-market, weekends, holidays). movers asof is the session close, or while open the index's own last-quote time from the same pass. Headlines keep wire and financial-press sources and headlines naming a macro or market subject; headlines_dropped counts the rest. next_refresh is the next scheduled pass (nominal slot; it usually lands 5 to 20 minutes later).",
- "next_refresh": "2027-01-01T14:03:00Z",
+ "next_refresh": "2027-01-01T14:23:00Z",
  "indices": [
   {
    "key": "spx",
@@ -984,11 +984,11 @@
    "key": "btc",
    "name": "Bitcoin",
    "sym": "BTC-USD",
-   "last": 49471.0,
-   "chg": 0.3,
+   "last": 49309.0,
+   "chg": -0.03,
    "unit": "%",
    "asof": "2027-01-01",
-   "quote_time": "2027-01-01T11:37:55Z",
+   "quote_time": "2027-01-01T14:17:44Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -1012,12 +1012,33 @@
    "chg": -0.12,
    "unit": "%",
    "asof": "2027-01-01",
-   "quote_time": "2027-01-01T11:34:31Z",
+   "quote_time": "2027-01-01T14:17:01Z",
    "intraday": true,
    "source": "Yahoo"
   }
  ],
  "headlines": [
+  {
+   "t": "2027-01-01T10:28:34Z",
+   "headline": "Indian shares end the week little changed; oil, Fed dent risk appetite - Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQRERGX1U2UE5qZkpJWW0yQVRLTU93STBCcm9tcy0xQy1uMGhEa0JwT01yUVpfTWk4UlBISHNFWm1SakNiTTVjWTAybkNwcTVISHlVVGNRU1NCQVJORzhUU2dNXzB0SnRUNzFOa1hrcDhoOGY5V0RlMjdoMUx1ZjMxX3pEUndaZFIzczVidFh2Q3JlTmdsYy1CVEZZeFh0WWtwTmtWcnkxeWVUUQ?oc=5",
+   "summary": "Indian shares end the week little changed; oil, Fed dent risk appetite  Reuters"
+  },
+  {
+   "t": "2027-01-01T10:05:23Z",
+   "headline": "Rupee starts 2027 on the defensive, slips on oil and dollar worries - Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPVFlLbzBYa2V1a25GSjNMR21EeXdaVHRkMkFnQnRfYTdWd1Z4YmZlWGlFWUtLemF4QXNrTFg2dmh5U08wNHljejd4eUw4aGhHRjBlQTRTZW94SlFqRGR4WUFqT0FKRmI1Z3FRRm0tcENQVUg2VF9HQ3c1a1JGX1ZCMlNGa1ltQlI2aDh3QTFiZ3kwV3BuZUdrSUg3dlJiLTFnZHFjNVlzdVZ2VUdzaE13akQ3ek8?oc=5",
+   "summary": "Rupee starts 2027 on the defensive, slips on oil and dollar worries  Reuters"
+  },
+  {
+   "t": "2027-01-01T01:05:51Z",
+   "headline": "South Korea exports post best year in more than half a century on AI boom - Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOSVlPWTNKT055VEF0NklOUC1XU2k1NWw5SXBpaExmazZMM3FfazJOWUZHYVpaVzNpOFlmLWpGc2VvMVJnNDhLY29fa29EWF9IYVhIbE1hWWVGeW00RVJYQVBsMjdtZ2pZdF9vRzh5UVNhWWNRVXRMSHVHczR1Rk50cG5ZazZ1VlloamEtMDRicnR2RVpOQXVkem1tSWd5QlNYQWNicmZUYzRldzhIWnlxWEdpUTRNaXozekE0TA?oc=5",
+   "summary": "South Korea exports post best year in more than half a century on AI boom  Reuters"
+  },
   {
    "t": "2027-01-01T00:46:57Z",
    "headline": "US stocks stumble to end 2026, down for fourth straight day - Reuters",
@@ -1061,6 +1082,13 @@
    "summary": "Wars, hacks and the AI race top investors' 2027 geopolitical risk watchlist  Reuters"
   },
   {
+   "t": "2026-12-31T17:38:19Z",
+   "headline": "Oil and copper jump as Trump imposes tariffs, US stocks pull back - Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPNWlWNlRCQmtCM2ZVcUh1UXFremZKQUFPVk5DUHBBOTVWVnp6QkR3TEpsdmFmc1JNR3N1UEZWV0hPcnRYQlhKVTYyTUI1ZXNFVEVETXdrZnhXcEpONWJtUVJrSnlnZ3FsaVB1eVR4YVJrUmNPSEhVU3BValJTOVB4ZlQ4bw?oc=5",
+   "summary": "Oil and copper jump as Trump imposes tariffs, US stocks pull back  Reuters"
+  },
+  {
    "t": "2026-12-31T15:27:24Z",
    "headline": "2027 housing market forecast: Mortgage rates, home prices and the AI wild card",
    "source": "CNBC",
@@ -1080,16 +1108,9 @@
    "source": "Reuters",
    "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOT2xuR0VoZkFSeEJDdWZ3RWxKaW5YcWN6VVNVR2FnUDdXRHd0UG1rQ2dJcGQyemJnYWZUaUdRNmZ4cFI2X1lTbVRHem5fRGhQNEZIeVRoQ3Z4MVBid3JZWXlzTmYwN3hNTHlmdWJta29PWFc5bVR1QXFBbDZjcDdfSXd0bjN3SE9pSVlHMFRtRWkteTRoOE5veDA2czE5M1NacFFobzAzSWVoR3RJdmZjRURyMHVwU3EzMVRGag?oc=5",
    "summary": "Israel aims to revive India-Middle East-Europe economic corridor plan  Reuters"
-  },
-  {
-   "t": "2026-12-31T14:13:57Z",
-   "headline": "European shares end 2026 with fourth straight annual gain - Reuters",
-   "source": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOS25nZ3c4VmtDZllqZnc2RlNKajJGeVpzQXpIZDBBVkYwbmdTSXFhckNhc0ZyWVVTSjhhN0IxNWs4Rl9qME9RQmlQZFdGMTdGTUxCMEkwRllaT3k0NDhuaWx5R2U5eGZWWVlweHFraW0wakpBcjliZEFQeXZsYU9vUlY2NWNLX2F1RDRoNVdLZkNNMHQwVWZmQjdPRlI5bkxNUWxZN0xn?oc=5",
-   "summary": "European shares end 2026 with fourth straight annual gain  Reuters"
   }
  ],
- "headlines_dropped": 18,
+ "headlines_dropped": 16,
  "errors": {
   "macro.us2y": "HTTPError: HTTP Error 404: Not Found"
  },
