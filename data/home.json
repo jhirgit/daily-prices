@@ -1,10 +1,10 @@
 {
- "generated_at": "2027-01-01T16:17:11Z",
+ "generated_at": "2027-01-01T16:36:58Z",
  "session": "2026-12-31",
  "market_state": "closed",
  "source": "Yahoo Finance via yfinance; index members from SPY/DIA (State Street) and QQQ (Invesco) daily files; 2-year yield from the US Treasury daily par yield curve; headlines from Finnhub market news",
  "note": "Index levels and member prices are Yahoo Finance quotes, delayed up to about 15 minutes (index feeds vary). chg_pct is the last price against the previous session's official close. session is the US session the figures belong to: before the 09:30 ET open, on weekends and on holidays it is the last completed session. Movers rank each index's members (from the tracking fund's daily file, dated in members_asof) by today's percent change; a member with no quote is counted in members but not in priced; under 90 percent priced, no top or bottom list is published; a move over 35 percent that a second quote does not confirm within 2 points is dropped. Yields change in percentage points (pp), everything else in percent; the 2-year is the Treasury's end-of-day par yield, dated in its asof. Futures, FX and bitcoin are the last trade (quote_time) against Yahoo's previous close or settle. basis says which day a figure describes: 'today' or 'previous session' (pre-market, weekends, holidays). movers asof is the session close, or while open the index's own last-quote time from the same pass. Headlines keep wire and financial-press sources and headlines naming a macro or market subject; headlines_dropped counts the rest. next_refresh is the next scheduled pass (nominal slot; it usually lands 5 to 20 minutes later).",
- "next_refresh": "2027-01-01T16:23:00Z",
+ "next_refresh": "2027-01-01T16:43:00Z",
  "indices": [
   {
    "key": "spx",
@@ -984,11 +984,11 @@
    "key": "btc",
    "name": "Bitcoin",
    "sym": "BTC-USD",
-   "last": 49073.0,
-   "chg": -0.51,
+   "last": 49045.0,
+   "chg": -0.56,
    "unit": "%",
    "asof": "2027-01-01",
-   "quote_time": "2027-01-01T16:17:37Z",
+   "quote_time": "2027-01-01T16:37:21Z",
    "intraday": true,
    "source": "Yahoo"
   },
@@ -1012,12 +1012,19 @@
    "chg": -0.12,
    "unit": "%",
    "asof": "2027-01-01",
-   "quote_time": "2027-01-01T16:12:32Z",
+   "quote_time": "2027-01-01T16:33:31Z",
    "intraday": true,
    "source": "Yahoo"
   }
  ],
  "headlines": [
+  {
+   "t": "2027-01-01T12:07:20Z",
+   "headline": "India cuts windfall tax on diesel exports to zero - Reuters",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPblMwYXI3d1FkRHV0NmhGMnZnMldoVGdxZTYtOHZ6bmF3MkNQM2V2Y2V0ak1FdHNhTTR0akxrdTdQb01mbXllT3BvWmkycXdrUEZXRmZEbWMwOEx1d2YwUnh4N2dQb2VUZ0JkSDV0Umd1YjduRHpnRGlJeW9DRVNqMDRpaXpSY0l3bnA0Y2JfX1Q3b3ExR3c?oc=5",
+   "summary": "India cuts windfall tax on diesel exports to zero  Reuters"
+  },
   {
    "t": "2027-01-01T10:28:34Z",
    "headline": "Indian shares end the week little changed; oil, Fed dent risk appetite - Reuters",
@@ -1082,7 +1089,7 @@
    "summary": "Oil and copper jump as Trump imposes tariffs, US stocks pull back  Reuters"
   }
  ],
- "headlines_dropped": 19,
+ "headlines_dropped": 18,
  "errors": {
   "macro.us2y": "HTTPError: HTTP Error 404: Not Found"
  },
